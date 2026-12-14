@@ -29,6 +29,19 @@
   f.addEventListener('load', function () {
     setTimeout(function () { document.getElementById('carga').classList.add('fuera'); }, 400);
   });
+    // Si regresas despues de un rato, recarga la app para evitar la pantalla en blanco
+  var ultimaVez = Date.now();
+  function revisarRegreso() {
+    if (document.hidden) { ultimaVez = Date.now(); return; }
+    if (Date.now() - ultimaVez > 5 * 60 * 1000) {
+      document.getElementById('carga').classList.remove('fuera');
+      f.src = 'about:blank';
+      setTimeout(function () { f.src = APP + window.location.search + window.location.hash; }, 50);
+    }
+    ultimaVez = Date.now();
+  }
+  document.addEventListener('visibilitychange', revisarRegreso);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) revisarRegreso(); });
 </script>
 </body>
 </html>
