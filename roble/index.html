@@ -42,6 +42,14 @@
   }
   document.addEventListener('visibilitychange', revisarRegreso);
   window.addEventListener('pageshow', function (e) { if (e.persisted) revisarRegreso(); });
+    // Respaldo: detecta si el celular estuvo dormido aunque el navegador no avise
+  var ultimoPulso = Date.now();
+  setInterval(function () {
+    var ahora = Date.now();
+    if (ahora - ultimoPulso > 2 * 60 * 1000 && !document.hidden) { ultimaVez = 0; revisarRegreso(); }
+    ultimoPulso = ahora;
+  }, 20000);
+  window.addEventListener('focus', revisarRegreso);
 </script>
 </body>
 </html>
