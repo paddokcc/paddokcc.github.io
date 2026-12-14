@@ -48,6 +48,7 @@
     var ahora = Date.now();
     if (ahora - ultimoPulso > 2 * 60 * 1000 && !document.hidden) { ultimaVez = 0; revisarRegreso(); }
     ultimoPulso = ahora;
+        if (!document.hidden) ultimaVez = ahora;
   }, 20000);
   window.addEventListener('focus', revisarRegreso);
 </script>
