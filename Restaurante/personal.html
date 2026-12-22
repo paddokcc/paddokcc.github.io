@@ -154,7 +154,7 @@ td.num{font-family:'JetBrains Mono',monospace;text-align:right}
 @media (prefers-reduced-motion: reduce){.hoja,.hoja-fondo{animation:none}}
 .jalador{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin:0 auto 12px}
 .renglon{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--linea);font-size:14px}
-.aviso{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--texto);color:var(--fondo);font-weight:600;font-size:14px;padding:12px 16px;border-radius:12px;z-index:50;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;gap:14px;align-items:center;animation:avisa 200ms var(--ease)}
+.aviso{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--texto);color:var(--fondo);font-weight:600;font-size:14px;padding:12px 16px;border-radius:12px;z-index:95;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;gap:14px;align-items:center;animation:avisa 200ms var(--ease)}
 .aviso.mal{background:var(--rojo);color:#1a0505}
 .aviso button{border:0;background:transparent;color:var(--acento);font-weight:800;min-height:32px}
 @keyframes avisa{from{opacity:0;transform:translate(-50%,-8px)}}
@@ -589,7 +589,7 @@ body:has(.hoja-fondo) #avs .av:not(:first-child){display:none}
 .pe-m b{font:400 15px/1 Michroma,Inter,sans-serif}.pe-m small{font-size:12px;color:#A9AEB6;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pe-m [aria-pressed="true"]{border-color:var(--acento);background:rgba(249,115,22,.16)}
 .pe-pin{text-align:center;padding:6px 0}.pe-pin h2{margin:0 0 18px;font-size:21px}.pe-pin .et{margin:0 0 6px;color:#A9AEB6;font-size:14px;font-weight:600}
-.entra .btn{width:100%}.pe-pin .u{border:0;background:none;box-shadow:none;padding:0;font-size:21px;display:block;margin-bottom:18px}.pe-pin .p{display:block;font:400 38px/1.1 Michroma,Inter,sans-serif;letter-spacing:.04em;color:#FDBA74;margin-bottom:14px}
+.login .entra .btn{width:100%}.pe-pin .u{border:0;background:none;box-shadow:none;padding:0;font-size:21px;display:block;margin-bottom:18px}.pe-pin .p{display:block;font:400 38px/1.1 Michroma,Inter,sans-serif;letter-spacing:.04em;color:#FDBA74;margin-bottom:14px}
 .pu{background:var(--tarjeta);border-radius:16px;padding:16px;margin:0 0 16px}.pu b{font-size:16px}.pu p{margin:6px 0 14px;font-size:14.5px;line-height:1.5;color:#C7CBD1}.pu .pu-n{margin:12px 0 0;color:#FDBA74;font-weight:600}
 .pu-l{margin:0;padding-left:20px;font-size:15px;line-height:1.5;color:#EDEDED}.pu-l li+li{margin-top:8px}
 .quien{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.quien>div{position:relative}
@@ -599,6 +599,56 @@ body:has(.hoja-fondo) #avs .av:not(:first-child){display:none}
 .q-x{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:transparent;color:#8F959E;display:flex;align-items:center;justify-content:center}.q-x svg{width:15px;height:15px}
 .entra input.pin{text-align:center;font-size:28px;letter-spacing:.35em}
 @media (max-width:420px){.cfg-nav button{padding:0 8px;font-size:14.5px}}
+
+/* v18: restaurantes nuevos, links de los tags y primeros pasos */
+.cr-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--hundido)}
+.cr-tabs button{min-height:46px;border:0;border-radius:10px;background:transparent;color:#B4B8BF;font-weight:700;font-size:15px}.cr-tabs [aria-pressed="true"]{background:var(--tarjeta);color:var(--texto);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.cr-lista{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--tarjeta)}
+.cr-lista .pe-f:first-child{border-top:0}.cr-lista .pe-i{color:#120E0C}
+.cr-cuerpo .btn svg{width:18px;height:18px;flex:none}.cr-cuerpo .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.cr-regresa{align-self:flex-start;min-height:44px;margin:-8px 0 -12px;padding:0;border:0;background:transparent;color:#C7CBD1;font-weight:650;font-size:15px}
+.cr-datos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}.cr-datos div{background:var(--tarjeta);border-radius:14px;padding:12px 6px;text-align:center}
+.cr-datos dd{margin:0;font:400 19px/1.1 Michroma,Inter,sans-serif}.cr-datos dt{font-size:13px;color:#A9AEB6;margin-top:6px}.cr-datos div{display:flex;flex-direction:column-reverse}
+.cr-area{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;margin-bottom:8px}
+.cr-area input{min-height:46px;min-width:0;border-radius:12px;border:1px solid var(--linea);background:var(--tarjeta);color:var(--texto);padding:0 12px;font-size:16px}
+.cr-area .pl-paso{grid-template-columns:44px 40px 44px}
+.cr-mas{display:flex;flex-wrap:wrap;gap:8px}.cr-mas button{min-height:44px;padding:0 14px;border-radius:999px;border:1px dashed rgba(255,255,255,.28);background:transparent;color:#D5D8DD;font-weight:600;font-size:14.5px}
+.cr-error{margin:0;color:#FCA5A5;font-size:14.5px;line-height:1.45;font-weight:600}
+@media (max-width:480px){.cr-datos{grid-template-columns:1fr 1fr}}
+/* Links de los tags */
+.tg{position:fixed;inset:0;z-index:80;background:var(--fondo);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.tg-cab{position:sticky;top:0;z-index:2;background:var(--capa);border-bottom:1px solid var(--linea);padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+.tg-cab>div,.tg-in{max-width:720px;margin:0 auto}.tg-top{display:flex;align-items:center;gap:10px}.tg-top>div{flex:1;min-width:0}
+.tg-top h1{margin:0;font-size:20px;letter-spacing:-.01em}.tg-top p{margin:3px 0 0;font-size:14px;color:#A9AEB6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg-top .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px}.tg-top .btn svg{width:18px;height:18px}
+.tg-barra{height:4px;border-radius:2px;background:var(--hundido);margin-top:12px!important;overflow:hidden}.tg-barra i{display:block;height:100%;background:var(--verde);transform-origin:0 50%;transition:transform 260ms var(--ease)}
+.tg-in{padding:16px;max-width:752px}
+.tg-como{background:var(--tarjeta);border-radius:16px;padding:0 16px;margin-bottom:18px}.tg-como summary{min-height:52px;display:flex;align-items:center;font-weight:700;font-size:15.5px;cursor:pointer}
+.tg-como ol{margin:0;padding:0 0 4px 20px;font-size:15px;line-height:1.5;color:#D5D8DD}.tg-como li+li{margin-top:8px}.tg-como p{margin:0;padding:8px 0 16px;font-size:14px;line-height:1.5;color:#A9AEB6}
+.tg h2{font-size:15px;margin:20px 0 8px;color:#C7CBD1}
+.tg-l{border-radius:16px;overflow:hidden;background:var(--capa)}
+.tg-f{display:flex;align-items:center;gap:12px;min-height:68px;padding:10px 12px 10px 16px;border-top:1px solid var(--linea);transition:background-color 180ms ease}.tg-f:first-child{border-top:0}
+.tg-f>div{flex:1;min-width:0}.tg-f b{font-size:16.5px}.tg-f span{display:block;font-size:14px;color:#A9AEB6;margin-top:2px}
+.tg-f.toca{background:rgba(249,115,22,.13)}.tg-f.toca span{color:#FDBA74}.tg-f.ya span{color:#6EE7B7}
+.tg-f .btn{min-height:48px;padding:0 16px;font-size:15px;white-space:nowrap}
+.tg-otra{min-height:48px;min-width:44px;border:0;background:transparent;color:#B4B8BF;font-weight:600;font-size:14px;padding:0 8px}
+@media (max-width:420px){.tg-f .btn{padding:0 13px}.tg-top .btn span{display:none}}
+@media (prefers-reduced-motion:reduce){.tg-barra i,.tg-f{transition:none}}
+/* Primeros pasos de un restaurante nuevo */
+.pp{background:var(--capa);border:1px solid var(--linea);border-radius:18px;padding:18px 18px 6px;margin-bottom:16px}.pp h2{margin:0;font-size:19px}.pp>p{margin:4px 0 10px;font-size:14.5px;color:#A9AEB6}
+.pp-f{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:8px 0;border:0;border-top:1px solid var(--linea);background:transparent;color:inherit;text-align:left}
+.pp-f i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #5B616B;display:flex;align-items:center;justify-content:center}.pp-f i svg{width:16px;height:16px;stroke-width:3;color:#052E16;opacity:0}
+.pp-f.ya i{background:var(--verde);border-color:var(--verde)}.pp-f.ya i svg{opacity:1}
+.pp-f div{flex:1;min-width:0}.pp-f b{font-size:16px}.pp-f span{display:block;font-size:14px;color:#A9AEB6;margin-top:2px}.pp-f em{font-style:normal;font-weight:700;font-size:14.5px;color:#FDBA74}
+/* Hoja de QR para imprimir (tamaño carta, 6 por hoja) */
+#imp{display:none}
+@page{size:letter;margin:10mm}
+@media print{
+  html,body{background:#fff!important}body.imprime>*:not(#imp){display:none!important}
+  body.imprime #imp{display:grid;grid-template-columns:1fr 1fr;color:#000;font-family:Inter,system-ui,sans-serif}
+  #imp article{height:84mm;border:1px dashed #aaa;margin:-.5px 0 0 -.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-inside:avoid;padding:4mm}
+  #imp p{margin:0;font-size:11pt;font-weight:600}#imp h3{margin:1mm 0 2.5mm;font-size:21pt;line-height:1.1}#imp svg{width:50mm;height:50mm;display:block}#imp small{margin-top:2.5mm;font-size:10pt}
+}
 
 /* Pantalla de cocina: comandas colgadas del riel (se lee a 3 metros, se toca con nudillos) */
 .k{--acero:#1B1F23;--acero2:#252A30;--acero3:#323840;--riel:#8E98A3;--papel:#F6F7F3;--tinta:#16130F;--tinta2:#5B554E;--marca:#FFE266;
@@ -757,7 +807,7 @@ function pintarLogin(error, elegido, escrito) {
     (u ? '<p style="margin:0 0 6px;text-align:center;font-size:20px;font-weight:700">Hola, ' + esc(u.n) + '</p><input id="email" name="username" type="hidden" value="' + esc(u.u) + '">' : '<p class="tenue" style="margin:0 0 10px;text-align:center">Entrada del personal</p><label class="campo">Usuario o correo<input id="email" name="username" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required value="' + esc(pre) + '"></label>') +
     '<label class="campo">' + (pin ? 'Tu PIN' : u ? 'Contraseña' : 'PIN o contraseña') + '<input id="pass" name="password" type="password" autocomplete="current-password" required' + (pin ? ' inputmode="numeric" maxlength="6" class="pin"' : '') + '></label>' + mal +
     '<button class="btn pb" id="bEntrar" type="submit">Entrar</button>' + (l.length ? '<button type="button" class="btn linea pb" id="bVolver">Ver quién más</button>' : '') +
-    (u ? '' : '<p class="chico tenue" style="margin:10px 0 0">Demo: toca quién eres y escribe la contraseña.</p><div class="atajos">' + DEMO_CORREOS.map((c) => '<button type="button" class="pb" data-mail="' + esc(c[1]) + '">' + esc(c[0]) + '</button>').join('') + '</div>') + '</form></div>';
+    (u ? '' : '<button type="button" class="cr-regresa pb" style="align-self:center;margin:6px 0 0" onclick="this.nextElementSibling.hidden=false;this.remove()">Ver la demo</button><div hidden><p class="chico tenue" style="margin:4px 0 10px">Toca quién eres y escribe la contraseña.</p><div class="atajos">' + DEMO_CORREOS.map((c) => '<button type="button" class="pb" data-mail="' + esc(c[1]) + '">' + esc(c[0]) + '</button>').join('') + '</div></div>') + '</form></div>';
   const P = document.getElementById('pass'), E = document.getElementById('email'), F = document.getElementById('fLogin');
   document.querySelectorAll('[data-mail]').forEach((b) => b.onclick = () => { E.value = b.dataset.mail; P.focus(); });
   if (document.getElementById('bVolver')) document.getElementById('bVolver').onclick = () => { if (location.search) history.replaceState(null, '', location.pathname); pintarLogin(); };
@@ -1079,7 +1129,7 @@ function vistaSalon() {
   return (fallas.length ? fallas.map((f) => '<div class="banner entra"><span class="vivo" style="width:10px;height:10px;border-radius:50%;background:var(--rojo);flex:none"></span>' +
       '<div style="flex:1"><b>Mesa ' + esc(f.mesa.numero) + ': algo no está bien</b><div class="chico">' + esc(f.det) + ' · hace ' + fmtMin(f.edad) + ' · ' + esc(nombreDe(f.mesa.mesero_id) || 'sin mesero') + '</div></div>' +
       '<button class="btn chico pb" onclick="accion(\'llamado\',' + f.id + ',this)">Ya fui</button></div>').join('') : '') +
-    '<div class="telemetria">' +
+    primerosPasos() + '<div class="telemetria">' +
       kpi(ocupadas + '/' + S.mesas.length, 'Mesas ocupadas', '', 'ocupadas') +
       kpi(rojas, 'Mesas en rojo', rojas ? 'rojo' : 'verde', 'rojo') +
       kpi(sinCapturar, comandero() ? 'Pedidos sin enviar a cocina' : 'Pedidos sin pasar a caja', sinCapturar ? 'naranja' : 'verde', 'caja') +
@@ -1467,20 +1517,21 @@ function toqueSecreto() {
 }
 const CR_ICO_X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
 function crMontar(html, chica) {
+  CR.fija = false;
   // v10: si la ventana ya esta abierta del mismo tamano, solo cambia el contenido (no brinca arriba ni repite la animacion)
-  if (CR.el && CR.el.dataset.tam === (chica ? 'c' : 'g')) { const h = CR.el.querySelector('.cr-hoja'), y = h.scrollTop; h.innerHTML = html; h.scrollTop = y; return; }
+  if (CR.el && CR.el.dataset.tam === (chica ? 'c' : 'g')) { const h = CR.el.querySelector('.cr-hoja'), y = h.scrollTop; const v = (html.match(/<small>.*?<\/small>/) || [''])[0], otra = h.dataset.v !== v; h.dataset.v = v; h.innerHTML = html; h.scrollTop = otra ? 0 : y; return; }
   crCerrar(true);
   const f = document.createElement('div');
   f.className = 'cr-fondo';
   f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.setAttribute('aria-label', 'Modo Creador');
   f.innerHTML = '<div class="cr-hoja' + (chica ? ' chica' : '') + '">' + html + '</div>';
   f.dataset.tam = chica ? 'c' : 'g';
-  f.addEventListener('pointerdown', (e) => { if (e.target === f) crCerrar(); });
+  f.addEventListener('pointerdown', (e) => { if (e.target === f && !CR.fija) crCerrar(); });
   document.body.appendChild(f); CR.el = f;
   requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('abierto')));
 }
 function crCerrar(rapido) { if (CR.el) { CR.el.remove(); CR.el = null; } }
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && CR.el) crCerrar(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && CR.el && !CR.fija && !TG) crCerrar(); });
 function crCabecera(sub) {
   return '<div class="cr-cab"><img class="mono-paddok" src="' + MONO_SRC + '" alt=""><div><div class="t">Modo <b>Creador</b></div><small>' + esc(sub) + '</small></div>' +
     '<button class="cr-x pb" aria-label="Cerrar" onclick="crCerrar()">' + CR_ICO_X + '</button></div>';
@@ -1510,7 +1561,7 @@ function crPanel() {
   const c = CR.form.config, idi = c.idiomas || ['es'];
   const num = (k, label, def) => '<label class="cr-campo">' + label + '<input type="number" min="1" max="120" value="' + esc(c[k] != null ? c[k] : def) + '" oninput="CR.form.config.' + k + '=Number(this.value)||' + def + '"></label>';
   crMontar(crCabecera('Marca y forma de trabajo de este restaurante') +
-    '<div class="cr-cuerpo">' +
+    '<div class="cr-cuerpo">' + crTabs(0) +
       '<section class="cr-sec"><h3>Marca del restaurante</h3><p class="ayuda">Es lo que ve el cliente en su mesa.</p>' +
         '<label class="cr-campo">Nombre<input type="text" maxlength="60" value="' + esc(CR.form.nombre) + '" oninput="CR.form.nombre=this.value"></label>' +
         '<div class="cr-campo" style="margin-bottom:0">Color principal<div class="cr-colores">' + CR_COLORES.map((x) => '<button type="button" class="cr-color pb" style="background:' + x + '" aria-label="Color ' + x + '" aria-pressed="' + ((c.color || '').toUpperCase() === x) + '" onclick="CR.form.config.color=\'' + x + '\';crPanel()"></button>').join('') +
@@ -1650,6 +1701,7 @@ function plArmar() {
   document.getElementById('cfg').innerHTML =
     '<div class="pl-cab"><div><h1>Mesas y plano</h1><p id="plResumen"></p></div><div class="esp"></div>' +
       '<button class="btn chico linea pb" id="plDes" onclick="plDeshacer()">' + ICO_PL.deshacer + 'Deshacer</button>' +
+      '<button class="btn chico linea pb" onclick="plTags()">' + ICO_PL.liga + 'Links y QR</button>' +
       '<button class="btn chico linea pb" onclick="plAcomodar()">' + ICO_PL.acomodar + 'Acomodar</button>' +
       '<button class="btn chico pb pc" data-guardar onclick="plGuardar()">Guardar plano</button></div>' +
     '<div class="pl"><div><div class="pl-marco"><div class="pl-lienzo" id="plLienzo"><div class="pl-guia v"></div><div class="pl-guia h"></div></div></div>' +
@@ -2550,10 +2602,170 @@ async function peRegresa(id, b, antes) {
   await peListo(PE.l.find((x) => x.id === id).nombre + ' ya puede entrar otra vez.');
 }
 
-const appLibre = () => S.yo && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
+// ---------- v18: QR (modo bytes, correccion M, versiones 1 a 10) ----------
+function qrMatriz(texto) {
+  const D = new TextEncoder().encode(texto), EC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BL = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5], TOT = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292, 346];
+  let v = 1; while (v <= 10 && D.length + (v > 9 ? 3 : 2) > TOT[v] - EC[v] * BL[v]) v++; if (v > 10) throw new Error('Texto muy largo');
+  const cap = TOT[v] - EC[v] * BL[v], bits = [], pon = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push(x >> i & 1); };
+  pon(4, 4); pon(D.length, v > 9 ? 16 : 8); D.forEach((b) => pon(b, 8)); pon(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const dat = []; for (let i = 0; i < bits.length; i += 8) dat.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 236; dat.length < cap; p ^= 253) dat.push(p);
+  // Reed-Solomon
+  const mul = (a, b) => { let r = 0; for (let i = 7; i >= 0; i--) { r = r << 1 ^ (r >> 7) * 285; r ^= (b >> i & 1) * a; } return r; };
+  const g = Array(EC[v]).fill(0); g[EC[v] - 1] = 1; for (let i = 0, r = 1; i < EC[v]; i++, r = mul(r, 2)) for (let j = 0; j < EC[v]; j++) { g[j] = mul(g[j], r); if (j + 1 < EC[v]) g[j] ^= g[j + 1]; }
+  const corto = Math.floor(cap / BL[v]), largos = cap % BL[v], bl = []; let k = 0;
+  for (let i = 0; i < BL[v]; i++) { const d = dat.slice(k, k += corto + (i >= BL[v] - largos ? 1 : 0)), e = Array(EC[v]).fill(0); d.forEach((b) => { const f = b ^ e.shift(); e.push(0); g.forEach((c, j) => { e[j] ^= mul(c, f); }); }); bl.push([d, e]); }
+  const cod = []; for (let i = 0; i <= corto; i++) bl.forEach((b) => { if (i < b[0].length) cod.push(b[0][i]); }); for (let i = 0; i < EC[v]; i++) bl.forEach((b) => cod.push(b[1][i]));
+  // Dibujo
+  const n = v * 4 + 17, M = Array.from({ length: n }, () => Array(n).fill(0)), F = Array.from({ length: n }, () => Array(n).fill(false)), set = (x, y, q) => { if (x >= 0 && y >= 0 && x < n && y < n) { M[y][x] = q ? 1 : 0; F[y][x] = true; } };
+  for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  [[3, 3], [n - 4, 3], [3, n - 4]].forEach(([x, y]) => { for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const d = Math.max(Math.abs(a), Math.abs(b)); set(x + a, y + b, d !== 2 && d !== 4); } });
+  const al = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]][v];
+  al.forEach((x, i) => al.forEach((y, j) => { if ((i === 0 && j === 0) || (i === 0 && j === al.length - 1) || (i === al.length - 1 && j === 0)) return; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) set(x + a, y + b, Math.max(Math.abs(a), Math.abs(b)) !== 1); }));
+  const formato = (m) => { let r = m; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const f = (m << 10 | r) ^ 21522, b = (i) => f >> i & 1; for (let i = 0; i <= 5; i++) set(8, i, b(i)); set(8, 7, b(6)); set(8, 8, b(7)); set(7, 8, b(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, b(i)); for (let i = 0; i < 8; i++) set(n - 1 - i, 8, b(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, b(i)); set(8, n - 8, 1); };
+  formato(0);
+  if (v >= 7) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const f = v << 12 | r; for (let i = 0; i < 18; i++) { const a = n - 11 + i % 3, b = Math.floor(i / 3); set(a, b, f >> i & 1); set(b, a, f >> i & 1); } }
+  let q = 0; for (let d = n - 1; d >= 1; d -= 2) { if (d === 6) d = 5; for (let t = 0; t < n; t++) for (let j = 0; j < 2; j++) { const x = d - j, y = (d + 1 & 2) === 0 ? n - 1 - t : t; if (!F[y][x] && q < cod.length * 8) { M[y][x] = cod[q >> 3] >> 7 - (q & 7) & 1; q++; } } }
+  const MA = [(x, y) => (x + y) % 2, (x, y) => y % 2, (x) => x % 3, (x, y) => (x + y) % 3, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2, (x, y) => x * y % 2 + x * y % 3, (x, y) => (x * y % 2 + x * y % 3) % 2, (x, y) => ((x + y) % 2 + x * y % 3) % 2];
+  const cruza = (m) => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!F[y][x] && MA[m](x, y) === 0) M[y][x] ^= 1; };
+  const nota = () => { let p = 0, neg = 0; const lin = (f) => { for (let a = 0; a < n; a++) { let r = 0, c = -1, s = ''; for (let b = 0; b < n; b++) { const z = f(a, b); s += z; if (z === c) { r++; if (r === 5) p += 3; else if (r > 5) p++; } else { c = z; r = 1; } } for (let i = s.indexOf('1011101'); i >= 0; i = s.indexOf('1011101', i + 1)) if (s.slice(Math.max(0, i - 4), i) === '0000' || s.slice(i + 7, i + 11) === '0000') p += 40; } }; lin((a, b) => M[a][b]); lin((a, b) => M[b][a]);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { neg += M[y][x]; if (x && y && M[y][x] === M[y][x - 1] && M[y][x] === M[y - 1][x] && M[y][x] === M[y - 1][x - 1]) p += 3; } return p + Math.floor(Math.abs(neg / n / n - 0.5) * 20) * 10; };
+  let mejor = 0, pm = 1e9; for (let m = 0; m < 8; m++) { formato(m); cruza(m); const p = nota(); if (p < pm) { pm = p; mejor = m; } cruza(m); }
+  formato(mejor); cruza(mejor); return M;
+}
+function qrSvg(t) { const M = qrMatriz(t), n = M.length; let d = ''; M.forEach((f, y) => f.forEach((c, x) => { if (c) d += 'M' + (x + 4) + ' ' + (y + 4) + 'h1v1h-1z'; })); return '<svg viewBox="0 0 ' + (n + 8) + ' ' + (n + 8) + '" shape-rendering="crispEdges" role="img" aria-label="Código QR"><path fill="#fff" d="M0 0h' + (n + 8) + 'v' + (n + 8) + 'H0z"/><path d="' + d + '"/></svg>'; }
+
+// ---------- v18: links de los tags ----------
+const ICO_OK = trazo('<path d="M5 13l4 4L19 7"/>'), ICO_IMP = trazo('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/>');
+let TG = null;  // { neg, d, toca }
+const tgLink = (m) => new URL('mesa.html?m=' + m.codigo, location.href).href;
+async function tagsAbrir(neg) {
+  tagsCerrar(); TG = { neg: neg || null, d: null, toca: null };
+  const c = document.createElement('div'); c.className = 'tg'; c.id = 'tg'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-label', 'Links de los tags'); c.innerHTML = '<div class="pl-carga">Abriendo los links...</div>'; document.body.appendChild(c); document.body.style.overflow = 'hidden';
+  let r; try { r = await sb.rpc('config_tags', neg ? { p_clave: CR.clave, p_neg: neg } : {}); } catch (e) { r = { error: { message: 'network' } }; }
+  if (!TG || !c.isConnected) return;
+  if (r.error) { c.innerHTML = '<div class="pl-carga"><span>' + (sinRed(r.error) ? 'No se pudo abrir. Revisa tu conexión.' : /config_tags|schema cache/i.test(r.error.message) ? 'Falta correr paso-14-restaurantes-nuevos.sql en Supabase.' : esc(r.error.message)) + '</span><button class="btn sec pb" onclick="tagsCerrar()">Cerrar</button></div>'; return; }
+  TG.d = r.data; const areas = []; TG.d.mesas.forEach((m) => { let a = areas.find((x) => x[0] === m.area); if (!a) areas.push(a = [m.area, []]); a[1].push(m); });
+  c.innerHTML = '<header class="tg-cab"><div class="tg-top"><div><h1>Links de los tags</h1><p id="tgN" aria-live="polite"></p></div><button class="btn sec pb" onclick="tagsImprimir()" aria-label="Imprimir QR">' + ICO_IMP + '<span>Imprimir QR</span></button><button class="cr-x pb" style="margin:0;width:44px;height:44px" aria-label="Cerrar" onclick="tagsCerrar()">' + CR_ICO_X + '</button></div><div class="tg-barra"><i id="tgB"></i></div></header>' +
+    '<div class="tg-in"><details class="tg-como"' + (TG.d.mesas.some((m) => m.tag_at) ? '' : ' open') + '><summary>Cómo grabar un tag</summary><ol><li>Toca <strong>Copiar link</strong> en la mesa.</li><li>En la app NFC Tools: Escribir, Agregar un registro, URL. Pega el link y toca Escribir.</li><li>Acerca el tag al celular hasta que diga que quedó.</li><li>Regresa aquí y toca <strong>Ya lo grabé</strong>. Sigue con la mesa que se marca.</li></ol><p>Al probar un tag, esa mesa se abre en el salón como si llegara un cliente. Libérala cuando termines.</p></details>' +
+    areas.map((a) => '<h2>' + esc(a[0]) + '</h2><div class="tg-l">' + a[1].map((m) => '<div class="tg-f" data-m="' + m.id + '"></div>').join('') + '</div>').join('') + '</div>';
+  tagsPintar();
+}
+function tagsCerrar() { const c = document.getElementById('tg'); if (c) c.remove(); if (TG) document.body.style.overflow = ''; const era = TG; TG = null; if (era && era.d) { era.d.mesas.forEach((m) => { const x = S.mesas.find((y) => y.id === m.id); if (x) x.tag_at = m.tag_at; }); if (S.tab === 'salon') pintar(); if (era.neg && CR.el) crRest(era.neg); } }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && TG && !document.querySelector('.hoja-fondo')) { e.stopImmediatePropagation(); tagsCerrar(); } }, true);
+function tagsPintar(solo) {
+  const l = TG.d.mesas, ya = l.filter((m) => m.tag_at).length;
+  document.getElementById('tgN').textContent = (TG.neg ? TG.d.nombre + ': ' : '') + (ya === l.length ? 'Todos grabados' : ya + ' de ' + l.length + (ya === 1 ? ' grabado' : ' grabados')); document.getElementById('tgB').style.transform = 'scaleX(' + (l.length ? ya / l.length : 0) + ')';
+  l.forEach((m) => {
+    if (solo && solo.indexOf(m.id) === -1) return; const f = document.querySelector('.tg-f[data-m="' + m.id + '"]'), t = TG.toca && TG.toca.id === m.id ? TG.toca : null; f.className = 'tg-f' + (m.tag_at ? ' ya' : t ? ' toca' : '');
+    const a = 'onclick="tagsCopiar(\'' + m.id + '\')"';
+    f.innerHTML = '<div><b>' + esc(plNombre(m)) + '</b><span>' + (m.tag_at ? 'Grabado' : t && t.copiado ? 'Link copiado. Grábalo.' : t ? 'Sigue esta' : 'Falta grabar') + '</span></div>' + (m.tag_at ? '<button class="tg-otra pb" ' + a + '>Copiar</button><button class="tg-otra pb" onclick="tagsMarca(\'' + m.id + '\',false)">Desmarcar</button>' : t && t.copiado ? '<button class="tg-otra pb" ' + a + '>Copiar otra vez</button><button class="btn pb" onclick="tagsMarca(\'' + m.id + '\',true)">Ya lo grabé</button>' : '<button class="btn ' + (t ? '' : 'sec ') + 'pb" ' + a + '>Copiar link</button>');
+  });
+}
+async function tagsCopiar(id) {
+  const m = TG.d.mesas.find((x) => x.id === id), u = tgLink(m);
+  try { await navigator.clipboard.writeText(u); } catch (e) { abrirHoja('<h2 style="margin:4px 0 10px;font-size:18px">Link de ' + esc(plNombre(m)) + '</h2><p style="word-break:break-all;user-select:all;-webkit-user-select:all">' + esc(u) + '</p>'); document.querySelector('.hoja-fondo').style.zIndex = 90; }
+  if (!TG) return; if (m.tag_at) { avisar('Link de ' + plNombre(m) + ' copiado.'); return; }
+  const antes = TG.toca && TG.toca.id; TG.toca = { id, copiado: true }; tagsPintar([id, antes]);
+}
+async function tagsMarca(id, si) {
+  const m = TG.d.mesas.find((x) => x.id === id), era = m.tag_at, cual = [id, TG.toca && TG.toca.id]; m.tag_at = si ? new Date().toISOString() : null; TG.toca = null;
+  if (si) { const i = TG.d.mesas.indexOf(m), sig = TG.d.mesas.slice(i + 1).concat(TG.d.mesas.slice(0, i)).find((x) => !x.tag_at); if (sig) { TG.toca = { id: sig.id }; cual.push(sig.id); } }
+  tagsPintar(cual); if (TG.toca) document.querySelector('.tg-f[data-m="' + TG.toca.id + '"]').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  let r; const a = { p_mesa: id, p_si: si }; if (TG.neg) a.p_clave = CR.clave; try { r = await sb.rpc('config_tag_marcar', a); } catch (e) { r = { error: { message: 'network' } }; }
+  if (r.error) { m.tag_at = era; if (TG) tagsPintar([id]); avisar(sinRed(r.error) ? 'No hay internet. ' + plNombre(m) + ' quedó sin marcar.' : r.error.message, true); }
+}
+function tagsImprimir() {
+  if (esIOS && instalada()) { avisar('Para imprimir, abre Paddok en la computadora o en Safari.', true); return; }
+  let i = document.getElementById('imp'); if (!i) { i = document.createElement('div'); i.id = 'imp'; document.body.appendChild(i); }
+  i.innerHTML = TG.d.mesas.map((m) => '<article><p>' + esc(TG.d.nombre) + '</p><h3>' + esc(plNombre(m)) + '</h3>' + qrSvg(tgLink(m)) + '<small>Escanea para ver el menú y pedir</small></article>').join('');
+  document.body.classList.add('imprime'); window.print();
+}
+window.addEventListener('afterprint', () => { document.body.classList.remove('imprime'); const i = document.getElementById('imp'); if (i) i.remove(); });
+function plTags() { if (plSucio()) { avisar('Primero guarda el plano: las mesas nuevas todavía no tienen link.', true); return; } tagsAbrir(); }
+
+// ---------- v18: Modo Creador / Restaurantes ----------
+const crEsCasa = () => S.yo.rol === 'dueno' && S.negocio.slug === 'brasa-y-barra';
+const crTabs = (v) => crEsCasa() ? '<div class="cr-tabs"><button class="pb" aria-pressed="' + (v === 0) + '" onclick="crPanel()">Este restaurante</button><button class="pb" aria-pressed="' + (v === 1) + '" onclick="crRest()">Restaurantes</button></div>' : '';
+const crPlural = (n, u, v) => n + ' ' + (n === 1 ? u : v);
+async function crRest(id) {
+  if (!CR.rest) crMontar(crCabecera('Restaurantes con Paddok') + '<div class="cr-cuerpo">' + crTabs(1) + '<p class="ayuda" style="text-align:center;padding:40px 0;color:#A9AEB6">Abriendo...</p></div>');
+  let r; try { r = await sb.rpc('creador_restaurantes', { p_clave: CR.clave }); } catch (e) { r = { error: { message: 'network' } }; }
+  if (!CR.el) return;
+  if (r.error) { crMontar(crCabecera('Restaurantes con Paddok') + '<div class="cr-cuerpo">' + crTabs(1) + '<p class="cr-error">' + (sinRed(r.error) ? 'No se pudo abrir. Revisa tu conexión.' : /creador_restaurantes|schema cache/i.test(r.error.message) ? 'Falta correr paso-14-restaurantes-nuevos.sql en Supabase.' : esc(r.error.message)) + '</p><button class="btn sec pb" onclick="crRest()">Intentar de nuevo</button></div>'); return; }
+  CR.rest = r.data; if (id && CR.rest.some((x) => x.id === id)) { crUno(id); return; }
+  crMontar(crCabecera('Restaurantes con Paddok') + '<div class="cr-cuerpo">' + crTabs(1) + '<button class="btn pb" onclick="crNuevo()">' + ICO_PL.mas + 'Nuevo restaurante</button><div class="cr-lista">' +
+    CR.rest.map((x) => '<button class="pe-f pb" onclick="crUno(\'' + x.id + '\')"><span class="pe-i" style="background:' + esc(x.color || '#F97316') + '">' + esc(x.nombre.trim()[0].toUpperCase()) + '</span><span class="pe-t"><b>' + esc(x.nombre) + (x.casa ? ' <em>Demo</em>' : '') + '</b><span>' + crPlural(x.mesas, 'mesa', 'mesas') + ', ' + crPlural(x.personas, 'persona', 'personas') + '. ' + crUltimo(x) + '</span></span></button>').join('') + '</div></div>');
+}
+function crUltimo(x) { if (!x.ultimo) return 'Sin pedidos todavía.'; const d = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(x.ultimo).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? 'Con pedidos hoy.' : d === 1 ? 'Último pedido ayer.' : 'Último pedido hace ' + d + ' días.'; }
+function crUno(id, borrar) {
+  const x = CR.rest.find((r) => r.id === id), d = (n, t) => '<div><dt>' + t + '</dt><dd>' + n + '</dd></div>';
+  crMontar(crCabecera(x.nombre) + '<div class="cr-cuerpo"><button class="cr-regresa pb" onclick="crRest()">‹ Restaurantes</button><dl class="cr-datos">' + d(x.mesas, x.mesas === 1 ? 'mesa' : 'mesas') + d(x.platillos, x.platillos === 1 ? 'platillo' : 'platillos') + d(x.personas, x.personas === 1 ? 'persona' : 'personas') + d(x.pedidos, x.pedidos === 1 ? 'pedido' : 'pedidos') + '</dl>' +
+    '<div class="mn-fila"><div><b>Tags de las mesas</b><p>' + (x.grabados === x.mesas ? 'Todos grabados' : x.grabados + ' de ' + x.mesas + (x.grabados === 1 ? ' grabado' : ' grabados')) + '</p></div><button class="btn chico pb" style="min-height:46px" onclick="tagsAbrir(\'' + id + '\')">Ver links</button></div>' +
+    x.duenos.map((o) => '<div class="mn-fila"><div><b>' + esc(o.nombre) + '</b><p>Dueño. ' + (o.usuario ? 'Usuario ' + esc(o.usuario) : 'Entra con su correo') + '</p></div>' + (o.usuario ? '<button class="btn chico sec pb" style="min-height:46px" onclick="crPin(\'' + o.id + '\',this)">Nuevo PIN</button>' : '') + '</div>').join('') +
+    '<p class="cr-error" id="crE" role="alert" hidden></p>' + (x.casa ? '' : borrar ? '<form onsubmit="event.preventDefault();crBorrar(\'' + id + '\',this)"><label class="cr-campo">Se borran sus mesas, menú, personal y pedidos, y no se puede recuperar. Escribe ' + esc(x.nombre) + ' para confirmar.<input type="text" id="crConf" autocomplete="off" oninput="this.form.querySelector(\'[type=submit]\').disabled=this.value.trim().toLowerCase()!==CR.rest.find((r)=>r.id===\'' + id + '\').nombre.toLowerCase()"></label><div style="display:flex;gap:10px"><button type="button" class="btn sec pb" onclick="crUno(\'' + id + '\')">Cancelar</button><button type="submit" class="btn pb" style="flex:1;background:var(--rojo)" disabled>Borrar restaurante</button></div></form>'
+      : '<button class="btn linea pb pl-quitar" onclick="crUno(\'' + id + '\',true)">Borrar restaurante</button>') + '</div>');
+  if (borrar) document.getElementById('crConf').focus();
+}
+function crMal(t) { const e = document.getElementById('crE'); if (e) { e.textContent = t; e.hidden = !t; if (t) e.scrollIntoView({ block: 'nearest' }); } }
+async function crPin(id, b) { b.disabled = true; b.textContent = 'Creando...'; const r = await fn('restaurante_pin', { clave: CR.clave, id }); if (r.error) { b.disabled = false; b.textContent = 'Nuevo PIN'; crMal(crFnError(r.error)); return; } crAcceso(r.restaurante, r.nombre, r, false); }
+async function crBorrar(id, f) { const b = f.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Borrando...'; const n = CR.rest.find((r) => r.id === id).nombre, r = await fn('restaurante_borrar', { clave: CR.clave, id, nombre: document.getElementById('crConf').value }); if (r.error) { b.disabled = false; b.textContent = 'Borrar restaurante'; crMal(crFnError(r.error)); return; } avisar(n + ' se borró.'); crRest(); }
+const crFnError = (t) => /Acción desconocida/i.test(t) ? 'La función «paddok» de Supabase es la anterior. Pega el código nuevo de funcion-paddok.txt y toca Deploy.' : /srv_|schema cache/i.test(t) ? 'Falta correr paso-14-restaurantes-nuevos.sql en Supabase.' : t;
+function crNuevo() {
+  if (!CR.n) CR.n = { nombre: '', dueno: '', color: '#F97316', modo: 'comandero', barra: false, areas: [{ n: 'Salón', c: 10 }] };
+  const n = CR.n, seg = (k, v, t, s) => '<button type="button" class="pb" aria-pressed="' + (n[k] === v) + '" onclick="CR.n.' + k + '=' + (typeof v === 'string' ? '\'' + v + '\'' : v) + ';crNuevo()"><b>' + t + '</b><small>' + s + '</small></button>';
+  const foco = document.activeElement && document.activeElement.id;
+  crMontar(crCabecera('Restaurante nuevo') + '<form id="crF" class="cr-cuerpo" onsubmit="event.preventDefault();crCrear()"><button type="button" class="cr-regresa pb" onclick="crRest()">‹ Restaurantes</button>' +
+    '<section class="cr-sec"><label class="cr-campo">Nombre del restaurante<input type="text" id="crN" maxlength="60" autocomplete="off" value="' + esc(n.nombre) + '" oninput="CR.n.nombre=this.value;crListo()"></label><label class="cr-campo">Nombre del dueño<input type="text" id="crD" maxlength="40" autocomplete="off" value="' + esc(n.dueno) + '" oninput="CR.n.dueno=this.value;crListo()"></label>' +
+      '<div class="cr-campo" style="margin-bottom:0">Color<div class="cr-colores">' + CR_COLORES.map((x) => '<button type="button" class="cr-color pb" style="background:' + x + '" aria-label="Color ' + x + '" aria-pressed="' + (n.color === x) + '" onclick="CR.n.color=\'' + x + '\';crNuevo()"></button>').join('') + '<input type="color" value="' + esc(n.color) + '" aria-label="Otro color" onchange="CR.n.color=this.value.toUpperCase();crNuevo()" style="width:44px;height:40px;border:0;background:transparent;padding:0"></div></div></section>' +
+    '<section class="cr-sec"><h3>Mesas</h3><p class="ayuda">Se numeran y se acomodan solas. El dueño las puede mover después.</p>' +
+      n.areas.map((a, i) => '<div class="cr-area"><input type="text" id="crA' + i + '" maxlength="24" aria-label="Nombre del área" value="' + esc(a.n) + '" oninput="CR.n.areas[' + i + '].n=this.value;crListo()"><span class="pl-paso"><button type="button" class="pl-bot pb" aria-label="Una mesa menos" onclick="crMesas(' + i + ',-1)"' + (a.c < 2 ? ' disabled' : '') + '>' + ICO_PL.menos + '</button><b>' + a.c + '</b><button type="button" class="pl-bot pb" aria-label="Una mesa más" onclick="crMesas(' + i + ',1)"' + (crTotal() > 119 ? ' disabled' : '') + '>' + ICO_PL.mas + '</button></span>' + (n.areas.length > 1 ? '<button type="button" class="pl-bot pb" aria-label="Quitar ' + esc(a.n) + '" onclick="CR.n.areas.splice(' + i + ',1);crNuevo()">' + ICO_PL.x + '</button>' : '<span></span>') + '</div>').join('') +
+      (n.areas.length < 8 ? '<div class="cr-mas">' + ['Terraza', 'Barra', 'Patio', 'Privado', 'Otra área'].filter((x) => !n.areas.some((a) => a.n.trim().toLowerCase() === x.toLowerCase())).map((x) => '<button type="button" class="pb" onclick="CR.n.areas.push({n:\'' + (x === 'Otra área' ? '' : x) + '\',c:4});crNuevo();' + (x === 'Otra área' ? 'document.getElementById(\'crA\'+(CR.n.areas.length-1)).focus()' : '') + '">+ ' + x + '</button>').join('') + '</div>' : '') + '</section>' +
+    '<section class="cr-sec"><h3>Cómo trabaja</h3><div class="cr-seg">' + seg('modo', 'comandero', 'Comandero', 'Todo entra por Paddok y la cocina lo ve en su pantalla') + seg('modo', 'puente', 'Con caja', 'El mesero pasa el pedido a su sistema de caja') + '</div></section>' +
+    '<section class="cr-sec"><h3>Quién sirve las bebidas</h3><div class="cr-seg">' + seg('barra', false, 'El mesero', 'Las toma del refri o la máquina') + seg('barra', true, 'La barra', 'Le llegan a su propia pantalla') + '</div></section></form>' +
+    '<div class="cr-pie" style="flex-direction:column;align-items:stretch"><p class="cr-error" id="crE" role="alert" hidden></p><button class="btn pb" id="crG" type="submit" form="crF">Crear restaurante</button></div>');
+  CR.fija = true; crListo(); const f = document.getElementById(foco && /^cr[ND]$|^crA\d/.test(foco) ? foco : ''); if (f) f.focus({ preventScroll: true });
+}
+const crTotal = () => CR.n.areas.reduce((t, a) => t + a.c, 0);
+function crMesas(i, k) { const a = CR.n.areas[i]; a.c = Math.max(1, a.c + k); crNuevo(); }
+function crListo() {
+  const n = CR.n, g = document.getElementById('crG'), nom = n.areas.map((a) => a.n.trim().toLowerCase()); if (!g || CR.va) return;
+  const e = nom.some((x) => !x) ? 'Ponle nombre a cada área.' : new Set(nom).size < nom.length ? 'Hay dos áreas con el mismo nombre.' : ''; crMal(e);
+  g.disabled = Boolean(e) || n.nombre.trim().length < 2 || n.dueno.trim().length < 2; g.textContent = 'Crear restaurante con ' + crPlural(crTotal(), 'mesa', 'mesas');
+}
+function crPlano() {
+  const areas = CR.n.areas.map((a, i) => ({ id: 'a' + i, nombre: a.n })), mesas = []; let num = 1;
+  CR.n.areas.forEach((a, i) => { const b = /^barra/i.test(a.n.trim()); for (let k = 1; k <= a.c; k++) mesas.push({ id: 'm' + num, area_id: 'a' + i, area: i, numero: num++, nombre: b ? a.n.trim().slice(0, 20) + ' ' + k : '', asientos: b ? 2 : 4, forma: b ? 'barra' : 'cuadrada', pos_x: 50, pos_y: 50 }); });
+  const era = PL; PL = { areas, mesas }; let ok; try { ok = plOrdenar(); } finally { PL = era; }
+  return ok ? mesas.map((m) => ({ area: m.area, numero: m.numero, nombre: m.nombre, asientos: m.asientos, forma: m.forma, x: m.pos_x, y: m.pos_y })) : null;
+}
+async function crCrear() {
+  if (CR.va) return; const n = CR.n, g = document.getElementById('crG'), mesas = crPlano(); if (!mesas) { crMal('Son demasiadas mesas para tantas áreas. Quita algunas.'); return; }
+  CR.va = true; crMal(''); g.disabled = true; g.textContent = 'Creando...';
+  const r = await fn('restaurante_crear', { clave: CR.clave, p: { nombre: n.nombre.trim(), dueno: n.dueno.trim(), color: n.color, modo: n.modo, barra: n.barra, areas: n.areas.map((a) => a.n.trim()), mesas } }); CR.va = false;
+  if (r.error) { crListo(); crMal(crFnError(r.error)); return; }
+  const d = n.dueno.trim(); CR.n = null; CR.rest = null; if (CR.el) crAcceso(r.nombre, d, r, true); else avisar(r.nombre + ' se creó. Búscalo en Restaurantes y crea un PIN nuevo para el dueño.');
+}
+function crAcceso(rest, nombre, r, nuevo) {
+  PIN_T = 'Hola, ' + nombre + '. Así entras a Paddok en ' + rest + ':\n' + location.origin + location.pathname + '?u=' + encodeURIComponent(r.usuario) + '\nUsuario: ' + r.usuario + '\nPIN: ' + r.pin;
+  crMontar(crCabecera(rest) + '<div class="cr-cuerpo"><div class="pe-pin"><h2>' + (nuevo ? esc(rest) + ' ya está listo' : 'Nuevo PIN de ' + esc(nombre)) + '</h2><p class="et">Usuario de ' + esc(nombre) + '</p><b class="u">' + esc(r.usuario) + '</b><p class="et">PIN</p><b class="p">' + r.pin.slice(0, 3) + ' ' + r.pin.slice(3) + '</b><p class="pl-nota">El PIN solo se ve ahora. Mándaselo nada más al dueño.' + (nuevo ? '' : ' El anterior ya no sirve.') + '</p></div>' +
+    '<button class="btn pb" onclick="' + (navigator.share ? 'navigator.share({text:PIN_T}).catch(()=>{})">Compartir con el dueño' : 'navigator.clipboard.writeText(PIN_T).then(()=>avisar(\'Copiado. Pégalo en su WhatsApp.\'))">Copiar para el dueño') + '</button>' + (nuevo ? '<button class="btn sec pb" onclick="PIN_T=\'\';crRest(\'' + r.id + '\').then(()=>tagsAbrir(\'' + r.id + '\'))">Seguir con los tags</button>' : '') + '<button class="btn linea pb" onclick="PIN_T=\'\';crRest()">Listo</button></div>');
+  CR.fija = true; CR.el.querySelector('.cr-hoja').scrollTop = 0;
+}
+
+// ---------- v18: primeros pasos de un restaurante nuevo ----------
+function primerosPasos() {
+  if (['dueno', 'gerente'].indexOf(S.yo.rol) === -1 || (S.negocio.config || {}).demo) return '';
+  const mes = S.personal.filter((p) => p.activo && p.rol === 'mesero').length, tag = S.mesas.filter((m) => m.tag_at).length;
+  const l = [['Sube tu menú', S.menu.length ? crPlural(S.menu.length, 'platillo', 'platillos') : 'Es lo que van a ver tus clientes', S.menu.length > 0, 'CFG=\'menu\';irTab(\'config\')'], ['Agrega a tus meseros', mes ? crPlural(mes, 'mesero', 'meseros') : 'Cada uno entra con su PIN', mes > 0, 'CFG=\'personal\';irTab(\'config\')'], ['Graba los tags de las mesas', tag + ' de ' + S.mesas.length + (tag === 1 ? ' grabado' : ' grabados'), S.mesas.length > 0 && tag === S.mesas.length, 'tagsAbrir()']];
+  if (l.every((x) => x[2])) return '';
+  return '<section class="pp"><h2>Primeros pasos</h2><p>Con esto tu restaurante ya puede recibir pedidos.</p>' + l.map((x) => '<button class="pp-f pb' + (x[2] ? ' ya' : '') + '" onclick="' + x[3] + '"><i>' + ICO_OK + '</i><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>' + (x[2] ? '' : '<em>Hacerlo</em>') + '</button>').join('') + '</section>';
+}
+
+const appLibre = () => S.yo && !TG && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
 setInterval(() => { if (!document.hidden) revisarVersion(appLibre); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarVersion(appLibre); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && S.yo) { recargarPronto(); setTimeout(async () => { await demoFresca(); pintar(); }, 1500); } });
+const avLimpia = async () => { try { const g = await navigator.serviceWorker.getRegistration(); if (g) (await g.getNotifications()).forEach((n) => n.close()); } catch (e) {} };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.yo) { avLimpia(); recargarPronto(); setTimeout(async () => { await demoFresca(); pintar(); }, 1500); } });
 iniciar();
 </script>
 </body>
