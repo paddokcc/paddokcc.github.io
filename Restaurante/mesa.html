@@ -123,8 +123,9 @@ const T = {
     verMenu: 'Ver menú y pedir', pedirMas: 'Pedir algo más', llamar: 'Llamar mesero', todoBien: '¿Todo bien?', cuenta: 'Pedir la cuenta',
     llamado: 'Ya viene', cuentaPedida: 'Cuenta pedida',
     sinPedidos: 'Todavía no has pedido nada.', sinPedidosSub: 'Pide desde aquí cuando quieras; tu mesero lo recibe al instante.',
-    etapas: ['Enviado', 'Tomado', 'Cocina', 'En tu mesa'],
+    etapas: ['Enviado', 'Tomado', 'Cocina', 'En tu mesa'], etapaBarra: 'Barra', etapaMesero: 'Mesero',
     estados: { nuevo: 'Enviado: tu mesero lo está tomando', capturado: 'Tu mesero ya lo tomó', preparando: 'En cocina', listo: 'Listo, va a tu mesa', entregado: 'Servido' },
+    enBarra: 'Preparándose en la barra', meseroLoTrae: 'Tu mesero te lo lleva',
     pedido: 'Pedido', recomendado: 'Recomendado', agotado: 'Agotado hoy', agregar: 'Agregar', variante: 'Elige una opción',
     nota: 'Nota para la cocina (opcional)', notaEj: 'Ej. sin cebolla', cantidad: 'Cantidad',
     verPedido: 'Ver mi pedido', platillos: 'platillos', platillo: 'platillo', tuPedido: 'Tu pedido', enviar: 'Mandar pedido',
@@ -149,8 +150,9 @@ const T = {
     verMenu: 'See menu and order', pedirMas: 'Order something else', llamar: 'Call server', todoBien: 'All good?', cuenta: 'Ask for the check',
     llamado: 'On the way', cuentaPedida: 'Check requested',
     sinPedidos: 'You have not ordered yet.', sinPedidosSub: 'Order from here anytime; your server gets it instantly.',
-    etapas: ['Sent', 'Taken', 'Kitchen', 'At your table'],
+    etapas: ['Sent', 'Taken', 'Kitchen', 'At your table'], etapaBarra: 'Bar', etapaMesero: 'Server',
     estados: { nuevo: 'Sent: your server is taking it', capturado: 'Your server took it', preparando: 'In the kitchen', listo: 'Ready, on its way', entregado: 'Served' },
+    enBarra: 'Being made at the bar', meseroLoTrae: 'Your server is bringing it',
     pedido: 'Order', recomendado: 'Recommended', agotado: 'Sold out today', agregar: 'Add', variante: 'Choose one',
     nota: 'Note for the kitchen (optional)', notaEj: 'E.g. no onion', cantidad: 'Quantity',
     verPedido: 'See my order', platillos: 'items', platillo: 'item', tuPedido: 'Your order', enviar: 'Send order',
@@ -175,8 +177,9 @@ const T = {
     verMenu: '메뉴 보고 주문하기', pedirMas: '추가 주문', llamar: '서버 호출', todoBien: '괜찮으세요?', cuenta: '계산서 요청',
     llamado: '곧 갑니다', cuentaPedida: '계산서 요청됨',
     sinPedidos: '아직 주문하지 않으셨어요.', sinPedidosSub: '언제든 여기서 주문하세요. 서버에게 바로 전달됩니다.',
-    etapas: ['전송', '접수', '주방', '서빙'],
+    etapas: ['전송', '접수', '주방', '서빙'], etapaBarra: '바', etapaMesero: '서버',
     estados: { nuevo: '전송됨: 서버가 접수 중입니다', capturado: '서버가 접수했습니다', preparando: '조리 중', listo: '준비 완료, 곧 나갑니다', entregado: '서빙 완료' },
+    enBarra: '바에서 준비 중', meseroLoTrae: '서버가 가져다 드립니다',
     pedido: '주문', recomendado: '추천', agotado: '오늘 품절', agregar: '담기', variante: '옵션을 선택하세요',
     nota: '주방 요청사항 (선택)', notaEj: '예: 양파 빼주세요', cantidad: '수량',
     verPedido: '내 주문 보기', platillos: '개', platillo: '개', tuPedido: '내 주문', enviar: '주문 보내기',
@@ -311,6 +314,7 @@ function hojaDetalleCuenta() {
     '<button class="btn-linea pb" onclick="cerrarHoja()">' + esc(t('cerrar')) + '</button>');
 }
 
+function etiquetaPedido(p) { if (p.destino === 'barra' && (p.estado === 'preparando' || p.estado === 'capturado')) return t('enBarra'); if (p.destino === 'mesero' && p.estado === 'listo') return t('meseroLoTrae'); return t('estados')[p.estado] || p.estado; }
 function etapaDe(estado) { return { nuevo: 0, capturado: 1, preparando: 2, listo: 3, entregado: 4 }[estado] ?? 0; }
 
 function pintarInicio() {
@@ -322,9 +326,9 @@ function pintarInicio() {
     const e = etapaDe(p.estado);
     const lista = (p.items || []).map((x) => x.cantidad + ' × ' + nombreDe(x.nombre) + (x.variante ? ' (' + x.variante + ')' : '')).join(', ');
     return '<div class="tarjeta entra">' +
-      '<div class="fila" style="justify-content:space-between"><span class="titulo">' + esc(t('estados')[p.estado] || p.estado) + '</span>' +
+      '<div class="fila" style="justify-content:space-between"><span class="titulo">' + esc(etiquetaPedido(p)) + '</span>' +
       (p.estado === 'nuevo' || p.estado === 'preparando' ? '<span class="vivo" style="width:8px;height:8px;border-radius:50%;background:var(--acento);flex:none"></span>' : '') + '</div>' +
-      '<div class="etapas" aria-hidden="true">' + t('etapas').map((n, k) => '<div class="' + (k < e ? 'hecho' : (k === e ? 'ahora' : '')) + '"><i></i><span>' + esc(n) + '</span></div>').join('') + '</div>' +
+      '<div class="etapas" aria-hidden="true">' + t('etapas').map((n, k) => (k === 2 && p.destino === 'barra' ? t('etapaBarra') : k === 2 && p.destino === 'mesero' ? t('etapaMesero') : n)).map((n, k) => '<div class="' + (k < e ? 'hecho' : (k === e ? 'ahora' : '')) + '"><i></i><span>' + esc(n) + '</span></div>').join('') + '</div>' +
       '<p class="chico tenue" style="margin:10px 0 0;line-height:1.45">' + esc(lista) + '</p></div>';
   }).join('') : '<div class="tarjeta entra"><div class="titulo">' + esc(t('sinPedidos')) + '</div><p class="chico tenue" style="margin:6px 0 0;line-height:1.45">' + esc(t('sinPedidosSub')) + '</p></div>';
 
