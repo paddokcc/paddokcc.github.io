@@ -108,14 +108,15 @@ textarea{width:100%;min-height:64px;border-radius:12px;border:1px solid var(--li
 <div id="app"><div class="centro"><div class="spin" aria-hidden="true"></div><span class="tenue">Abriendo tu mesa...</span></div></div>
 <div id="avisos" aria-live="polite" class="sr"></div>
 <script>
-// Paddok Restaurante - mesa del cliente (v1)
+// Paddok Restaurante - mesa del cliente (v2: el cliente ve cuanto lleva en modo comandero)
 const SUPABASE_URL = 'https://ifqjxywiarokhsypqvoh.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_P6rGQIrZ2V2yxqvnOk8sVQ_6sh9IZo-';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
 
 const T = {
   es: {
-    abriendo: 'Abriendo tu mesa...', mesa: 'MESA', teAtiende: 'Te atiende', bienvenido: 'Bienvenido',
+    abriendo: 'Abriendo tu mesa...',
+    llevas: 'Llevas', verCuenta: 'Ver detalle', tuCuenta: 'Lo que llevas', total: 'Total', cuentaNota: 'Tu mesero te confirma el total al cobrar.', mesa: 'MESA', teAtiende: 'Te atiende', bienvenido: 'Bienvenido',
     verMenu: 'Ver menú y pedir', pedirMas: 'Pedir algo más', llamar: 'Llamar mesero', todoBien: '¿Todo bien?', cuenta: 'Pedir la cuenta',
     llamado: 'Ya viene', cuentaPedida: 'Cuenta pedida',
     sinPedidos: 'Todavía no has pedido nada.', sinPedidosSub: 'Pide desde aquí cuando quieras; tu mesero lo recibe al instante.',
@@ -140,7 +141,8 @@ const T = {
     reintentar: 'Intentar otra vez', cerrar: 'Cerrar', cancelar: 'Cancelar'
   },
   en: {
-    abriendo: 'Opening your table...', mesa: 'TABLE', teAtiende: 'Your server is', bienvenido: 'Welcome',
+    abriendo: 'Opening your table...',
+    llevas: 'So far', verCuenta: 'See details', tuCuenta: 'Your tab so far', total: 'Total', cuentaNota: 'Your server confirms the total when you pay.', mesa: 'TABLE', teAtiende: 'Your server is', bienvenido: 'Welcome',
     verMenu: 'See menu and order', pedirMas: 'Order something else', llamar: 'Call server', todoBien: 'All good?', cuenta: 'Ask for the check',
     llamado: 'On the way', cuentaPedida: 'Check requested',
     sinPedidos: 'You have not ordered yet.', sinPedidosSub: 'Order from here anytime; your server gets it instantly.',
@@ -165,7 +167,8 @@ const T = {
     reintentar: 'Try again', cerrar: 'Close', cancelar: 'Cancel'
   },
   ko: {
-    abriendo: '테이블을 여는 중...', mesa: '테이블', teAtiende: '담당 서버', bienvenido: '환영합니다',
+    abriendo: '테이블을 여는 중...',
+    llevas: '현재 금액', verCuenta: '자세히 보기', tuCuenta: '지금까지 주문', total: '합계', cuentaNota: '최종 금액은 결제 시 서버가 확인해 드립니다.', mesa: '테이블', teAtiende: '담당 서버', bienvenido: '환영합니다',
     verMenu: '메뉴 보고 주문하기', pedirMas: '추가 주문', llamar: '서버 호출', todoBien: '괜찮으세요?', cuenta: '계산서 요청',
     llamado: '곧 갑니다', cuentaPedida: '계산서 요청됨',
     sinPedidos: '아직 주문하지 않으셨어요.', sinPedidosSub: '언제든 여기서 주문하세요. 서버에게 바로 전달됩니다.',
@@ -220,7 +223,7 @@ function avisar(texto, mal) {
 }
 function nombreItem(it) { const tr = (it.traducciones || {})[S.idioma]; return (tr && tr.nombre) || it.nombre; }
 function descItem(it) { const tr = (it.traducciones || {})[S.idioma]; return (tr && tr.descripcion) || it.descripcion || ''; }
-function precio(n) { return n == null ? '' : '$' + Number(n).toLocaleString('es-MX', { maximumFractionDigits: 0 }); }
+function precio(n) { return n == null ? '' : '$' + Number(n).toLocaleString('es-MX', { maximumFractionDigits: 2 }); }
 function itemsTodos() { return (S.datos ? S.datos.menu : []).flatMap((c) => c.items); }
 function mensajeError(e) { const m = (e && (e.message || e.details)) || ''; return m && !/fetch|network/i.test(m) ? m : t('error'); }
 
@@ -285,6 +288,26 @@ function pintar() {
   pintarInicio();
 }
 
+function esComandero() { return S.datos && S.datos.negocio.config && S.datos.negocio.config.modo === 'comandero'; }
+function lineasCuenta() {
+  const l = {};
+  ((S.estado && S.estado.pedidos) || []).forEach((p) => (p.items || []).forEach((x) => {
+    const k = x.nombre + '|' + (x.variante || '') + '|' + Number(x.precio || 0);
+    if (!l[k]) l[k] = { nombre: x.nombre, variante: x.variante, precio: Number(x.precio || 0), cant: 0 };
+    l[k].cant += x.cantidad;
+  }));
+  return Object.values(l);
+}
+function totalCuenta() { return lineasCuenta().reduce((a, x) => a + x.cant * x.precio, 0); }
+function hojaDetalleCuenta() {
+  const ls = lineasCuenta();
+  abrirHoja('<h2 class="marca" style="font-size:22px;margin:0 0 6px">' + esc(t('tuCuenta')) + '</h2>' +
+    ls.map((x) => '<div class="renglon"><div style="flex:1;min-width:0">' + x.cant + ' × ' + esc(nombreDe(x.nombre)) + (x.variante ? ' <span class="tenue chico">(' + esc(x.variante) + ')</span>' : '') + '</div><span class="precio" style="margin:0">' + esc(precio(x.cant * x.precio)) + '</span></div>').join('') +
+    '<div class="renglon" style="border-bottom:0;font-weight:800;font-size:17px"><div style="flex:1">' + esc(t('total')) + '</div><span class="precio" style="margin:0;font-size:17px">' + esc(precio(totalCuenta())) + '</span></div>' +
+    '<p class="chico tenue" style="margin:4px 0 14px">' + esc(t('cuentaNota')) + '</p>' +
+    '<button class="btn-linea pb" onclick="cerrarHoja()">' + esc(t('cerrar')) + '</button>');
+}
+
 function etapaDe(estado) { return { nuevo: 0, capturado: 1, preparando: 2, listo: 3, entregado: 4 }[estado] ?? 0; }
 
 function pintarInicio() {
@@ -310,6 +333,9 @@ function pintarInicio() {
         '<button class="btn-cuadro pb" onclick="hojaTodoBien()">' + icono('mano') + esc(t('todoBien')) + '</button>' +
         '<button class="btn-cuadro pb' + (cuentaPedida ? ' activo' : '') + '" onclick="hojaCuenta()">' + icono('cuenta') + esc(cuentaPedida ? t('cuentaPedida') : t('cuenta')) + '</button>' +
       '</div>' +
+      (esComandero() && pedidos.length ? '<button class="tarjeta pb entra" onclick="hojaDetalleCuenta()" style="display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;color:inherit;cursor:pointer">' +
+        '<span><span class="chico tenue">' + esc(t('llevas')) + '</span><br><span class="precio" style="font-size:22px;margin:0">' + esc(precio(totalCuenta())) + '</span></span>' +
+        '<span class="chico" style="color:var(--acento);font-weight:700">' + esc(t('verCuenta')) + ' →</span></button>' : '') +
       tarjetas +
     '</main>' +
     (S.carrito.length ? barraCarrito() : '');
