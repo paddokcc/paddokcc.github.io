@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120E0C">
+<title>Paddok Restaurante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --fondo:#120E0C; --capa:#1A1411; --tarjeta:#1E1714; --hundido:#261D18; --linea:rgba(255,255,255,.08);
+  --texto:#F3EDE7; --tenue:#A89B90; --acento:#F97316;
+  --verde:#34D399; --naranja:#FB923C; --rojo:#F87171; --libre:#4B3F38;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.pb{transition:transform 140ms var(--ease),background-color 160ms ease,border-color 160ms ease,opacity 160ms ease}
+.pb:active{transform:scale(.97)}
+.pb:disabled{opacity:.45;cursor:default}
+.entra{animation:entra 220ms var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.vivo{animation:vivo 1.4s ease-in-out infinite}
+@keyframes vivo{50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.entra,.vivo{animation:none}.pb{transition:none}}
+.marca{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.01em}
+.mono{font-family:'JetBrains Mono',monospace}
+.tenue{color:var(--tenue)}
+.chico{font-size:13px}
+
+/* Entrada */
+.login{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login form{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
+.campo{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--tenue)}
+.campo input{min-height:50px;border-radius:12px;border:1px solid var(--linea);background:var(--tarjeta);padding:0 14px;font-size:16px;color:var(--texto)}
+.btn{min-height:50px;border-radius:12px;border:0;background:var(--acento);color:#120E0C;font-weight:700;font-size:16px;padding:0 18px}
+.btn.sec{background:var(--hundido);color:var(--texto)}
+.btn.linea{background:transparent;border:1px solid var(--linea);color:var(--texto)}
+.btn.chico{min-height:40px;font-size:14px;padding:0 14px}
+.atajos{display:flex;flex-wrap:wrap;gap:6px}
+.atajos button{border:1px solid var(--linea);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--tenue);min-height:36px}
+
+/* Estructura */
+.barra-top{position:sticky;top:0;z-index:10;background:var(--capa);border-bottom:1px solid var(--linea);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px}
+.barra-top .marca{font-size:19px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:transparent;color:var(--tenue);font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px;min-height:40px}
+.tabs button[aria-pressed="true"]{background:var(--hundido);color:var(--texto)}
+.yo{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tenue);flex:none}
+.yo button{border:1px solid var(--linea);background:transparent;border-radius:10px;padding:6px 10px;font-size:12px;color:var(--tenue);min-height:34px}
+.conexion{width:8px;height:8px;border-radius:50%;background:var(--verde);flex:none}
+.conexion.mal{background:var(--rojo)}
+main{padding:16px;max-width:1280px;margin:0 auto}
+.sec-titulo{font-weight:700;font-size:15px;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cuenta-badge{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--hundido);border-radius:999px;padding:2px 9px;color:var(--tenue)}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:14px 16px}
+.vacio{color:var(--tenue);font-size:14px;padding:18px;text-align:center;border:1px dashed var(--linea);border-radius:16px}
+
+/* Tarjetas urgentes del mesero */
+.urg{display:flex;flex-direction:column;gap:10px}
+.u{display:flex;gap:12px;align-items:stretch;background:var(--tarjeta);border:1px solid var(--linea);border-left:5px solid var(--naranja);border-radius:14px;padding:12px 14px}
+.u.rojo{border-left-color:var(--rojo);background:linear-gradient(90deg,rgba(248,113,113,.10),var(--tarjeta) 55%)}
+.u.verde{border-left-color:var(--verde)}
+.u .num{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;background:var(--hundido);border-radius:10px;padding:4px}
+.u .num small{font-size:10px;letter-spacing:.1em;color:var(--tenue)}
+.u .num b{font-family:'JetBrains Mono',monospace;font-size:22px;line-height:1.1}
+.u .cuerpo{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.u .que{font-weight:700;font-size:15px}
+.u .det{font-size:13px;color:var(--tenue);line-height:1.4}
+.u .acciones{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.reloj{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;white-space:nowrap}
+.reloj.rojo{color:var(--rojo)} .reloj.naranja{color:var(--naranja)} .reloj.verde{color:var(--verde)}
+
+/* Mesas en cuadricula */
+.mesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.m{border:1px solid var(--linea);background:var(--tarjeta);border-radius:14px;padding:10px;min-height:86px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;position:relative}
+.m .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px}
+.m .e{font-size:11px;color:var(--tenue);line-height:1.3}
+.m.libre{opacity:.55}
+.m.verde{border-color:rgba(52,211,153,.45)}
+.m.naranja{border-color:rgba(251,146,60,.6)}
+.m.rojo{border-color:var(--rojo);background:rgba(248,113,113,.10)}
+.punto{position:absolute;top:10px;right:10px;width:9px;height:9px;border-radius:50%}
+
+/* Salon */
+.salon{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
+@media (max-width:900px){.salon{grid-template-columns:1fr}}
+.plano{position:relative;background:var(--capa);border:1px solid var(--linea);border-radius:18px;aspect-ratio:16/10;overflow:hidden}
+.plano .zona{position:absolute;font-size:11px;letter-spacing:.12em;color:var(--tenue);font-weight:600}
+.pm{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:1;border-radius:14px;border:2px solid var(--libre);background:var(--tarjeta);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+.pm.redonda{border-radius:50%}
+.pm.barra{width:8%;border-radius:10px}
+.pm .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(13px,1.8vw,20px)}
+.pm .t{font-family:'JetBrains Mono',monospace;font-size:clamp(9px,1vw,12px);color:var(--tenue)}
+.pm.libre{opacity:.5}
+.pm.verde{border-color:var(--verde)}
+.pm.naranja{border-color:var(--naranja)}
+.pm.rojo{border-color:var(--rojo);background:#3a1a17;box-shadow:0 0 0 4px rgba(248,113,113,.18)}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--tenue);margin-top:10px}
+.leyenda span{display:flex;align-items:center;gap:6px}
+.leyenda i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.banner{display:flex;align-items:center;gap:12px;background:#3a1a17;border:1px solid var(--rojo);color:#fecaca;border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media (max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--tarjeta);border:1px solid var(--linea);border-radius:14px;padding:12px 14px;text-align:left}
+.kpi b{font-family:'JetBrains Mono',monospace;font-size:28px;display:block;line-height:1.15}
+.kpi span{font-size:12px;color:var(--tenue)}
+.kpi.rojo b{color:var(--rojo)} .kpi.verde b{color:var(--verde)} .kpi.naranja b{color:var(--naranja)}
+
+/* Cocina */
+.kds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.kds{grid-template-columns:1fr}}
+.col h3{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:8px}
+.ticket{background:var(--tarjeta);border:1px solid var(--linea);border-top:4px solid var(--naranja);border-radius:12px;padding:12px;margin-bottom:10px}
+.ticket.rojo{border-top-color:var(--rojo)} .ticket.verde{border-top-color:var(--verde)}
+.ticket ul{margin:8px 0 10px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.ticket li{font-size:15px;font-weight:600}
+.ticket li small{display:block;font-weight:500;color:var(--tenue);font-size:12px}
+.agotados{display:flex;flex-wrap:wrap;gap:8px}
+.agotados button{border:1px solid var(--linea);background:var(--tarjeta);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;min-height:40px}
+.agotados button[aria-pressed="true"]{background:#3a1a17;border-color:var(--rojo);color:#fecaca;text-decoration:line-through}
+
+/* Resumen */
+.res-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:800px){.res-grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--tenue);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--linea)}
+td{padding:10px 6px;border-bottom:1px solid var(--linea)}
+td.num{font-family:'JetBrains Mono',monospace;text-align:right}
+.barrita{height:8px;border-radius:4px;background:var(--hundido);overflow:hidden}
+.barrita i{display:block;height:100%;background:var(--acento)}
+.coment{padding:10px 0;border-bottom:1px solid var(--linea);font-size:14px}
+
+/* Hoja de detalle */
+.hoja-fondo{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center;animation:fondo 160ms ease}
+@keyframes fondo{from{opacity:0}}
+.hoja{width:100%;max-width:520px;max-height:86dvh;overflow-y:auto;background:var(--capa);border-radius:22px 22px 0 0;padding:12px 20px calc(20px + env(safe-area-inset-bottom));animation:sube 240ms var(--ease)}
+@keyframes sube{from{transform:translateY(100%)}}
+@media (min-width:900px){.hoja-fondo{align-items:center}.hoja{border-radius:22px}}
+@media (prefers-reduced-motion: reduce){.hoja,.hoja-fondo{animation:none}}
+.jalador{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin:0 auto 12px}
+.renglon{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--linea);font-size:14px}
+.aviso{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--texto);color:var(--fondo);font-weight:600;font-size:14px;padding:12px 16px;border-radius:12px;z-index:50;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;gap:14px;align-items:center;animation:avisa 200ms var(--ease)}
+.aviso.mal{background:var(--rojo);color:#1a0505}
+.aviso button{border:0;background:transparent;color:var(--acento);font-weight:800;min-height:32px}
+@keyframes avisa{from{opacity:0;transform:translate(-50%,-8px)}}
+.centro{min-height:60dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--hundido);border-top-color:var(--acento);animation:gira 800ms linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.interruptor{display:flex;background:var(--hundido);border-radius:10px;padding:3px}
+.interruptor button{border:0;background:transparent;color:var(--tenue);font-weight:600;font-size:13px;padding:6px 12px;border-radius:8px;min-height:34px}
+.interruptor button[aria-pressed="true"]{background:var(--tarjeta);color:var(--texto)}
+</style>
+</head>
+<body>
+<div id="app"><div class="centro"><div class="spin" aria-hidden="true"></div></div></div>
+<script>
+// Paddok Restaurante - app del personal (v1): mesero, cocina, salon en vivo y resumen del dueno
+const SUPABASE_URL = 'https://ifqjxywiarokhsypqvoh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_P6rGQIrZ2V2yxqvnOk8sVQ_6sh9IZo-';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const DEMO_CORREOS = [['Dueño', 'paddokcc+dueno@gmail.com'], ['Luis', 'paddokcc+luis@gmail.com'], ['Ana', 'paddokcc+ana@gmail.com'],
+  ['Beto', 'paddokcc+beto@gmail.com'], ['Caro', 'paddokcc+caro@gmail.com'], ['Cocina', 'paddokcc+cocina@gmail.com']];
+
+const S = {
+  yo: null, negocio: null, tab: null, soloMias: true,
+  areas: [], mesas: [], personal: [], menu: [], visitas: [], pedidos: [], items: [], llamados: [],
+  cargando: false, conectado: true, canal: null, ultimaCarga: 0
+};
+const $app = document.getElementById('app');
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const minDesde = (f) => f ? Math.max(0, Math.floor((Date.now() - new Date(f).getTime()) / 60000)) : 0;
+const fmtMin = (m) => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0');
+const hora = (f) => f ? new Date(f).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }) : '';
+const cfg = (k, d) => (S.negocio && S.negocio.config && S.negocio.config[k] != null ? S.negocio.config[k] : d);
+const inicioHoy = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.toISOString(); };
+
+function avisar(texto, mal, deshacer) {
+  document.querySelectorAll('.aviso').forEach((n) => n.remove());
+  const n = document.createElement('div');
+  n.className = 'aviso' + (mal ? ' mal' : '');
+  n.setAttribute('role', 'status');
+  n.innerHTML = '<span>' + esc(texto) + '</span>' + (deshacer ? '<button class="pb">Deshacer</button>' : '');
+  if (deshacer) n.querySelector('button').onclick = () => { n.remove(); deshacer(); };
+  document.body.appendChild(n);
+  setTimeout(() => n.remove(), deshacer ? 5000 : 3200);
+}
+
+// ---------- Entrada ----------
+async function iniciar() {
+  const { data } = await sb.auth.getSession();
+  if (!data || !data.session) { pintarLogin(); return; }
+  await entrar();
+}
+function pintarLogin(error) {
+  $app.innerHTML = '<div class="login"><form id="fLogin" class="entra" autocomplete="on">' +
+    '<div class="marca" style="font-size:30px">Paddok <span style="color:var(--acento)">Restaurante</span></div>' +
+    '<p class="tenue" style="margin:0 0 6px">Entrada del personal</p>' +
+    '<label class="campo">Correo<input id="email" name="email" type="email" autocomplete="username" required></label>' +
+    '<label class="campo">Contraseña<input id="pass" name="password" type="password" autocomplete="current-password" required></label>' +
+    (error ? '<div class="chico" style="color:var(--rojo)">' + esc(error) + '</div>' : '') +
+    '<button class="btn pb" id="bEntrar" type="submit">Entrar</button>' +
+    '<p class="chico tenue" style="margin:10px 0 0">Demo: toca quién eres y escribe la contraseña.</p>' +
+    '<div class="atajos">' + DEMO_CORREOS.map((c) => '<button type="button" class="pb" data-mail="' + esc(c[1]) + '">' + esc(c[0]) + '</button>').join('') + '</div>' +
+  '</form></div>';
+  document.querySelectorAll('[data-mail]').forEach((b) => b.onclick = () => { document.getElementById('email').value = b.dataset.mail; document.getElementById('pass').focus(); });
+  document.getElementById('fLogin').onsubmit = async (e) => {
+    e.preventDefault();
+    const b = document.getElementById('bEntrar'); b.disabled = true; b.textContent = 'Entrando...';
+    const { error } = await sb.auth.signInWithPassword({ email: document.getElementById('email').value.trim(), password: document.getElementById('pass').value });
+    if (error) { pintarLogin(/invalid/i.test(error.message) ? 'Correo o contraseña incorrectos.' : error.message); return; }
+    await entrar();
+  };
+}
+async function entrar() {
+  const { data: u } = await sb.auth.getUser();
+  const uid = u && u.user && u.user.id;
+  const { data: yo } = await sb.from('personal').select('*').eq('id', uid).maybeSingle();
+  if (!yo) { await sb.auth.signOut(); pintarLogin('Tu usuario no está dado de alta en ningún restaurante.'); return; }
+  S.yo = yo;
+  const { data: neg } = await sb.from('negocios').select('*').eq('id', yo.negocio_id).maybeSingle();
+  S.negocio = neg;
+  S.tab = { mesero: 'mesero', cocina: 'cocina', barra: 'cocina' }[yo.rol] || 'salon';
+  document.title = (neg ? neg.nombre : 'Paddok') + ' · ' + yo.nombre;
+  await cargarTodo();
+  suscribir();
+  pintar();
+}
+async function salir() { if (S.canal) sb.removeChannel(S.canal); await sb.auth.signOut(); location.reload(); }
+
+// ---------- Datos ----------
+async function cargarTodo() {
+  if (S.cargando) return;
+  S.cargando = true;
+  const n = S.yo.negocio_id, hoy = inicioHoy();
+  try {
+    const [ar, me, pe, mn, vi, pd, ll] = await Promise.all([
+      sb.from('areas').select('*').eq('negocio_id', n).order('orden'),
+      sb.from('mesas').select('*').eq('negocio_id', n).order('numero'),
+      sb.from('personal').select('*').eq('negocio_id', n),
+      sb.from('menu_items').select('*').eq('negocio_id', n).order('orden'),
+      sb.from('visitas').select('*').eq('negocio_id', n).gte('abierta_at', hoy),
+      sb.from('pedidos').select('*').eq('negocio_id', n).gte('creado_at', hoy),
+      sb.from('llamados').select('*').eq('negocio_id', n).gte('creado_at', hoy)
+    ]);
+    const err = [ar, me, pe, mn, vi, pd, ll].find((r) => r.error);
+    if (err) throw err.error;
+    S.areas = ar.data; S.mesas = me.data; S.personal = pe.data; S.menu = mn.data;
+    S.visitas = vi.data; S.pedidos = pd.data; S.llamados = ll.data;
+    // tambien visitas abiertas de antes de hoy (por si el turno cruza medianoche)
+    const ids = S.pedidos.map((p) => p.id);
+    if (ids.length) {
+      const it = await sb.from('pedido_items').select('*').in('pedido_id', ids);
+      S.items = it.data || [];
+    } else S.items = [];
+    S.conectado = true;
+  } catch (e) {
+    S.conectado = false;
+    avisar('Sin conexión. Reintentando...', true);
+  } finally {
+    S.cargando = false;
+    S.ultimaCarga = Date.now();
+  }
+}
+let tRecarga = null;
+function recargarPronto() { clearTimeout(tRecarga); tRecarga = setTimeout(async () => { await cargarTodo(); pintar(); if (S.hojaMesa) hojaMesa(S.hojaMesa); }, 350); }
+function suscribir() {
+  const f = 'negocio_id=eq.' + S.yo.negocio_id;
+  S.canal = sb.channel('neg-' + S.yo.negocio_id);
+  ['visitas', 'pedidos', 'pedido_items', 'llamados', 'menu_items', 'mesas'].forEach((t) => {
+    S.canal.on('postgres_changes', { event: '*', schema: 'public', table: t, filter: f }, () => recargarPronto());
+  });
+  S.canal.subscribe((st) => { S.conectado = st === 'SUBSCRIBED'; pintarConexion(); });
+}
+
+// ---------- Logica del salon ----------
+const visitaAbierta = (mesaId) => S.visitas.find((v) => v.mesa_id === mesaId && v.estado !== 'cerrada');
+const nombreDe = (id) => (S.personal.find((p) => p.id === id) || {}).nombre || '';
+const mesaDe = (id) => S.mesas.find((m) => m.id === id) || {};
+const itemsDe = (pedidoId) => S.items.filter((i) => i.pedido_id === pedidoId);
+const textoItems = (pedidoId) => itemsDe(pedidoId).map((i) => i.cantidad + '× ' + i.nombre + (i.variante ? ' (' + i.variante + ')' : '') + (i.nota ? ' · ' + i.nota : '')).join(', ');
+
+// Cosas por atender (de una mesa o de todas): lo que hace que una mesa se ponga naranja o roja
+function pendientes(filtroMesa) {
+  const out = [];
+  const minPed = cfg('min_alerta_pedido', 5), minLl = cfg('min_alerta_llamado', 3), minOlv = cfg('min_mesa_olvidada', 20);
+  S.mesas.forEach((m) => {
+    if (filtroMesa && !filtroMesa(m)) return;
+    const v = visitaAbierta(m.id);
+    if (!v) return;
+    S.llamados.filter((l) => l.visita_id === v.id && l.estado === 'abierto').forEach((l) => {
+      const ed = minDesde(l.creado_at);
+      const t = { mesero: 'Llama al mesero', cuenta: 'Pidió la cuenta', algo_falla: 'Algo no está bien' }[l.tipo] || l.tipo;
+      out.push({ clase: l.tipo === 'algo_falla' || ed >= minLl ? 'rojo' : 'naranja', prio: l.tipo === 'algo_falla' ? 0 : 2, mesa: m, edad: ed, que: t,
+        det: l.detalle || '', tipo: 'llamado', id: l.id, accion: l.tipo === 'cuenta' ? 'Llevé la cuenta' : 'Ya fui' });
+    });
+    S.pedidos.filter((p) => p.visita_id === v.id).forEach((p) => {
+      if (p.estado === 'nuevo') {
+        const ed = minDesde(p.creado_at);
+        out.push({ clase: ed >= minPed ? 'rojo' : 'naranja', prio: 1, mesa: m, edad: ed, que: 'Pedido nuevo: pásalo a caja', det: textoItems(p.id) + (p.nota ? ' · Nota: ' + p.nota : ''), tipo: 'capturar', id: p.id, accion: 'Ya lo capturé' });
+      } else if (p.estado === 'listo') {
+        const ed = minDesde(p.listo_at || p.creado_at);
+        out.push({ clase: ed >= 4 ? 'rojo' : 'naranja', prio: 1, mesa: m, edad: ed, que: 'Listo en cocina: llévalo', det: textoItems(p.id), tipo: 'entregar', id: p.id, accion: 'Entregado' });
+      }
+    });
+    const peds = S.pedidos.filter((p) => p.visita_id === v.id && p.estado !== 'cancelado');
+    const ed = minDesde(v.abierta_at);
+    if (!peds.length && ed >= 10) out.push({ clase: ed >= minOlv ? 'rojo' : 'naranja', prio: 3, mesa: m, edad: ed, que: 'Sentados sin ordenar', det: 'Pasa a tomarles la orden o a recomendarles algo.', tipo: 'visita', id: v.id, accion: null });
+  });
+  return out.sort((a, b) => (a.clase === b.clase ? 0 : a.clase === 'rojo' ? -1 : 1) || a.prio - b.prio || b.edad - a.edad);
+}
+function estadoMesa(m) {
+  const v = visitaAbierta(m.id);
+  if (!v) return { clase: 'libre', texto: 'Libre', v: null };
+  const p = pendientes((x) => x.id === m.id);
+  const ed = minDesde(v.abierta_at);
+  if (p.length) return { clase: p[0].clase, texto: p[0].que, v, edad: ed, pend: p };
+  const peds = S.pedidos.filter((x) => x.visita_id === v.id && x.estado !== 'cancelado');
+  const enCocina = peds.some((x) => x.estado === 'capturado' || x.estado === 'preparando');
+  return { clase: 'verde', texto: v.estado === 'cuenta' ? 'Cuenta' : (enCocina ? 'En cocina' : 'Comiendo'), v, edad: ed, pend: [] };
+}
+
+// ---------- Acciones ----------
+async function accion(tipo, id, btn) {
+  if (btn) btn.disabled = true;
+  let r;
+  if (tipo === 'capturar') r = await sb.rpc('personal_capturar', { p_pedido: id });
+  else if (tipo === 'llamado') r = await sb.rpc('personal_atender', { p_llamado: id });
+  else if (tipo === 'entregar') r = await sb.from('pedidos').update({ estado: 'entregado', entregado_at: new Date().toISOString() }).eq('id', id);
+  else if (tipo === 'empezar') r = await sb.from('pedidos').update({ estado: 'preparando' }).eq('id', id);
+  else if (tipo === 'listo') r = await sb.from('pedidos').update({ estado: 'listo', listo_at: new Date().toISOString() }).eq('id', id);
+  if (r && r.error) { avisar(r.error.message, true); if (btn) btn.disabled = false; return; }
+  await cargarTodo(); pintar();
+  if (S.hojaMesa) hojaMesa(S.hojaMesa);
+  const deshacer = tipo === 'entregar' ? async () => { await sb.from('pedidos').update({ estado: 'listo', entregado_at: null }).eq('id', id); await cargarTodo(); pintar(); }
+    : tipo === 'listo' ? async () => { await sb.from('pedidos').update({ estado: 'preparando', listo_at: null }).eq('id', id); await cargarTodo(); pintar(); } : null;
+  avisar({ capturar: 'Capturado. La cocina ya lo tiene.', llamado: 'Atendido.', entregar: 'Entregado.', empezar: 'En preparación.', listo: 'Listo: ya le avisamos al mesero.' }[tipo] || 'Hecho.', false, deshacer);
+}
+async function cerrarMesa(mesaId, btn) {
+  if (!confirm('¿Cerrar la mesa? Úsalo cuando el cliente ya pagó y se fue.')) return;
+  if (btn) btn.disabled = true;
+  const { error } = await sb.rpc('personal_cerrar_mesa', { p_mesa: mesaId });
+  if (error) { avisar(error.message, true); if (btn) btn.disabled = false; return; }
+  cerrarHoja(); await cargarTodo(); pintar(); avisar('Mesa cerrada. Queda libre.');
+}
+async function alternarAgotado(itemId) {
+  const it = S.menu.find((x) => x.id === itemId);
+  const { error } = await sb.from('menu_items').update({ disponible: !it.disponible }).eq('id', itemId);
+  if (error) { avisar(error.message, true); return; }
+  await cargarTodo(); pintar();
+  avisar(it.disponible ? it.nombre + ' marcado como agotado. Ya no se puede pedir desde las mesas.' : it.nombre + ' disponible otra vez.');
+}
+async function reiniciarDemo(btn) {
+  if (!confirm('¿Reiniciar la demo? Se borran las visitas y pedidos de hoy y se siembra un turno nuevo.')) return;
+  btn.disabled = true; btn.textContent = 'Reiniciando...';
+  const { error } = await sb.rpc('demo_reiniciar');
+  if (error) { avisar(error.message, true); btn.disabled = false; btn.textContent = 'Reiniciar demo'; return; }
+  await cargarTodo(); pintar(); avisar('Demo lista: 10 mesas ocupadas con casos reales.');
+}
+
+// ---------- Pintar ----------
+function pintar() {
+  if (!S.yo) return;
+  const y = window.scrollY;
+  const esJefe = ['dueno', 'gerente'].indexOf(S.yo.rol) !== -1;
+  const tabs = esJefe ? [['salon', 'Salón en vivo'], ['mesero', 'Mesas'], ['cocina', 'Cocina'], ['resumen', 'Resumen del día']]
+    : S.yo.rol === 'mesero' ? [['mesero', 'Mis mesas']] : [['cocina', 'Cocina']];
+  const cuerpo = { salon: vistaSalon, mesero: vistaMesero, cocina: vistaCocina, resumen: vistaResumen }[S.tab]();
+  $app.innerHTML = '<header class="barra-top">' +
+      '<span class="marca">' + esc(S.negocio ? S.negocio.nombre : 'Paddok') + '</span>' +
+      '<nav class="tabs" aria-label="Secciones">' + (tabs.length > 1 ? tabs.map((t) => '<button class="pb" aria-pressed="' + (S.tab === t[0]) + '" onclick="irTab(\'' + t[0] + '\')">' + t[1] + '</button>').join('') : '') + '</nav>' +
+      '<div class="yo"><span id="conexion" class="conexion' + (S.conectado ? '' : ' mal') + '" title="' + (S.conectado ? 'En vivo' : 'Sin conexión') + '"></span><span>' + esc(S.yo.nombre) + '</span><button class="pb" onclick="salir()">Salir</button></div>' +
+    '</header><main>' + cuerpo + '</main>';
+  window.scrollTo(0, y);
+}
+function pintarConexion() { const c = document.getElementById('conexion'); if (c) c.className = 'conexion' + (S.conectado ? '' : ' mal'); }
+function irTab(t) { S.tab = t; pintar(); window.scrollTo(0, 0); }
+
+function tarjetaPendiente(p, enHoja) {
+  const verMesa = enHoja ? '' : '<button class="btn chico linea pb" onclick="hojaMesa(\'' + p.mesa.id + '\')">Ver mesa</button>';
+  return '<div class="u ' + p.clase + ' entra">' +
+    '<div class="num"><small>MESA</small><b>' + esc(p.mesa.numero) + '</b></div>' +
+    '<div class="cuerpo"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span class="que">' + esc(p.que) + '</span>' +
+    '<span class="reloj ' + p.clase + '">' + fmtMin(p.edad) + '</span></div>' +
+    (p.det ? '<div class="det">' + esc(p.det) + '</div>' : '') +
+    (p.accion ? '<div class="acciones"><button class="btn chico pb" onclick="accion(\'' + p.tipo + '\',' + (typeof p.id === 'number' ? p.id : '\'' + p.id + '\'') + ',this)">' + esc(p.accion) + '</button>' +
+      verMesa + '</div>' : (verMesa ? '<div class="acciones">' + verMesa + '</div>' : '')) +
+    '</div></div>';
+}
+function tarjetaMesa(m) {
+  const e = estadoMesa(m);
+  const color = { libre: 'var(--libre)', verde: 'var(--verde)', naranja: 'var(--naranja)', rojo: 'var(--rojo)' }[e.clase];
+  return '<button class="m pb ' + e.clase + '" onclick="hojaMesa(\'' + m.id + '\')" aria-label="Mesa ' + m.numero + ': ' + esc(e.texto) + '">' +
+    '<span class="punto' + (e.clase === 'rojo' ? ' vivo' : '') + '" style="background:' + color + '"></span>' +
+    '<span class="n">' + esc(m.nombre && m.forma === 'barra' ? 'B' + (m.numero - 13) : m.numero) + '</span>' +
+    '<span class="e">' + esc(e.texto) + (e.v ? '<br><span class="mono">' + fmtMin(e.edad) + '</span>' : '') + '</span></button>';
+}
+
+function vistaMesero() {
+  const mias = (m) => !S.soloMias || S.yo.rol !== 'mesero' || m.mesero_id === S.yo.id;
+  const lista = pendientes(mias);
+  const mesas = S.mesas.filter(mias);
+  const nivel = { oro: '🥇 Oro', plata: '🥈 Plata', bronce: '🥉 Bronce' }[S.yo.nivel] || '';
+  return (S.yo.rol === 'mesero' ? '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+      '<div><div class="marca" style="font-size:22px">Hola, ' + esc(S.yo.nombre) + '</div><div class="chico tenue">' + nivel + ' · ' + mesas.filter((m) => visitaAbierta(m.id)).length + ' mesas ocupadas</div></div>' +
+      '<div class="interruptor" role="group" aria-label="Mesas"><button class="pb" aria-pressed="' + S.soloMias + '" onclick="S.soloMias=true;pintar()">Mis mesas</button><button class="pb" aria-pressed="' + !S.soloMias + '" onclick="S.soloMias=false;pintar()">Todas</button></div></div>' : '') +
+    '<div class="sec-titulo">Por atender <span class="cuenta-badge">' + lista.length + '</span></div>' +
+    (lista.length ? '<div class="urg">' + lista.map(tarjetaPendiente).join('') + '</div>' : '<div class="vacio">Todo al día. Ninguna mesa está esperando.</div>') +
+    '<div class="sec-titulo">Mesas</div><div class="mesas">' + mesas.map(tarjetaMesa).join('') + '</div>';
+}
+
+function vistaSalon() {
+  const todas = pendientes();
+  const fallas = todas.filter((p) => p.tipo === 'llamado' && p.que === 'Algo no está bien');
+  const rojas = S.mesas.filter((m) => estadoMesa(m).clase === 'rojo').length;
+  const ocupadas = S.mesas.filter((m) => visitaAbierta(m.id)).length;
+  const sinCapturar = S.pedidos.filter((p) => p.estado === 'nuevo').length;
+  const llamadosAb = S.llamados.filter((l) => l.estado === 'abierto').length;
+  const etiquetas = S.areas.map((a) => {
+    const ms = S.mesas.filter((m) => m.area_id === a.id);
+    if (!ms.length) return '';
+    const minX = Math.min.apply(null, ms.map((m) => m.pos_x)), minY = Math.min.apply(null, ms.map((m) => m.pos_y));
+    return '<span class="zona" style="left:' + Math.max(2, minX - 8) + '%;top:' + Math.max(2, minY - 14) + '%">' + esc(a.nombre.toUpperCase()) + '</span>';
+  }).join('');
+  const plano = S.mesas.map((m) => {
+    const e = estadoMesa(m);
+    return '<button class="pm pb ' + e.clase + ' ' + m.forma + '" style="left:' + m.pos_x + '%;top:' + m.pos_y + '%" onclick="hojaMesa(\'' + m.id + '\')" aria-label="Mesa ' + m.numero + ': ' + esc(e.texto) + '">' +
+      '<span class="n">' + esc(m.forma === 'barra' ? 'B' + (m.numero - 13) : m.numero) + '</span>' + (e.v ? '<span class="t">' + fmtMin(e.edad) + '</span>' : '') + '</button>';
+  }).join('');
+  return (fallas.length ? fallas.map((f) => '<div class="banner entra"><span class="vivo" style="width:10px;height:10px;border-radius:50%;background:var(--rojo);flex:none"></span>' +
+      '<div style="flex:1"><b>Mesa ' + esc(f.mesa.numero) + ': algo no está bien</b><div class="chico">' + esc(f.det) + ' · hace ' + fmtMin(f.edad) + ' · ' + esc(nombreDe(f.mesa.mesero_id) || 'sin mesero') + '</div></div>' +
+      '<button class="btn chico pb" onclick="accion(\'llamado\',' + f.id + ',this)">Ya fui</button></div>').join('') : '') +
+    '<div class="kpis">' +
+      kpi(ocupadas + '/' + S.mesas.length, 'Mesas ocupadas', '') +
+      kpi(rojas, 'Mesas en rojo', rojas ? 'rojo' : 'verde') +
+      kpi(sinCapturar, 'Pedidos sin pasar a caja', sinCapturar ? 'naranja' : 'verde') +
+      kpi(llamadosAb, 'Mesas llamando', llamadosAb ? 'naranja' : 'verde') +
+    '</div>' +
+    '<div class="salon"><div><div class="plano">' + etiquetas + plano + '</div>' +
+      '<div class="leyenda"><span><i style="background:var(--libre)"></i>Libre</span><span><i style="background:var(--verde)"></i>Todo bien</span><span><i style="background:var(--naranja)"></i>Esperando</span><span><i style="background:var(--rojo)"></i>Ya se pasó del tiempo</span></div>' +
+      (S.negocio && S.negocio.config && S.negocio.config.demo ? '<div style="margin-top:16px"><button class="btn chico sec pb" onclick="reiniciarDemo(this)">Reiniciar demo</button></div>' : '') +
+    '</div>' +
+    '<div><div class="sec-titulo" style="margin-top:0">Lo que está esperando <span class="cuenta-badge">' + todas.length + '</span></div>' +
+      (todas.length ? '<div class="urg">' + todas.slice(0, 8).map((p) => tarjetaPendiente(p).replace('<div class="num">', '<div class="num" title="' + esc(nombreDe(p.mesa.mesero_id)) + '">')).join('') + '</div>' : '<div class="vacio">Nada esperando.</div>') +
+    '</div></div>';
+}
+function kpi(valor, etiqueta, clase) { return '<div class="kpi ' + clase + '"><b>' + esc(valor) + '</b><span>' + esc(etiqueta) + '</span></div>'; }
+
+function vistaCocina() {
+  const destino = S.yo.rol === 'barra' ? 'barra' : (S.yo.rol === 'cocina' ? 'cocina' : null);
+  const conItems = (p) => itemsDe(p.id).some((i) => !destino || i.destino === destino);
+  const listaItems = (p) => itemsDe(p.id).filter((i) => !destino || i.destino === destino);
+  const col = (titulo, estados, boton, tipoBoton, colorBase) => {
+    const ps = S.pedidos.filter((p) => estados.indexOf(p.estado) !== -1 && conItems(p)).sort((a, b) => new Date(a.creado_at) - new Date(b.creado_at));
+    return '<section class="col"><h3>' + titulo + ' <span class="cuenta-badge">' + ps.length + '</span></h3>' +
+      (ps.length ? ps.map((p) => {
+        const ed = minDesde(p.estado === 'listo' ? p.listo_at : (p.capturado_at || p.creado_at));
+        const clase = p.estado === 'listo' ? (ed >= 4 ? 'rojo' : 'verde') : (ed >= 15 ? 'rojo' : (ed >= 10 ? 'naranja' : colorBase));
+        const m = mesaDe(p.mesa_id);
+        return '<div class="ticket ' + clase + ' entra"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:18px">Mesa ' + esc(m.numero) + '</b>' +
+          '<span class="reloj ' + clase + '">' + fmtMin(ed) + '</span></div>' +
+          '<div class="chico tenue">' + esc(nombreDe(m.mesero_id) || '') + ' · ' + hora(p.creado_at) + '</div>' +
+          '<ul>' + listaItems(p).map((i) => '<li>' + i.cantidad + '× ' + esc(i.nombre) + ((i.variante || i.nota) ? '<small>' + esc([i.variante, i.nota].filter(Boolean).join(' · ')) + '</small>' : '') + '</li>').join('') + '</ul>' +
+          (p.nota ? '<div class="chico" style="color:var(--naranja);margin-bottom:8px">Nota: ' + esc(p.nota) + '</div>' : '') +
+          (boton ? '<button class="btn chico pb" style="width:100%" onclick="accion(\'' + tipoBoton + '\',' + p.id + ',this)">' + boton + '</button>' : '<div class="chico tenue">Esperando al mesero</div>') + '</div>';
+      }).join('') : '<div class="vacio">Sin pedidos</div>') + '</section>';
+  };
+  return '<div class="kds">' +
+      col('Por empezar', ['capturado'], 'Empezar', 'empezar', 'verde') +
+      col('En preparación', ['preparando'], 'Listo', 'listo', 'verde') +
+      col('Listos para llevar', ['listo'], null, null, 'verde') +
+    '</div>' +
+    '<div class="sec-titulo">Agotados de hoy <span class="chico tenue" style="font-weight:500">toca un platillo para marcarlo; deja de salir en el menú de las mesas</span></div>' +
+    '<div class="agotados">' + S.menu.filter((i) => !destino || i.destino === destino).map((i) => '<button class="pb" aria-pressed="' + !i.disponible + '" onclick="alternarAgotado(\'' + i.id + '\')">' + esc(i.nombre) + '</button>').join('') + '</div>';
+}
+
+function vistaResumen() {
+  const hoy = S.visitas;
+  const cerradas = hoy.filter((v) => v.estado === 'cerrada');
+  const calif = hoy.filter((v) => v.calificacion);
+  const prom = calif.length ? calif.reduce((a, v) => a + v.calificacion, 0) / calif.length : 0;
+  const cinco = calif.filter((v) => v.calificacion === 5).length;
+  const capt = S.pedidos.filter((p) => p.capturado_at);
+  const tCapt = capt.length ? capt.reduce((a, p) => a + (new Date(p.capturado_at) - new Date(p.creado_at)) / 60000, 0) / capt.length : 0;
+  const atendidos = S.llamados.filter((l) => l.atendido_at && l.tipo !== 'todo_bien');
+  const tResp = atendidos.length ? atendidos.reduce((a, l) => a + (new Date(l.atendido_at) - new Date(l.creado_at)) / 60000, 0) / atendidos.length : 0;
+  const fallas = S.llamados.filter((l) => l.tipo === 'algo_falla');
+  const todoBien = S.llamados.filter((l) => l.tipo === 'todo_bien').length;
+  const meseros = S.personal.filter((p) => p.rol === 'mesero');
+  const filasMeseros = meseros.map((p) => {
+    const mesasDe = S.mesas.filter((m) => m.mesero_id === p.id).map((m) => m.id);
+    const vs = hoy.filter((v) => mesasDe.indexOf(v.mesa_id) !== -1);
+    const cs = vs.filter((v) => v.calificacion);
+    const pr = cs.length ? (cs.reduce((a, v) => a + v.calificacion, 0) / cs.length).toFixed(1) : '—';
+    const ls = S.llamados.filter((l) => mesasDe.indexOf(l.mesa_id) !== -1 && l.atendido_at && l.tipo !== 'todo_bien');
+    const tr = ls.length ? Math.round(ls.reduce((a, l) => a + (new Date(l.atendido_at) - new Date(l.creado_at)) / 60000, 0) / ls.length) + ' min' : '—';
+    return '<tr><td>' + esc(p.nombre) + '</td><td class="num">' + vs.length + '</td><td class="num">' + pr + '</td><td class="num">' + tr + '</td></tr>';
+  }).join('');
+  const conteo = {};
+  S.items.forEach((i) => { conteo[i.nombre] = (conteo[i.nombre] || 0) + i.cantidad; });
+  const top = Object.entries(conteo).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const maxTop = top.length ? top[0][1] : 1;
+  const bajas = hoy.filter((v) => v.calificacion && v.calificacion <= 3 || v.comentario).sort((a, b) => (a.calificacion || 9) - (b.calificacion || 9));
+  return '<div class="marca" style="font-size:24px;margin-bottom:4px">Así va el día</div><div class="chico tenue" style="margin-bottom:14px">' +
+      new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · se actualiza solo</div>' +
+    '<div class="kpis">' +
+      kpi(hoy.length, 'Mesas atendidas hoy', '') +
+      kpi(prom ? prom.toFixed(1) + '★' : '—', 'Calificación promedio (' + calif.length + ')', prom >= 4.5 ? 'verde' : prom >= 4 ? 'naranja' : prom ? 'rojo' : '') +
+      kpi(tCapt ? Math.round(tCapt) + ' min' : '—', 'De que piden a que se pasa a caja', tCapt <= 3 ? 'verde' : tCapt <= 5 ? 'naranja' : 'rojo') +
+      kpi(tResp ? Math.round(tResp) + ' min' : '—', 'Respuesta a un llamado', tResp <= 3 ? 'verde' : tResp <= 5 ? 'naranja' : 'rojo') +
+    '</div>' +
+    '<div class="kpis">' +
+      kpi(calif.length ? Math.round(cinco * 100 / calif.length) + '%' : '—', 'Calificaron con 5 estrellas', '') +
+      kpi(fallas.length, '«Algo no está bien»', fallas.length ? 'naranja' : 'verde') +
+      kpi(fallas.filter((l) => l.atendido_at).length + '/' + fallas.length, 'Clientes rescatados', '') +
+      kpi(todoBien, '«Todo bien» sin interrumpir', 'verde') +
+    '</div>' +
+    '<div class="res-grid">' +
+      '<div class="tarjeta"><div class="sec-titulo" style="margin-top:0">Por mesero</div><table><thead><tr><th>Mesero</th><th style="text-align:right">Mesas</th><th style="text-align:right">Calif.</th><th style="text-align:right">Respuesta</th></tr></thead><tbody>' +
+        (filasMeseros || '<tr><td colspan="4" class="tenue">Sin meseros dados de alta</td></tr>') + '</tbody></table></div>' +
+      '<div class="tarjeta"><div class="sec-titulo" style="margin-top:0">Lo más pedido</div>' +
+        (top.length ? top.map((x) => '<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px"><span>' + esc(x[0]) + '</span><span class="mono">' + x[1] + '</span></div><div class="barrita"><i style="width:' + Math.round(x[1] * 100 / maxTop) + '%"></i></div></div>').join('') : '<div class="tenue chico">Sin pedidos todavía</div>') + '</div>' +
+      '<div class="tarjeta" style="grid-column:1/-1"><div class="sec-titulo" style="margin-top:0">Lo que dijeron los clientes</div>' +
+        (bajas.length ? bajas.map((v) => '<div class="coment"><span class="mono" style="color:' + (v.calificacion <= 3 ? 'var(--rojo)' : 'var(--verde)') + '">' + (v.calificacion ? v.calificacion + '★' : '') + '</span> ' +
+          '<b>Mesa ' + esc(mesaDe(v.mesa_id).numero) + '</b> · ' + esc(nombreDe(mesaDe(v.mesa_id).mesero_id) || '') + ' · ' + hora(v.abierta_at) + (v.comentario ? '<div class="tenue" style="margin-top:4px">«' + esc(v.comentario) + '»</div>' : '') + '</div>').join('')
+          : '<div class="tenue chico">Sin comentarios todavía</div>') +
+        fallas.map((l) => '<div class="coment"><span class="mono" style="color:var(--naranja)">!</span> <b>Mesa ' + esc(mesaDe(l.mesa_id).numero) + '</b> · ' + hora(l.creado_at) + ' · ' + esc(l.detalle || 'Algo no está bien') +
+          ' · <span class="' + (l.atendido_at ? '' : 'tenue') + '" style="color:' + (l.atendido_at ? 'var(--verde)' : 'var(--rojo)') + '">' + (l.atendido_at ? 'atendido en ' + Math.max(0, Math.round((new Date(l.atendido_at) - new Date(l.creado_at)) / 60000)) + ' min' : 'sin atender') + '</span></div>').join('') +
+      '</div>' +
+    '</div>';
+}
+
+// ---------- Detalle de una mesa ----------
+function hojaMesa(mesaId) {
+  S.hojaMesa = mesaId;
+  const m = mesaDe(mesaId);
+  const e = estadoMesa(m);
+  const v = e.v;
+  let cuerpo;
+  if (!v) cuerpo = '<p class="tenue">Mesa libre. Se abre sola cuando el cliente toca el tag.</p>';
+  else {
+    const peds = S.pedidos.filter((p) => p.visita_id === v.id).sort((a, b) => new Date(a.creado_at) - new Date(b.creado_at));
+    const lls = S.llamados.filter((l) => l.visita_id === v.id).sort((a, b) => new Date(a.creado_at) - new Date(b.creado_at));
+    const est = { nuevo: 'Sin pasar a caja', capturado: 'En caja / cocina', preparando: 'Preparando', listo: 'Listo para llevar', entregado: 'Entregado', cancelado: 'Cancelado' };
+    cuerpo = '<div class="renglon"><span class="tenue">Sentados desde</span><span>' + hora(v.abierta_at) + ' · ' + fmtMin(minDesde(v.abierta_at)) + '</span></div>' +
+      '<div class="renglon"><span class="tenue">Idioma del cliente</span><span>' + esc(v.idioma.toUpperCase()) + '</span></div>' +
+      (pendientes((x) => x.id === m.id).length ? '<div class="sec-titulo">Por atender</div><div class="urg">' + pendientes((x) => x.id === m.id).map((p) => tarjetaPendiente(p, true)).join('') + '</div>' : '') +
+      '<div class="sec-titulo">Pedidos</div>' + (peds.length ? peds.map((p) => '<div class="renglon"><span>' + esc(textoItems(p.id)) + '</span><span class="tenue" style="white-space:nowrap">' + esc(est[p.estado]) + ' · ' + hora(p.creado_at) + '</span></div>').join('') : '<p class="tenue chico">Todavía no piden.</p>') +
+      (lls.length ? '<div class="sec-titulo">Llamados</div>' + lls.map((l) => '<div class="renglon"><span>' + esc({ mesero: 'Llamó al mesero', cuenta: 'Pidió la cuenta', todo_bien: 'Dijo «todo bien»', algo_falla: 'Algo no está bien' }[l.tipo]) + (l.detalle ? ' · ' + esc(l.detalle) : '') + '</span><span class="tenue" style="white-space:nowrap">' + hora(l.creado_at) + (l.atendido_at && l.tipo !== 'todo_bien' ? ' → ' + hora(l.atendido_at) : '') + '</span></div>').join('') : '') +
+      '<button class="btn sec pb" style="width:100%;margin-top:16px" onclick="cerrarMesa(\'' + m.id + '\',this)">Cerrar mesa (ya pagaron y se fueron)</button>';
+  }
+  abrirHoja('<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="marca" style="font-size:24px">' + esc(m.nombre || 'Mesa ' + m.numero) + '</div><span class="tenue chico">' + esc(nombreDe(m.mesero_id) || 'Sin mesero') + '</span></div>' +
+    '<div class="chico" style="margin:4px 0 8px;color:' + ({ libre: 'var(--tenue)', verde: 'var(--verde)', naranja: 'var(--naranja)', rojo: 'var(--rojo)' }[e.clase]) + '">' + esc(e.texto) + '</div>' + cuerpo);
+}
+function abrirHoja(html) {
+  document.querySelectorAll('.hoja-fondo').forEach((n) => n.remove());
+  const f = document.createElement('div');
+  f.className = 'hoja-fondo';
+  f.innerHTML = '<div class="hoja" role="dialog" aria-modal="true"><div class="jalador" aria-hidden="true"></div>' + html + '</div>';
+  f.addEventListener('click', (e) => { if (e.target === f) cerrarHoja(); });
+  document.body.appendChild(f);
+}
+function cerrarHoja() { S.hojaMesa = null; document.querySelectorAll('.hoja-fondo').forEach((n) => n.remove()); }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarHoja(); });
+
+// Relojes y respaldo: repinta cada 20 s; recarga completa cada 60 s por si se perdio un aviso en vivo
+setInterval(() => { if (S.yo && !document.hidden && !document.querySelector('.hoja-fondo')) pintar(); }, 20000);
+setInterval(() => { if (S.yo && !document.hidden) recargarPronto(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.yo) recargarPronto(); });
+iniciar();
+</script>
+</body>
+</html>

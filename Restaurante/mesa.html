@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120E0C">
+<title>Tu mesa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --fondo:#120E0C; --capa:#1A1411; --tarjeta:#1E1714; --hundido:#261D18; --linea:rgba(255,255,255,.08);
+  --texto:#F3EDE7; --tenue:#A89B90; --acento:#F97316; --acento-osc:#C2410C;
+  --ok:#34D399; --aviso:#FBBF24; --mal:#F87171;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;min-height:100dvh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.pb{transition:transform 140ms var(--ease),background-color 160ms ease,border-color 160ms ease,opacity 160ms ease}
+.pb:active{transform:scale(.97)}
+.pb:disabled{opacity:.45;cursor:default}
+.entra{animation:entra 220ms var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.vivo{animation:vivo 1.6s ease-in-out infinite}
+@keyframes vivo{50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.entra,.vivo{animation:none}.pb{transition:none}}
+
+.top{padding:calc(18px + env(safe-area-inset-top)) 20px 14px;background:var(--capa);border-bottom:1px solid var(--linea);display:flex;flex-direction:column;gap:12px;position:sticky;top:0;z-index:5}
+.marca{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:23px;letter-spacing:-.01em;line-height:1.1}
+.mesa{display:flex;flex-direction:column;align-items:center;background:var(--hundido);border-radius:12px;padding:5px 12px;min-width:58px}
+.mesa small{font-size:10px;letter-spacing:.12em;color:var(--tenue)}
+.mesa b{font-family:'JetBrains Mono',monospace;font-size:21px;line-height:1.1}
+.fila{display:flex;align-items:center;gap:10px}
+.avatar{width:30px;height:30px;border-radius:50%;background:#3A2A21;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.idiomas{display:flex;gap:4px}
+.idiomas button{border:1px solid var(--linea);background:transparent;border-radius:8px;padding:4px 8px;font-size:12px;color:var(--tenue);min-height:30px}
+.idiomas button[aria-pressed="true"]{background:var(--hundido);color:var(--texto);border-color:rgba(255,255,255,.18)}
+
+main{flex:1;padding:16px 20px calc(110px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:14px 16px}
+.titulo{font-weight:700;font-size:15px}
+.tenue{color:var(--tenue)}
+.chico{font-size:13px}
+.btn-grande{min-height:62px;border-radius:16px;border:0;background:var(--acento);color:#120E0C;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.rejilla3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.btn-cuadro{min-height:88px;border-radius:14px;border:1px solid var(--linea);background:var(--tarjeta);font-weight:600;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;text-align:center}
+.btn-cuadro.activo{border-color:var(--aviso);color:var(--aviso)}
+.btn-linea{min-height:48px;border-radius:12px;border:1px solid var(--linea);background:transparent;font-weight:600;font-size:14px;width:100%}
+.etapas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:10px}
+.etapas div{display:flex;flex-direction:column;gap:6px}
+.etapas i{height:5px;border-radius:3px;background:var(--hundido);display:block}
+.etapas span{font-size:11px;color:var(--tenue)}
+.etapas .hecho i{background:var(--acento)}
+.etapas .hecho span{color:var(--texto)}
+.etapas .ahora i{background:var(--acento)}
+.etapas .ahora span{color:var(--acento);font-weight:600}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 20px 10px;margin:0 -20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--linea);background:transparent;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--tenue);min-height:38px}
+.chip[aria-pressed="true"]{background:var(--texto);color:var(--fondo);border-color:var(--texto)}
+.cat{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:700;margin:10px 0 2px}
+.plato{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--linea)}
+.plato:last-child{border-bottom:0}
+.plato .info{flex:1;min-width:0}
+.plato h3{margin:0;font-size:16px;font-weight:700}
+.plato p{margin:4px 0 0;font-size:13px;color:var(--tenue);line-height:1.4}
+.precio{font-family:'JetBrains Mono',monospace;font-size:14px;margin-top:6px;display:block}
+.sello{display:inline-block;font-size:11px;font-weight:700;color:var(--acento);background:rgba(249,115,22,.12);border-radius:6px;padding:2px 7px;margin-bottom:5px}
+.sello.gris{color:var(--tenue);background:var(--hundido)}
+.mas{width:44px;height:44px;border-radius:12px;border:0;background:var(--hundido);font-size:22px;font-weight:600;flex:none;display:flex;align-items:center;justify-content:center}
+.mas.en{background:var(--acento);color:#120E0C;font-size:15px;font-weight:800}
+
+.barra-pie{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--fondo) 70%,transparent);z-index:6}
+.barra-pie > *{max-width:448px}
+
+.hoja-fondo{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fondo 180ms ease}
+@keyframes fondo{from{opacity:0}}
+.hoja{width:100%;max-width:480px;max-height:88dvh;overflow-y:auto;background:var(--capa);border-radius:22px 22px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));animation:sube 260ms var(--ease)}
+@keyframes sube{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion: reduce){.hoja,.hoja-fondo{animation:none}}
+.jalador{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin:0 auto 14px}
+.opcion{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border-radius:12px;border:1px solid var(--linea);background:var(--tarjeta);padding:10px 14px;margin-bottom:8px;text-align:left;font-size:15px;font-weight:600}
+.opcion[aria-pressed="true"]{border-color:var(--acento);background:rgba(249,115,22,.10)}
+.cant{display:flex;align-items:center;gap:14px}
+.cant button{width:44px;height:44px;border-radius:12px;border:1px solid var(--linea);background:var(--tarjeta);font-size:20px;font-weight:700}
+.cant b{font-family:'JetBrains Mono',monospace;font-size:20px;min-width:24px;text-align:center}
+textarea{width:100%;min-height:64px;border-radius:12px;border:1px solid var(--linea);background:var(--tarjeta);color:var(--texto);font:15px Inter,sans-serif;padding:10px 12px;resize:vertical}
+.renglon{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--linea)}
+.estrellas{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.estrellas button{width:52px;height:52px;border-radius:14px;border:1px solid var(--linea);background:var(--tarjeta);font-size:26px;line-height:1;color:var(--tenue)}
+.estrellas button.on{color:var(--aviso);border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.10)}
+.aviso{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--texto);color:var(--fondo);font-weight:600;font-size:14px;padding:12px 16px;border-radius:12px;z-index:40;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.4);animation:avisa 220ms var(--ease)}
+.aviso.mal{background:var(--mal);color:#1a0505}
+@keyframes avisa{from{opacity:0;transform:translate(-50%,-8px)}}
+.centro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 28px;gap:12px}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--hundido);border-top-color:var(--acento);animation:gira 800ms linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div id="app"><div class="centro"><div class="spin" aria-hidden="true"></div><span class="tenue">Abriendo tu mesa...</span></div></div>
+<div id="avisos" aria-live="polite" class="sr"></div>
+<script>
+// Paddok Restaurante - mesa del cliente (v1)
+const SUPABASE_URL = 'https://ifqjxywiarokhsypqvoh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_P6rGQIrZ2V2yxqvnOk8sVQ_6sh9IZo-';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+
+const T = {
+  es: {
+    abriendo: 'Abriendo tu mesa...', mesa: 'MESA', teAtiende: 'Te atiende', bienvenido: 'Bienvenido',
+    verMenu: 'Ver menú y pedir', pedirMas: 'Pedir algo más', llamar: 'Llamar mesero', todoBien: '¿Todo bien?', cuenta: 'Pedir la cuenta',
+    llamado: 'Ya viene', cuentaPedida: 'Cuenta pedida',
+    sinPedidos: 'Todavía no has pedido nada.', sinPedidosSub: 'Pide desde aquí cuando quieras; tu mesero lo recibe al instante.',
+    etapas: ['Enviado', 'Tomado', 'Cocina', 'En tu mesa'],
+    estados: { nuevo: 'Enviado: tu mesero lo está tomando', capturado: 'Tu mesero ya lo tomó', preparando: 'En cocina', listo: 'Listo, va a tu mesa', entregado: 'Servido' },
+    pedido: 'Pedido', recomendado: 'Recomendado', agotado: 'Agotado hoy', agregar: 'Agregar', variante: 'Elige una opción',
+    nota: 'Nota para la cocina (opcional)', notaEj: 'Ej. sin cebolla', cantidad: 'Cantidad',
+    verPedido: 'Ver mi pedido', platillos: 'platillos', platillo: 'platillo', tuPedido: 'Tu pedido', enviar: 'Mandar pedido',
+    notaGeneral: 'Nota para tu mesero (opcional)', vacio: 'Tu pedido está vacío.', quitar: 'Quitar', volver: 'Volver',
+    enviado: 'Pedido enviado. Ya le llegó a tu mesero.', cuentaAviso: 'La cuenta te la trae tu mesero, con el total de caja.',
+    llamadoOk: 'Listo, tu mesero ya viene.', llamadoRep: 'Tu mesero ya está avisado, ya viene.',
+    tbTitulo: '¿Cómo va todo?', tbSub: 'Así tu mesero no tiene que interrumpirte para preguntar.',
+    tbBien: 'Todo bien', tbMal: 'Algo no está bien', tbGracias: '¡Qué gusto! Te dejamos disfrutar.',
+    falla: '¿Qué pasó?', fallas: ['La comida llegó fría', 'Pedido equivocado', 'Falta algo', 'Está tardando mucho', 'Otra cosa'],
+    fallaEnviar: 'Avisar al encargado', fallaOk: 'Ya le avisamos al encargado. En un momento te atienden.',
+    cuentaTitulo: '¿Pedimos tu cuenta?', cuentaSub: 'Tu mesero te la lleva a la mesa.', cuentaSi: 'Sí, pedir la cuenta', cuentaOk: 'Tu cuenta va en camino',
+    calif: '¿Cómo te atendimos?', califSub: 'Un toque y listo. Es opcional.', califGracias: '¡Gracias por calificar!',
+    califMal: 'Lamentamos que no fuera perfecto. ¿Quieres que venga el encargado antes de irte?', califMalSi: 'Sí, que venga', califMalNo: 'No, gracias',
+    comentario: 'Cuéntanos más (opcional)', guardar: 'Enviar',
+    cerrada: 'Gracias por tu visita', cerradaSub: 'Esta mesa ya se cerró. Si te vuelves a sentar, toca de nuevo el tag de la mesa.',
+    error: 'No se pudo conectar. Revisa tu internet e intenta otra vez.', noMesa: 'No encontramos esta mesa', noMesaSub: 'Toca otra vez el tag o pide ayuda a tu mesero.',
+    reintentar: 'Intentar otra vez', cerrar: 'Cerrar', cancelar: 'Cancelar'
+  },
+  en: {
+    abriendo: 'Opening your table...', mesa: 'TABLE', teAtiende: 'Your server is', bienvenido: 'Welcome',
+    verMenu: 'See menu and order', pedirMas: 'Order something else', llamar: 'Call server', todoBien: 'All good?', cuenta: 'Ask for the check',
+    llamado: 'On the way', cuentaPedida: 'Check requested',
+    sinPedidos: 'You have not ordered yet.', sinPedidosSub: 'Order from here anytime; your server gets it instantly.',
+    etapas: ['Sent', 'Taken', 'Kitchen', 'At your table'],
+    estados: { nuevo: 'Sent: your server is taking it', capturado: 'Your server took it', preparando: 'In the kitchen', listo: 'Ready, on its way', entregado: 'Served' },
+    pedido: 'Order', recomendado: 'Recommended', agotado: 'Sold out today', agregar: 'Add', variante: 'Choose one',
+    nota: 'Note for the kitchen (optional)', notaEj: 'E.g. no onion', cantidad: 'Quantity',
+    verPedido: 'See my order', platillos: 'items', platillo: 'item', tuPedido: 'Your order', enviar: 'Send order',
+    notaGeneral: 'Note for your server (optional)', vacio: 'Your order is empty.', quitar: 'Remove', volver: 'Back',
+    enviado: 'Order sent. Your server got it.', cuentaAviso: 'Your server brings the check with the total.',
+    llamadoOk: 'Done, your server is coming.', llamadoRep: 'Your server already knows, on the way.',
+    tbTitulo: 'How is everything?', tbSub: 'So your server does not have to interrupt you to ask.',
+    tbBien: 'All good', tbMal: 'Something is wrong', tbGracias: 'Great! Enjoy your meal.',
+    falla: 'What happened?', fallas: ['Food arrived cold', 'Wrong order', 'Something is missing', 'It is taking too long', 'Something else'],
+    fallaEnviar: 'Tell the manager', fallaOk: 'The manager has been told. Someone will help you shortly.',
+    cuentaTitulo: 'Ask for your check?', cuentaSub: 'Your server will bring it to your table.', cuentaSi: 'Yes, ask for the check', cuentaOk: 'Your check is on the way',
+    calif: 'How was our service?', califSub: 'One tap. Optional.', califGracias: 'Thanks for rating us!',
+    califMal: 'Sorry it was not perfect. Would you like the manager to come before you leave?', califMalSi: 'Yes, please', califMalNo: 'No, thanks',
+    comentario: 'Tell us more (optional)', guardar: 'Send',
+    cerrada: 'Thanks for visiting', cerradaSub: 'This table is closed. If you sit down again, tap the table tag again.',
+    error: 'Could not connect. Check your internet and try again.', noMesa: 'Table not found', noMesaSub: 'Tap the tag again or ask your server for help.',
+    reintentar: 'Try again', cerrar: 'Close', cancelar: 'Cancel'
+  },
+  ko: {
+    abriendo: '테이블을 여는 중...', mesa: '테이블', teAtiende: '담당 서버', bienvenido: '환영합니다',
+    verMenu: '메뉴 보고 주문하기', pedirMas: '추가 주문', llamar: '서버 호출', todoBien: '괜찮으세요?', cuenta: '계산서 요청',
+    llamado: '곧 갑니다', cuentaPedida: '계산서 요청됨',
+    sinPedidos: '아직 주문하지 않으셨어요.', sinPedidosSub: '언제든 여기서 주문하세요. 서버에게 바로 전달됩니다.',
+    etapas: ['전송', '접수', '주방', '서빙'],
+    estados: { nuevo: '전송됨: 서버가 접수 중입니다', capturado: '서버가 접수했습니다', preparando: '조리 중', listo: '준비 완료, 곧 나갑니다', entregado: '서빙 완료' },
+    pedido: '주문', recomendado: '추천', agotado: '오늘 품절', agregar: '담기', variante: '옵션을 선택하세요',
+    nota: '주방 요청사항 (선택)', notaEj: '예: 양파 빼주세요', cantidad: '수량',
+    verPedido: '내 주문 보기', platillos: '개', platillo: '개', tuPedido: '내 주문', enviar: '주문 보내기',
+    notaGeneral: '서버 요청사항 (선택)', vacio: '주문이 비어 있습니다.', quitar: '삭제', volver: '뒤로',
+    enviado: '주문이 전송되었습니다. 서버가 확인했습니다.', cuentaAviso: '계산서는 서버가 총액과 함께 가져다 드립니다.',
+    llamadoOk: '서버가 곧 갑니다.', llamadoRep: '이미 서버에게 알렸습니다. 곧 갑니다.',
+    tbTitulo: '식사는 괜찮으세요?', tbSub: '서버가 대화를 방해하지 않도록 알려주세요.',
+    tbBien: '모두 좋아요', tbMal: '문제가 있어요', tbGracias: '좋습니다! 맛있게 드세요.',
+    falla: '무슨 일이 있었나요?', fallas: ['음식이 식었어요', '주문이 잘못됐어요', '빠진 것이 있어요', '너무 오래 걸려요', '기타'],
+    fallaEnviar: '매니저에게 알리기', fallaOk: '매니저에게 알렸습니다. 곧 도와드릴게요.',
+    cuentaTitulo: '계산서를 요청할까요?', cuentaSub: '서버가 테이블로 가져다 드립니다.', cuentaSi: '네, 계산서 요청', cuentaOk: '계산서가 곧 나갑니다',
+    calif: '서비스는 어떠셨나요?', califSub: '한 번만 눌러주세요. 선택 사항입니다.', califGracias: '평가해 주셔서 감사합니다!',
+    califMal: '완벽하지 못해 죄송합니다. 떠나시기 전에 매니저를 불러드릴까요?', califMalSi: '네, 불러주세요', califMalNo: '괜찮아요',
+    comentario: '더 알려주세요 (선택)', guardar: '보내기',
+    cerrada: '방문해 주셔서 감사합니다', cerradaSub: '이 테이블은 종료되었습니다. 다시 앉으시면 테이블 태그를 다시 눌러주세요.',
+    error: '연결할 수 없습니다. 인터넷을 확인하고 다시 시도하세요.', noMesa: '테이블을 찾을 수 없습니다', noMesaSub: '태그를 다시 누르거나 서버에게 도움을 요청하세요.',
+    reintentar: '다시 시도', cerrar: '닫기', cancelar: '취소'
+  }
+};
+const NOMBRES_IDIOMA = { es: 'ES', en: 'EN', ko: '한국어' };
+
+const params = new URLSearchParams(location.search);
+const CODIGO = (params.get('m') || '').trim();
+const S = {
+  idioma: (localStorage.getItem('pd_idioma') || (navigator.language || 'es').slice(0, 2)),
+  datos: null,       // respuesta de cliente_abrir
+  estado: null,      // respuesta de cliente_estado
+  vista: 'inicio',   // inicio | menu
+  cat: null,
+  carrito: [],       // {item, variante, nota, cantidad}
+  enviando: false,
+  calificado: false
+};
+if (!T[S.idioma]) S.idioma = 'es';
+const t = (k) => (T[S.idioma] && T[S.idioma][k] !== undefined ? T[S.idioma][k] : T.es[k]);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $app = document.getElementById('app');
+
+function avisar(texto, mal) {
+  document.querySelectorAll('.aviso').forEach((n) => n.remove());
+  const n = document.createElement('div');
+  n.className = 'aviso' + (mal ? ' mal' : '');
+  n.textContent = texto;
+  document.body.appendChild(n);
+  document.getElementById('avisos').textContent = texto;
+  setTimeout(() => n.remove(), 3200);
+}
+function nombreItem(it) { const tr = (it.traducciones || {})[S.idioma]; return (tr && tr.nombre) || it.nombre; }
+function descItem(it) { const tr = (it.traducciones || {})[S.idioma]; return (tr && tr.descripcion) || it.descripcion || ''; }
+function precio(n) { return n == null ? '' : '$' + Number(n).toLocaleString('es-MX', { maximumFractionDigits: 0 }); }
+function itemsTodos() { return (S.datos ? S.datos.menu : []).flatMap((c) => c.items); }
+function mensajeError(e) { const m = (e && (e.message || e.details)) || ''; return m && !/fetch|network/i.test(m) ? m : t('error'); }
+
+// ---------- Datos ----------
+async function abrir() {
+  if (!CODIGO) { pantallaError(t('noMesa'), t('noMesaSub'), false); return; }
+  const { data, error } = await sb.rpc('cliente_abrir', { p_codigo: CODIGO, p_idioma: S.idioma });
+  if (error) {
+    if (/no encontrada/i.test(error.message || '')) pantallaError(t('noMesa'), t('noMesaSub'), false);
+    else pantallaError(t('error'), '', true);
+    return;
+  }
+  S.datos = data;
+  const idiomas = (data.negocio.config && data.negocio.config.idiomas) || ['es'];
+  if (idiomas.indexOf(S.idioma) === -1) S.idioma = idiomas[0];
+  document.title = data.negocio.nombre + ' · ' + data.mesa.nombre;
+  if (data.negocio.config && data.negocio.config.color) document.documentElement.style.setProperty('--acento-osc', data.negocio.config.color);
+  S.cat = data.menu.length ? data.menu[0].id : null;
+  await refrescar();
+  pintar();
+}
+async function refrescar() {
+  if (!S.datos) return;
+  const { data, error } = await sb.rpc('cliente_estado', { p_token: S.datos.token });
+  if (error) return;
+  const antes = S.estado;
+  if (antes && JSON.stringify(antes) === JSON.stringify(data)) return; // sin cambios: no repintar
+  S.estado = data;
+  if (data.calificacion) S.calificado = true;
+  if (antes && antes.estado !== 'cerrada' && data.estado === 'cerrada') { cerrarHoja(); }
+  if (!document.querySelector('.hoja')) pintar();
+}
+
+// ---------- Pantallas ----------
+function pantallaError(titulo, sub, reintentar) {
+  $app.innerHTML = '<div class="centro entra"><div class="marca">' + esc(titulo) + '</div>' +
+    (sub ? '<p class="tenue" style="margin:0;line-height:1.5">' + esc(sub) + '</p>' : '') +
+    (reintentar ? '<button class="btn-linea pb" style="max-width:260px;margin-top:10px" onclick="location.reload()">' + esc(t('reintentar')) + '</button>' : '') + '</div>';
+}
+
+function encabezado() {
+  const d = S.datos;
+  const idiomas = (d.negocio.config && d.negocio.config.idiomas) || ['es'];
+  const nombre = d.negocio.nombre.replace('&', '<span style="color:var(--acento)">&amp;</span>');
+  return '<header class="top">' +
+    '<div class="fila" style="justify-content:space-between;align-items:flex-start">' +
+      '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="marca">' + nombre + '</span>' +
+      (idiomas.length > 1 ? '<div class="idiomas" role="group" aria-label="Idioma">' + idiomas.map((c) =>
+        '<button class="pb" aria-pressed="' + (c === S.idioma) + '" onclick="cambiarIdioma(\'' + c + '\')">' + esc(NOMBRES_IDIOMA[c] || c) + '</button>').join('') + '</div>' : '') +
+      '</div>' +
+      '<div class="mesa"><small>' + esc(t('mesa')) + '</small><b>' + esc(d.mesa.numero) + '</b></div>' +
+    '</div>' +
+    (d.mesero ? '<div class="fila"><div class="avatar" aria-hidden="true">' + esc(d.mesero.charAt(0)) + '</div><span style="font-size:14px">' +
+      esc(t('teAtiende')) + ' <strong>' + esc(d.mesero) + '</strong></span></div>' : '') +
+  '</header>';
+}
+
+function pintar() {
+  if (!S.datos) return;
+  if (S.estado && S.estado.estado === 'cerrada') { pintarCerrada(); return; }
+  if (S.vista === 'menu') { pintarMenu(); return; }
+  pintarInicio();
+}
+
+function etapaDe(estado) { return { nuevo: 0, capturado: 1, preparando: 2, listo: 3, entregado: 4 }[estado] ?? 0; }
+
+function pintarInicio() {
+  const est = S.estado || { pedidos: [], llamados: [] };
+  const llamadoMesero = est.llamados.some((l) => l.tipo === 'mesero');
+  const cuentaPedida = est.estado === 'cuenta' || est.llamados.some((l) => l.tipo === 'cuenta');
+  const pedidos = est.pedidos.slice().reverse();
+  const tarjetas = pedidos.length ? pedidos.map((p, i) => {
+    const e = etapaDe(p.estado);
+    const lista = (p.items || []).map((x) => x.cantidad + ' × ' + nombreDe(x.nombre) + (x.variante ? ' (' + x.variante + ')' : '')).join(', ');
+    return '<div class="tarjeta entra">' +
+      '<div class="fila" style="justify-content:space-between"><span class="titulo">' + esc(t('estados')[p.estado] || p.estado) + '</span>' +
+      (p.estado === 'nuevo' || p.estado === 'preparando' ? '<span class="vivo" style="width:8px;height:8px;border-radius:50%;background:var(--acento);flex:none"></span>' : '') + '</div>' +
+      '<div class="etapas" aria-hidden="true">' + t('etapas').map((n, k) => '<div class="' + (k < e ? 'hecho' : (k === e ? 'ahora' : '')) + '"><i></i><span>' + esc(n) + '</span></div>').join('') + '</div>' +
+      '<p class="chico tenue" style="margin:10px 0 0;line-height:1.45">' + esc(lista) + '</p></div>';
+  }).join('') : '<div class="tarjeta entra"><div class="titulo">' + esc(t('sinPedidos')) + '</div><p class="chico tenue" style="margin:6px 0 0;line-height:1.45">' + esc(t('sinPedidosSub')) + '</p></div>';
+
+  $app.innerHTML = encabezado() +
+    '<main>' +
+      '<button class="btn-grande pb" onclick="irMenu()">' + icono('menu') + esc(pedidos.length ? t('pedirMas') : t('verMenu')) + '</button>' +
+      '<div class="rejilla3">' +
+        '<button class="btn-cuadro pb' + (llamadoMesero ? ' activo' : '') + '" onclick="llamarMesero()">' + icono('campana') + esc(llamadoMesero ? t('llamado') : t('llamar')) + '</button>' +
+        '<button class="btn-cuadro pb" onclick="hojaTodoBien()">' + icono('mano') + esc(t('todoBien')) + '</button>' +
+        '<button class="btn-cuadro pb' + (cuentaPedida ? ' activo' : '') + '" onclick="hojaCuenta()">' + icono('cuenta') + esc(cuentaPedida ? t('cuentaPedida') : t('cuenta')) + '</button>' +
+      '</div>' +
+      tarjetas +
+    '</main>' +
+    (S.carrito.length ? barraCarrito() : '');
+}
+
+function nombreDe(nombreEs) {
+  const it = itemsTodos().find((x) => x.nombre === nombreEs);
+  return it ? nombreItem(it) : nombreEs;
+}
+
+function pintarMenu() {
+  const d = S.datos;
+  const cats = d.menu;
+  const cat = cats.find((c) => c.id === S.cat) || cats[0];
+  $app.innerHTML = encabezado() +
+    '<main style="gap:6px">' +
+      '<div class="fila" style="justify-content:space-between"><button class="pb" onclick="irInicio()" style="border:0;background:transparent;color:var(--tenue);font-weight:600;padding:6px 0;min-height:40px">← ' + esc(t('volver')) + '</button></div>' +
+      '<nav class="chips" aria-label="Categorías">' + cats.map((c) => '<button class="chip pb" aria-pressed="' + (c.id === cat.id) + '" onclick="elegirCat(\'' + c.id + '\')">' + esc(c.nombre) + '</button>').join('') + '</nav>' +
+      '<h2 class="cat">' + esc(cat.nombre) + '</h2>' +
+      '<div>' + cat.items.map((it) => {
+        const enCarrito = S.carrito.filter((x) => x.item.id === it.id).reduce((a, x) => a + x.cantidad, 0);
+        return '<div class="plato">' +
+          '<div class="info">' +
+            (it.recomendado && it.disponible ? '<span class="sello">' + esc(t('recomendado')) + '</span><br>' : '') +
+            (!it.disponible ? '<span class="sello gris">' + esc(t('agotado')) + '</span><br>' : '') +
+            '<h3 style="' + (it.disponible ? '' : 'color:var(--tenue)') + '">' + esc(nombreItem(it)) + '</h3>' +
+            (descItem(it) ? '<p>' + esc(descItem(it)) + '</p>' : '') +
+            '<span class="precio' + (it.disponible ? '' : ' tenue') + '">' + esc(precio(it.precio)) + '</span>' +
+          '</div>' +
+          '<button class="mas pb' + (enCarrito ? ' en' : '') + '" ' + (it.disponible ? '' : 'disabled ') + 'aria-label="' + esc(t('agregar') + ' ' + nombreItem(it)) + '" onclick="hojaPlato(\'' + it.id + '\')">' + (enCarrito ? enCarrito : '+') + '</button>' +
+        '</div>';
+      }).join('') + '</div>' +
+    '</main>' +
+    (S.carrito.length ? barraCarrito() : '');
+}
+
+function barraCarrito() {
+  const n = S.carrito.reduce((a, x) => a + x.cantidad, 0);
+  return '<div class="barra-pie"><button class="btn-grande pb" onclick="hojaCarrito()">' + icono('bolsa') + esc(t('verPedido')) +
+    ' <span style="background:#120E0C;color:var(--acento);border-radius:999px;padding:2px 10px;font-size:14px">' + n + '</span></button></div>';
+}
+
+function pintarCerrada() {
+  const nombre = S.datos.negocio.nombre;
+  $app.innerHTML = '<div class="centro entra"><div class="marca">' + esc(t('cerrada')) + '</div><div class="tenue">' + esc(nombre) + '</div>' +
+    '<p class="tenue" style="margin:6px 0 0;line-height:1.5">' + esc(t('cerradaSub')) + '</p>' +
+    (!S.calificado ? '<div style="width:100%;margin-top:18px">' + bloqueCalificar() + '</div>' : '') + '</div>';
+}
+
+// ---------- Hojas (paneles de abajo) ----------
+function abrirHoja(html) {
+  document.querySelectorAll('.hoja-fondo').forEach((n) => n.remove());
+  const f = document.createElement('div');
+  f.className = 'hoja-fondo';
+  f.innerHTML = '<div class="hoja" role="dialog" aria-modal="true"><div class="jalador" aria-hidden="true"></div>' + html + '</div>';
+  f.addEventListener('click', (e) => { if (e.target === f) cerrarHoja(); });
+  document.body.appendChild(f);
+  const primero = f.querySelector('button, textarea');
+  if (primero) primero.focus({ preventScroll: true });
+}
+function cerrarHoja() { const habia = document.querySelector('.hoja-fondo'); document.querySelectorAll('.hoja-fondo').forEach((n) => n.remove()); if (habia) pintar(); }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarHoja(); });
+
+let SEL = null; // plato en edicion
+function hojaPlato(id) {
+  const it = itemsTodos().find((x) => x.id === id);
+  if (!it || !it.disponible) return;
+  SEL = { item: it, variante: (it.variantes || [])[0] || null, cantidad: 1, nota: '' };
+  pintarHojaPlato();
+}
+function pintarHojaPlato() {
+  const it = SEL.item;
+  abrirHoja(
+    '<h2 class="marca" style="font-size:22px;margin:0">' + esc(nombreItem(it)) + '</h2>' +
+    (descItem(it) ? '<p class="tenue chico" style="margin:6px 0 0;line-height:1.45">' + esc(descItem(it)) + '</p>' : '') +
+    '<span class="precio">' + esc(precio(it.precio)) + '</span>' +
+    ((it.variantes || []).length ? '<p class="titulo" style="margin:16px 0 8px">' + esc(t('variante')) + '</p>' +
+      it.variantes.map((v, k) => '<button class="opcion pb" aria-pressed="' + (SEL.variante === v) + '" onclick="elegirVariante(' + k + ')">' +
+        '<span style="width:20px;height:20px;border-radius:50%;border:2px solid ' + (SEL.variante === v ? 'var(--acento)' : 'var(--tenue)') + ';display:flex;align-items:center;justify-content:center;flex:none">' +
+        (SEL.variante === v ? '<span style="width:10px;height:10px;border-radius:50%;background:var(--acento)"></span>' : '') + '</span>' + esc(v) + '</button>').join('') : '') +
+    '<p class="titulo" style="margin:16px 0 8px">' + esc(t('cantidad')) + '</p>' +
+    '<div class="cant"><button class="pb" aria-label="Menos" onclick="cambiarCant(-1)">−</button><b>' + SEL.cantidad + '</b><button class="pb" aria-label="Más" onclick="cambiarCant(1)">+</button></div>' +
+    '<label class="titulo" for="notaPlato" style="display:block;margin:16px 0 8px">' + esc(t('nota')) + '</label>' +
+    '<textarea id="notaPlato" maxlength="200" placeholder="' + esc(t('notaEj')) + '" oninput="SEL.nota=this.value">' + esc(SEL.nota) + '</textarea>' +
+    '<button class="btn-grande pb" style="margin-top:16px" onclick="agregarPlato()">' + esc(t('agregar')) + '</button>'
+  );
+}
+function elegirVariante(k) { SEL.variante = SEL.item.variantes[k]; const n = SEL.nota; pintarHojaPlato(); SEL.nota = n; }
+function cambiarCant(d) { SEL.cantidad = Math.max(1, Math.min(20, SEL.cantidad + d)); const n = document.getElementById('notaPlato'); if (n) SEL.nota = n.value; pintarHojaPlato(); }
+function agregarPlato() {
+  const nota = (document.getElementById('notaPlato') || {}).value || '';
+  const igual = S.carrito.find((x) => x.item.id === SEL.item.id && x.variante === SEL.variante && x.nota === nota.trim());
+  if (igual) igual.cantidad = Math.min(20, igual.cantidad + SEL.cantidad);
+  else S.carrito.push({ item: SEL.item, variante: SEL.variante, cantidad: SEL.cantidad, nota: nota.trim() });
+  cerrarHoja();
+  pintar();
+}
+
+function hojaCarrito() {
+  if (!S.carrito.length) { cerrarHoja(); pintar(); return; }
+  abrirHoja(
+    '<h2 class="marca" style="font-size:22px;margin:0 0 6px">' + esc(t('tuPedido')) + '</h2>' +
+    S.carrito.map((x, k) => '<div class="renglon">' +
+      '<div style="flex:1;min-width:0"><div style="font-weight:600">' + x.cantidad + ' × ' + esc(nombreItem(x.item)) + '</div>' +
+      ((x.variante || x.nota) ? '<div class="chico tenue">' + esc([x.variante, x.nota].filter(Boolean).join(' · ')) + '</div>' : '') + '</div>' +
+      '<button class="pb" style="border:0;background:transparent;color:var(--mal);font-weight:600;min-height:44px;padding:0 6px" onclick="quitar(' + k + ')">' + esc(t('quitar')) + '</button></div>').join('') +
+    '<label class="titulo" for="notaGeneral" style="display:block;margin:16px 0 8px">' + esc(t('notaGeneral')) + '</label>' +
+    '<textarea id="notaGeneral" maxlength="300"></textarea>' +
+    '<p class="chico tenue" style="margin:10px 0 0">' + esc(t('cuentaAviso')) + '</p>' +
+    '<button id="btnEnviar" class="btn-grande pb" style="margin-top:14px" onclick="enviarPedido()">' + esc(t('enviar')) + '</button>'
+  );
+}
+function quitar(k) { S.carrito.splice(k, 1); hojaCarrito(); if (!S.carrito.length) pintar(); }
+
+async function enviarPedido() {
+  if (S.enviando || !S.carrito.length) return;
+  S.enviando = true;
+  const b = document.getElementById('btnEnviar');
+  if (b) { b.disabled = true; b.innerHTML = '<span class="spin" style="width:20px;height:20px;border-width:2px;border-top-color:#120E0C"></span>'; }
+  const items = S.carrito.map((x) => ({ item_id: x.item.id, cantidad: x.cantidad, variante: x.variante, nota: x.nota || null }));
+  const nota = ((document.getElementById('notaGeneral') || {}).value || '').trim() || null;
+  const { error } = await sb.rpc('cliente_pedir', { p_token: S.datos.token, p_items: items, p_nota: nota });
+  S.enviando = false;
+  if (error) {
+    if (b) { b.disabled = false; b.textContent = t('enviar'); }
+    avisar(mensajeError(error), true);
+    if (/acabo|agotad/i.test(error.message || '')) recargarMenu();
+    return;
+  }
+  S.carrito = [];
+  S.vista = 'inicio';
+  cerrarHoja();
+  avisar(t('enviado'));
+  await refrescar();
+  pintar();
+}
+async function recargarMenu() {
+  const { data } = await sb.rpc('cliente_abrir', { p_codigo: CODIGO, p_idioma: S.idioma });
+  if (data) { S.datos = data; S.carrito = S.carrito.filter((x) => (itemsTodos().find((i) => i.id === x.item.id) || {}).disponible); }
+}
+
+async function llamarMesero() {
+  const { data, error } = await sb.rpc('cliente_llamar', { p_token: S.datos.token, p_tipo: 'mesero', p_detalle: null });
+  if (error) { avisar(mensajeError(error), true); return; }
+  avisar(data.repetido ? t('llamadoRep') : t('llamadoOk'));
+  refrescar();
+}
+
+function hojaTodoBien() {
+  abrirHoja(
+    '<h2 class="marca" style="font-size:22px;margin:0">' + esc(t('tbTitulo')) + '</h2>' +
+    '<p class="chico tenue" style="margin:6px 0 16px">' + esc(t('tbSub')) + '</p>' +
+    '<button class="btn-grande pb" onclick="todoBien()">👍 ' + esc(t('tbBien')) + '</button>' +
+    '<button class="btn-linea pb" style="margin-top:10px;min-height:56px" onclick="hojaFalla()">' + esc(t('tbMal')) + '</button>'
+  );
+}
+async function todoBien() {
+  cerrarHoja();
+  const { error } = await sb.rpc('cliente_llamar', { p_token: S.datos.token, p_tipo: 'todo_bien', p_detalle: null });
+  avisar(error ? mensajeError(error) : t('tbGracias'), Boolean(error));
+}
+let FALLA = null;
+function hojaFalla(prefijo) {
+  abrirHoja(
+    '<h2 class="marca" style="font-size:22px;margin:0 0 14px">' + esc(t('falla')) + '</h2>' +
+    t('fallas').map((f, k) => '<button class="opcion pb" aria-pressed="' + (FALLA === k) + '" onclick="FALLA=' + k + ';hojaFalla(' + (prefijo ? '\'' + esc(prefijo) + '\'' : '') + ')">' + esc(f) + '</button>').join('') +
+    '<textarea id="fallaTexto" maxlength="250" placeholder="' + esc(t('comentario')) + '" style="margin-top:4px"></textarea>' +
+    '<button class="btn-grande pb" style="margin-top:14px" ' + (FALLA === null ? 'disabled ' : '') + 'onclick="enviarFalla(' + (prefijo ? '\'' + esc(prefijo) + '\'' : '') + ')">' + esc(t('fallaEnviar')) + '</button>'
+  );
+}
+async function enviarFalla(prefijo) {
+  if (FALLA === null) return;
+  const extra = ((document.getElementById('fallaTexto') || {}).value || '').trim();
+  const detalle = [prefijo, T.es.fallas[FALLA], extra].filter(Boolean).join(' · ');
+  FALLA = null;
+  cerrarHoja();
+  const { error } = await sb.rpc('cliente_llamar', { p_token: S.datos.token, p_tipo: 'algo_falla', p_detalle: detalle });
+  avisar(error ? mensajeError(error) : t('fallaOk'), Boolean(error));
+  refrescar();
+}
+
+function hojaCuenta() {
+  const yaPedida = S.estado && (S.estado.estado === 'cuenta' || S.estado.llamados.some((l) => l.tipo === 'cuenta'));
+  if (yaPedida) { abrirHoja('<h2 class="marca" style="font-size:22px;margin:0">' + esc(t('cuentaOk')) + '</h2><p class="chico tenue" style="margin:6px 0 10px">' + esc(t('cuentaSub')) + '</p>' + (S.calificado ? '' : bloqueCalificar())); return; }
+  abrirHoja(
+    '<h2 class="marca" style="font-size:22px;margin:0">' + esc(t('cuentaTitulo')) + '</h2>' +
+    '<p class="chico tenue" style="margin:6px 0 16px">' + esc(t('cuentaSub')) + '</p>' +
+    '<button id="btnCuenta" class="btn-grande pb" onclick="pedirCuenta()">' + esc(t('cuentaSi')) + '</button>' +
+    '<button class="btn-linea pb" style="margin-top:10px" onclick="cerrarHoja()">' + esc(t('cancelar')) + '</button>'
+  );
+}
+async function pedirCuenta() {
+  const b = document.getElementById('btnCuenta'); if (b) b.disabled = true;
+  const { error } = await sb.rpc('cliente_llamar', { p_token: S.datos.token, p_tipo: 'cuenta', p_detalle: null });
+  if (error) { avisar(mensajeError(error), true); if (b) b.disabled = false; return; }
+  await refrescar();
+  abrirHoja('<h2 class="marca" style="font-size:22px;margin:0">✓ ' + esc(t('cuentaOk')) + '</h2><p class="chico tenue" style="margin:6px 0 10px">' + esc(t('cuentaSub')) + '</p>' + (S.calificado ? '' : bloqueCalificar()));
+}
+
+function bloqueCalificar() {
+  return '<div class="tarjeta" style="text-align:center"><div class="titulo">' + esc(t('calif')) + '</div><div class="chico tenue" style="margin-top:4px">' + esc(t('califSub')) + '</div>' +
+    '<div class="estrellas" role="group" aria-label="' + esc(t('calif')) + '">' + [1, 2, 3, 4, 5].map((n) => '<button class="pb" aria-label="' + n + '" onclick="calificar(' + n + ')">★</button>').join('') + '</div></div>';
+}
+async function calificar(n) {
+  document.querySelectorAll('.estrellas button').forEach((b, k) => { b.classList.toggle('on', k < n); b.disabled = true; });
+  const { error } = await sb.rpc('cliente_calificar', { p_token: S.datos.token, p_calificacion: n, p_comentario: null });
+  if (error) { avisar(mensajeError(error), true); return; }
+  S.calificado = true;
+  if (n <= 3 && S.estado && S.estado.estado !== 'cerrada') {
+    abrirHoja('<h2 class="marca" style="font-size:21px;margin:0 0 8px">' + esc(t('califMal')) + '</h2>' +
+      '<button class="btn-grande pb" style="margin-top:10px" onclick="hojaFalla(\'Califico ' + n + ' de 5\')">' + esc(t('califMalSi')) + '</button>' +
+      '<button class="btn-linea pb" style="margin-top:10px" onclick="cerrarHoja();avisar(t(\'califGracias\'))">' + esc(t('califMalNo')) + '</button>');
+    return;
+  }
+  cerrarHoja();
+  avisar(t('califGracias'));
+  pintar();
+}
+
+// ---------- Navegacion ----------
+function irMenu() { S.vista = 'menu'; pintar(); window.scrollTo(0, 0); }
+function irInicio() { S.vista = 'inicio'; pintar(); window.scrollTo(0, 0); }
+function elegirCat(id) { S.cat = id; pintar(); }
+function cambiarIdioma(c) { S.idioma = c; localStorage.setItem('pd_idioma', c); document.documentElement.lang = c; pintar(); }
+
+function icono(n) {
+  const a = 'width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  return {
+    menu: '<svg ' + a + '><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+    campana: '<svg ' + a + '><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+    mano: '<svg ' + a + '><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7a2 2 0 0 1 3 2l-1 4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"/></svg>',
+    cuenta: '<svg ' + a + '><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>',
+    bolsa: '<svg ' + a + '><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>'
+  }[n] || '';
+}
+
+// Actualiza solo: cada 8 s y al volver a la pantalla
+setInterval(() => { if (!document.hidden) refrescar(); }, 8000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refrescar(); });
+abrir();
+</script>
+</body>
+</html>
