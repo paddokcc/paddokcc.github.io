@@ -243,7 +243,7 @@ async function abrir() {
   const idiomas = (data.negocio.config && data.negocio.config.idiomas) || ['es'];
   if (idiomas.indexOf(S.idioma) === -1) S.idioma = idiomas[0];
   document.title = data.negocio.nombre + ' · ' + data.mesa.nombre;
-  if (data.negocio.config && data.negocio.config.color) document.documentElement.style.setProperty('--acento-osc', data.negocio.config.color);
+  if (data.negocio.config && data.negocio.config.color) { document.documentElement.style.setProperty('--acento', data.negocio.config.color); document.documentElement.style.setProperty('--acento-osc', data.negocio.config.color); }
   S.cat = data.menu.length ? data.menu[0].id : null;
   await refrescar();
   pintar();
