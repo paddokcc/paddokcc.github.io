@@ -551,6 +551,24 @@ td.num{font-family:'JetBrains Mono',monospace;text-align:right}
 .mn-chip{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid rgba(251,146,60,.45);background:transparent;color:#FDBA74;font-weight:650;font-size:14.5px}
 .mn-chip[aria-pressed="true"]{background:#FDBA74;color:#120E0C}
 
+/* v15: avisos */
+.yo .campana{display:inline-flex;align-items:center;justify-content:center;min-width:40px}
+.yo .campana svg{width:18px;height:18px}.yo .campana.off{color:#FDBA74;border-color:rgba(251,146,60,.45)}
+#avs{position:fixed;z-index:45;top:calc(68px + env(safe-area-inset-top));right:16px;width:min(400px,calc(100vw - 20px));display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.av{--c:var(--naranja);pointer-events:auto;background:#1D2127;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.6),inset 0 0 0 1.5px color-mix(in srgb,var(--c) 60%,transparent);overflow:hidden;transition:transform 260ms var(--ease),opacity 180ms ease}
+@starting-style{.av{transform:translateY(-18px);opacity:0}}
+.av.va{opacity:0;transform:scale(.97);transition-duration:160ms}
+.av.rojo{--c:var(--rojo);background:#2C1716}
+.av-m{display:grid;grid-template-columns:66px minmax(0,1fr);width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:12px 14px 8px 12px;gap:12px;align-items:center}
+.av-n{min-height:62px;border-radius:12px;background:var(--c);color:#140b06;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 25px/1 Michroma,Inter,sans-serif}
+.av-n small{font:700 12px/1 Inter,sans-serif;margin-bottom:6px}
+.av-t b{display:block;font-size:17px;line-height:1.25}.av-t span{display:block;font-size:14px;line-height:1.4;color:#C7CBD1;margin-top:3px;overflow-wrap:anywhere}
+.av-b{display:flex;gap:8px;padding:4px 12px 12px 90px;align-items:center}.av-b .btn{flex:1;min-height:46px}
+.av-x{width:46px;height:46px;border:0;border-radius:12px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;margin-left:auto}.av-x svg{width:18px;height:18px}
+body:has(.hoja-fondo) #avs .av:not(:first-child){display:none}
+@media (max-width:760px){#avs{left:10px;right:10px;width:auto}.yo .campana{min-width:44px}}
+@media (prefers-reduced-motion:reduce){.av{transition:opacity 120ms ease}@starting-style{.av{transform:none}}.av.va{transform:none}}
+
 /* Pantalla de cocina: comandas colgadas del riel (se lee a 3 metros, se toca con nudillos) */
 .k{--acero:#1B1F23;--acero2:#252A30;--acero3:#323840;--riel:#8E98A3;--papel:#F6F7F3;--tinta:#16130F;--tinta2:#5B554E;--marca:#FFE266;
   --ok:#22C55E;--ok-t:#052E16;--med:#F59E0B;--med-t:#3B2300;--mal:#EF4444;--mal-t:#FFFFFF;
@@ -727,6 +745,8 @@ async function entrar() {
   revisarNuevos();
   suscribir();
   pintar();
+  avRevisar(); avDesbloquear();
+  setTimeout(() => { if (AV.on && (!AUDIO || AUDIO.state !== 'running') && ['mesero', 'dueno', 'gerente'].indexOf(S.yo.rol) !== -1) avisar('Toca la pantalla una vez para activar el sonido de los avisos.'); }, 1200);
 }
 async function salir() { if (S.tab === 'config' && cfgSucio()) { cfgPreguntar(salir); return; } if (S.canal) sb.removeChannel(S.canal); await sb.auth.signOut(); location.reload(); }
 
@@ -776,7 +796,7 @@ async function cargarTodo() {
   }
 }
 let tRecarga = null;
-function recargarPronto() { clearTimeout(tRecarga); tRecarga = setTimeout(async () => { await cargarTodo(); revisarNuevos(); pintar(); mnLlega(); if (S.hojaMesa) hojaMesa(S.hojaMesa); }, 350); }
+function recargarPronto() { clearTimeout(tRecarga); tRecarga = setTimeout(async () => { await cargarTodo(); revisarNuevos(); avRevisar(); pintar(); mnLlega(); if (S.hojaMesa) hojaMesa(S.hojaMesa); }, 350); }
 function suscribir() {
   const f = 'negocio_id=eq.' + S.yo.negocio_id;
   S.canal = sb.channel('neg-' + S.yo.negocio_id);
@@ -853,16 +873,19 @@ function estadoMesa(m) {
 }
 
 // ---------- Acciones ----------
+const sinRed = (e) => /fetch|network|timeout|load failed|connection/i.test((e && e.message) || '');
 async function accion(tipo, id, btn) {
   if (btn) btn.disabled = true;
   let r;
+  try {
   if (tipo === 'capturar') r = await sb.rpc('personal_capturar', { p_pedido: id });
   else if (tipo === 'llamado') r = await sb.rpc('personal_atender', { p_llamado: id });
   else if (tipo === 'entregar') r = await sb.from('pedidos').update({ estado: 'entregado', entregado_at: new Date().toISOString() }).eq('id', id);
   else if (tipo === 'empezar') r = await sb.from('pedidos').update({ estado: 'preparando' }).eq('id', id);
   else if (tipo === 'listo') r = await sb.from('pedidos').update({ estado: 'listo', listo_at: new Date().toISOString() }).eq('id', id);
-  if (r && r.error) { avisar(r.error.message, true); if (btn) btn.disabled = false; return; }
-  await cargarTodo(); pintar();
+  } catch (e) { r = { error: { message: 'network' } }; }
+  if (r && r.error) { avisar(sinRed(r.error) ? 'Sin internet: no se guardó. Vuelve a tocarlo cuando regrese la señal.' : r.error.message, true); if (btn) btn.disabled = false; return; }
+  await cargarTodo(); avRevisar(); pintar();
   if (S.hojaMesa) hojaMesa(S.hojaMesa);
   const deshacer = tipo === 'entregar' ? async () => { await sb.from('pedidos').update({ estado: 'listo', entregado_at: null }).eq('id', id); await cargarTodo(); pintar(); }
     : tipo === 'listo' ? async () => { await sb.from('pedidos').update({ estado: 'preparando', listo_at: null }).eq('id', id); await cargarTodo(); pintar(); } : null;
@@ -913,7 +936,7 @@ function pintar() {
       '<img class="mono-paddok" src="' + MONO_SRC + '" alt="Paddok CC" onclick="toqueSecreto()">' +
       '<span style="font-weight:700;font-size:16px;white-space:nowrap">' + esc(S.negocio ? S.negocio.nombre : 'Paddok') + '</span>' +
       '<nav class="tabs' + (tabs.length > 1 ? ' tabs-varias' : '') + '" aria-label="Secciones">' + (tabs.length > 1 ? tabs.map((t) => '<button class="pb" aria-pressed="' + (S.tab === t[0]) + '" onclick="irTab(\'' + t[0] + '\')"' + (S.tab === t[0] ? ' aria-current="page"' : '') + '>' + ICO_TAB[t[3]] + '<span class="tl">' + t[1] + '</span><span class="tc">' + t[2] + '</span>' + (t[4] ? '<b class="glob' + (t[5] ? ' rojo' : '') + '" aria-label="' + t[4] + ' pendientes">' + (t[4] > 99 ? '99+' : t[4]) + '</b>' : '') + '</button>').join('') : '') + '</nav>' +
-      '<div class="yo"><span id="conexion" class="conexion' + (S.conectado ? '' : ' mal') + '" title="' + (S.conectado ? 'En vivo' : 'Sin conexión') + '"></span><span>' + esc(S.yo.nombre) + '</span>' + (esJefe ? '<button class="pb engrane" aria-pressed="' + (S.tab === 'config') + '" aria-label="Configuración" onclick="irTab(\'config\')">' + ICO_PL.engrane + '<em>Configuración</em></button>' : '') + '<button class="pb" onclick="salir()">Salir</button></div>' +
+      '<div class="yo"><span id="conexion" class="conexion' + (S.conectado ? '' : ' mal') + '" title="' + (S.conectado ? 'En vivo' : 'Sin conexión') + '"></span><span>' + esc(S.yo.nombre) + '</span>' + '<button class="pb campana' + (AV.on ? '' : ' off') + '" aria-label="Avisos' + (AV.on ? '' : ', sonido apagado') + '" onclick="hojaAvisos()">' + (AV.on ? ICO_PL.campana : ICO_PL.muda) + '</button>' + (esJefe ? '<button class="pb engrane" aria-pressed="' + (S.tab === 'config') + '" aria-label="Configuración" onclick="irTab(\'config\')">' + ICO_PL.engrane + '<em>Configuración</em></button>' : '') + '<button class="pb" onclick="salir()">Salir</button></div>' +
     '</header><main>' + cuerpo + '</main>';
   window.scrollTo(0, y);
   if (S.tab === 'config') cfgAbrir();
@@ -975,7 +998,7 @@ function vistaMesero() {
     '</div>' : '';
   const nivel = S.yo.nivel ? '<span class="nivel ' + S.yo.nivel + '">Nivel ' + S.yo.nivel + '</span>' : '';
   return (S.yo.rol === 'mesero' ? '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
-      '<div><div class="marca" style="font-size:22px">Hola, ' + esc(S.yo.nombre) + '</div><div class="chico tenue" style="display:flex;align-items:center;gap:8px;margin-top:4px">' + nivel + ' ' + mesas.filter((m) => visitaAbierta(m.id)).length + ' mesas ocupadas</div></div>' +
+      '<div><div class="marca" style="font-size:22px">Hola, ' + esc(S.yo.nombre) + '</div><div class="chico tenue" style="display:flex;align-items:center;gap:8px;margin-top:4px">' + nivel + ' ' + ((n) => n + (n === 1 ? ' mesa ocupada' : ' mesas ocupadas'))(mesas.filter((m) => visitaAbierta(m.id)).length) + '</div></div>' +
       '<div class="interruptor" role="group" aria-label="Mesas"><button class="pb" aria-pressed="' + S.soloMias + '" onclick="S.soloMias=true;pintar()">Mis mesas</button><button class="pb" aria-pressed="' + !S.soloMias + '" onclick="S.soloMias=false;pintar()">Todas</button></div></div>' : '') +
     tira + '<div class="sec-titulo">Por atender <span class="cuenta-badge">' + lista.length + '</span>' + (fm ? '<button class="filtro-chip pb" onclick="filtrar(\'' + fm + '\')">' + esc({ 'm-ocupadas': 'Ocupadas', 'm-rojo': 'Ya se pasó del tiempo', 'm-naranja': 'Esperando', 'm-libres': 'Libres' }[fm]) + ' <span aria-hidden="true">×</span><span class="sr">Quitar filtro</span></button>' : '') + '</div>' +
     (lista.length ? '<ol class="torre">' + lista.map((p, i) => tarjetaPendiente(p, false, i + 1, false)).join('') + '</ol>' : '<div class="vacio">Todo al día. Ninguna mesa está esperando.</div>') +
@@ -1292,7 +1315,8 @@ function cuentaHtml(peds) {
   if (!ls.length) return '';
   const total = ls.reduce((a, l) => a + l.cant * l.precio, 0);
   return '<div class="sec-titulo">Cuenta</div>' + ls.map((l) => '<div class="renglon"><span>' + l.cant + '× ' + esc(l.nombre) + (l.variante ? ' <span class="tenue">(' + esc(l.variante) + ')</span>' : '') + '</span><span class="mono">' + dinero(l.cant * l.precio) + '</span></div>').join('') +
-    '<div class="renglon" style="font-weight:800;font-size:16px;border-bottom:0"><span>Total</span><span class="mono">' + dinero(total) + '</span></div>';
+    '<div class="renglon" style="font-weight:800;font-size:16px;border-bottom:0"><span>Total</span><span class="mono">' + dinero(total) + '</span></div>' +
+    '<div class="renglon" style="align-items:center;border-bottom:0"><span>Dividir entre</span><span style="display:flex;align-items:center;gap:12px"><span class="mono">' + (S.div > 1 ? dinero(Math.ceil(total / S.div * 100) / 100) + ' c/u' : '') + '</span><span class="cant"><button class="pb" aria-label="Menos" onclick="S.div=Math.max(1,(S.div||1)-1);hojaMesa(S.hojaMesa)">−</button><b>' + (S.div || 1) + '</b><button class="pb" aria-label="Más" onclick="S.div=Math.min(20,(S.div||1)+1);hojaMesa(S.hojaMesa)">+</button></span></span></div>';
 }
 
 // ---------- Tomar pedido (mesero) ----------
@@ -1358,13 +1382,18 @@ function sumarAlCarrito(item, variante, cantidad, nota) {
   pintarToma();
 }
 async function enviarToma(btn) {
-  if (!TOMA || !TOMA.carrito.length) return;
-  btn.disabled = true; btn.textContent = 'Enviando...';
-  const items = TOMA.carrito.map((x) => ({ item_id: x.item.id, cantidad: x.cantidad, variante: x.variante, nota: x.nota || null }));
-  const { error } = await sb.rpc('personal_pedir', { p_mesa: TOMA.mesaId, p_items: items, p_nota: (TOMA.nota || '').trim() || null });
-  if (error) { avisar(error.message, true); btn.disabled = false; btn.textContent = 'Enviar a cocina'; return; }
-  const m = mesaDe(TOMA.mesaId);
-  TOMA = null; cerrarHoja();
+  if (!TOMA || !TOMA.carrito.length || TOMA.va) return;
+  const T1 = TOMA, m = mesaDe(T1.mesaId), firma = JSON.stringify([T1.carrito.map((x) => [x.item.id, x.cantidad, x.variante, x.nota]), T1.nota]);
+  if (T1.firma !== firma) { T1.firma = firma; T1.ref = plId(); }  // si no cambio nada, el reintento no se duplica
+  T1.va = true; clearTimeout(T1.reloj); if (btn) { btn.disabled = true; btn.textContent = 'Enviando...'; }
+  const items = T1.carrito.map((x) => ({ item_id: x.item.id, cantidad: x.cantidad, variante: x.variante, nota: x.nota || null })); let r;
+  try { r = await Promise.race([sb.rpc('personal_pedir', { p_mesa: T1.mesaId, p_items: items, p_nota: (T1.nota || '').trim() || null, p_ref: T1.ref }), new Promise((ok) => setTimeout(() => ok({ error: { message: 'timeout' } }), 12000))]); } catch (e) { r = { error: { message: 'network' } }; }
+  T1.va = false; const aqui = TOMA === T1; if (btn && !btn.isConnected) btn = document.querySelector('.pie-toma .btn');
+  if (r.error) {
+    if (sinRed(r.error)) { if (aqui) { if (btn) { btn.disabled = false; btn.textContent = 'Sin internet. Reintentar ahora'; } T1.reloj = setTimeout(() => { if (TOMA === T1) enviarToma(document.querySelector('.pie-toma .btn')); }, 5000); } else avisar('Sin internet: el pedido de ' + (m.nombre || 'Mesa ' + m.numero) + ' no se envió.', true); return; }
+    avisar(r.error.message, true); if (aqui && btn) { btn.disabled = false; btn.textContent = 'Enviar a cocina'; } return;
+  }
+  if (aqui) { TOMA = null; cerrarHoja(); }
   await cargarTodo(); pintar();
   avisar('Enviado a cocina: ' + (m.nombre || 'Mesa ' + m.numero) + '.');
 }
@@ -1890,6 +1919,7 @@ async function plSalir(guardar) { cerrarHoja(); if (guardar) { if (!(await plGua
 let CFG = 'menu';
 const IDI_N = { en: 'English', ko: '한국어', fr: 'Français', de: 'Deutsch', it: 'Italiano', pt: 'Português', ja: '日本語', zh: '中文' };
 Object.assign(ICO_PL, {
+  campana: trazo('<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.500 2.500 7.500h-17S6 15 6 9"/><path d="M10 20.500a2.300 2.300 0 0 0 4 0"/>'), muda: trazo('<path d="M8.500 4.200A6 6 0 0 1 18 9c0 2.400.4 4 .9 5.200M16 16.500H3.500S6 15 6 9M10 20.500a2.300 2.300 0 0 0 4 0M3 3l18 18"/>'),
   foto: trazo('<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6l1.5-2.5h5L16 6"/><circle cx="12" cy="13" r="3.6"/>'),
   asa: trazo('<path d="M5 9h14M5 15h14"/>'), atras: trazo('<path d="M15 5l-7 7 7 7"/>'), ojo: trazo('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>'),
   arriba: trazo('<path d="M12 19V5M6 11l6-6 6 6"/>'), abajo: trazo('<path d="M12 5v14M6 13l6 6 6-6"/>')
@@ -2230,6 +2260,8 @@ async function mnSubir() {
 
 // ---------- Detalle de una mesa ----------
 function hojaMesa(mesaId) {
+  if (S.hojaMesa !== mesaId) S.div = 1;
+  const alto = S.hojaMesa === mesaId ? (document.querySelector('.hoja') || {}).scrollTop || 0 : 0;
   S.hojaMesa = mesaId;
   const m = mesaDe(mesaId);
   const e = estadoMesa(m);
@@ -2251,6 +2283,7 @@ function hojaMesa(mesaId) {
   if (comandero()) cuerpo = '<button class="btn pb" style="width:100%;margin:4px 0 6px" onclick="tomarPedido(\'' + m.id + '\')">+ Tomar pedido</button>' + cuerpo;
   abrirHoja('<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="marca" style="font-size:24px">' + esc(m.nombre || 'Mesa ' + m.numero) + '</div><span class="tenue chico">' + esc(nombreDe(m.mesero_id) || 'Sin mesero') + '</span></div>' +
     '<div class="chico" style="margin:4px 0 8px;color:' + ({ libre: 'var(--tenue)', verde: 'var(--verde)', naranja: 'var(--naranja)', rojo: 'var(--rojo)' }[e.clase]) + '">' + esc(e.texto) + '</div>' + cuerpo);
+  if (alto) document.querySelector('.hoja').scrollTop = alto;
 }
 function abrirHoja(html) {
   document.querySelectorAll('.hoja-fondo').forEach((n) => n.remove());
@@ -2275,6 +2308,68 @@ async function revisarVersion(libre) {
     if (new Date(m) - new Date(document.lastModified) > 2000 && sessionStorage.getItem('pd_version') !== m && libre()) { sessionStorage.setItem('pd_version', m); location.reload(); }
   } catch (e) {}
 }
+// ---------- v15: avisos con sonido, vibracion y tarjeta ----------
+// Mesero: todo lo de sus mesas. Dueno/gerente: solo lo que nadie atendio a tiempo o algo que salio mal.
+const lsLee = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v === '1'; } catch (e) { return d; } };
+const AV = { on: lsLee('pd_sonido', true), luz: lsLee('pd_pantalla', true), vistos: null, cerradas: new Set() };
+const avJefe = () => esJefeK();
+const avLlave = (p) => p.tipo + ':' + p.id;
+function avMios() {
+  if (!S.yo || S.yo.rol === 'cocina' || S.yo.rol === 'barra') return [];
+  return avJefe() ? pendientes().filter((p) => p.clase === 'rojo') : pendientes((m) => !m.mesero_id || m.mesero_id === S.yo.id);
+}
+function avDesbloquear() {
+  if (!AV.on) return;
+  try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state !== 'running') AUDIO.resume(); } catch (e) {}
+  if (AV.luz && S.yo && S.yo.rol === 'mesero' && (!WAKE || WAKE.released)) mantenerEncendida();
+}
+document.addEventListener('click', avDesbloquear, true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { avDesbloquear(); avRevisar(); } });
+function avSonar(urgente) {
+  if (AV.on && AUDIO && AUDIO.state === 'running') try {
+    (urgente ? [[0, 1175], [0.16, 880], [0.32, 1175], [0.48, 880]] : [[0, 784], [0.17, 1175]]).forEach((x) => {
+      const o = AUDIO.createOscillator(), g = AUDIO.createGain(), t = AUDIO.currentTime + x[0];
+      o.type = 'triangle'; o.frequency.value = x[1]; o.connect(g); g.connect(AUDIO.destination);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + (urgente ? 0.15 : 0.3)); o.start(t); o.stop(t + 0.32);
+    });
+  } catch (e) {}
+  try { if (navigator.vibrate) navigator.vibrate(urgente ? [260, 90, 260, 90, 260] : [180, 80, 180]); } catch (e) {}
+}
+function avRevisar() {
+  if (!S.yo || !S.ultimaCarga || S.cargando) return;
+  const l = avMios(), act = new Set(l.map((p) => avLlave(p) + '|' + p.clase)), rojos = l.filter((p) => p.clase === 'rojo').length;
+  const tit = (rojos ? '(' + rojos + ') ' : '') + (S.negocio ? S.negocio.nombre : 'Paddok'); if (document.title !== tit) document.title = tit;
+  document.querySelectorAll('#avs .av').forEach((n) => { if (n.dataset.k === 'varios' ? !l.length : !l.some((p) => avLlave(p) === n.dataset.k)) avQuitar(n); });
+  if (!AV.vistos) { AV.vistos = act; return; }
+  const nuevos = l.filter((p) => !AV.vistos.has(avLlave(p) + '|' + p.clase)); AV.vistos = act;
+  if (!nuevos.length) return;
+  if (nuevos.length > 3) avTarjeta(null, nuevos.length); else nuevos.slice().reverse().forEach((p) => avTarjeta(p));
+  avSonar(nuevos.some((p) => p.clase === 'rojo'));
+}
+function avQuitar(n) { if (n._va) return; n._va = true; n.classList.add('va'); setTimeout(() => n.remove(), 180); }
+function avTarjeta(p, n) {
+  let c = document.getElementById('avs'); if (!c) { c = document.createElement('div'); c.id = 'avs'; c.setAttribute('aria-live', 'assertive'); document.body.appendChild(c); }
+  const k = p ? avLlave(p) : 'varios'; c.querySelectorAll('.av').forEach((x) => { if (x.dataset.k === k) x.remove(); });
+  const a = document.createElement('article'); a.className = 'av ' + (p ? p.clase : 'naranja'); a.dataset.k = k;
+  if (p) {
+    const quien = avJefe() ? nombreDe(p.mesa.mesero_id) : '', id = typeof p.id === 'number' ? p.id : '\'' + p.id + '\'';
+    const sub = [avJefe() || p.clase === 'rojo' ? 'Lleva ' + fmtMin(p.edad) + ' esperando' : '', quien ? 'Atiende ' + quien : '', p.det].filter(Boolean).join('. ');
+    a.innerHTML = '<button class="av-m" onclick="avAbrir(this,\'' + p.mesa.id + '\')"><span class="av-n"><small>' + (p.mesa.nombre ? 'Barra' : 'Mesa') + '</small>' + esc(p.mesa.nombre ? p.mesa.nombre.replace('Barra ', '') : p.mesa.numero) + '</span><span class="av-t"><b>' + esc(p.que) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</span></button>' +
+      '<div class="av-b">' + (p.accion ? '<button class="btn chico pb" onclick="accion(\'' + p.tipo + '\',' + id + ',this)">' + esc(p.accion) + '</button>' : '') + '<button class="av-x pb" aria-label="Cerrar aviso" onclick="avQuitar(this.closest(\'.av\'))">' + ICO_PL.x + '</button></div>';
+  } else a.innerHTML = '<button class="av-m" onclick="avQuitar(this.closest(\'.av\'));irTab(\'mesero\')"><span class="av-n">' + n + '</span><span class="av-t"><b>Mesas esperando</b><span>Toca para verlas en orden.</span></span></button><div class="av-b"><button class="av-x pb" aria-label="Cerrar aviso" onclick="avQuitar(this.closest(\'.av\'))">' + ICO_PL.x + '</button></div>';
+  c.prepend(a); while (c.children.length > 3) c.lastElementChild.remove();
+  if (!p || p.clase !== 'rojo') setTimeout(() => { if (a.isConnected) avQuitar(a); }, 15000);
+}
+function avAbrir(b, mesa) { avQuitar(b.closest('.av')); if (S.tab === 'config' && cfgSucio()) { cfgPreguntar(() => { irTab('mesero'); hojaMesa(mesa); }); return; } hojaMesa(mesa); }
+function avGuardar(k, v) { AV[k] = v; try { localStorage.setItem(k === 'on' ? 'pd_sonido' : 'pd_pantalla', v ? '1' : '0'); } catch (e) {} if (k === 'luz' && !v && WAKE) { try { WAKE.release(); } catch (e) {} WAKE = null; } avDesbloquear(); PINTAR_LUEGO = true; }
+function hojaAvisos() {
+  avDesbloquear(); const sw = (k, t, d) => '<div class="mn-fila" style="padding:12px 0"><div><b>' + t + '</b><p>' + d + '</p></div><button class="sw" role="switch" aria-label="' + t + '" aria-checked="' + AV[k] + '" onclick="avGuardar(\'' + k + '\',!AV.' + k + ');this.setAttribute(\'aria-checked\',AV.' + k + ')"></button></div>';
+  abrirHoja('<h2 style="margin:4px 0 6px;font-size:21px">Avisos</h2><p class="tenue" style="margin:0 0 8px;line-height:1.5">' + (avJefe() ? 'Te avisamos cuando una mesa pasa de su tiempo y nadie la atiende, o cuando un cliente dice que algo no está bien.' : 'Te avisamos cuando una de tus mesas llama, pide o tiene algo listo. Si te tardas, le avisamos también al encargado.') + '</p>' +
+    sw('on', 'Sonido', 'Suena distinto si es urgente.') + (S.yo.rol === 'mesero' ? sw('luz', 'Pantalla encendida', 'Evita que el celular se bloquee durante el turno.') : '') +
+    '<p class="pl-nota" style="margin:6px 0 16px">Con el celular bloqueado o en otra app todavía no suena. En iPhone, revisa que no esté en silencio.</p><div style="display:flex;gap:10px"><button class="btn sec pb" style="flex:1" onclick="avSonar(false)">Probar</button><button class="btn pb" style="flex:1" onclick="cerrarHoja()">Listo</button></div>');
+}
+setInterval(avRevisar, 5000);
+
 const appLibre = () => S.yo && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
 setInterval(() => { if (!document.hidden) revisarVersion(appLibre); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarVersion(appLibre); });

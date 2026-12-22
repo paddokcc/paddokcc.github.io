@@ -244,13 +244,29 @@ textarea::placeholder{color:#A39386}
 }
 html.previa #pie,html.previa .portada .btn{display:none}
 html.previa{scrollbar-width:none}
+.cola{margin:16px 20px;padding:18px;border-radius:18px;background:var(--alto);box-shadow:inset 0 0 0 1.5px var(--aviso)}
+.cola h3{margin:0;font-size:20px}.cola p{margin:6px 0 0;font-size:15px;line-height:1.45;color:#DCCFC3}.cola .l{font-weight:700;color:inherit}.cola .btn{margin-top:14px}
+.cta-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-weight:600}
+.cta-tot b{font:400 38px/1 var(--t)}
+.ops3,.ops4{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}.ops4{grid-template-columns:1.35fr 1fr 1fr 1fr}
+.ops3 .op,.ops4 .op{font-size:15px;padding:8px 6px}
+.cta-per{display:flex;align-items:center;justify-content:space-between;margin:14px 0 12px;font-weight:600}
+.cta-cada{display:flex;align-items:baseline;gap:10px}.cta-cada b{font:400 30px/1 var(--t);color:var(--acento-txt)}
+.cta-gente{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 12px;padding:2px 20px 4px;scrollbar-width:none}
+.cta-gente button{flex:none;min-width:84px;min-height:64px;border-radius:14px;background:var(--alto);padding:8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:15px;box-shadow:inset 0 0 0 1.5px transparent}
+.cta-gente i{font:400 20px/1 var(--t);font-style:normal}
+.cta-gente [aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--acento);background:color-mix(in srgb,var(--acento) 17%,var(--capa))}
+.cta-lista button{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;width:100%;min-height:58px;padding:8px 0;border-bottom:1px solid var(--linea);text-align:left;font-size:16px}
+.cta-lista .q{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,236,220,.35);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.cta-lista .si .q{background:var(--acento);color:#120E0C;box-shadow:none}
+.cta-lista small{display:block;font-size:13.5px;color:#B9A99B;margin-top:2px}
 </style>
 </head>
 <body>
 <div id="app"><div class="carga">Abriendo tu mesa...</div></div>
 <div id="avisos" aria-live="polite" class="sr"></div>
 <script>
-// Paddok Restaurante - mesa del cliente (v8: vista previa para Configuracion, opciones y categorias traducidas, el menu se actualiza solo)
+// Paddok Restaurante - mesa del cliente (v9: dividir la cuenta y propina, pedidos que aguantan cortes de internet; vista previa para Configuracion, opciones y categorias traducidas, el menu se actualiza solo)
 const SUPABASE_URL = 'https://ifqjxywiarokhsypqvoh.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_P6rGQIrZ2V2yxqvnOk8sVQ_6sh9IZo-';
 const MONO_SRC = 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNzUwIiBoZWlnaHQ9Ijc1MCIgdmlld0JveD0iMCAwIDc1MCA3NTAiPgo8ZGVmcz4KPGc+CjxnIGlkPSJnbHlwaC0wLTAiPgo8cGF0aCBkPSJNIDI3LjUxNTYyNSAwIEwgMjcuNTE1NjI1IC0yMTUuNjI1IEwgMTcxLjgyODEyNSAtMjE1LjYyNSBDIDE5Mi44Nzg5MDYgLTIxNS42MjUgMjA5LjgzNTkzOCAtMjE0LjU5Mzc1IDIyMi43MDMxMjUgLTIxMi41MzEyNSBDIDIzNS41NzgxMjUgLTIxMC40NzY1NjIgMjQ1LjMzNTkzOCAtMjA3LjAzOTA2MiAyNTEuOTg0Mzc1IC0yMDIuMjE4NzUgQyAyNTguNjI4OTA2IC0xOTcuMzk0NTMxIDI2My4xMTcxODggLTE5MC44OTA2MjUgMjY1LjQ1MzEyNSAtMTgyLjcwMzEyNSBDIDI2Ny43OTY4NzUgLTE3NC41MTU2MjUgMjY4Ljk2ODc1IC0xNjQuMzM1OTM4IDI2OC45Njg3NSAtMTUyLjE3MTg3NSBMIDI2OC45Njg3NSAtMTQ2LjU2MjUgQyAyNjguOTY4NzUgLTEzNC45NTcwMzEgMjY3Ljc3MzQzOCAtMTI1LjEwMTU2MiAyNjUuMzkwNjI1IC0xMTcgQyAyNjMuMDAzOTA2IC0xMDguOTA2MjUgMjU4LjM5NDUzMSAtMTAyLjM3ODkwNiAyNTEuNTYyNSAtOTcuNDIxODc1IEMgMjQ0LjcyNjU2MiAtOTIuNDYwOTM4IDIzNC44NTE1NjIgLTg4LjgzNTkzOCAyMjEuOTM3NSAtODYuNTQ2ODc1IEMgMjA5LjAxOTUzMSAtODQuMjUzOTA2IDE5Mi4wMzUxNTYgLTgzLjEwOTM3NSAxNzAuOTg0Mzc1IC04My4xMDkzNzUgTCA1NC40Njg3NSAtODMuMTA5Mzc1IEwgNTQuNDY4NzUgMCBaIE0gMjQyLjAxNTYyNSAtMTUyLjE3MTg3NSBDIDI0Mi4wMTU2MjUgLTE2MS4wNjY0MDYgMjQxLjE3MTg3NSAtMTY4LjE3OTY4OCAyMzkuNDg0Mzc1IC0xNzMuNTE1NjI1IEMgMjM3LjgwNDY4OCAtMTc4Ljg0NzY1NiAyMzQuNDM3NSAtMTgyLjg2NzE4OCAyMjkuMzc1IC0xODUuNTc4MTI1IEMgMjI0LjMyMDMxMiAtMTg4LjI5Njg3NSAyMTYuNzg5MDYyIC0xOTAuMDk3NjU2IDIwNi43ODEyNSAtMTkwLjk4NDM3NSBDIDE5Ni43Njk1MzEgLTE5MS44Nzg5MDYgMTgzLjM4MjgxMiAtMTkyLjMyODEyNSAxNjYuNjI1IC0xOTIuMzI4MTI1IEwgNTQuNDY4NzUgLTE5Mi4zMjgxMjUgTCA1NC40Njg3NSAtMTA2LjQwNjI1IEwgMTY2LjYyNSAtMTA2LjQwNjI1IEMgMTgzLjM4MjgxMiAtMTA2LjQwNjI1IDE5Ni43Njk1MzEgLTEwNi45NDE0MDYgMjA2Ljc4MTI1IC0xMDguMDE1NjI1IEMgMjE2Ljc4OTA2MiAtMTA5LjA5NzY1NiAyMjQuMzIwMzEyIC0xMTEuMDY2NDA2IDIyOS4zNzUgLTExMy45MjE4NzUgQyAyMzQuNDM3NSAtMTE2Ljc3MzQzOCAyMzcuODA0Njg4IC0xMjAuODQzNzUgMjM5LjQ4NDM3NSAtMTI2LjEyNSBDIDI0MS4xNzE4NzUgLTEzMS40MTQwNjIgMjQyLjAxNTYyNSAtMTM4LjIyNjU2MiAyNDIuMDE1NjI1IC0xNDYuNTYyNSBaIE0gMjQyLjAxNTYyNSAtMTUyLjE3MTg3NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0wIj4KPHBhdGggZD0iTSA0LjI5Njg3NSAtMjUuMTA5Mzc1IEwgNC4yOTY4NzUgLTI2LjQ1MzEyNSBDIDQuMjk2ODc1IC0zMS4wMTU2MjUgNC41MTk1MzEgLTM0Ljg0Mzc1IDQuOTY4NzUgLTM3LjkzNzUgQyA1LjQxNDA2MiAtNDEuMDM5MDYyIDYuMTg3NSAtNDMuNTY2NDA2IDcuMjgxMjUgLTQ1LjUxNTYyNSBDIDguMzc1IC00Ny40NjA5MzggOS44NjcxODggLTQ4Ljk1MzEyNSAxMS43NjU2MjUgLTQ5Ljk4NDM3NSBDIDEzLjY2MDE1NiAtNTEuMDE1NjI1IDE2LjAzOTA2MiAtNTEuNzEwOTM4IDE4LjkwNjI1IC01Mi4wNzgxMjUgQyAyMS43Njk1MzEgLTUyLjQ1MzEyNSAyNS4yMTA5MzggLTUyLjY0MDYyNSAyOS4yMzQzNzUgLTUyLjY0MDYyNSBMIDQyLjc2NTYyNSAtNTIuNjQwNjI1IEMgNDcuMzc4OTA2IC01Mi42NDA2MjUgNTEuMjY5NTMxIC01Mi40MjE4NzUgNTQuNDM3NSAtNTEuOTg0Mzc1IEMgNTcuNjAxNTYyIC01MS41NDY4NzUgNjAuMTQ4NDM4IC01MC42Nzk2ODggNjIuMDc4MTI1IC00OS4zOTA2MjUgQyA2NC4wMTU2MjUgLTQ4LjEwOTM3NSA2NS40MjE4NzUgLTQ2LjIxODc1IDY2LjI5Njg3NSAtNDMuNzE4NzUgQyA2Ny4xNzE4NzUgLTQxLjIyNjU2MiA2Ny42MDkzNzUgLTM3LjkyMTg3NSA2Ny42MDkzNzUgLTMzLjc5Njg3NSBMIDYxLjE1NjI1IC0zMy43OTY4NzUgQyA2MS4xNTYyNSAtMzcuMDQ2ODc1IDYwLjg2MzI4MSAtMzkuNTcwMzEyIDYwLjI4MTI1IC00MS4zNzUgQyA1OS43MDcwMzEgLTQzLjE3NTc4MSA1OC43MjY1NjIgLTQ0LjQ3NjU2MiA1Ny4zNDM3NSAtNDUuMjgxMjUgQyA1NS45Njg3NSAtNDYuMDkzNzUgNTQuMDkzNzUgLTQ2LjU5Mzc1IDUxLjcxODc1IC00Ni43ODEyNSBDIDQ5LjM1MTU2MiAtNDYuOTY4NzUgNDYuMzY3MTg4IC00Ny4wNjI1IDQyLjc2NTYyNSAtNDcuMDYyNSBMIDI5LjIzNDM3NSAtNDcuMDYyNSBDIDI2LjAzNTE1NiAtNDcuMDYyNSAyMy4zMzU5MzggLTQ2Ljk2ODc1IDIxLjE0MDYyNSAtNDYuNzgxMjUgQyAxOC45NTMxMjUgLTQ2LjU5Mzc1IDE3LjE3MTg3NSAtNDYuMTU2MjUgMTUuNzk2ODc1IC00NS40Njg3NSBDIDE0LjQyMTg3NSAtNDQuNzg5MDYyIDEzLjM2NzE4OCAtNDMuNzEwOTM4IDEyLjY0MDYyNSAtNDIuMjM0Mzc1IEMgMTEuOTEwMTU2IC00MC43NTM5MDYgMTEuNDEwMTU2IC0zOC43MzgyODEgMTEuMTQwNjI1IC0zNi4xODc1IEMgMTAuODc4OTA2IC0zMy42MzI4MTIgMTAuNzUgLTMwLjM5MDYyNSAxMC43NSAtMjYuNDUzMTI1IEwgMTAuNzUgLTI1LjEwOTM3NSBDIDEwLjc1IC0yMS4zMDQ2ODggMTAuODc4OTA2IC0xOC4xNDg0MzggMTEuMTQwNjI1IC0xNS42NDA2MjUgQyAxMS40MTAxNTYgLTEzLjE0MDYyNSAxMS45MTAxNTYgLTExLjE0MDYyNSAxMi42NDA2MjUgLTkuNjQwNjI1IEMgMTMuMzY3MTg4IC04LjE0MDYyNSAxNC40MjE4NzUgLTcuMDE5NTMxIDE1Ljc5Njg3NSAtNi4yODEyNSBDIDE3LjE3MTg3NSAtNS41MzkwNjIgMTguOTUzMTI1IC01LjA1NDY4OCAyMS4xNDA2MjUgLTQuODI4MTI1IEMgMjMuMzM1OTM4IC00LjYwOTM3NSAyNi4wMzUxNTYgLTQuNSAyOS4yMzQzNzUgLTQuNSBMIDQyLjc2NTYyNSAtNC41IEMgNDYuMzY3MTg4IC00LjUgNDkuMzUxNTYyIC00LjU3ODEyNSA1MS43MTg3NSAtNC43MzQzNzUgQyA1NC4wOTM3NSAtNC44OTA2MjUgNTUuOTY4NzUgLTUuMzQ3NjU2IDU3LjM0Mzc1IC02LjEwOTM3NSBDIDU4LjcyNjU2MiAtNi44NjcxODggNTkuNzA3MDMxIC04LjE0MDYyNSA2MC4yODEyNSAtOS45MjE4NzUgQyA2MC44NjMyODEgLTExLjcwMzEyNSA2MS4xNTYyNSAtMTQuMjAzMTI1IDYxLjE1NjI1IC0xNy40MjE4NzUgTCA2Ny42MDkzNzUgLTE3LjQyMTg3NSBDIDY3LjYwOTM3NSAtMTMuMzA0Njg4IDY3LjE3MTg3NSAtMTAuMDE1NjI1IDY2LjI5Njg3NSAtNy41NDY4NzUgQyA2NS40MjE4NzUgLTUuMDg1OTM4IDY0LjAxNTYyNSAtMy4yMzgyODEgNjIuMDc4MTI1IC0yIEMgNjAuMTQ4NDM4IC0wLjc1NzgxMiA1Ny42MDE1NjIgMC4wNjI1IDU0LjQzNzUgMC40Njg3NSBDIDUxLjI2OTUzMSAwLjg3NSA0Ny4zNzg5MDYgMS4wNzgxMjUgNDIuNzY1NjI1IDEuMDc4MTI1IEwgMjkuMjM0Mzc1IDEuMDc4MTI1IEMgMjQuMjAzMTI1IDEuMDc4MTI1IDIwLjA2MjUgMC43MzQzNzUgMTYuODEyNSAwLjA0Njg3NSBDIDEzLjU3MDMxMiAtMC42Mjg5MDYgMTEuMDM5MDYyIC0xLjg4MjgxMiA5LjIxODc1IC0zLjcxODc1IEMgNy4zOTQ1MzEgLTUuNTYyNSA2LjExNzE4OCAtOC4yMDMxMjUgNS4zOTA2MjUgLTExLjY0MDYyNSBDIDQuNjYwMTU2IC0xNS4wODU5MzggNC4yOTY4NzUgLTE5LjU3ODEyNSA0LjI5Njg3NSAtMjUuMTA5Mzc1IFogTSA0LjI5Njg3NSAtMjUuMTA5Mzc1ICIvPgo8L2c+CjwvZz4KPC9kZWZzPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYig0LjMwOTA4MiUsIDQuNzA4ODYyJSwgNS40ODg1ODYlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDUwIDEyLjUgTCA3MDAgMTIuNSBDIDcwMS4yMjY1NjIgMTIuNSA3MDIuNDUzMTI1IDEyLjU1ODU5NCA3MDMuNjc1NzgxIDEyLjY3OTY4OCBDIDcwNC44OTg0MzggMTIuODAwNzgxIDcwNi4xMDkzNzUgMTIuOTgwNDY5IDcwNy4zMTY0MDYgMTMuMjE4NzUgQyA3MDguNTE5NTMxIDEzLjQ2MDkzOCA3MDkuNzEwOTM4IDEzLjc1NzgxMiA3MTAuODg2NzE5IDE0LjExMzI4MSBDIDcxMi4wNjI1IDE0LjQ3MjY1NiA3MTMuMjE0ODQ0IDE0Ljg4MjgxMiA3MTQuMzUxNTYyIDE1LjM1NTQ2OSBDIDcxNS40ODQzNzUgMTUuODI0MjE5IDcxNi41OTM3NSAxNi4zNDc2NTYgNzE3LjY3NTc4MSAxNi45Mjk2ODggQyA3MTguNzYxNzE5IDE3LjUwNzgxMiA3MTkuODEyNSAxOC4xMzY3MTkgNzIwLjgzMjAzMSAxOC44MjAzMTIgQyA3MjEuODU1NDY5IDE5LjUwMzkwNiA3MjIuODM5ODQ0IDIwLjIzNDM3NSA3MjMuNzg5MDYyIDIxLjAxMTcxOSBDIDcyNC43MzgyODEgMjEuNzkyOTY5IDcyNS42NDg0MzggMjIuNjEzMjgxIDcyNi41MTU2MjUgMjMuNDg0Mzc1IEMgNzI3LjM4NjcxOSAyNC4zNTE1NjIgNzI4LjIwNzAzMSAyNS4yNjE3MTkgNzI4Ljk4ODI4MSAyNi4yMTA5MzggQyA3MjkuNzY1NjI1IDI3LjE2MDE1NiA3MzAuNDk2MDk0IDI4LjE0NDUzMSA3MzEuMTc5Njg4IDI5LjE2Nzk2OSBDIDczMS44NjMyODEgMzAuMTg3NSA3MzIuNDkyMTg4IDMxLjIzODI4MSA3MzMuMDcwMzEyIDMyLjMyNDIxOSBDIDczMy42NTIzNDQgMzMuNDA2MjUgNzM0LjE3NTc4MSAzNC41MTU2MjUgNzM0LjY0NDUzMSAzNS42NDg0MzggQyA3MzUuMTE3MTg4IDM2Ljc4NTE1NiA3MzUuNTI3MzQ0IDM3LjkzNzUgNzM1Ljg4NjcxOSAzOS4xMTMyODEgQyA3MzYuMjQyMTg4IDQwLjI4OTA2MiA3MzYuNTM5MDYyIDQxLjQ4MDQ2OSA3MzYuNzgxMjUgNDIuNjgzNTk0IEMgNzM3LjAxOTUzMSA0My44OTA2MjUgNzM3LjE5OTIxOSA0NS4xMDE1NjIgNzM3LjMyMDMxMiA0Ni4zMjQyMTkgQyA3MzcuNDQxNDA2IDQ3LjU0Njg3NSA3MzcuNSA0OC43NzM0MzggNzM3LjUgNTAgTCA3MzcuNSA3MDAgQyA3MzcuNSA3MDEuMjI2NTYyIDczNy40NDE0MDYgNzAyLjQ1MzEyNSA3MzcuMzIwMzEyIDcwMy42NzU3ODEgQyA3MzcuMTk5MjE5IDcwNC44OTg0MzggNzM3LjAxOTUzMSA3MDYuMTA5Mzc1IDczNi43ODEyNSA3MDcuMzE2NDA2IEMgNzM2LjUzOTA2MiA3MDguNTE5NTMxIDczNi4yNDIxODggNzA5LjcxMDkzOCA3MzUuODg2NzE5IDcxMC44ODY3MTkgQyA3MzUuNTI3MzQ0IDcxMi4wNjI1IDczNS4xMTcxODggNzEzLjIxNDg0NCA3MzQuNjQ0NTMxIDcxNC4zNTE1NjIgQyA3MzQuMTc1NzgxIDcxNS40ODQzNzUgNzMzLjY1MjM0NCA3MTYuNTkzNzUgNzMzLjA3MDMxMiA3MTcuNjc1NzgxIEMgNzMyLjQ5MjE4OCA3MTguNzYxNzE5IDczMS44NjMyODEgNzE5LjgxMjUgNzMxLjE3OTY4OCA3MjAuODMyMDMxIEMgNzMwLjQ5NjA5NCA3MjEuODU1NDY5IDcyOS43NjU2MjUgNzIyLjgzOTg0NCA3MjguOTg4MjgxIDcyMy43ODkwNjIgQyA3MjguMjA3MDMxIDcyNC43MzgyODEgNzI3LjM4NjcxOSA3MjUuNjQ4NDM4IDcyNi41MTU2MjUgNzI2LjUxNTYyNSBDIDcyNS42NDg0MzggNzI3LjM4NjcxOSA3MjQuNzM4MjgxIDcyOC4yMDcwMzEgNzIzLjc4OTA2MiA3MjguOTg4MjgxIEMgNzIyLjgzOTg0NCA3MjkuNzY1NjI1IDcyMS44NTU0NjkgNzMwLjQ5NjA5NCA3MjAuODMyMDMxIDczMS4xNzk2ODggQyA3MTkuODEyNSA3MzEuODYzMjgxIDcxOC43NjE3MTkgNzMyLjQ5MjE4OCA3MTcuNjc1NzgxIDczMy4wNzAzMTIgQyA3MTYuNTkzNzUgNzMzLjY1MjM0NCA3MTUuNDg0Mzc1IDczNC4xNzU3ODEgNzE0LjM1MTU2MiA3MzQuNjQ0NTMxIEMgNzEzLjIxNDg0NCA3MzUuMTE3MTg4IDcxMi4wNjI1IDczNS41MjczNDQgNzEwLjg4NjcxOSA3MzUuODg2NzE5IEMgNzA5LjcxMDkzOCA3MzYuMjQyMTg4IDcwOC41MTk1MzEgNzM2LjUzOTA2MiA3MDcuMzE2NDA2IDczNi43ODEyNSBDIDcwNi4xMDkzNzUgNzM3LjAxOTUzMSA3MDQuODk4NDM4IDczNy4xOTkyMTkgNzAzLjY3NTc4MSA3MzcuMzIwMzEyIEMgNzAyLjQ1MzEyNSA3MzcuNDQxNDA2IDcwMS4yMjY1NjIgNzM3LjUgNzAwIDczNy41IEwgNTAgNzM3LjUgQyA0OC43NzM0MzggNzM3LjUgNDcuNTQ2ODc1IDczNy40NDE0MDYgNDYuMzI0MjE5IDczNy4zMjAzMTIgQyA0NS4xMDE1NjIgNzM3LjE5OTIxOSA0My44OTA2MjUgNzM3LjAxOTUzMSA0Mi42ODM1OTQgNzM2Ljc4MTI1IEMgNDEuNDgwNDY5IDczNi41MzkwNjIgNDAuMjg5MDYyIDczNi4yNDIxODggMzkuMTEzMjgxIDczNS44ODY3MTkgQyAzNy45Mzc1IDczNS41MjczNDQgMzYuNzg1MTU2IDczNS4xMTcxODggMzUuNjQ4NDM4IDczNC42NDQ1MzEgQyAzNC41MTU2MjUgNzM0LjE3NTc4MSAzMy40MDYyNSA3MzMuNjUyMzQ0IDMyLjMyNDIxOSA3MzMuMDcwMzEyIEMgMzEuMjM4MjgxIDczMi40OTIxODggMzAuMTg3NSA3MzEuODYzMjgxIDI5LjE2Nzk2OSA3MzEuMTc5Njg4IEMgMjguMTQ0NTMxIDczMC40OTYwOTQgMjcuMTYwMTU2IDcyOS43NjU2MjUgMjYuMjEwOTM4IDcyOC45ODgyODEgQyAyNS4yNjE3MTkgNzI4LjIwNzAzMSAyNC4zNTE1NjIgNzI3LjM4NjcxOSAyMy40ODQzNzUgNzI2LjUxNTYyNSBDIDIyLjYxMzI4MSA3MjUuNjQ4NDM4IDIxLjc5Mjk2OSA3MjQuNzM4MjgxIDIxLjAxMTcxOSA3MjMuNzg5MDYyIEMgMjAuMjM0Mzc1IDcyMi44Mzk4NDQgMTkuNTAzOTA2IDcyMS44NTU0NjkgMTguODIwMzEyIDcyMC44MzIwMzEgQyAxOC4xMzY3MTkgNzE5LjgxMjUgMTcuNTA3ODEyIDcxOC43NjE3MTkgMTYuOTI5Njg4IDcxNy42NzU3ODEgQyAxNi4zNDc2NTYgNzE2LjU5Mzc1IDE1LjgyNDIxOSA3MTUuNDg0Mzc1IDE1LjM1NTQ2OSA3MTQuMzUxNTYyIEMgMTQuODgyODEyIDcxMy4yMTQ4NDQgMTQuNDcyNjU2IDcxMi4wNjI1IDE0LjExMzI4MSA3MTAuODg2NzE5IEMgMTMuNzU3ODEyIDcwOS43MTA5MzggMTMuNDYwOTM4IDcwOC41MTk1MzEgMTMuMjE4NzUgNzA3LjMxNjQwNiBDIDEyLjk4MDQ2OSA3MDYuMTA5Mzc1IDEyLjgwMDc4MSA3MDQuODk4NDM4IDEyLjY3OTY4OCA3MDMuNjc1NzgxIEMgMTIuNTU4NTk0IDcwMi40NTMxMjUgMTIuNSA3MDEuMjI2NTYyIDEyLjUgNzAwIEwgMTIuNSA1MCBDIDEyLjUgNDguNzczNDM4IDEyLjU1ODU5NCA0Ny41NDY4NzUgMTIuNjc5Njg4IDQ2LjMyNDIxOSBDIDEyLjgwMDc4MSA0NS4xMDE1NjIgMTIuOTgwNDY5IDQzLjg5MDYyNSAxMy4yMTg3NSA0Mi42ODM1OTQgQyAxMy40NjA5MzggNDEuNDgwNDY5IDEzLjc1NzgxMiA0MC4yODkwNjIgMTQuMTEzMjgxIDM5LjExMzI4MSBDIDE0LjQ3MjY1NiAzNy45Mzc1IDE0Ljg4MjgxMiAzNi43ODUxNTYgMTUuMzU1NDY5IDM1LjY0ODQzOCBDIDE1LjgyNDIxOSAzNC41MTU2MjUgMTYuMzQ3NjU2IDMzLjQwNjI1IDE2LjkyOTY4OCAzMi4zMjQyMTkgQyAxNy41MDc4MTIgMzEuMjM4MjgxIDE4LjEzNjcxOSAzMC4xODc1IDE4LjgyMDMxMiAyOS4xNjc5NjkgQyAxOS41MDM5MDYgMjguMTQ0NTMxIDIwLjIzNDM3NSAyNy4xNjAxNTYgMjEuMDExNzE5IDI2LjIxMDkzOCBDIDIxLjc5Mjk2OSAyNS4yNjE3MTkgMjIuNjEzMjgxIDI0LjM1MTU2MiAyMy40ODQzNzUgMjMuNDg0Mzc1IEMgMjQuMzUxNTYyIDIyLjYxMzI4MSAyNS4yNjE3MTkgMjEuNzkyOTY5IDI2LjIxMDkzOCAyMS4wMTE3MTkgQyAyNy4xNjAxNTYgMjAuMjM0Mzc1IDI4LjE0NDUzMSAxOS41MDM5MDYgMjkuMTY3OTY5IDE4LjgyMDMxMiBDIDMwLjE4NzUgMTguMTM2NzE5IDMxLjIzODI4MSAxNy41MDc4MTIgMzIuMzI0MjE5IDE2LjkyOTY4OCBDIDMzLjQwNjI1IDE2LjM0NzY1NiAzNC41MTU2MjUgMTUuODI0MjE5IDM1LjY0ODQzOCAxNS4zNTU0NjkgQyAzNi43ODUxNTYgMTQuODgyODEyIDM3LjkzNzUgMTQuNDcyNjU2IDM5LjExMzI4MSAxNC4xMTMyODEgQyA0MC4yODkwNjIgMTMuNzU3ODEyIDQxLjQ4MDQ2OSAxMy40NjA5MzggNDIuNjgzNTk0IDEzLjIxODc1IEMgNDMuODkwNjI1IDEyLjk4MDQ2OSA0NS4xMDE1NjIgMTIuODAwNzgxIDQ2LjMyNDIxOSAxMi42Nzk2ODggQyA0Ny41NDY4NzUgMTIuNTU4NTk0IDQ4Ljc3MzQzOCAxMi41IDUwIDEyLjUgWiBNIDUwIDEyLjUgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlPSJyZ2IoOTcuNjQ4NjIxJSwgNDUuMDk4ODc3JSwgOC42Mjg4NDUlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSI0IiBkPSJNIDE0LjAwMDAwMSAxMi4wMDAwMDEgTCAxMDYuMDAwMDA3IDEyLjAwMDAwMSBDIDEwNi4xMzEyNTcgMTIuMDAwMDAxIDEwNi4yNjEyNTcgMTIuMDEyNTAxIDEwNi4zOTAwMDcgMTIuMDM4MTI2IEMgMTA2LjUxODc1NyAxMi4wNjM3NTEgMTA2LjY0Mzc1NyAxMi4xMDE4NzYgMTA2Ljc2NTYzMiAxMi4xNTI1MDEgQyAxMDYuODg2ODgyIDEyLjIwMjUwMSAxMDcuMDAxODgyIDEyLjI2NDM3NiAxMDcuMTExMjU3IDEyLjMzNjg3NiBDIDEwNy4yMjAwMDcgMTIuNDEwMDAxIDEwNy4zMjEyNTcgMTIuNDkzMTI2IDEwNy40MTQzODIgMTIuNTg1NjI2IEMgMTA3LjUwNjg4MiAxMi42Nzg3NTEgMTA3LjU5MDAwNyAxMi43NzkzNzYgMTA3LjY2MzEzMiAxMi44ODg3NTEgQyAxMDcuNzM1NjMyIDEyLjk5ODEyNiAxMDcuNzk3NTA3IDEzLjExMzEyNiAxMDcuODQ3NTA3IDEzLjIzNDM3NiBDIDEwNy44OTgxMzIgMTMuMzU2MjUxIDEwNy45MzU2MzIgMTMuNDgxMjUxIDEwNy45NjEyNTcgMTMuNjEwMDAxIEMgMTA3Ljk4Njg4MiAxMy43Mzg3NTEgMTA4LjAwMDAwNyAxMy44Njg3NTEgMTA4LjAwMDAwNyAxNC4wMDAwMDEgTCAxMDguMDAwMDA3IDEwNi4wMDAwMDcgQyAxMDguMDAwMDA3IDEwNi4xMzEyNTcgMTA3Ljk4Njg4MiAxMDYuMjYxMjU3IDEwNy45NjEyNTcgMTA2LjM5MDAwNyBDIDEwNy45MzU2MzIgMTA2LjUxODc1NyAxMDcuODk4MTMyIDEwNi42NDM3NTcgMTA3Ljg0NzUwNyAxMDYuNzY1NjMyIEMgMTA3Ljc5NzUwNyAxMDYuODg2ODgyIDEwNy43MzU2MzIgMTA3LjAwMTg4MiAxMDcuNjYzMTMyIDEwNy4xMTEyNTcgQyAxMDcuNTkwMDA3IDEwNy4yMjAwMDcgMTA3LjUwNjg4MiAxMDcuMzIxMjU3IDEwNy40MTQzODIgMTA3LjQxNDM4MiBDIDEwNy4zMjEyNTcgMTA3LjUwNjg4MiAxMDcuMjIwMDA3IDEwNy41OTAwMDcgMTA3LjExMTI1NyAxMDcuNjYzMTMyIEMgMTA3LjAwMTg4MiAxMDcuNzM1NjMyIDEwNi44ODY4ODIgMTA3Ljc5NzUwNyAxMDYuNzY1NjMyIDEwNy44NDc1MDcgQyAxMDYuNjQzNzU3IDEwNy44OTgxMzIgMTA2LjUxODc1NyAxMDcuOTM1NjMyIDEwNi4zOTAwMDcgMTA3Ljk2MTI1NyBDIDEwNi4yNjEyNTcgMTA3Ljk4Njg4MiAxMDYuMTMxMjU3IDEwOC4wMDAwMDcgMTA2LjAwMDAwNyAxMDguMDAwMDA3IEwgMTQuMDAwMDAxIDEwOC4wMDAwMDcgQyAxMy44Njg3NTEgMTA4LjAwMDAwNyAxMy43Mzg3NTEgMTA3Ljk4Njg4MiAxMy42MTAwMDEgMTA3Ljk2MTI1NyBDIDEzLjQ4MTI1MSAxMDcuOTM1NjMyIDEzLjM1NjI1MSAxMDcuODk4MTMyIDEzLjIzNDM3NiAxMDcuODQ3NTA3IEMgMTMuMTEzMTI2IDEwNy43OTc1MDcgMTIuOTk4MTI2IDEwNy43MzU2MzIgMTIuODg4NzUxIDEwNy42NjMxMzIgQyAxMi43NzkzNzYgMTA3LjU5MDAwNyAxMi42Nzg3NTEgMTA3LjUwNjg4MiAxMi41ODU2MjYgMTA3LjQxNDM4MiBDIDEyLjQ5MzEyNiAxMDcuMzIxMjU3IDEyLjQxMDAwMSAxMDcuMjIwMDA3IDEyLjMzNjg3NiAxMDcuMTExMjU3IEMgMTIuMjY0Mzc2IDEwNy4wMDE4ODIgMTIuMjAyNTAxIDEwNi44ODY4ODIgMTIuMTUyNTAxIDEwNi43NjU2MzIgQyAxMi4xMDE4NzYgMTA2LjY0Mzc1NyAxMi4wNjM3NTEgMTA2LjUxODc1NyAxMi4wMzgxMjYgMTA2LjM5MDAwNyBDIDEyLjAxMjUwMSAxMDYuMjYxMjU3IDEyLjAwMDAwMSAxMDYuMTMxMjU3IDEyLjAwMDAwMSAxMDYuMDAwMDA3IEwgMTIuMDAwMDAxIDE0LjAwMDAwMSBDIDEyLjAwMDAwMSAxMy44Njg3NTEgMTIuMDEyNTAxIDEzLjczODc1MSAxMi4wMzgxMjYgMTMuNjEwMDAxIEMgMTIuMDYzNzUxIDEzLjQ4MTI1MSAxMi4xMDE4NzYgMTMuMzU2MjUxIDEyLjE1MjUwMSAxMy4yMzQzNzYgQyAxMi4yMDI1MDEgMTMuMTEzMTI2IDEyLjI2NDM3NiAxMi45OTgxMjYgMTIuMzM2ODc2IDEyLjg4ODc1MSBDIDEyLjQxMDAwMSAxMi43NzkzNzYgMTIuNDkzMTI2IDEyLjY3ODc1MSAxMi41ODU2MjYgMTIuNTg1NjI2IEMgMTIuNjc4NzUxIDEyLjQ5MzEyNiAxMi43NzkzNzYgMTIuNDEwMDAxIDEyLjg4ODc1MSAxMi4zMzY4NzYgQyAxMi45OTgxMjYgMTIuMjY0Mzc2IDEzLjExMzEyNiAxMi4yMDI1MDEgMTMuMjM0Mzc2IDEyLjE1MjUwMSBDIDEzLjM1NjI1MSAxMi4xMDE4NzYgMTMuNDgxMjUxIDEyLjA2Mzc1MSAxMy42MTAwMDEgMTIuMDM4MTI2IEMgMTMuNzM4NzUxIDEyLjAxMjUwMSAxMy44Njg3NTEgMTIuMDAwMDAxIDE0LjAwMDAwMSAxMi4wMDAwMDEgWiBNIDE0LjAwMDAwMSAxMi4wMDAwMDEgIiB0cmFuc2Zvcm09Im1hdHJpeCg2LjI1LCAwLCAwLCA2LjI1LCAwLCAwKSIvPgo8ZyBmaWxsPSJyZ2IoOTIuOTM5NzU4JSwgOTIuOTM5NzU4JSwgOTIuOTM5NzU4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMCIgeD0iMjM1LjI0MjE3OCIgeT0iNDYyLjQ5MjE2OCIvPgo8L2c+CjxnIGZpbGw9InJnYig5Ny42NDg2MjElLCA0NS4wOTg4NzclLCA4LjYyODg0NSUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTAiIHg9IjI4NC4yMzgyNzMiIHk9IjU5OS45OTk5NzUiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoOTcuNjQ4NjIxJSwgNDUuMDk4ODc3JSwgOC42Mjg4NDUlKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0wIiB4PSIzNzQuOTg2MzEzIiB5PSI1OTkuOTk5OTc1Ii8+CjwvZz4KPC9zdmc+Cg==';
@@ -276,6 +292,8 @@ const T = {
     tbBien: 'Todo bien', tbMal: 'Algo no está bien', tbGracias: '¡Qué gusto! Te dejamos disfrutar.',
     falla: '¿Qué pasó?', fallas: ['La comida llegó fría', 'Pedido equivocado', 'Falta algo', 'Está tardando mucho', 'Otra cosa'],
     fallaEnviar: 'Avisar al encargado', fallaOk: 'Ya le avisamos al encargado. En un momento te atienden.',
+    comoPagan: '¿Cómo van a pagar?', pagos: ['Efectivo', 'Tarjeta', 'Transferencia'], dividir: '¿Cómo la dividimos?', modos: ['Todo junto', 'Partes iguales', 'Cada quien lo suyo'], personas: 'Personas', persona: 'Persona', eligePersona: 'Elige una persona y toca lo que pidió. Lo que nadie toque se reparte entre todos.', compartido: 'Entre todos', propina: 'Propina voluntaria', sinPropina: 'Ahora no', factura: 'Necesito factura', cadaUno: 'cada quien', cambiarPago: 'Cambiar cómo pagamos', conPropina: 'Total con propina',
+    colaTit: 'Tu pedido está guardado', colaSub: 'No hay internet. Se manda solo en cuanto vuelva la señal.', colaYa: 'Intentar ahora', colaVieja: 'Tu pedido no alcanzó a mandarse. Revísalo y mándalo otra vez.',
     cuentaTitulo: '¿Pedimos tu cuenta?', cuentaSub: 'Tu mesero te la lleva a la mesa.', cuentaSi: 'Sí, pedir la cuenta', cuentaOk: 'Tu cuenta va en camino',
     calif: '¿Cómo te atendimos?', califSub: 'Un toque y listo. Es opcional.', califGracias: '¡Gracias por calificar!',
     califMal: 'Lamentamos que no fuera perfecto. ¿Quieres que venga el encargado antes de irte?', califMalSi: 'Sí, que venga', califMalNo: 'No, gracias',
@@ -303,6 +321,8 @@ const T = {
     tbBien: 'All good', tbMal: 'Something is wrong', tbGracias: 'Great! Enjoy your meal.',
     falla: 'What happened?', fallas: ['Food arrived cold', 'Wrong order', 'Something is missing', 'It is taking too long', 'Something else'],
     fallaEnviar: 'Tell the manager', fallaOk: 'The manager has been told. Someone will help you shortly.',
+    comoPagan: 'How will you pay?', pagos: ['Cash', 'Card', 'Bank transfer'], dividir: 'How should we split it?', modos: ['One check', 'Split evenly', 'Each their own'], personas: 'People', persona: 'Person', eligePersona: 'Pick a person and tap what they had. Anything left is shared by everyone.', compartido: 'Shared', propina: 'Optional tip', sinPropina: 'Not now', factura: 'I need an invoice (factura)', cadaUno: 'each', cambiarPago: 'Change how we pay', conPropina: 'Total with tip',
+    colaTit: 'Your order is saved', colaSub: 'No internet. It sends itself as soon as the signal is back.', colaYa: 'Try now', colaVieja: 'Your order was not sent in time. Check it and send it again.',
     cuentaTitulo: 'Ask for your check?', cuentaSub: 'Your server will bring it to your table.', cuentaSi: 'Yes, ask for the check', cuentaOk: 'Your check is on the way',
     calif: 'How was our service?', califSub: 'One tap. Optional.', califGracias: 'Thanks for rating us!',
     califMal: 'Sorry it was not perfect. Would you like the manager to come before you leave?', califMalSi: 'Yes, please', califMalNo: 'No, thanks',
@@ -330,6 +350,8 @@ const T = {
     tbBien: '모두 좋아요', tbMal: '문제가 있어요', tbGracias: '좋습니다! 맛있게 드세요.',
     falla: '무슨 일이 있었나요?', fallas: ['음식이 식었어요', '주문이 잘못됐어요', '빠진 것이 있어요', '너무 오래 걸려요', '기타'],
     fallaEnviar: '매니저에게 알리기', fallaOk: '매니저에게 알렸습니다. 곧 도와드릴게요.',
+    comoPagan: '결제 방법', pagos: ['현금', '카드', '계좌이체'], dividir: '어떻게 나눌까요?', modos: ['한 번에', '똑같이', '각자 주문한 것'], personas: '인원', persona: '손님', eligePersona: '손님을 선택하고 주문한 메뉴를 누르세요. 남은 메뉴는 모두가 나눕니다.', compartido: '함께', propina: '팁 (선택)', sinPropina: '나중에', factura: '세금계산서(factura) 필요', cadaUno: '1인당', cambiarPago: '결제 방법 변경', conPropina: '팁 포함 합계',
+    colaTit: '주문이 저장되었습니다', colaSub: '인터넷이 없습니다. 연결되면 자동으로 전송됩니다.', colaYa: '지금 시도', colaVieja: '주문이 전송되지 못했습니다. 확인 후 다시 보내주세요.',
     cuentaTitulo: '계산서를 요청할까요?', cuentaSub: '서버가 테이블로 가져다 드립니다.', cuentaSi: '네, 계산서 요청', cuentaOk: '계산서가 곧 나갑니다',
     calif: '서비스는 어떠셨나요?', califSub: '한 번만 눌러주세요. 선택 사항입니다.', califGracias: '평가해 주셔서 감사합니다!',
     califMal: '완벽하지 못해 죄송합니다. 떠나시기 전에 매니저를 불러드릴까요?', califMalSi: '네, 불러주세요', califMalNo: '괜찮아요',
@@ -350,6 +372,7 @@ const S = {
   estado: null,      // respuesta de cliente_estado
   vista: 'inicio',   // inicio | menu
   cat: null,
+  cola: [], colaVa: false,  // pedidos esperando senal
   carrito: [],       // {item, variante, nota, cantidad}
   enviando: false,
   calificado: false
@@ -386,6 +409,7 @@ async function abrir() {
   const idiomas = (data.negocio.config && data.negocio.config.idiomas) || ['es'];
   if (idiomas.indexOf(S.idioma) === -1) S.idioma = idiomas[0];
   document.title = data.negocio.nombre + ' · ' + data.mesa.nombre;
+  recuperar();
   document.documentElement.lang = S.idioma;
   ponerColor((data.negocio.config || {}).color);
   await refrescar();
@@ -490,7 +514,7 @@ function pintarPortada() {
   const d = S.datos, c = d.negocio.config || {}, peds = (S.estado && S.estado.pedidos) || [], idi = c.idiomas || ['es'];
   const estrella = d.menu.filter((x) => x.destino !== 'barra').flatMap((x) => x.items).filter((i) => i.foto && i.disponible).sort((a, b) => (b.recomendado ? 1 : 0) - (a.recomendado ? 1 : 0) || (Number(b.precio) || 0) - (Number(a.precio) || 0))[0];
   const f = c.portada || (estrella && estrella.foto);
-  const grande = !peds.length;
+  const grande = !peds.length && !S.cola.length;
   if (poner('portada', '<header class="portada ' + (grande ? 'grande' : 'chica') + (f ? '' : ' sin') + '">' + (f ? img(f, '', 'fetchpriority="high"') : '<div class="sinfoto"></div>') +
     '<div class="arriba"><span class="mesa-n num">' + esc(mesaTexto()) + '</span>' +
       (idi.length > 1 ? '<div class="idiomas" role="group" aria-label="Idioma">' + idi.map((x) => '<button class="pb" lang="' + x + '" aria-pressed="' + (x === S.idioma) + '" onclick="cambiarIdioma(\'' + x + '\')">' + esc(NOMBRES_IDIOMA[x] || x) + '</button>').join('') + '</div>' : '') + '</div>' +
@@ -523,6 +547,7 @@ function pintarVivo() {
   let h = '';
   if (servidos.length) { const fs = fotosDe(servidos.flatMap((p) => p.items || []).map((x) => x.nombre), 4); h += '<div class="servido">' + (fs.length ? '<span class="pila" aria-hidden="true">' + fs.map((s) => img(s, '')).join('') + '</span>' : '') + '<span>' + esc(t('estados').entregado) + ': ' + esc(servidos.map(listaDe).join(', ')) + '</span></div>'; }
   if (esComandero() && peds.length) h += '<button class="cuentita pb" onclick="hojaDetalleCuenta()"><span><small>' + esc(t('llevas')) + '</small><b class="num">' + esc(precio(totalCuenta())) + '</b></span><span class="ver">' + esc(t('verCuenta')) + '<span style="width:16px;display:flex">' + ICO.ir + '</span></span></button>';
+  if (S.cola.length) h = '<div class="cola" role="status"><h3>' + esc(t('colaTit')) + '</h3><p class="l">' + esc(S.cola.map((x) => x.lista).join('; ')) + '</p><p>' + esc(t('colaSub')) + '</p><button class="btn pb" onclick="vaciarCola()">' + esc(t('colaYa')) + '</button></div>' + h;
   poner('resto', h);
 }
 const enCarrito = (id) => S.carrito.filter((x) => x.item.id === id).reduce((a, x) => a + x.cantidad, 0);
@@ -544,6 +569,7 @@ function pintarMenu() {
 function pintarPie() {
   const est = S.estado || { llamados: [] }, ll = est.llamados.some((l) => l.tipo === 'mesero'), cu = est.estado === 'cuenta' || est.llamados.some((l) => l.tipo === 'cuenta');
   poner('dock', '<nav class="dock" aria-label="' + esc(t('mesaN')) + '"><button class="pb' + (ll ? ' si' : '') + '" onclick="llamarMesero()">' + ICO.campana + '<span>' + esc(ll ? t('llamado') : t('llamar')) + '</span></button><button class="pb" onclick="hojaTodoBien()">' + ICO.mano + '<span>' + esc(t('todoBien')) + '</span></button><button class="pb' + (cu ? ' si' : '') + '" onclick="hojaCuenta()">' + ICO.cuenta + '<span>' + esc(cu ? t('cuentaPedida') : t('cuenta')) + '</span></button></nav>');
+  guarda('carrito', deLista(S.carrito));
   const n = S.carrito.reduce((a, x) => a + x.cantidad, 0), habia = Boolean(document.querySelector('.canasta')), fs = [...new Set(S.carrito.map((x) => x.item.foto).filter(Boolean))].slice(-3);
   poner('canasta', n ? '<button class="canasta pb' + (habia ? '' : ' nace') + '" onclick="hojaCarrito()">' + (fs.length ? '<span class="pila" aria-hidden="true">' + fs.map((s) => img(s, '')).join('') + '</span>' : '') + '<span class="t">' + esc(t('verPedido')) + ' <span class="num">(' + n + ')</span></span><span class="num">' + esc(precio(totalCarrito())) + '</span></button>' : '');
   $('hueco').className = n ? 'con' : '';
@@ -691,14 +717,40 @@ function ajustar(k, d) {
   if (!S.carrito.length) { cerrarHoja(); return; }
   $('renglones').innerHTML = renglonesCarrito(); pintarPie(); pintarMenu();
 }
+// ---------- Pedidos que aguantan cortes de internet ----------
+const esRed = (e) => /fetch|network|timeout|load failed|connection/i.test((e && (e.message || e.details)) || '');
+const nuevoRef = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+const guarda = (k, v) => { if (PREVIA || !S.datos) return; try { k = 'pd_' + k + '_' + S.datos.token; if (v && v.length) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (e) {} };
+const lee = (k) => { try { return JSON.parse(localStorage.getItem('pd_' + k + '_' + S.datos.token)) || []; } catch (e) { return []; } };
+const aLista = (items) => items.map((x) => ({ item: itemsTodos().find((i) => i.id === x.item_id), variante: x.variante, cantidad: x.cantidad, nota: x.nota || '' })).filter((x) => x.item && x.item.disponible);
+const deLista = (c) => c.map((x) => ({ item_id: x.item.id, cantidad: x.cantidad, variante: x.variante, nota: x.nota || null }));
+async function mandar(p) {
+  try { return await Promise.race([sb.rpc('cliente_pedir', { p_token: S.datos.token, p_items: p.items, p_nota: p.nota, p_ref: p.ref }), new Promise((ok) => setTimeout(() => ok({ error: { message: 'timeout' } }), 12000))]); }
+  catch (e) { return { error: { message: 'network' } }; }
+}
+function recuperar() { if (PREVIA) return; S.cola = lee('cola'); if (!S.carrito.length) S.carrito = aLista(lee('carrito')); }
+async function vaciarCola() {
+  if (S.colaVa || !S.cola.length || !S.datos) return;
+  S.colaVa = true; const p = S.cola[0];
+  try {
+    if (Date.now() - p.at > 20 * 60000) { sacarCola(); S.carrito = S.carrito.concat(aLista(p.items)); pintar(); avisar(t('colaVieja'), true); return; }
+    const { error } = await mandar(p);
+    if (error && (esRed(error) || /unos segundos/i.test(error.message || ''))) return;
+    sacarCola();
+    if (error) { if (!/cerr/i.test(error.message || '')) { await recargarMenu(); S.carrito = S.carrito.concat(aLista(p.items)); } pintar(); avisar(mensajeError(error), true); await refrescar(); return; }
+    await refrescar(); pintar(); avisar(t('enviado'));
+  } finally { S.colaVa = false; }
+}
+function sacarCola() { S.cola.shift(); guarda('cola', S.cola); }
 async function enviarPedido() {
   if (S.enviando || !S.carrito.length) return;
   S.enviando = true; const b = $('btnEnviar'); if (b) { b.disabled = true; b.textContent = t('enviando'); }
-  const items = S.carrito.map((x) => ({ item_id: x.item.id, cantidad: x.cantidad, variante: x.variante, nota: x.nota || null })), nota = ((($('notaGeneral') || {}).value) || '').trim() || null;
-  let error; try { ({ error } = await sb.rpc('cliente_pedir', { p_token: S.datos.token, p_items: items, p_nota: nota })); } catch (e) { error = { message: 'network' }; }
+  const p = { ref: nuevoRef(), items: deLista(S.carrito), nota: ((($('notaGeneral') || {}).value) || '').trim() || null, at: Date.now(), lista: S.carrito.map((x) => (x.cantidad > 1 ? x.cantidad + '× ' : '') + x.item.nombre).join(', ') };
+  const { error } = S.cola.length ? { error: { message: 'network' } } : await mandar(p);
   S.enviando = false;
+  if (error && esRed(error)) { S.cola.push(p); guarda('cola', S.cola); S.carrito = []; cerrarHoja(); pintar(); scrollTo({ top: 0, behavior: conMovimiento() ? 'smooth' : 'auto' }); return; }
   if (error) { if (b) { b.disabled = false; b.textContent = t('enviar'); } avisar(mensajeError(error), true); if (/acab|agotad/i.test(error.message || '')) { await recargarMenu(); if (S.carrito.length) { if ($('renglones')) $('renglones').innerHTML = renglonesCarrito(); pintar(); } else cerrarHoja(); } return; }
-  S.carrito = []; await refrescar(); cerrarHoja(); scrollTo({ top: 0, behavior: conMovimiento() ? 'smooth' : 'auto' }); avisar(t('enviado'));
+  S.carrito = []; await refrescar(); pintar(); cerrarHoja(); scrollTo({ top: 0, behavior: conMovimiento() ? 'smooth' : 'auto' }); avisar(t('enviado'));
 }
 async function recargarMenu() {
   let data; try { ({ data } = await sb.rpc('cliente_abrir', { p_codigo: CODIGO, p_idioma: S.idioma })); } catch (e) {}
@@ -727,14 +779,54 @@ async function enviarFalla() {
   if (error) { b.disabled = false; avisar(mensajeError(error), true); return; }
   FALLA = null; cerrarHoja(); avisar(t('fallaOk')); refrescar();
 }
-function hojaCuenta() {
-  const ya = S.estado && (S.estado.estado === 'cuenta' || S.estado.llamados.some((l) => l.tipo === 'cuenta'));
-  if (ya) { hojaCuentaVa(); return; }
-  abrirHoja('<h2>' + esc(t('cuentaTitulo')) + '</h2><p class="sub">' + esc(t('cuentaSub')) + '</p><button id="btnCuenta" class="btn pb" style="margin-top:22px" onclick="pedirCuenta()">' + esc(t('cuentaSi')) + '</button><button class="btn linea pb" style="margin-top:10px" onclick="cerrarHoja()">' + esc(t('cancelar')) + '</button>', '', { nombre: t('cuentaTitulo') });
+// ---------- Pedir la cuenta: como pagan, dividir y propina ----------
+const CTA = { pago: null, modo: 0, n: 2, quien: 0, prop: 0, fac: false, de: {} };
+const PAGOS_ES = ['Efectivo', 'Tarjeta', 'Transferencia'];
+function unidades() { const u = []; lineasCuenta().forEach((l) => { for (let i = 0; i < l.cant; i++) u.push({ k: l.nombre + '|' + (l.variante || '') + '|' + l.precio + '|' + i, nombre: l.nombre, variante: l.variante, c: Math.round(l.precio * 100) }); }); return u; }
+// Reparte en centavos: la suma de las partes siempre da el total exacto
+function repartir(c, n) { const b = Math.floor(c / n), r = c - b * n; return Array.from({ length: n }, (_, i) => b + (i < r ? 1 : 0)); }
+function partes() {
+  const u = unidades(), total = u.reduce((a, x) => a + x.c, 0), n = CTA.modo ? CTA.n : 1; let p;
+  if (CTA.modo === 2) { p = Array(n).fill(0); let libre = 0; u.forEach((x) => { const q = CTA.de[x.k]; if (q != null && q < n) p[q] += x.c; else libre += x.c; }); repartir(libre, n).forEach((x, i) => { p[i] += x; }); } else p = repartir(total, n);
+  const conProp = p.map((x) => x + Math.round(x * CTA.prop / 100)), fin = conProp.reduce((a, x) => a + x, 0);
+  return { total, p: conProp, fin, propina: fin - total };
 }
-function hojaCuentaVa() { abrirHoja('<h2>' + esc(t('cuentaOk')) + '</h2><p class="sub">' + esc(t('cuentaSub')) + '</p>' + (S.calificado ? '' : bloqueCalificar()), '', { nombre: t('cuentaOk') }); }
+function hojaCuenta(cambiar) {
+  const ya = S.estado && (S.estado.estado === 'cuenta' || S.estado.llamados.some((l) => l.tipo === 'cuenta'));
+  if (ya && cambiar !== true) { hojaCuentaVa(); return; }
+  abrirHoja('<h2>' + esc(t('cuentaTitulo')) + '</h2><div id="ctaCuerpo">' + cuerpoCuenta() + '</div>', '<button id="btnCuenta" class="btn pb" onclick="pedirCuenta()">' + esc(t('cuentaSi')) + '</button>', { nombre: t('cuentaTitulo') });
+}
+function cta(k, v) { CTA[k] = v; if (k === 'n') { if (CTA.quien >= v) CTA.quien = v - 1; Object.keys(CTA.de).forEach((x) => { if (CTA.de[x] >= v) delete CTA.de[x]; }); } const f = document.activeElement && document.activeElement.dataset.f; $('ctaCuerpo').innerHTML = cuerpoCuenta(); const n = f && document.querySelector('#ctaCuerpo [data-f="' + f + '"]'); if (n) n.focus({ preventScroll: true }); }
+function ctaDe(k) { if (CTA.de[k] === CTA.quien) delete CTA.de[k]; else CTA.de[k] = CTA.quien; cta('quien', CTA.quien); }
+function cuerpoCuenta() {
+  const op = (g, i, txt, si, js) => '<button class="op pb" data-f="' + g + i + '" aria-pressed="' + si + '" onclick="' + js + '">' + esc(txt) + '</button>', din = (c) => esc(precio(c / 100)), con = esComandero() && totalCuenta() > 0;
+  let h = '';
+  if (con) {
+    const r = partes(), u = unidades();
+    h += '<div class="cta-tot"><span>' + esc(CTA.prop ? t('conPropina') : t('total')) + '</span><b class="num">' + din(r.fin) + '</b></div>' +
+      '<span class="et">' + esc(t('dividir')) + '</span><div class="ops3">' + t('modos').map((m, i) => op('m', i, m, CTA.modo === i, 'cta(\'modo\',' + i + ')')).join('') + '</div>';
+    if (CTA.modo) h += '<div class="cta-per"><span>' + esc(t('personas')) + '</span><div class="paso ch"><button class="pb" data-f="n-" aria-label="' + esc(t('quitar')) + '" onclick="cta(\'n\',' + Math.max(2, CTA.n - 1) + ')">' + ICO.menos + '</button><b class="num">' + CTA.n + '</b><button class="pb" data-f="n+" aria-label="' + esc(t('agregar')) + '" onclick="cta(\'n\',' + Math.min(20, CTA.n + 1) + ')">' + ICO.mas + '</button></div></div>';
+    if (CTA.modo === 1) h += '<div class="cta-cada"><b class="num">' + din(r.p[0]) + '</b><span>' + esc(t('cadaUno')) + '</span></div>';
+    if (CTA.modo === 2) h += '<p class="sub" style="font-size:14.5px;margin:0 0 10px">' + esc(t('eligePersona')) + '</p><div class="cta-gente" role="group" aria-label="' + esc(t('personas')) + '">' + r.p.map((c, i) => '<button class="pb" data-f="p' + i + '" aria-pressed="' + (CTA.quien === i) + '" aria-label="' + esc(t('persona')) + ' ' + (i + 1) + ', ' + din(c) + '" onclick="cta(\'quien\',' + i + ')"><i>' + (i + 1) + '</i><span class="num">' + din(c) + '</span></button>').join('') + '</div>' +
+      '<div class="cta-lista">' + u.map((x, i) => { const q = CTA.de[x.k]; return '<button class="pb' + (q != null ? ' si' : '') + '" data-f="u' + i + '" onclick="ctaDe(unidades()[' + i + '].k)"><span class="q">' + (q != null ? q + 1 : '') + '</span><span class="no">' + esc(nombreDe(x.nombre)) + '<small>' + esc(q != null ? t('persona') + ' ' + (q + 1) : t('compartido')) + '</small></span><span class="num">' + din(x.c) + '</span></button>'; }).join('') + '</div>';
+    h += '<span class="et">' + esc(t('propina')) + '</span><div class="ops4">' + [0, 10, 15, 20].map((x) => op('t', x, x ? x + '%' : t('sinPropina'), CTA.prop === x, 'cta(\'prop\',' + x + ')')).join('') + '</div>';
+  } else h += '<p class="sub">' + esc(t('cuentaSub')) + '</p>';
+  return h + '<span class="et">' + esc(t('comoPagan')) + '</span><div class="ops3">' + t('pagos').map((m, i) => op('g', i, m, CTA.pago === i, 'cta(\'pago\',CTA.pago===' + i + '?null:' + i + ')')).join('') + '</div>' +
+    '<button class="op larga pb" style="margin-top:10px" data-f="fac" aria-pressed="' + CTA.fac + '" onclick="cta(\'fac\',!CTA.fac)">' + esc(t('factura')) + '</button>';
+}
+// Lo que lee el mesero, siempre en espanol
+function detalleCuenta() {
+  const d = [], din = (c) => '$' + (c / 100).toLocaleString('es-MX', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
+  if (CTA.pago != null) d.push(PAGOS_ES[CTA.pago]); if (CTA.fac) d.push('Quiere factura');
+  if (esComandero() && totalCuenta() > 0) {
+    const r = partes(); if (CTA.prop) d.push('Propina ' + CTA.prop + '%: ' + din(r.propina), 'Total ' + din(r.fin));
+    if (CTA.modo) d.push(r.p.every((x) => x === r.p[0]) ? 'Entre ' + CTA.n + ': ' + din(r.p[0]) + ' cada quien' : 'Entre ' + CTA.n + ': ' + r.p.map(din).join(', '));
+  }
+  return d.join(' · ') || null;
+}
+function hojaCuentaVa() { abrirHoja('<h2>' + esc(t('cuentaOk')) + '</h2><p class="sub">' + esc(t('cuentaSub')) + '</p>' + (S.calificado ? '' : bloqueCalificar()) + '<button class="btn linea pb" style="margin-top:22px" onclick="hojaCuenta(true)">' + esc(t('cambiarPago')) + '</button>', '', { nombre: t('cuentaOk') }); }
 async function pedirCuenta() {
-  const b = $('btnCuenta'); if (b) b.disabled = true; const { error } = await llamar_('cuenta');
+  const b = $('btnCuenta'); if (b) b.disabled = true; const { error } = await llamar_('cuenta', detalleCuenta());
   if (error) { avisar(mensajeError(error), true); if (b) b.disabled = false; return; }
   await refrescar(); hojaCuentaVa();
 }
@@ -782,8 +874,9 @@ async function revisarVersion(libre) {
 }
 // Actualiza solo: cada 8 s y al volver a la pantalla
 if (PREVIA) vistaPrevia(); else {
-  const libre = () => !S.carrito.length && !document.querySelector('.hoja');
-  setInterval(() => { if (!document.hidden) { refrescar(); revisarVersion(libre); } }, 8000);
+  const libre = () => !S.carrito.length && !S.cola.length && !document.querySelector('.hoja');
+  setInterval(() => { if (!document.hidden) { refrescar(); vaciarCola(); revisarVersion(libre); } }, 8000);
+  window.addEventListener('online', () => { refrescar(); vaciarCola(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { refrescar(); revisarVersion(libre); } });
   window.addEventListener('pageshow', (e) => { if (e.persisted) { refrescar(); revisarVersion(libre); } });
   abrir();
