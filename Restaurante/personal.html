@@ -172,12 +172,57 @@ td.num{font-family:'JetBrains Mono',monospace;text-align:right}
 .interruptor{display:flex;background:var(--hundido);border-radius:10px;padding:3px}
 .interruptor button{border:0;background:transparent;color:var(--tenue);font-weight:600;font-size:13px;padding:6px 12px;border-radius:8px;min-height:34px}
 .interruptor button[aria-pressed="true"]{background:var(--tarjeta);color:var(--texto)}
+
+/* Pantalla de cocina (grande, para leer de lejos) */
+.k{min-height:100dvh;display:flex;flex-direction:column;gap:14px;padding:14px;background:#0E0B09}
+main .k{min-height:auto;padding:0;background:transparent}
+.k-cab-gral{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.k-titulo{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:34px;display:flex;align-items:baseline;gap:14px}
+.k-hora{font-family:'JetBrains Mono',monospace;font-size:26px;color:var(--tenue);font-weight:500}
+.k-resumen{display:flex;gap:22px;font-size:22px;color:var(--tenue);flex:1}
+.k-resumen b{color:var(--texto);font-family:'JetBrains Mono',monospace}
+.k-resumen .naranja b{color:var(--naranja)} .k-resumen .rojo b{color:var(--rojo)}
+.k-acc{display:flex;gap:10px}
+.k-btn-chico{min-height:56px;min-width:56px;border-radius:14px;border:2px solid var(--linea);background:var(--tarjeta);font-size:20px;font-weight:700;padding:0 18px}
+.k-pill{background:var(--rojo);color:#1a0505;border-radius:999px;padding:1px 9px;margin-left:4px;font-size:16px}
+.k-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-items:start}
+.k-t{background:var(--tarjeta);border:4px solid var(--verde);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+.k-t.naranja{border-color:var(--naranja)} .k-t.rojo{border-color:var(--rojo);animation:latido 1.2s ease-in-out infinite}
+@keyframes latido{50%{box-shadow:0 0 0 6px rgba(248,113,113,.25)}}
+.k-nuevo{animation:brillo 900ms ease-in-out 4}
+@keyframes brillo{50%{background:#3a2a10;box-shadow:0 0 0 8px rgba(251,191,36,.35)}}
+@media (prefers-reduced-motion: reduce){.k-t.rojo,.k-nuevo{animation:none}}
+.k-tc{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 18px 12px;border-bottom:2px solid var(--linea)}
+.k-mesa{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:38px;line-height:1}
+.k-mesero{font-size:17px;color:var(--tenue);margin-top:6px}
+.k-reloj{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:34px;line-height:1;color:var(--verde);white-space:nowrap}
+.k-t.naranja .k-reloj{color:var(--naranja)} .k-t.rojo .k-reloj{color:var(--rojo)}
+.k-items{list-style:none;margin:0;padding:6px 0;flex:1}
+.k-items li{display:flex;gap:14px;align-items:flex-start;padding:10px 18px;font-size:25px;font-weight:700;line-height:1.2;cursor:pointer;user-select:none}
+.k-items li.tachado{opacity:.35;text-decoration:line-through}
+.k-cant{font-family:'JetBrains Mono',monospace;color:var(--acento);min-width:34px;font-weight:800}
+.k-var{display:block;font-size:19px;font-weight:700;color:#FBBF24;margin-top:3px}
+.k-nota{margin:0 18px 10px;padding:10px 12px;border-radius:10px;background:rgba(251,191,36,.14);color:#FDE68A;font-size:19px;font-weight:700}
+.k-listo{min-height:84px;border:0;background:var(--verde);color:#052e1c;font-size:30px;font-weight:900;letter-spacing:.04em;width:100%}
+.k-t.rojo .k-listo{background:var(--rojo);color:#1a0505}
+.k-vacio{flex:1;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--tenue);min-height:40vh;border:3px dashed var(--linea);border-radius:20px}
+.k-tira{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--capa);border:2px solid var(--linea);border-radius:16px;padding:12px 16px}
+.k-tira-t{font-size:20px;font-weight:700;color:var(--tenue);margin-right:6px}
+.k-chip{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:800;background:var(--tarjeta);border:2px solid var(--verde);border-radius:12px;padding:6px 14px}
+.k-chip small{font-size:17px;color:var(--tenue)}
+.k-chip.rojo{border-color:var(--rojo);color:#fecaca}
+.k-arranque{position:fixed;inset:0;z-index:60;background:rgba(14,11,9,.92);display:flex;align-items:center;justify-content:center}
+.k-arranque button{border:0;border-radius:24px;background:var(--acento);color:#120E0C;font-size:40px;font-weight:900;padding:34px 56px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.k-arranque small{font-size:18px;font-weight:600}
+.k-agot button{font-size:20px;min-height:56px;padding:10px 18px}
+.aviso.grande{font-size:24px;padding:18px 22px;top:auto;bottom:calc(18px + env(safe-area-inset-bottom))}
+.aviso.grande button{font-size:24px;min-height:48px;background:var(--acento);color:#120E0C;border-radius:10px;padding:0 18px}
 </style>
 </head>
 <body>
 <div id="app"><div class="centro"><div class="spin" aria-hidden="true"></div></div></div>
 <script>
-// Paddok Restaurante - app del personal (v2: modo comandero, tomar pedido, cuenta): mesero, cocina, salon en vivo y resumen del dueno
+// Paddok Restaurante - app del personal (v3: pantalla de cocina grande): mesero, cocina, salon en vivo y resumen del dueno
 const SUPABASE_URL = 'https://ifqjxywiarokhsypqvoh.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_P6rGQIrZ2V2yxqvnOk8sVQ_6sh9IZo-';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -187,7 +232,8 @@ const DEMO_CORREOS = [['Dueño', 'paddokcc+dueno@gmail.com'], ['Luis', 'paddokcc
 const S = {
   yo: null, negocio: null, tab: null, soloMias: true,
   areas: [], mesas: [], personal: [], menu: [], visitas: [], pedidos: [], items: [], llamados: [],
-  cargando: false, conectado: true, canal: null, ultimaCarga: 0
+  cargando: false, conectado: true, canal: null, ultimaCarga: 0,
+  tachados: new Set(), nuevos: new Set(), vistos: null, cocinaActiva: false
 };
 const $app = document.getElementById('app');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -200,7 +246,7 @@ const inicioHoy = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d
 function avisar(texto, mal, deshacer) {
   document.querySelectorAll('.aviso').forEach((n) => n.remove());
   const n = document.createElement('div');
-  n.className = 'aviso' + (mal ? ' mal' : '');
+  n.className = 'aviso' + (mal ? ' mal' : '') + (S.tab === 'cocina' ? ' grande' : '');
   n.setAttribute('role', 'status');
   n.innerHTML = '<span>' + esc(texto) + '</span>' + (deshacer ? '<button class="pb">Deshacer</button>' : '');
   if (deshacer) n.querySelector('button').onclick = () => { n.remove(); deshacer(); };
@@ -245,6 +291,7 @@ async function entrar() {
   S.tab = { mesero: 'mesero', cocina: 'cocina', barra: 'cocina' }[yo.rol] || 'salon';
   document.title = (neg ? neg.nombre : 'Paddok') + ' · ' + yo.nombre;
   await cargarTodo();
+  revisarNuevos();
   suscribir();
   pintar();
 }
@@ -286,7 +333,7 @@ async function cargarTodo() {
   }
 }
 let tRecarga = null;
-function recargarPronto() { clearTimeout(tRecarga); tRecarga = setTimeout(async () => { await cargarTodo(); pintar(); if (S.hojaMesa) hojaMesa(S.hojaMesa); }, 350); }
+function recargarPronto() { clearTimeout(tRecarga); tRecarga = setTimeout(async () => { await cargarTodo(); revisarNuevos(); pintar(); if (S.hojaMesa) hojaMesa(S.hojaMesa); }, 350); }
 function suscribir() {
   const f = 'negocio_id=eq.' + S.yo.negocio_id;
   S.canal = sb.channel('neg-' + S.yo.negocio_id);
@@ -363,7 +410,7 @@ async function accion(tipo, id, btn) {
   if (S.hojaMesa) hojaMesa(S.hojaMesa);
   const deshacer = tipo === 'entregar' ? async () => { await sb.from('pedidos').update({ estado: 'listo', entregado_at: null }).eq('id', id); await cargarTodo(); pintar(); }
     : tipo === 'listo' ? async () => { await sb.from('pedidos').update({ estado: 'preparando', listo_at: null }).eq('id', id); await cargarTodo(); pintar(); } : null;
-  avisar({ capturar: comandero() ? 'Enviado a cocina.' : 'Capturado. La cocina ya lo tiene.', llamado: 'Atendido.', entregar: 'Entregado.', empezar: 'En preparación.', listo: 'Listo: ya le avisamos al mesero.' }[tipo] || 'Hecho.', false, deshacer);
+  avisar(tipo === 'listo' && S.tab === 'cocina' ? 'Listo: ' + (mesaDe((S.pedidos.find((x) => x.id === id) || {}).mesa_id).nombre || 'Mesa ' + mesaDe((S.pedidos.find((x) => x.id === id) || {}).mesa_id).numero) + '. Ya le avisamos al mesero.' : { capturar: comandero() ? 'Enviado a cocina.' : 'Capturado. La cocina ya lo tiene.', llamado: 'Atendido.', entregar: 'Entregado.', empezar: 'En preparación.', listo: 'Listo: ya le avisamos al mesero.' }[tipo] || 'Hecho.', false, deshacer);
 }
 async function cerrarMesa(mesaId, btn) {
   if (!confirm('¿Cerrar la mesa? Úsalo cuando el cliente ya pagó y se fue.')) return;
@@ -395,6 +442,7 @@ function pintar() {
   const tabs = esJefe ? [['salon', 'Salón en vivo'], ['mesero', 'Mesas'], ['cocina', 'Cocina'], ['resumen', 'Resumen del día']]
     : S.yo.rol === 'mesero' ? [['mesero', 'Mis mesas']] : [['cocina', 'Cocina']];
   const cuerpo = { salon: vistaSalon, mesero: vistaMesero, cocina: vistaCocina, resumen: vistaResumen }[S.tab]();
+  if (S.yo.rol === 'cocina' || S.yo.rol === 'barra') { $app.innerHTML = cuerpo; window.scrollTo(0, y); return; }
   $app.innerHTML = '<header class="barra-top">' +
       '<span class="marca">' + esc(S.negocio ? S.negocio.nombre : 'Paddok') + '</span>' +
       '<nav class="tabs" aria-label="Secciones">' + (tabs.length > 1 ? tabs.map((t) => '<button class="pb" aria-pressed="' + (S.tab === t[0]) + '" onclick="irTab(\'' + t[0] + '\')">' + t[1] + '</button>').join('') : '') + '</nav>' +
@@ -478,30 +526,81 @@ function kpi(valor, etiqueta, clase) { return '<div class="kpi ' + clase + '"><b
 
 function vistaCocina() {
   const destino = S.yo.rol === 'barra' ? 'barra' : (S.yo.rol === 'cocina' ? 'cocina' : null);
-  const conItems = (p) => itemsDe(p.id).some((i) => !destino || i.destino === destino);
-  const listaItems = (p) => itemsDe(p.id).filter((i) => !destino || i.destino === destino);
-  const col = (titulo, estados, boton, tipoBoton, colorBase) => {
-    const ps = S.pedidos.filter((p) => estados.indexOf(p.estado) !== -1 && conItems(p)).sort((a, b) => new Date(a.creado_at) - new Date(b.creado_at));
-    return '<section class="col"><h3>' + titulo + ' <span class="cuenta-badge">' + ps.length + '</span></h3>' +
-      (ps.length ? ps.map((p) => {
-        const ed = minDesde(p.estado === 'listo' ? p.listo_at : (p.capturado_at || p.creado_at));
-        const clase = p.estado === 'listo' ? (ed >= 4 ? 'rojo' : 'verde') : (ed >= 15 ? 'rojo' : (ed >= 10 ? 'naranja' : colorBase));
-        const m = mesaDe(p.mesa_id);
-        return '<div class="ticket ' + clase + ' entra"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:18px">Mesa ' + esc(m.numero) + '</b>' +
-          '<span class="reloj ' + clase + '">' + fmtMin(ed) + '</span></div>' +
-          '<div class="chico tenue">' + esc(nombreDe(m.mesero_id) || '') + ' · ' + hora(p.creado_at) + '</div>' +
-          '<ul>' + listaItems(p).map((i) => '<li>' + i.cantidad + '× ' + esc(i.nombre) + ((i.variante || i.nota) ? '<small>' + esc([i.variante, i.nota].filter(Boolean).join(' · ')) + '</small>' : '') + '</li>').join('') + '</ul>' +
-          (p.nota ? '<div class="chico" style="color:var(--naranja);margin-bottom:8px">Nota: ' + esc(p.nota) + '</div>' : '') +
-          (boton ? '<button class="btn chico pb" style="width:100%" onclick="accion(\'' + tipoBoton + '\',' + p.id + ',this)">' + boton + '</button>' : '<div class="chico tenue">Esperando al mesero</div>') + '</div>';
-      }).join('') : '<div class="vacio">Sin pedidos</div>') + '</section>';
-  };
-  return '<div class="kds">' +
-      col('Por empezar', ['capturado'], 'Empezar', 'empezar', 'verde') +
-      col('En preparación', ['preparando'], 'Listo', 'listo', 'verde') +
-      col('Listos para llevar', ['listo'], null, null, 'verde') +
-    '</div>' +
-    '<div class="sec-titulo">Agotados de hoy <span class="chico tenue" style="font-weight:500">toca un platillo para marcarlo; deja de salir en el menú de las mesas</span></div>' +
-    '<div class="agotados">' + S.menu.filter((i) => !destino || i.destino === destino).map((i) => '<button class="pb" aria-pressed="' + !i.disponible + '" onclick="alternarAgotado(\'' + i.id + '\')">' + esc(i.nombre) + '</button>').join('') + '</div>';
+  const susItems = (p) => itemsDe(p.id).filter((i) => !destino || i.destino === destino);
+  const pend = S.pedidos.filter((p) => (p.estado === 'capturado' || p.estado === 'preparando') && susItems(p).length)
+    .sort((a, b) => new Date(a.capturado_at || a.creado_at) - new Date(b.capturado_at || b.creado_at));
+  const listos = S.pedidos.filter((p) => p.estado === 'listo' && susItems(p).length).sort((a, b) => new Date(a.listo_at) - new Date(b.listo_at));
+  const nar = cfg('cocina_naranja', 10), roj = cfg('cocina_rojo', 15);
+  const masViejo = pend.length ? minDesde(pend[0].capturado_at || pend[0].creado_at) : 0;
+  const agot = S.menu.filter((i) => !i.disponible && (!destino || i.destino === destino)).length;
+  const reloj = new Date().toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
+  const cab = '<div class="k-cab-gral">' +
+      '<div class="k-titulo">' + (destino === 'barra' ? 'Barra' : 'Cocina') + '<span class="k-hora">' + reloj + '</span></div>' +
+      '<div class="k-resumen"><span><b>' + pend.length + '</b> por hacer</span>' + (pend.length ? '<span class="' + (masViejo >= roj ? 'rojo' : masViejo >= nar ? 'naranja' : '') + '">la más vieja <b>' + fmtMin(masViejo) + '</b></span>' : '') + '</div>' +
+      '<div class="k-acc"><button class="k-btn-chico pb" onclick="hojaAgotados()">Agotados' + (agot ? ' <b class="k-pill">' + agot + '</b>' : '') + '</button>' +
+      '<button class="k-btn-chico pb" onclick="pantallaCompleta()" aria-label="Pantalla completa">⛶</button>' +
+      (S.yo.rol === 'cocina' || S.yo.rol === 'barra' ? '<button class="k-btn-chico pb" onclick="salir()">Salir</button>' : '') + '</div>' +
+    '</div>';
+  const tickets = pend.map((p) => {
+    const ed = minDesde(p.capturado_at || p.creado_at);
+    const clase = ed >= roj ? 'rojo' : ed >= nar ? 'naranja' : 'verde';
+    const m = mesaDe(p.mesa_id);
+    return '<article class="k-t ' + clase + (S.nuevos && S.nuevos.has(p.id) ? ' k-nuevo' : '') + '">' +
+      '<header class="k-tc"><div><div class="k-mesa">' + esc(m.nombre ? m.nombre : 'Mesa ' + m.numero) + '</div><div class="k-mesero">' + esc(nombreDe(m.mesero_id) || '') + ' · ' + hora(p.capturado_at || p.creado_at) + '</div></div>' +
+      '<div class="k-reloj">' + fmtMin(ed) + '</div></header>' +
+      '<ul class="k-items">' + susItems(p).map((i) => '<li class="' + (S.tachados.has(i.id) ? 'tachado' : '') + '" onclick="tachar(' + i.id + ')"><span class="k-cant">' + i.cantidad + '</span><span>' + esc(i.nombre) +
+        ((i.variante || i.nota) ? '<span class="k-var">' + esc([i.variante, i.nota].filter(Boolean).join(' · ')) + '</span>' : '') + '</span></li>').join('') + '</ul>' +
+      (p.nota ? '<div class="k-nota">' + esc(p.nota) + '</div>' : '') +
+      '<button class="k-listo pb" onclick="accion(\'listo\',' + p.id + ',this)">LISTO ✓</button></article>';
+  }).join('');
+  const tira = listos.length ? '<div class="k-tira"><span class="k-tira-t">En la ventana</span>' + listos.map((p) => {
+      const ed = minDesde(p.listo_at || p.creado_at), m = mesaDe(p.mesa_id);
+      return '<span class="k-chip ' + (ed >= 4 ? 'rojo' : '') + '">' + esc(etiquetaMesa(m)) + ' <small>' + fmtMin(ed) + '</small></span>';
+    }).join('') + '</div>' : '';
+  return '<div class="k">' + cab +
+    (pend.length ? '<div class="k-grid">' + tickets + '</div>' : '<div class="k-vacio">Sin comandas pendientes</div>') +
+    tira + '</div>' + (S.yo.rol !== 'cocina' && S.yo.rol !== 'barra' || S.cocinaActiva ? '' :
+      '<div class="k-arranque"><button class="pb" onclick="empezarTurno()">Empezar turno<small>Activa el sonido y deja la pantalla siempre encendida</small></button></div>');
+}
+function hojaAgotados() {
+  const destino = S.yo.rol === 'barra' ? 'barra' : (S.yo.rol === 'cocina' ? 'cocina' : null);
+  abrirHoja('<div class="marca" style="font-size:24px">Agotados de hoy</div><p class="tenue chico" style="margin:4px 0 14px">Toca un platillo para marcarlo. Deja de salir en el menú de las mesas y del mesero.</p>' +
+    '<div class="agotados k-agot">' + S.menu.filter((i) => !destino || i.destino === destino).map((i) => '<button class="pb" aria-pressed="' + !i.disponible + '" onclick="alternarAgotado(\'' + i.id + '\').then(hojaAgotados)">' + esc(i.nombre) + '</button>').join('') + '</div>' +
+    '<button class="btn sec pb" style="width:100%;margin-top:16px;min-height:56px" onclick="cerrarHoja()">Listo</button>');
+}
+function tachar(id) { if (S.tachados.has(id)) S.tachados.delete(id); else S.tachados.add(id); pintar(); }
+let AUDIO = null, WAKE = null;
+function pitido() {
+  try {
+    if (!AUDIO) return;
+    [0, 0.22].forEach((t0) => {
+      const o = AUDIO.createOscillator(), g = AUDIO.createGain(), t = AUDIO.currentTime + t0;
+      o.frequency.value = 988; o.connect(g); g.connect(AUDIO.destination);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o.start(t); o.stop(t + 0.2);
+    });
+  } catch (e) {}
+}
+async function mantenerEncendida() { try { if ('wakeLock' in navigator) WAKE = await navigator.wakeLock.request('screen'); } catch (e) {} }
+function pantallaCompleta() { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} }
+async function empezarTurno() {
+  try { AUDIO = new (window.AudioContext || window.webkitAudioContext)(); await AUDIO.resume(); } catch (e) {}
+  S.cocinaActiva = true; pintar(); pitido(); mantenerEncendida();
+  try { document.documentElement.requestFullscreen(); } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.cocinaActiva) mantenerEncendida(); });
+// Detecta comandas nuevas para el pitido y el brillo
+function revisarNuevos() {
+  if (!S.yo || (S.tab !== 'cocina')) return;
+  const ids = S.pedidos.filter((p) => p.estado === 'capturado' || p.estado === 'preparando').map((p) => p.id);
+  if (!S.vistos) { S.vistos = new Set(ids); return; }
+  const nuevos = ids.filter((id) => !S.vistos.has(id));
+  ids.forEach((id) => S.vistos.add(id));
+  if (nuevos.length) {
+    nuevos.forEach((id) => S.nuevos.add(id));
+    pitido();
+    setTimeout(() => { nuevos.forEach((id) => S.nuevos.delete(id)); pintar(); }, 6000);
+  }
 }
 
 function vistaResumen() {
@@ -686,7 +785,7 @@ function cerrarHoja() { S.hojaMesa = null; TOMA = null; document.querySelectorAl
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarHoja(); });
 
 // Relojes y respaldo: repinta cada 20 s; recarga completa cada 60 s por si se perdio un aviso en vivo
-setInterval(() => { if (S.yo && !document.hidden && !document.querySelector('.hoja-fondo')) pintar(); }, 20000);
+setInterval(() => { if (S.yo && !document.hidden && !document.querySelector('.hoja-fondo')) pintar(); }, 15000);
 setInterval(() => { if (S.yo && !document.hidden) recargarPronto(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.yo) recargarPronto(); });
 iniciar();
