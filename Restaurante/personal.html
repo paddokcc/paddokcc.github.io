@@ -650,6 +650,35 @@ body:has(.hoja-fondo) #avs .av:not(:first-child){display:none}
   #imp p{margin:0;font-size:11pt;font-weight:600}#imp h3{margin:1mm 0 2.5mm;font-size:21pt;line-height:1.1}#imp svg{width:50mm;height:50mm;display:block}#imp small{margin-top:2.5mm;font-size:10pt}
 }
 
+/* v19: reportes */
+.rp-seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--capa);border:1px solid var(--linea);margin:0 0 16px;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none}.rp-seg::-webkit-scrollbar{display:none}
+.rp-seg button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:transparent;color:#A9AEB6;font-weight:700;font-size:15px;white-space:nowrap;flex:1 0 auto}.rp-seg [aria-pressed="true"]{background:var(--texto);color:var(--fondo)}
+.rp-fechas{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:0 0 16px}.rp-fechas label{font-size:13.5px;font-weight:600;color:#A9AEB6;display:flex;flex-direction:column;gap:6px}.rp-fechas input{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:var(--tarjeta);color:var(--texto);padding:0 12px;font:500 16px Inter,sans-serif;color-scheme:dark}
+.rp-cab{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px}.rp-cab>div{flex:1;min-width:0}.rp-cab h1{margin:0;font-size:24px;letter-spacing:-.02em;line-height:1.2}.rp-cab h1::first-letter{text-transform:uppercase}.rp-cab p{margin:4px 0 0;font-size:14.5px;color:#A9AEB6}.rp-cab .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px}.rp-cab .btn svg{width:18px;height:18px}
+.rp.va{opacity:.45;transition:opacity 160ms ease 120ms}
+.rp-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:18px;overflow:hidden;margin:0 0 16px}
+.rp-k div{background:var(--capa);padding:16px 18px}.rp-k dt{font-size:14px;color:#B4B8BF}.rp-k dd{margin:8px 0 0;font:400 25px/1.15 Michroma,Inter,sans-serif;font-variant-numeric:tabular-nums}.rp-k p{margin:9px 0 0;font-size:13.5px;color:#A9AEB6}
+.rp-k.ch dd{font-size:18px}.rp-k.ch div{padding:13px 18px}
+.rp-d{font-weight:700;white-space:nowrap}.rp-d.rp-si{color:#6EE7B7}.rp-d.rp-no{color:#FCA5A5}.rp-d.rp-ig{color:#C7CBD1}
+.rp-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.rp-s{background:var(--capa);border:1px solid var(--linea);border-radius:18px;padding:18px;min-width:0}.rp-s.an{grid-column:1/-1}
+.rp-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}.rp-h h2{margin:0;font-size:17px;flex:1 1 auto}
+.rp-m{display:inline-flex;gap:2px;background:var(--hundido);border-radius:11px;padding:3px}.rp-m button{min-height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#B4B8BF;font-weight:650;font-size:14px;position:relative}.rp-m button::after{content:'';position:absolute;inset:-3px 0}.rp-m [aria-pressed="true"]{background:var(--tarjeta);color:var(--texto);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.rp-i{margin:0;padding:0;list-style:none}.rp-i li{padding:12px 0;border-top:1px solid var(--linea);font-size:16px;line-height:1.45}.rp-i li:first-child{border:0;padding-top:0}.rp-i li:last-child{padding-bottom:0}.rp-i b{color:#FDBA74;font-weight:700}
+.rp-gr{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px}.rp-y{position:relative;height:210px;font-size:13px;color:#A9AEB6;text-align:right;font-variant-numeric:tabular-nums}.rp-y span{position:absolute;right:0;transform:translateY(50%);white-space:nowrap}.rp-y em{visibility:hidden;font-style:normal}
+.rp-b{position:relative;height:210px;display:flex;align-items:stretch}.rp-b>i{position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.07)}.rp-b>i.cero{background:rgba(255,255,255,.22)}
+.rp-c{flex:1 1 0;min-width:0;position:relative;display:flex;align-items:flex-end;justify-content:center;border:0;background:transparent;padding:0;outline-offset:-2px}.rp-c u{display:block;width:calc(100% - 2px);max-width:44px;min-height:2px;background:var(--acento);border-radius:4px 4px 0 0;transition:background-color 120ms ease}.rp-c:hover u,.rp-c:focus-visible u,.rp-c.si u{background:#FDBA74}
+.rp-x{grid-column:2;display:flex;margin-top:8px;font-size:13px;color:#A9AEB6}.rp-x span{flex:1 1 0;min-width:0;text-align:center;line-height:1.35;white-space:nowrap;overflow:visible}.rp-x span>b{font-weight:500;display:inline-block}
+.rp-t{position:absolute;z-index:5;pointer-events:none;background:#F1F2F4;color:#111316;border-radius:11px;padding:9px 12px;font-size:14px;line-height:1.4;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.45);transform:translate(-50%,-100%)}.rp-t b{display:block;font-size:16px}
+.rp-cal{display:grid;gap:3px;font-size:13px;color:#A9AEB6;min-width:0}.rp-cal span{display:flex;align-items:center;justify-content:center;height:34px;border-radius:7px;font-variant-numeric:tabular-nums;font-weight:600}.rp-cal .r{justify-content:flex-start;font-weight:500}.rp-cal .c{height:22px;font-weight:500}
+.rp-n{margin:14px 0 0;font-size:14px;line-height:1.5;color:#A9AEB6}
+.rp-f{padding:12px 0;border-top:1px solid var(--linea)}.rp-h+.rp-f{border-top:0;padding-top:0}.rp-f>div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.rp-f b{font-size:16px;min-width:0}.rp-f .v{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}.rp-f p{margin:4px 0 0;font-size:14px;color:#A9AEB6;line-height:1.45}.rp-f p strong{color:#EDEDED;font-weight:650}
+.rp-f .ba{height:6px;border-radius:3px;background:var(--hundido);margin-top:9px;overflow:hidden}.rp-f .ba i{display:block;height:100%;border-radius:3px;background:var(--acento)}
+.rp-mas{width:100%;min-height:46px;margin-top:10px}
+.rp-vacio{padding:56px 20px;text-align:center;color:#A9AEB6;font-size:16px;line-height:1.5}.rp-vacio b{display:block;color:var(--texto);font-size:19px;margin-bottom:6px}
+@media (max-width:860px){.rp-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.rp-k{grid-template-columns:1fr 1fr}.rp-k div{padding:14px}.rp-k dd{font-size:20px}.rp-k.ch dd{font-size:16px}.rp-s{padding:16px 14px}.rp-seg{width:100%}.rp-seg button{padding:0 8px;font-size:14.5px}.rp-cal span{height:30px;font-size:12.5px;border-radius:5px}.rp-cab .btn span{display:none}.rp-fechas label{flex:1}.rp-fechas input{width:100%;padding:0 8px}}
+@media (prefers-reduced-motion:reduce){.rp-c u,.rp.va{transition:none}}
+
 /* Pantalla de cocina: comandas colgadas del riel (se lee a 3 metros, se toca con nudillos) */
 .k{--acero:#1B1F23;--acero2:#252A30;--acero3:#323840;--riel:#8E98A3;--papel:#F6F7F3;--tinta:#16130F;--tinta2:#5B554E;--marca:#FFE266;
   --ok:#22C55E;--ok-t:#052E16;--med:#F59E0B;--med-t:#3B2300;--mal:#EF4444;--mal-t:#FFFFFF;
@@ -765,7 +794,7 @@ const minDesde = (f) => f ? Math.max(0, Math.floor((Date.now() - new Date(f).get
 const fmtMin = (m) => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0');
 const hora = (f) => f ? new Date(f).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }) : '';
 const cfg = (k, d) => (S.negocio && S.negocio.config && S.negocio.config[k] != null ? S.negocio.config[k] : d);
-const inicioHoy = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.toISOString(); };
+const inicioHoy = () => { const d = new Date(Date.now() - 5 * 3600000); d.setHours(5, 0, 0, 0); return d.toISOString(); };
 
 function avisar(texto, mal, deshacer) {
   document.querySelectorAll('.aviso').forEach((n) => n.remove());
@@ -1014,15 +1043,16 @@ function pintar() {
   if (!S.yo) return;
   if (S.tab === 'config' && document.getElementById('cfg')) return;  // v12: el editor se pinta solo
   if (TOCANDO) { PINTAR_LUEGO = true; return; }
+  if (S.tab === 'resumen' && RP.k !== 'hoy' && document.getElementById('rp')) return;  // v19: el reporte se pinta solo
   const y = window.scrollY;
   const esJefe = ['dueno', 'gerente'].indexOf(S.yo.rol) !== -1;
   const nCoc = S.pedidos.filter((p) => p.estado === 'capturado' || p.estado === 'preparando').length;
   const nRojo = S.mesas.filter((m) => estadoMesa(m).clase === 'rojo').length;
   const nPend = esJefe ? pendientes().length : 0;
   // [clave, etiqueta, etiqueta corta (celular), icono, globito, globito en rojo]
-  const tabs = esJefe ? [['salon', 'Salón en vivo', 'Salón', 'salon', nRojo, true], ['mesero', 'Mesas', 'Mesas', 'mesas', nPend, false], ['cocina', hayBarra() ? 'Cocina y barra' : 'Cocina', hayBarra() ? 'Cocina/Barra' : 'Cocina', 'cocina', nCoc, false], ['resumen', 'Resumen del día', 'Resumen', 'resumen', 0, false]]
+  const tabs = esJefe ? [['salon', 'Salón en vivo', 'Salón', 'salon', nRojo, true], ['mesero', 'Mesas', 'Mesas', 'mesas', nPend, false], ['cocina', hayBarra() ? 'Cocina y barra' : 'Cocina', hayBarra() ? 'Cocina/Barra' : 'Cocina', 'cocina', nCoc, false], ['resumen', 'Resumen y reportes', 'Resumen', 'resumen', 0, false]]
     : S.yo.rol === 'mesero' ? [['mesero', 'Mis mesas', 'Mis mesas', 'mesas', 0, false]] : [['cocina', S.yo.rol === 'barra' ? 'Barra' : 'Cocina', '', 'cocina', 0, false]];
-  const cuerpo = { salon: vistaSalon, mesero: vistaMesero, cocina: vistaCocina, resumen: vistaResumen, config: vistaConfig }[S.tab]();
+  const cuerpo = { salon: vistaSalon, mesero: vistaMesero, cocina: vistaCocina, resumen: vistaReporte, config: vistaConfig }[S.tab]();
   if (S.yo.rol === 'cocina' || S.yo.rol === 'barra') { $app.innerHTML = cuerpo; window.scrollTo(0, y); return; }
   $app.innerHTML = '<header class="barra-top">' +
       '<img class="mono-paddok" src="' + MONO_SRC + '" alt="Paddok CC" onclick="toqueSecreto()">' +
@@ -1043,7 +1073,7 @@ function pintarConexion() { const c = document.getElementById('conexion'); if (c
 function irTab(t) {
   if (S.tab === 'config' && t !== 'config' && cfgSucio()) { cfgPreguntar(() => irTab(t)); return; }
   if (S.tab === 'config' && t !== 'config') { PL = null; if (MN) mnTirarFotos(); MN = null; PE = null; }
-  S.tab = t; pintar(); window.scrollTo(0, 0);
+  const rp = document.getElementById('rp'); if (rp) rp.id = ''; S.tab = t; pintar(); window.scrollTo(0, 0);
 }
 
 function reloj(desde) {
@@ -2759,6 +2789,119 @@ function primerosPasos() {
   const l = [['Sube tu menú', S.menu.length ? crPlural(S.menu.length, 'platillo', 'platillos') : 'Es lo que van a ver tus clientes', S.menu.length > 0, 'CFG=\'menu\';irTab(\'config\')'], ['Agrega a tus meseros', mes ? crPlural(mes, 'mesero', 'meseros') : 'Cada uno entra con su PIN', mes > 0, 'CFG=\'personal\';irTab(\'config\')'], ['Graba los tags de las mesas', tag + ' de ' + S.mesas.length + (tag === 1 ? ' grabado' : ' grabados'), S.mesas.length > 0 && tag === S.mesas.length, 'tagsAbrir()']];
   if (l.every((x) => x[2])) return '';
   return '<section class="pp"><h2>Primeros pasos</h2><p>Con esto tu restaurante ya puede recibir pedidos.</p>' + l.map((x) => '<button class="pp-f pb' + (x[2] ? ' ya' : '') + '" onclick="' + x[3] + '"><i>' + ICO_OK + '</i><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>' + (x[2] ? '' : '<em>Hacerlo</em>') + '</button>').join('') + '</section>';
+}
+
+// ---------- v19: reportes ----------
+const RP = { k: 'hoy', d: null, va: false, error: '', desde: '', hasta: '', dia: 'venta', mes: 'venta', pla: 'cant', todos: false, n: 0 };
+const rpIso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const rpDia = (s) => { const p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2], 12); };
+const rpSuma = (s, n) => { const d = rpDia(s); d.setDate(d.getDate() + n); return rpIso(d); };
+const rpHoy = () => rpIso(new Date(inicioHoy()));
+const rpF = (s, o) => rpDia(s).toLocaleDateString('es-MX', o);
+const rpPesos = (n) => '$' + Math.round(Number(n || 0)).toLocaleString('es-MX');
+const rpN = (n) => Number(n || 0).toLocaleString('es-MX');
+const rpMin = (n) => n == null ? 'Sin datos' : (Number(n) < 10 ? String(Math.round(n * 10) / 10) : Math.round(n)) + ' min';
+const rpDias = () => Math.round((rpDia(RP.d.hasta) - rpDia(RP.d.desde)) / 864e5) + 1;
+const rpSeg = () => '<div class="rp-seg" role="group" aria-label="Periodo">' + [['hoy', 'Hoy'], ['ayer', 'Ayer'], ['7', '7 días'], ['28', '4 sem.'], ['x', 'Fechas']].map((x) => '<button class="pb" aria-pressed="' + (RP.k === x[0]) + '" onclick="rpIr(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</div>';
+function vistaReporte() { if (RP.k !== 'hoy') queueMicrotask(rpPintar); return rpSeg() + (RP.k === 'hoy' ? vistaResumen() : '<div id="rp"></div>'); }
+function rpIr(k) {
+  if (k === RP.k && k !== 'x') return; const h = rpHoy(); S.drillRes = null; RP.k = k; RP.todos = false;
+  if (k === 'x') { if (!RP.desde) { RP.desde = rpSuma(h, -7); RP.hasta = rpSuma(h, -1); } } else if (k !== 'hoy') { RP.hasta = rpSuma(h, -1); RP.desde = k === 'ayer' ? RP.hasta : rpSuma(h, -Number(k)); }
+  const r = document.getElementById('rp'); if (r) r.id = ''; pintar(); if (k !== 'hoy') { RP.d = null; rpCargar(); }
+}
+async function rpCargar() {
+  const n = ++RP.n; RP.va = true; RP.error = ''; rpPintar();
+  let r; try { r = await sb.rpc('reporte', { p_desde: RP.desde, p_hasta: RP.hasta }); } catch (e) { r = { error: { message: 'network' } }; }
+  if (n !== RP.n) return; RP.va = false;
+  if (r.error) RP.error = sinRed(r.error) ? 'No se pudo abrir. Revisa tu conexión.' : /reporte|schema cache/i.test(r.error.message) ? 'Falta correr paso-15-reportes.sql en Supabase.' : r.error.message; else RP.d = r.data;
+  rpPintar();
+}
+function rpFecha(c, v) { if (!v) return; RP[c] = v; if (RP.desde > RP.hasta) RP[c === 'desde' ? 'hasta' : 'desde'] = v; rpCargar(); }
+function rpRango(a, b) {
+  const f = { weekday: 'long', day: 'numeric', month: 'long' }; if (a === b) return rpF(a, f).replace(',', '');
+  const m = a.slice(0, 7) === b.slice(0, 7), y = a.slice(0, 4) !== b.slice(0, 4) ? { year: 'numeric' } : {}; return 'Del ' + rpF(a, m ? { day: 'numeric' } : Object.assign({ day: 'numeric', month: 'long' }, y)) + ' al ' + rpF(b, Object.assign({ day: 'numeric', month: 'long' }, y));
+}
+function rpCambio(a, b, menosEsMejor, decimales) {
+  if (a == null || b == null || !Number(b)) return ''; const p = (a - b) / b * 100, d = Math.abs(a - b);
+  if (decimales ? d < 0.05 : Math.abs(p) < 1) return '<span class="rp-d rp-ig">Igual</span>'; const sube = a > b;
+  return '<span class="rp-d ' + (sube !== Boolean(menosEsMejor) ? 'rp-si' : 'rp-no') + '">' + (sube ? '▲ ' : '▼ ') + (decimales ? d.toFixed(1) : Math.round(Math.abs(p)) + '%') + '</span>';
+}
+function rpPintar() {
+  const c = document.getElementById('rp'); if (!c) return; const h = rpHoy(), d = RP.d;
+  const fechas = RP.k === 'x' ? '<div class="rp-fechas"><label>Desde<input type="date" value="' + RP.desde + '" max="' + h + '" onchange="rpFecha(\'desde\',this.value)"></label><label>Hasta<input type="date" value="' + RP.hasta + '" max="' + h + '" onchange="rpFecha(\'hasta\',this.value)"></label></div>' : '';
+  if (RP.error) { c.innerHTML = fechas + '<div class="rp-vacio"><b>' + esc(RP.error) + '</b><button class="btn sec pb" style="margin-top:14px" onclick="rpCargar()">Intentar de nuevo</button></div>'; return; }
+  if (!d) { c.innerHTML = fechas + '<div class="rp-vacio" role="status">Sumando tus pedidos...</div>'; return; }
+  if (!d.total.mesas) { c.innerHTML = fechas + '<div class="rp-cab"><div><h1>' + rpRango(d.desde, d.hasta) + '</h1></div></div><div class="rp-vacio"><b>No hubo mesas en estas fechas</b>' + (d.primero ? 'Tu primer día en Paddok fue el ' + rpF(d.primero, { day: 'numeric', month: 'long', year: 'numeric' }) + '.' : 'Cuando atiendas tu primera mesa, aquí vas a ver tus números.') + '</div>'; return; }
+  const t = d.total, a = d.antes, hay = a.mesas > 0, n = rpDias(), pm = (x) => x.con_pedido ? x.venta / x.con_pedido : null, k = (et, v, cam, nota) => '<div><dt>' + et + '</dt><dd>' + v + '</dd>' + (cam || nota ? '<p>' + (cam || '') + (nota ? (cam ? ' ' : '') + nota : '') + '</p>' : '') + '</div>';
+  const contra = !hay ? 'Todavía no hay un periodo anterior para comparar.' : 'Comparado con ' + (n === 1 ? 'el ' + rpF(d.antes_desde, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '') : 'los días ' + rpRango(d.antes_desde, d.antes_hasta).replace(/^Del /, 'del '));
+  c.innerHTML = fechas + '<div class="rp' + (RP.va ? ' va' : '') + '"><div class="rp-cab"><div><h1>' + rpRango(d.desde, d.hasta) + '</h1><p>' + contra + (d.hasta >= h ? ' El día de hoy todavía no termina.' : '') + '</p></div><button class="btn sec pb" aria-label="Descargar para Excel" onclick="rpBajar()">' + trazo('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>') + '<span>Descargar</span></button></div>' +
+    '<dl class="rp-k">' + k('Venta en pedidos', rpPesos(t.venta), hay && rpCambio(t.venta, a.venta)) + k('Mesas atendidas', rpN(t.mesas), hay && rpCambio(t.mesas, a.mesas)) + k('Promedio por mesa', t.con_pedido ? rpPesos(pm(t)) : 'Sin datos', hay && rpCambio(pm(t), pm(a))) + k('Calificación', t.calif ? Number(t.calif).toFixed(1) + '★' : 'Sin datos', hay && rpCambio(t.calif, a.calif, false, true), t.ncalif ? (t.ncalif === 1 ? '1 opinión' : rpN(t.ncalif) + ' opiniones') : '') + '</dl>' +
+    '<dl class="rp-k ch">' + k('Responder a un llamado', rpMin(t.respuesta), hay && rpCambio(t.respuesta, a.respuesta, true)) + k('Preparar un pedido', rpMin(t.preparar), hay && rpCambio(t.preparar, a.preparar, true)) + k('Tiempo en la mesa', rpMin(t.estancia)) + k('«Algo no está bien»', rpN(t.fallas), '', t.fallas ? (t.fallas_ok === t.fallas ? 'Todos atendidos' : t.fallas_ok + ' atendidos') : 'Ningún problema') + '</dl>' +
+    '<div class="rp-g">' + rpIdeas() + (n > 1 ? '<section class="rp-s an" id="rpDias"></section>' : '') + '<section class="rp-s an" id="rpHoras"></section><section class="rp-s" id="rpMes"></section><section class="rp-s" id="rpPla"></section>' + rpOpiniones() + '</div>' +
+    '<p class="rp-n">La venta es la suma de lo que se pidió en Paddok, al precio que tenía ese día. No incluye descuentos ni propinas; tu corte de caja es el que manda. Cada día va de 5 de la mañana a 5 de la mañana.</p></div>';
+  if (n > 1) rpPintaDias(); rpPintaHoras(); rpPintaMes(); rpPintaPla();
+}
+// Frases con lo que conviene ver primero (solo cuando hay datos suficientes)
+function rpIdeas() {
+  const d = RP.d, n = rpDias(), l = [], b = (x) => '<b>' + esc(x) + '</b>', dias = d.dias.filter((x) => x.mesas);
+  if (n >= 5 && dias.length >= 3) { const m = dias.slice().sort((x, y) => y.venta - x.venta)[0]; if (m.venta > 0) l.push('Tu mejor día fue el ' + b(rpF(m.dia, { weekday: 'long', day: 'numeric', month: n > 20 ? 'long' : undefined }).replace(',', '')) + ', con ' + rpPesos(m.venta) + ' en ' + m.mesas + ' mesas.'); }
+  const r = d.meseros.filter((m) => m.respuesta != null && m.mesas >= 5).sort((x, y) => y.respuesta - x.respuesta);
+  if (r.length >= 2) { const o = r.slice(1), p = o.reduce((s, m) => s + Number(m.respuesta), 0) / o.length; if (r[0].respuesta >= 3 && r[0].respuesta >= p * 1.6) l.push(b(r[0].nombre) + ' tarda ' + rpMin(r[0].respuesta) + ' en responder a sus mesas; los demás, ' + rpMin(p) + (r[0].mesas > 1.15 * o.reduce((s, m) => s + m.mesas, 0) / o.length ? '. Atiende más mesas que ellos: quizá son demasiadas.' : '.')); }
+  if (n >= 7 && d.antes.mesas) { const s = d.platillos.filter((p) => p.antes >= 8 && p.cant >= 8).map((p) => [p, (p.cant - p.antes) / p.antes]).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]))[0]; if (s && Math.abs(s[1]) >= 0.2) l.push(b(s[0].nombre) + (s[1] > 0 ? ' subió ' : ' bajó ') + Math.round(Math.abs(s[1]) * 100) + '%: de ' + s[0].antes + ' a ' + s[0].cant + ' pedidos.'); }
+  if (n >= 7 && d.total.platillos >= 50 && d.sin_pedir.length) l.push('Nadie pidió ' + (d.sin_pedir.length <= 2 ? d.sin_pedir.map(b).join(' ni ') : b(d.sin_pedir.length + ' platillos') + ' de tu menú') + '. ' + (d.sin_pedir.length <= 2 ? 'Revisa si conviene seguir teniéndolo.' : 'Los ves abajo, en Platillos.'));
+  return l.length ? '<section class="rp-s an"><div class="rp-h"><h2>Lo que conviene ver</h2></div><ul class="rp-i">' + l.slice(0, 4).map((x) => '<li>' + x + '</li>').join('') + '</ul></section>' : '';
+}
+const rpBot = (v, op, f) => '<div class="rp-m" role="group">' + op.map((x) => '<button class="pb" aria-pressed="' + (v === x[0]) + '" onclick="' + f + '(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</div>';
+// Barras: una sola serie, eje desde cero, con detalle al pasar o tocar
+function rpBarras(l, dinero) {
+  const mx = Math.max(1, ...l.map((x) => x.v)), e = Math.pow(10, Math.floor(Math.log10(mx / 3))), paso = Math.max(dinero ? 1 : 1, [1, 2, 2.5, 5, 10].map((x) => x * e).find((x) => mx / x <= 4) || e * 10), tope = Math.ceil(mx / paso) * paso, ma = []; for (let v = 0; v <= tope + paso / 100; v += paso) ma.push(v);
+  const f = (v) => dinero ? (tope >= 1000 ? '$' + (v / 1000).toLocaleString('es-MX', { maximumFractionDigits: 1 }) + (v ? ' mil' : '') : '$' + v) : rpN(v), largo = f(ma[ma.length - 1]);
+  return '<div class="rp-gr"><div class="rp-y" aria-hidden="true"><em>' + (f(ma[1]).length > largo.length ? f(ma[1]) : largo) + '</em>' + ma.map((v) => '<span style="bottom:' + v / tope * 100 + '%">' + f(v) + '</span>').join('') + '</div><div class="rp-b">' + ma.map((v) => '<i' + (v ? '' : ' class="cero"') + ' style="bottom:' + v / tope * 100 + '%"></i>').join('') +
+    l.map((x) => '<button type="button" class="rp-c" aria-label="' + esc(x.t + ': ' + x.d) + '" data-t="' + esc(x.t) + '" data-d="' + esc(x.d) + '">' + (x.v ? '<u style="height:' + x.v / tope * 100 + '%"></u>' : '') + '</button>').join('') + '</div><div class="rp-x" aria-hidden="true">' + l.map((x) => '<span>' + (x.x ? '<b>' + esc(x.x).replace('|', '<br>') + '</b>' : '') + '</span>').join('') + '</div></div>';
+}
+function rpNube(b) {
+  document.querySelectorAll('.rp-t').forEach((n) => n.remove()); document.querySelectorAll('.rp-c.si').forEach((n) => n.classList.remove('si')); if (!b) return;
+  const g = b.closest('.rp-gr'), u = b.querySelector('u'), R = g.getBoundingClientRect(), q = (u || b).getBoundingClientRect(), t = document.createElement('div'); t.className = 'rp-t'; t.innerHTML = '<b>' + esc(b.dataset.d) + '</b>' + esc(b.dataset.t); g.appendChild(t); b.classList.add('si');
+  const w = t.offsetWidth / 2; t.style.left = Math.min(R.width - w, Math.max(w, q.left + q.width / 2 - R.left)) + 'px'; t.style.top = Math.max(t.offsetHeight - 14, (u ? q.top : q.bottom) - R.top - 8) + 'px';
+}
+document.addEventListener('pointerover', (e) => { const b = e.target.closest && e.target.closest('.rp-c'); if (b) rpNube(b); else if (e.pointerType === 'mouse' && document.querySelector('.rp-t')) rpNube(); });
+document.addEventListener('focusin', (e) => { if (e.target.classList && e.target.classList.contains('rp-c')) rpNube(e.target); });
+document.addEventListener('pointerdown', (e) => { if (document.querySelector('.rp-t') && !(e.target.closest && e.target.closest('.rp-c'))) rpNube(); });
+function rpPintaDias(v) {
+  if (v) RP.dia = v; const d = RP.d, n = d.dias.length, dine = RP.dia === 'venta', det = (x) => dine ? rpPesos(x.venta) + ' en ' + crPlural(x.mesas, 'mesa', 'mesas') : crPlural(x.mesas, 'mesa', 'mesas'); let l;
+  if (n > 62) { const w = {}; d.dias.forEach((x) => { const f = rpDia(x.dia), k = rpSuma(x.dia, -((f.getDay() + 6) % 7)); (w[k] = w[k] || { dia: k, venta: 0, mesas: 0 }).venta += Number(x.venta); w[k].mesas += x.mesas; }); let mes = ''; l = Object.values(w).map((x) => { const m = rpF(x.dia, { month: 'short' }), nu = m !== mes; mes = m; return { v: Number(x[RP.dia]), t: 'Semana del ' + rpF(x.dia, { day: 'numeric', month: 'long' }), d: det(x), x: nu ? m : '' }; }); }
+  else l = d.dias.map((x, i) => { const lun = rpDia(x.dia).getDay() === 1; return { v: Number(x[RP.dia]), t: rpF(x.dia, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''), d: det(x), x: n <= 10 ? rpF(x.dia, { weekday: 'short' }) + '|' + rpDia(x.dia).getDate() : lun && i < n - 2 ? rpF(x.dia, { day: 'numeric', month: 'short' }) : '' }; });
+  document.getElementById('rpDias').innerHTML = '<div class="rp-h"><h2>' + (n > 62 ? 'Semana por semana' : 'Día por día') + '</h2>' + rpBot(RP.dia, [['venta', 'Venta'], ['mesas', 'Mesas']], 'rpPintaDias') + '</div>' + rpBarras(l, dine);
+}
+function rpPintaHoras() {
+  const d = RP.d, c = document.getElementById('rpHoras'), hs = d.horas.map((x) => (x.h + 19) % 24); if (!hs.length) { c.remove(); return; }
+  const a = Math.min(...hs), z = Math.max(...hs), cols = []; for (let i = a; i <= z; i++) cols.push((i + 5) % 24); const hora = (h) => (h % 12 || 12) + (h < 12 ? ' am' : ' pm');
+  if (rpDias() === 1) { c.innerHTML = '<div class="rp-h"><h2>A qué hora llegaron</h2></div>' + rpBarras(cols.map((h) => { const n = d.horas.filter((x) => x.h === h).reduce((s, x) => s + x.n, 0); return { v: n, t: 'De ' + hora(h) + ' a ' + hora((h + 1) % 24), d: crPlural(n, 'mesa', 'mesas'), x: hora(h) }; }), false); return; }
+  const veces = {}; d.dias.forEach((x) => { if (x.dia < d.primero) return; const s = (rpDia(x.dia).getDay() + 6) % 7 + 1; veces[s] = (veces[s] || 0) + 1; }); const v = (s, h) => { const q = d.horas.find((x) => x.s === s && x.h === h); return q ? q.n / veces[s] : 0; }, mx = Math.max(...d.horas.map((x) => v(x.s, x.h)));
+  const filas = [1, 2, 3, 4, 5, 6, 7].filter((s) => veces[s]), N = ['', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+  c.innerHTML = '<div class="rp-h"><h2>Cuándo se llena</h2></div><div class="rp-cal" style="grid-template-columns:34px repeat(' + cols.length + ',minmax(0,1fr))"><span class="c"></span>' + cols.map((h) => '<span class="c">' + (h % 12 || 12) + '</span>').join('') + filas.map((s) => '<span class="r">' + N[s] + '</span>' + cols.map((h) => { const q = v(s, h), p = q / mx; return '<span title="' + N[s] + ', ' + hora(h) + ': ' + (Math.round(q * 10) / 10) + ' mesas" style="background:' + (q ? 'rgba(249,115,22,' + (0.12 + p * 0.88).toFixed(2) + ')' : 'rgba(255,255,255,.03)') + ';color:' + (p > 0.74 ? '#120E0C' : '#EDEDED') + '">' + (q ? (q >= 0.95 ? Math.round(q) : '<1') : '') + '</span>'; }).join('')).join('') + '</div><p class="rp-n">Mesas que llegan en promedio cada hora, de ' + hora(cols[0]) + ' a ' + hora((cols[cols.length - 1] + 1) % 24) + '. Entre más naranja, más gente.</p>';
+}
+function rpPintaMes(o) {
+  if (o) RP.mes = o; const l = RP.d.meseros.slice(), nul = (x) => x == null; l.sort((a, b) => RP.mes === 'calif' ? (nul(a.calif) - nul(b.calif)) || b.calif - a.calif : RP.mes === 'respuesta' ? (nul(a.respuesta) - nul(b.respuesta)) || a.respuesta - b.respuesta : b.venta - a.venta);
+  const mx = Math.max(1, ...l.map((m) => Number(m.venta))), gr = { venta: (m) => rpPesos(m.venta), calif: (m) => m.calif ? Number(m.calif).toFixed(1) + '★' : 'Sin opiniones', respuesta: (m) => m.respuesta == null ? 'Sin llamados' : rpMin(m.respuesta) };
+  document.getElementById('rpMes').innerHTML = '<div class="rp-h"><h2>Meseros</h2>' + rpBot(RP.mes, [['venta', 'Venta'], ['calif', 'Calificación'], ['respuesta', 'Rapidez']], 'rpPintaMes') + '</div>' + (l.length ? l.map((m) => '<div class="rp-f"><div><b>' + esc(m.nombre) + (m.activo ? '' : ' (ya no está)') + '</b><span class="v">' + gr[RP.mes](m) + '</span></div>' + (RP.mes === 'venta' ? '<div class="ba"><i style="width:' + m.venta / mx * 100 + '%"></i></div>' : '') + '<p>' + [crPlural(m.mesas, 'mesa', 'mesas'), m.con_pedido ? rpPesos(m.venta / m.con_pedido) + ' por mesa' : '', RP.mes !== 'calif' && m.calif ? Number(m.calif).toFixed(1) + '★' : '', RP.mes !== 'respuesta' && m.respuesta != null ? 'responde en ' + rpMin(m.respuesta) : '', m.fallas ? crPlural(m.fallas, 'problema', 'problemas') : ''].filter(Boolean).join(', ') + '</p></div>').join('') : '<p class="rp-n" style="margin:0">Ninguna mesa tenía mesero asignado. Asígnalas en Configuración, Personal.</p>');
+}
+function rpPintaPla(o) {
+  if (o === 'mas') RP.todos = !RP.todos; else if (o) { RP.pla = o; RP.todos = false; } const d = RP.d, k = RP.pla, l = d.platillos.slice().sort((a, b) => b[k] - a[k]), mx = Math.max(1, ...l.map((p) => Number(p[k]))), ver = RP.todos ? l : l.slice(0, 7), hay = d.antes.mesas > 0;
+  document.getElementById('rpPla').innerHTML = '<div class="rp-h"><h2>Platillos</h2>' + rpBot(k, [['cant', 'Más pedidos'], ['venta', 'Más venta']], 'rpPintaPla') + '</div>' + (l.length ? ver.map((p) => '<div class="rp-f"><div><b>' + esc(p.nombre) + '</b><span class="v">' + (k === 'cant' ? rpN(p.cant) : rpPesos(p.venta)) + '</span></div><div class="ba"><i style="width:' + p[k] / mx * 100 + '%"></i></div><p>' + (k === 'cant' ? rpPesos(p.venta) : crPlural(rpN(p.cant), 'pedido', 'pedidos')) + (hay ? (p.antes ? (k === 'cant' ? ', ' : '. En cantidad: ') + rpCambio(p.cant, p.antes) + (k === 'cant' ? ' contra ' + p.antes : '') : ', nuevo en este periodo') : '') + '</p></div>').join('') + (l.length > 7 ? '<button class="btn sec chico pb rp-mas" onclick="rpPintaPla(\'mas\')">' + (RP.todos ? 'Ver menos' : 'Ver los ' + l.length) + '</button>' : '') : '<p class="rp-n" style="margin:0">No hubo pedidos en estas fechas.</p>') +
+    (d.sin_pedir.length ? '<p class="rp-n"><strong style="color:#EDEDED">Nadie pidió:</strong> ' + esc(d.sin_pedir.join(', ')) + '.</p>' : '');
+}
+function rpOpiniones() {
+  const l = RP.d.comentarios; if (!l.length) return '';
+  return '<section class="rp-s an"><div class="rp-h"><h2>Lo que dijeron los clientes</h2></div>' + l.slice(0, 12).map((c) => '<div class="rp-f"><div><b>' + (c.texto ? '«' + esc(c.texto) + '»' : 'Sin comentario') + '</b><span class="v" style="color:' + (c.calif && c.calif <= 3 ? '#FCA5A5' : '#6EE7B7') + '">' + (c.calif ? c.calif + '★' : '') + '</span></div><p>' + esc([c.mesa, c.mesero, new Date(c.at).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '')].filter(Boolean).join(', ')) + '</p></div>').join('') + (l.length > 12 ? '<p class="rp-n">Son las 12 más bajas y recientes.</p>' : '') + '</section>';
+}
+// Archivo para Excel (CSV): protegido contra textos que empiezan como formula
+async function rpBajar() {
+  const d = RP.d, q = (x) => { let s = x == null ? '' : typeof x === 'number' ? String(x) : String(x); if (typeof x !== 'number' && /^[=+\-@\t]/.test(s)) s = '\'' + s; return '"' + s.replace(/"/g, '""') + '"'; }, n = (x) => x == null ? '' : Number(x);
+  const f = [[d.nombre], ['Reporte', d.desde + ' a ' + d.hasta], [], ['Día', 'Mesas', 'Venta en pedidos', 'Calificación']].concat(d.dias.map((x) => [x.dia, x.mesas, n(x.venta), n(x.calif)]), [[], ['Mesero', 'Mesas', 'Venta en pedidos', 'Calificación', 'Opiniones', 'Minutos en responder', 'Problemas']], d.meseros.map((m) => [m.nombre, m.mesas, n(m.venta), n(m.calif), m.ncalif, n(m.respuesta), m.fallas]), [[], ['Platillo', 'Categoría', 'Cantidad', 'Venta', 'Cantidad del periodo anterior']], d.platillos.map((p) => [p.nombre, p.categoria, n(p.cant), n(p.venta), n(p.antes)]));
+  const nom = 'Reporte ' + d.desde + ' a ' + d.hasta + '.csv', b = new Blob(['\ufeff' + f.map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' });
+  try { const a = new File([b], nom, { type: 'text/csv' }); if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [a] })) { await navigator.share({ files: [a] }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); avisar('Reporte descargado. Se abre con Excel.');
 }
 
 const appLibre = () => S.yo && !TG && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
