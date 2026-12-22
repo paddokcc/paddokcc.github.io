@@ -153,6 +153,22 @@ td.num{font-family:'JetBrains Mono',monospace;text-align:right}
 .centro{min-height:60dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
 .spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--hundido);border-top-color:var(--acento);animation:gira 800ms linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
+.opcion{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;border-radius:12px;border:1px solid var(--linea);background:var(--tarjeta);padding:10px 14px;margin-bottom:8px;text-align:left;font-size:15px;font-weight:600}
+.opcion[aria-pressed="true"]{border-color:var(--acento);background:rgba(249,115,22,.10)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--linea);background:transparent;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--tenue);min-height:40px}
+.chip[aria-pressed="true"]{background:var(--texto);color:var(--fondo);border-color:var(--texto)}
+.plat{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;border:0;border-bottom:1px solid var(--linea);background:transparent;text-align:left;padding:8px 2px}
+.plat:disabled{opacity:.4}
+.plat .nom{flex:1;font-weight:600;font-size:15px}
+.plat .cnt{background:var(--acento);color:#120E0C;border-radius:999px;padding:2px 9px;font-weight:800;font-size:13px}
+.pie-toma{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));background:var(--capa);padding:12px 0 calc(16px + env(safe-area-inset-bottom));margin-top:8px;border-top:1px solid var(--linea)}
+.cant{display:flex;align-items:center;gap:14px}
+.cant button{width:44px;height:44px;border-radius:12px;border:1px solid var(--linea);background:var(--tarjeta);font-size:20px;font-weight:700}
+.cant b{font-family:'JetBrains Mono',monospace;font-size:20px;min-width:24px;text-align:center}
+.campo-txt{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--linea);background:var(--tarjeta);color:var(--texto);padding:0 12px;font-size:15px}
+.btn-flotante{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;min-height:56px;border-radius:999px;border:0;background:var(--acento);color:#120E0C;font-weight:800;font-size:16px;padding:0 22px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .interruptor{display:flex;background:var(--hundido);border-radius:10px;padding:3px}
 .interruptor button{border:0;background:transparent;color:var(--tenue);font-weight:600;font-size:13px;padding:6px 12px;border-radius:8px;min-height:34px}
 .interruptor button[aria-pressed="true"]{background:var(--tarjeta);color:var(--texto)}
@@ -161,7 +177,7 @@ td.num{font-family:'JetBrains Mono',monospace;text-align:right}
 <body>
 <div id="app"><div class="centro"><div class="spin" aria-hidden="true"></div></div></div>
 <script>
-// Paddok Restaurante - app del personal (v1): mesero, cocina, salon en vivo y resumen del dueno
+// Paddok Restaurante - app del personal (v2: modo comandero, tomar pedido, cuenta): mesero, cocina, salon en vivo y resumen del dueno
 const SUPABASE_URL = 'https://ifqjxywiarokhsypqvoh.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_P6rGQIrZ2V2yxqvnOk8sVQ_6sh9IZo-';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -240,18 +256,19 @@ async function cargarTodo() {
   S.cargando = true;
   const n = S.yo.negocio_id, hoy = inicioHoy();
   try {
-    const [ar, me, pe, mn, vi, pd, ll] = await Promise.all([
+    const [ar, me, pe, mn, ct, vi, pd, ll] = await Promise.all([
       sb.from('areas').select('*').eq('negocio_id', n).order('orden'),
       sb.from('mesas').select('*').eq('negocio_id', n).order('numero'),
       sb.from('personal').select('*').eq('negocio_id', n),
       sb.from('menu_items').select('*').eq('negocio_id', n).order('orden'),
+      sb.from('menu_categorias').select('*').eq('negocio_id', n).order('orden'),
       sb.from('visitas').select('*').eq('negocio_id', n).gte('abierta_at', hoy),
       sb.from('pedidos').select('*').eq('negocio_id', n).gte('creado_at', hoy),
       sb.from('llamados').select('*').eq('negocio_id', n).gte('creado_at', hoy)
     ]);
-    const err = [ar, me, pe, mn, vi, pd, ll].find((r) => r.error);
+    const err = [ar, me, pe, mn, ct, vi, pd, ll].find((r) => r.error);
     if (err) throw err.error;
-    S.areas = ar.data; S.mesas = me.data; S.personal = pe.data; S.menu = mn.data;
+    S.areas = ar.data; S.mesas = me.data; S.personal = pe.data; S.menu = mn.data; S.cats = ct.data;
     S.visitas = vi.data; S.pedidos = pd.data; S.llamados = ll.data;
     // tambien visitas abiertas de antes de hoy (por si el turno cruza medianoche)
     const ids = S.pedidos.map((p) => p.id);
@@ -280,6 +297,9 @@ function suscribir() {
 }
 
 // ---------- Logica del salon ----------
+const comandero = () => cfg('modo', 'puente') === 'comandero';
+const etiquetaMesa = (m) => m.nombre ? m.nombre.replace('Barra ', 'B') : String(m.numero);
+const dinero = (n) => '$' + Number(n || 0).toLocaleString('es-MX', { maximumFractionDigits: 2 });
 const visitaAbierta = (mesaId) => S.visitas.find((v) => v.mesa_id === mesaId && v.estado !== 'cerrada');
 const nombreDe = (id) => (S.personal.find((p) => p.id === id) || {}).nombre || '';
 const mesaDe = (id) => S.mesas.find((m) => m.id === id) || {};
@@ -303,7 +323,10 @@ function pendientes(filtroMesa) {
     S.pedidos.filter((p) => p.visita_id === v.id).forEach((p) => {
       if (p.estado === 'nuevo') {
         const ed = minDesde(p.creado_at);
-        out.push({ clase: ed >= minPed ? 'rojo' : 'naranja', prio: 1, mesa: m, edad: ed, que: 'Pedido nuevo: pásalo a caja', det: textoItems(p.id) + (p.nota ? ' · Nota: ' + p.nota : ''), tipo: 'capturar', id: p.id, accion: 'Ya lo capturé' });
+        out.push({ clase: ed >= minPed ? 'rojo' : 'naranja', prio: 1, mesa: m, edad: ed, que: comandero() ? 'Pidieron desde la mesa: revísalo' : 'Pedido nuevo: pásalo a caja', det: textoItems(p.id) + (p.nota ? ' · Nota: ' + p.nota : ''), tipo: 'capturar', id: p.id, accion: comandero() ? 'Enviar a cocina' : 'Ya lo capturé' });
+      } else if (p.estado === 'capturado' || p.estado === 'preparando') {
+        const ed = minDesde(p.capturado_at || p.creado_at), lim = cfg('min_cocina', 20);
+        if (ed >= lim) out.push({ clase: ed >= lim + 10 ? 'rojo' : 'naranja', prio: 4, mesa: m, edad: ed, que: 'Lleva mucho en cocina: revisa', det: textoItems(p.id), tipo: 'cocina', id: p.id, accion: null });
       } else if (p.estado === 'listo') {
         const ed = minDesde(p.listo_at || p.creado_at);
         out.push({ clase: ed >= 4 ? 'rojo' : 'naranja', prio: 1, mesa: m, edad: ed, que: 'Listo en cocina: llévalo', det: textoItems(p.id), tipo: 'entregar', id: p.id, accion: 'Entregado' });
@@ -340,7 +363,7 @@ async function accion(tipo, id, btn) {
   if (S.hojaMesa) hojaMesa(S.hojaMesa);
   const deshacer = tipo === 'entregar' ? async () => { await sb.from('pedidos').update({ estado: 'listo', entregado_at: null }).eq('id', id); await cargarTodo(); pintar(); }
     : tipo === 'listo' ? async () => { await sb.from('pedidos').update({ estado: 'preparando', listo_at: null }).eq('id', id); await cargarTodo(); pintar(); } : null;
-  avisar({ capturar: 'Capturado. La cocina ya lo tiene.', llamado: 'Atendido.', entregar: 'Entregado.', empezar: 'En preparación.', listo: 'Listo: ya le avisamos al mesero.' }[tipo] || 'Hecho.', false, deshacer);
+  avisar({ capturar: comandero() ? 'Enviado a cocina.' : 'Capturado. La cocina ya lo tiene.', llamado: 'Atendido.', entregar: 'Entregado.', empezar: 'En preparación.', listo: 'Listo: ya le avisamos al mesero.' }[tipo] || 'Hecho.', false, deshacer);
 }
 async function cerrarMesa(mesaId, btn) {
   if (!confirm('¿Cerrar la mesa? Úsalo cuando el cliente ya pagó y se fue.')) return;
@@ -398,7 +421,7 @@ function tarjetaMesa(m) {
   const color = { libre: 'var(--libre)', verde: 'var(--verde)', naranja: 'var(--naranja)', rojo: 'var(--rojo)' }[e.clase];
   return '<button class="m pb ' + e.clase + '" onclick="hojaMesa(\'' + m.id + '\')" aria-label="Mesa ' + m.numero + ': ' + esc(e.texto) + '">' +
     '<span class="punto' + (e.clase === 'rojo' ? ' vivo' : '') + '" style="background:' + color + '"></span>' +
-    '<span class="n">' + esc(m.nombre && m.forma === 'barra' ? 'B' + (m.numero - 13) : m.numero) + '</span>' +
+    '<span class="n">' + esc(etiquetaMesa(m)) + '</span>' +
     '<span class="e">' + esc(e.texto) + (e.v ? '<br><span class="mono">' + fmtMin(e.edad) + '</span>' : '') + '</span></button>';
 }
 
@@ -412,7 +435,8 @@ function vistaMesero() {
       '<div class="interruptor" role="group" aria-label="Mesas"><button class="pb" aria-pressed="' + S.soloMias + '" onclick="S.soloMias=true;pintar()">Mis mesas</button><button class="pb" aria-pressed="' + !S.soloMias + '" onclick="S.soloMias=false;pintar()">Todas</button></div></div>' : '') +
     '<div class="sec-titulo">Por atender <span class="cuenta-badge">' + lista.length + '</span></div>' +
     (lista.length ? '<div class="urg">' + lista.map(tarjetaPendiente).join('') + '</div>' : '<div class="vacio">Todo al día. Ninguna mesa está esperando.</div>') +
-    '<div class="sec-titulo">Mesas</div><div class="mesas">' + mesas.map(tarjetaMesa).join('') + '</div>';
+    '<div class="sec-titulo">Mesas</div><div class="mesas">' + mesas.map(tarjetaMesa).join('') + '</div>' +
+    (comandero() ? '<div style="height:80px"></div><button class="btn-flotante pb" onclick="tomarPedido()">+ Tomar pedido</button>' : '');
 }
 
 function vistaSalon() {
@@ -431,7 +455,7 @@ function vistaSalon() {
   const plano = S.mesas.map((m) => {
     const e = estadoMesa(m);
     return '<button class="pm pb ' + e.clase + ' ' + m.forma + '" style="left:' + m.pos_x + '%;top:' + m.pos_y + '%" onclick="hojaMesa(\'' + m.id + '\')" aria-label="Mesa ' + m.numero + ': ' + esc(e.texto) + '">' +
-      '<span class="n">' + esc(m.forma === 'barra' ? 'B' + (m.numero - 13) : m.numero) + '</span>' + (e.v ? '<span class="t">' + fmtMin(e.edad) + '</span>' : '') + '</button>';
+      '<span class="n">' + esc(etiquetaMesa(m)) + '</span>' + (e.v ? '<span class="t">' + fmtMin(e.edad) + '</span>' : '') + '</button>';
   }).join('');
   return (fallas.length ? fallas.map((f) => '<div class="banner entra"><span class="vivo" style="width:10px;height:10px;border-radius:50%;background:var(--rojo);flex:none"></span>' +
       '<div style="flex:1"><b>Mesa ' + esc(f.mesa.numero) + ': algo no está bien</b><div class="chico">' + esc(f.det) + ' · hace ' + fmtMin(f.edad) + ' · ' + esc(nombreDe(f.mesa.mesero_id) || 'sin mesero') + '</div></div>' +
@@ -536,6 +560,96 @@ function vistaResumen() {
     '</div>';
 }
 
+
+// ---------- Cuenta de la mesa (modo comandero) ----------
+function cuentaHtml(peds) {
+  const lineas = {};
+  peds.filter((p) => p.estado !== 'cancelado').forEach((p) => itemsDe(p.id).forEach((i) => {
+    const k = i.nombre + '|' + (i.variante || '') + '|' + Number(i.precio || 0);
+    if (!lineas[k]) lineas[k] = { nombre: i.nombre, variante: i.variante, precio: Number(i.precio || 0), cant: 0 };
+    lineas[k].cant += i.cantidad;
+  }));
+  const ls = Object.values(lineas);
+  if (!ls.length) return '';
+  const total = ls.reduce((a, l) => a + l.cant * l.precio, 0);
+  return '<div class="sec-titulo">Cuenta</div>' + ls.map((l) => '<div class="renglon"><span>' + l.cant + '× ' + esc(l.nombre) + (l.variante ? ' <span class="tenue">(' + esc(l.variante) + ')</span>' : '') + '</span><span class="mono">' + dinero(l.cant * l.precio) + '</span></div>').join('') +
+    '<div class="renglon" style="font-weight:800;font-size:16px;border-bottom:0"><span>Total</span><span class="mono">' + dinero(total) + '</span></div>';
+}
+
+// ---------- Tomar pedido (mesero) ----------
+let TOMA = null;
+function tomarPedido(mesaId) {
+  S.hojaMesa = null;
+  if (!mesaId) {
+    const mia = (m) => S.yo.rol !== 'mesero' || m.mesero_id === S.yo.id;
+    const orden = S.mesas.filter(mia).concat(S.mesas.filter((m) => !mia(m)));
+    abrirHoja('<div class="marca" style="font-size:22px;margin-bottom:12px">¿Para qué mesa?</div><div class="mesas">' + orden.map((m) => {
+      const e = estadoMesa(m);
+      return '<button class="m pb ' + e.clase + '" onclick="tomarPedido(\'' + m.id + '\')"><span class="n">' + esc(etiquetaMesa(m)) + '</span><span class="e">' + esc(e.texto) +
+        (m.mesero_id && m.mesero_id !== S.yo.id ? '<br>' + esc(nombreDe(m.mesero_id)) : '') + '</span></button>';
+    }).join('') + '</div>');
+    return;
+  }
+  const cats = (S.cats || []).filter((c) => S.menu.some((i) => i.categoria_id === c.id));
+  TOMA = { mesaId: mesaId, cat: cats.length ? cats[0].id : null, carrito: [], sel: null, nota: '' };
+  pintarToma();
+}
+function pintarToma() {
+  const m = mesaDe(TOMA.mesaId);
+  const cats = (S.cats || []).filter((c) => S.menu.some((i) => i.categoria_id === c.id));
+  const n = TOMA.carrito.reduce((a, x) => a + x.cantidad, 0);
+  let html = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="marca" style="font-size:22px">' + esc(m.nombre || 'Mesa ' + m.numero) + '</div><span class="chico tenue">Tomar pedido</span></div>';
+  if (TOMA.sel) {
+    const it = TOMA.sel.item;
+    html += '<div class="marca" style="font-size:19px;margin:12px 0 4px">' + esc(it.nombre) + '</div><div class="mono tenue chico">' + dinero(it.precio) + '</div>' +
+      (it.variantes || []).map((v, k) => '<button class="opcion pb" style="margin-top:8px" aria-pressed="' + (TOMA.sel.variante === v) + '" onclick="TOMA.sel.variante=TOMA.sel.item.variantes[' + k + '];pintarToma()">' + esc(v) + '</button>').join('') +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0"><span class="chico tenue" style="font-weight:600">Cantidad</span><div class="cant"><button class="pb" aria-label="Menos" onclick="TOMA.sel.cantidad=Math.max(1,TOMA.sel.cantidad-1);pintarToma()">−</button><b>' + TOMA.sel.cantidad + '</b><button class="pb" aria-label="Más" onclick="TOMA.sel.cantidad=Math.min(20,TOMA.sel.cantidad+1);pintarToma()">+</button></div></div>' +
+      '<input class="campo-txt" id="tomaNotaPlato" maxlength="200" placeholder="Nota para cocina (ej. sin cebolla)" value="' + esc(TOMA.sel.nota) + '" oninput="TOMA.sel.nota=this.value">' +
+      '<div style="display:flex;gap:10px;margin-top:12px"><button class="btn linea pb" style="flex:1" onclick="TOMA.sel=null;pintarToma()">Cancelar</button><button class="btn pb" style="flex:2" onclick="agregarSel()">Agregar</button></div>';
+  } else {
+    html += '<nav class="chips" aria-label="Categorías">' + cats.map((c) => '<button class="chip pb" aria-pressed="' + (c.id === TOMA.cat) + '" onclick="TOMA.cat=\'' + c.id + '\';pintarToma()">' + esc(c.nombre) + '</button>').join('') + '</nav>' +
+      S.menu.filter((i) => i.categoria_id === TOMA.cat).map((i) => {
+        const c = TOMA.carrito.filter((x) => x.item.id === i.id).reduce((a, x) => a + x.cantidad, 0);
+        return '<button class="plat pb" ' + (i.disponible ? '' : 'disabled ') + 'onclick="elegirPlatillo(\'' + i.id + '\')"><span class="nom">' + esc(i.nombre) + (i.disponible ? '' : ' · agotado') + '</span>' +
+          (c ? '<span class="cnt">' + c + '</span>' : '') + '<span class="mono tenue chico">' + dinero(i.precio) + '</span></button>';
+      }).join('');
+  }
+  if (n) {
+    html += '<div class="pie-toma">' + TOMA.carrito.map((x, k) => '<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0"><span>' + x.cantidad + '× ' + esc(x.item.nombre) +
+        ((x.variante || x.nota) ? ' <span class="tenue">(' + esc([x.variante, x.nota].filter(Boolean).join(' · ')) + ')</span>' : '') + '</span>' +
+        '<button class="pb" style="border:0;background:transparent;color:var(--rojo);font-weight:700;min-height:32px" onclick="TOMA.carrito.splice(' + k + ',1);pintarToma()">Quitar</button></div>').join('') +
+      '<input class="campo-txt" style="margin:8px 0 10px" maxlength="300" placeholder="Nota para todo el pedido (opcional)" value="' + esc(TOMA.nota) + '" oninput="TOMA.nota=this.value">' +
+      '<button class="btn pb" style="width:100%" onclick="enviarToma(this)">Enviar a cocina · ' + n + (n === 1 ? ' platillo' : ' platillos') + '</button></div>';
+  }
+  const scroll = (document.querySelector('.hoja') || {}).scrollTop || 0;
+  abrirHoja(html);
+  const h = document.querySelector('.hoja'); if (h && !TOMA.sel) h.scrollTop = scroll;
+}
+function elegirPlatillo(id) {
+  const it = S.menu.find((x) => x.id === id);
+  if (!it || !it.disponible) return;
+  if ((it.variantes || []).length) { TOMA.sel = { item: it, variante: it.variantes[0], cantidad: 1, nota: '' }; pintarToma(); return; }
+  sumarAlCarrito(it, null, 1, '');
+}
+function agregarSel() { const s = TOMA.sel; TOMA.sel = null; sumarAlCarrito(s.item, s.variante, s.cantidad, (s.nota || '').trim()); }
+function sumarAlCarrito(item, variante, cantidad, nota) {
+  const igual = TOMA.carrito.find((x) => x.item.id === item.id && x.variante === variante && x.nota === nota);
+  if (igual) igual.cantidad = Math.min(20, igual.cantidad + cantidad);
+  else TOMA.carrito.push({ item: item, variante: variante, cantidad: cantidad, nota: nota });
+  pintarToma();
+}
+async function enviarToma(btn) {
+  if (!TOMA || !TOMA.carrito.length) return;
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  const items = TOMA.carrito.map((x) => ({ item_id: x.item.id, cantidad: x.cantidad, variante: x.variante, nota: x.nota || null }));
+  const { error } = await sb.rpc('personal_pedir', { p_mesa: TOMA.mesaId, p_items: items, p_nota: (TOMA.nota || '').trim() || null });
+  if (error) { avisar(error.message, true); btn.disabled = false; btn.textContent = 'Enviar a cocina'; return; }
+  const m = mesaDe(TOMA.mesaId);
+  TOMA = null; cerrarHoja();
+  await cargarTodo(); pintar();
+  avisar('Enviado a cocina: ' + (m.nombre || 'Mesa ' + m.numero) + '.');
+}
+
 // ---------- Detalle de una mesa ----------
 function hojaMesa(mesaId) {
   S.hojaMesa = mesaId;
@@ -547,14 +661,16 @@ function hojaMesa(mesaId) {
   else {
     const peds = S.pedidos.filter((p) => p.visita_id === v.id).sort((a, b) => new Date(a.creado_at) - new Date(b.creado_at));
     const lls = S.llamados.filter((l) => l.visita_id === v.id).sort((a, b) => new Date(a.creado_at) - new Date(b.creado_at));
-    const est = { nuevo: 'Sin pasar a caja', capturado: 'En caja / cocina', preparando: 'Preparando', listo: 'Listo para llevar', entregado: 'Entregado', cancelado: 'Cancelado' };
+    const est = { nuevo: comandero() ? 'Sin enviar a cocina' : 'Sin pasar a caja', capturado: comandero() ? 'En cocina' : 'En caja / cocina', preparando: 'Preparando', listo: 'Listo para llevar', entregado: 'Entregado', cancelado: 'Cancelado' };
     cuerpo = '<div class="renglon"><span class="tenue">Sentados desde</span><span>' + hora(v.abierta_at) + ' · ' + fmtMin(minDesde(v.abierta_at)) + '</span></div>' +
       '<div class="renglon"><span class="tenue">Idioma del cliente</span><span>' + esc(v.idioma.toUpperCase()) + '</span></div>' +
       (pendientes((x) => x.id === m.id).length ? '<div class="sec-titulo">Por atender</div><div class="urg">' + pendientes((x) => x.id === m.id).map((p) => tarjetaPendiente(p, true)).join('') + '</div>' : '') +
       '<div class="sec-titulo">Pedidos</div>' + (peds.length ? peds.map((p) => '<div class="renglon"><span>' + esc(textoItems(p.id)) + '</span><span class="tenue" style="white-space:nowrap">' + esc(est[p.estado]) + ' · ' + hora(p.creado_at) + '</span></div>').join('') : '<p class="tenue chico">Todavía no piden.</p>') +
       (lls.length ? '<div class="sec-titulo">Llamados</div>' + lls.map((l) => '<div class="renglon"><span>' + esc({ mesero: 'Llamó al mesero', cuenta: 'Pidió la cuenta', todo_bien: 'Dijo «todo bien»', algo_falla: 'Algo no está bien' }[l.tipo]) + (l.detalle ? ' · ' + esc(l.detalle) : '') + '</span><span class="tenue" style="white-space:nowrap">' + hora(l.creado_at) + (l.atendido_at && l.tipo !== 'todo_bien' ? ' → ' + hora(l.atendido_at) : '') + '</span></div>').join('') : '') +
+      (comandero() ? cuentaHtml(peds) : '') +
       '<button class="btn sec pb" style="width:100%;margin-top:16px" onclick="cerrarMesa(\'' + m.id + '\',this)">Cerrar mesa (ya pagaron y se fueron)</button>';
   }
+  if (comandero()) cuerpo = '<button class="btn pb" style="width:100%;margin:4px 0 6px" onclick="tomarPedido(\'' + m.id + '\')">+ Tomar pedido</button>' + cuerpo;
   abrirHoja('<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="marca" style="font-size:24px">' + esc(m.nombre || 'Mesa ' + m.numero) + '</div><span class="tenue chico">' + esc(nombreDe(m.mesero_id) || 'Sin mesero') + '</span></div>' +
     '<div class="chico" style="margin:4px 0 8px;color:' + ({ libre: 'var(--tenue)', verde: 'var(--verde)', naranja: 'var(--naranja)', rojo: 'var(--rojo)' }[e.clase]) + '">' + esc(e.texto) + '</div>' + cuerpo);
 }
@@ -566,7 +682,7 @@ function abrirHoja(html) {
   f.addEventListener('click', (e) => { if (e.target === f) cerrarHoja(); });
   document.body.appendChild(f);
 }
-function cerrarHoja() { S.hojaMesa = null; document.querySelectorAll('.hoja-fondo').forEach((n) => n.remove()); }
+function cerrarHoja() { S.hojaMesa = null; TOMA = null; document.querySelectorAll('.hoja-fondo').forEach((n) => n.remove()); }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarHoja(); });
 
 // Relojes y respaldo: repinta cada 20 s; recarga completa cada 60 s por si se perdio un aviso en vivo
