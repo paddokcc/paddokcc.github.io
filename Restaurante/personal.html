@@ -690,6 +690,33 @@ body:has(.hoja-fondo) #avs .av:not(:first-child){display:none}
 .aj-e{font-size:14.5px;color:#A9AEB6;font-weight:600}.aj-e.ok{color:#6EE7B7}.aj-e.mal{color:#FCA5A5}
 @media (max-width:560px){.aj-g{padding:16px 14px 2px}.aj-f{gap:10px}.aj-p{grid-template-columns:42px 72px 42px}.aj-p button{width:42px}.aj-p output{font-size:15px}.aj-f.z{flex-direction:column;align-items:stretch}.aj-f select{max-width:none}.cfg-nav button{padding:0 4px!important;font-size:14px!important}}
 
+/* v21: inventario y recetas */
+.iv-l{background:var(--capa);border:1px solid var(--linea);border-radius:18px;overflow:hidden;margin:0 0 16px}
+.iv-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;min-height:70px;padding:12px 16px;border:0;border-top:1px solid var(--linea);background:transparent;color:inherit;text-align:left}.iv-l>.iv-f:first-child{border-top:0}
+@media (hover:hover) and (pointer:fine){button.iv-f:hover{background:rgba(255,255,255,.04)}}
+.iv-f b{font-size:16px;min-width:0}.iv-f .q{font:400 17px/1.2 Michroma,Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.iv-f p{margin:0;font-size:14px;color:#A9AEB6;grid-column:1/-1;line-height:1.4}
+.iv-f p em{font-style:normal;font-weight:700}.iv-r{color:#FCA5A5}.iv-n{color:#FDBA74}.iv-v{color:#6EE7B7}
+.iv-b{grid-column:1/-1;height:6px;border-radius:3px;background:var(--hundido);overflow:hidden;position:relative;margin:4px 0 2px}.iv-b i{display:block;height:100%;border-radius:3px;background:var(--verde)}.iv-b.n i{background:var(--naranja)}.iv-b.r i{background:var(--rojo)}
+.iv-a{background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.42);border-radius:18px;padding:16px;margin:0 0 16px}.iv-a h2{margin:0 0 4px;font-size:17px}.iv-a>p{margin:0 0 6px;font-size:14.5px;color:#C7CBD1;line-height:1.45}
+.iv-a .mn-fila{padding:10px 0;border-top:1px solid rgba(255,255,255,.1)}.iv-a .btn{min-height:46px;white-space:nowrap}
+.iv-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.iv-top .rp-seg{margin:0}.iv-top input{flex:1;min-width:160px;min-height:50px;border-radius:14px;border:1px solid var(--linea);background:var(--capa);color:var(--texto);padding:0 16px;font-size:16px}
+.iv-l h3{margin:0;padding:14px 16px 8px;font-size:14.5px;color:#C7CBD1;border-top:1px solid var(--linea)}.iv-l>h3:first-child{border-top:0}
+.iv-h{padding:4px 0 6px}.iv-h h2{margin:0;font-size:21px}.iv-h .g{font:400 32px/1.2 Michroma,Inter,sans-serif;margin:8px 0 2px;font-variant-numeric:tabular-nums}.iv-h>p{margin:0 0 16px;font-size:14.5px;color:#A9AEB6}
+.iv-c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.iv-c .mn-dest{grid-template-columns:repeat(2,58px)}
+.iv-mv{margin:22px 0 0}.iv-mv h3{font-size:15px;margin:0 0 4px}.iv-mv div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--linea);font-size:14.5px}.iv-mv div:first-of-type{border-top:0}.iv-mv span{color:#A9AEB6}.iv-mv b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.iv-li{display:grid;grid-template-columns:minmax(0,1fr) 118px 44px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--linea)}.iv-li>div b{font-size:15.5px;display:block}.iv-li>div span{font-size:13.5px;color:#A9AEB6}
+.iv-u{position:relative}.mn-ficha .iv-u input,.iv-u input{width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:var(--tarjeta);color:var(--texto);font:600 17px Inter,sans-serif;padding:0 46px 0 13px;font-variant-numeric:tabular-nums}.iv-u i{position:absolute;right:13px;top:0;bottom:0;display:flex;align-items:center;font-style:normal;font-size:14.5px;color:#A9AEB6;pointer-events:none}.iv-u.mal input{border-color:var(--rojo)}
+.iv-s{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.iv-s button{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:var(--tarjeta);color:var(--texto);padding:0 14px;font-weight:600;font-size:15px}.iv-s button.nu{border-style:dashed;color:#FDBA74}
+.iv-to{background:var(--tarjeta);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.iv-to dt{font-size:13.5px;color:#A9AEB6}.iv-to dd{margin:4px 0 0;font:400 17px/1.2 Michroma,Inter,sans-serif;font-variant-numeric:tabular-nums}.iv-to div:last-child:nth-child(1){grid-column:1/-1}
+.iv-k{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 12px;align-items:center;padding:12px 16px;border-top:1px solid var(--linea)}.iv-k:first-child{border-top:0}.iv-k b{font-size:16px;display:block}.iv-k span{font-size:14px;color:#A9AEB6}.iv-pie{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--fondo) 22%)}.iv-pie .btn{width:100%}
+@media (max-width:760px){.tabs.tabs-varias{grid-template-columns:repeat(5,1fr)!important}.tabs.tabs-varias button{font-size:10.5px!important}}
+@media (min-width:761px) and (max-width:1180px){.barra-top .tabs .tl{display:none}.barra-top .tabs .tc{display:inline!important}.engrane em{display:none}}
+@media (max-width:560px){.iv-top input{flex-basis:100%}.iv-k{grid-template-columns:minmax(0,1fr) 128px;padding:12px 14px}.mn-cab.iv{gap:8px}.mn-cab.iv h1{flex-basis:100%}.mn-cab.iv .btn{flex:1;justify-content:center}}
+.iv-pr{position:relative}.iv-pr::before{content:'$';position:absolute;left:14px;top:0;bottom:0;display:flex;align-items:center;color:#A9AEB6;font-weight:600;font-size:16px}.mn-ficha .iv-pr input{padding-left:30px}
+.iv-h em{font-style:normal;font-weight:700}#ivCo{padding-bottom:0}#ivCo .tg-top p{white-space:normal}#ivCo .iv-u i{right:14px}
+@media (min-width:1000px){.iv-l.ing{display:grid;grid-template-columns:1fr 1fr}.iv-l.ing .iv-f:nth-child(2){border-top:0}.iv-l.ing .iv-f:nth-child(even){border-left:1px solid var(--linea)}}
+@media (min-width:761px) and (max-width:1180px){.barra-top .yo>span:not(.conexion){display:none}.barra-top>span{max-width:170px;overflow:hidden;text-overflow:ellipsis}.barra-top .tabs button{padding:8px 9px}}
+
 /* Pantalla de cocina: comandas colgadas del riel (se lee a 3 metros, se toca con nudillos) */
 .k{--acero:#1B1F23;--acero2:#252A30;--acero3:#323840;--riel:#8E98A3;--papel:#F6F7F3;--tinta:#16130F;--tinta2:#5B554E;--marca:#FFE266;
   --ok:#22C55E;--ok-t:#052E16;--med:#F59E0B;--med-t:#3B2300;--mal:#EF4444;--mal-t:#FFFFFF;
@@ -1054,15 +1081,16 @@ function pintar() {
   if (S.tab === 'config' && document.getElementById('cfg')) return;  // v12: el editor se pinta solo
   if (TOCANDO) { PINTAR_LUEGO = true; return; }
   if (S.tab === 'resumen' && RP.k !== 'hoy' && document.getElementById('rp')) return;  // v19: el reporte se pinta solo
+  if (S.tab === 'inventario' && document.getElementById('iv')) return;  // v21: se pinta solo
   const y = window.scrollY;
   const esJefe = ['dueno', 'gerente'].indexOf(S.yo.rol) !== -1;
   const nCoc = S.pedidos.filter((p) => p.estado === 'capturado' || p.estado === 'preparando').length;
   const nRojo = S.mesas.filter((m) => estadoMesa(m).clase === 'rojo').length;
   const nPend = esJefe ? pendientes().length : 0;
   // [clave, etiqueta, etiqueta corta (celular), icono, globito, globito en rojo]
-  const tabs = esJefe ? [['salon', 'Salón en vivo', 'Salón', 'salon', nRojo, true], ['mesero', 'Mesas', 'Mesas', 'mesas', nPend, false], ['cocina', hayBarra() ? 'Cocina y barra' : 'Cocina', hayBarra() ? 'Cocina/Barra' : 'Cocina', 'cocina', nCoc, false], ['resumen', 'Resumen y reportes', 'Resumen', 'resumen', 0, false]]
+  const tabs = esJefe ? [['salon', 'Salón en vivo', 'Salón', 'salon', nRojo, true], ['mesero', 'Mesas', 'Mesas', 'mesas', nPend, false], ['cocina', hayBarra() ? 'Cocina y barra' : 'Cocina', hayBarra() ? 'Cocina/Barra' : 'Cocina', 'cocina', nCoc, false], ['inventario', 'Inventario', 'Inventario', 'inventario', IV.bajos, false], ['resumen', 'Reportes', 'Reportes', 'resumen', 0, false]]
     : S.yo.rol === 'mesero' ? [['mesero', 'Mis mesas', 'Mis mesas', 'mesas', 0, false]] : [['cocina', S.yo.rol === 'barra' ? 'Barra' : 'Cocina', '', 'cocina', 0, false]];
-  const cuerpo = { salon: vistaSalon, mesero: vistaMesero, cocina: vistaCocina, resumen: vistaReporte, config: vistaConfig }[S.tab]();
+  const cuerpo = { salon: vistaSalon, mesero: vistaMesero, cocina: vistaCocina, resumen: vistaReporte, inventario: vistaInventario, config: vistaConfig }[S.tab]();
   if (S.yo.rol === 'cocina' || S.yo.rol === 'barra') { $app.innerHTML = cuerpo; window.scrollTo(0, y); return; }
   $app.innerHTML = '<header class="barra-top">' +
       '<img class="mono-paddok" src="' + MONO_SRC + '" alt="Paddok CC" onclick="toqueSecreto()">' +
@@ -1074,6 +1102,7 @@ function pintar() {
   if (S.tab === 'config') cfgAbrir();
 }
 const ICO_TAB = {
+  inventario: '<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>',
   salon: '<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>',
   mesas: '<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
   cocina: '<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13.5V20h12v-6.5"/><path d="M6 13.5a4 4 0 1 1 1.6-7.7 4.5 4.5 0 0 1 8.8 0A4 4 0 1 1 18 13.5Z"/><path d="M6 17h12"/></svg>',
@@ -1083,7 +1112,7 @@ function pintarConexion() { const c = document.getElementById('conexion'); if (c
 function irTab(t) {
   if (S.tab === 'config' && t !== 'config' && cfgSucio()) { cfgPreguntar(() => irTab(t)); return; }
   if (S.tab === 'config' && t !== 'config') { PL = null; if (MN) mnTirarFotos(); MN = null; PE = null; }
-  const rp = document.getElementById('rp'); if (rp) rp.id = ''; S.tab = t; pintar(); window.scrollTo(0, 0);
+  const rp = document.getElementById('rp'); if (rp) rp.id = ''; const iv = document.getElementById('iv'); if (iv) iv.id = ''; if (t === 'inventario' && IV.d) ivCargar(); S.tab = t; pintar(); window.scrollTo(0, 0);
 }
 
 function reloj(desde) {
@@ -2922,6 +2951,7 @@ const AJ = [
     ['insistir', 'Repetir el aviso al mesero', 'Una vez por minuto en su celular, hasta que atienda.', 3, 0, 5, 1, 'veces']]],
   ['Cocina', 'El color de cada comanda en la pantalla de cocina y barra.', [
     ['cocina_naranja', 'Comanda en amarillo', '', 10, 2, 90, 1, 'min'], ['cocina_rojo', 'Comanda en rojo', '', 15, 3, 120, 1, 'min']]],
+  ['Inventario', 'Para los platillos que ya tienen receta.', [['agotar_solo', 'Marcar agotado solo', 'Cuando ya no alcanza un ingrediente. Al registrar la compra vuelve a la venta.', 1, 0, 1, 1, 'sino']]],
   ['Tus metas', 'Con esto se pinta de verde, naranja o rojo el resumen de hoy.', [
     ['meta_respuesta', 'Responder a un llamado', 'En promedio, en este tiempo o menos.', 3, 1, 30, 1, 'min'], ['meta_envio', 'Enviar un pedido', 'Desde que el cliente lo pide.', 3, 1, 30, 1, 'min'], ['meta_calif', 'Calificación de los clientes', '', 4.5, 3, 5, 0.1, '★']]],
   ['Tu día', 'Para que la venta de la madrugada cuente en la noche correcta.', [['corte', 'El día termina a las', 'Ponlo cuando ya cerraste y todavía no abres.', 5, 0, 9, 1, 'h']]]
@@ -2929,7 +2959,7 @@ const AJ = [
 const AJ_D = {}; AJ.forEach((g) => g[2].forEach((f) => { AJ_D[f[0]] = f; }));
 const AJ_Z = [['America/Monterrey', 'Centro (CDMX, Monterrey)'], ['America/Cancun', 'Quintana Roo (Cancún)'], ['America/Mazatlan', 'Pacífico (Mazatlán, La Paz)'], ['America/Hermosillo', 'Sonora (Hermosillo)'], ['America/Tijuana', 'Noroeste (Tijuana)'], ['America/Matamoros', 'Frontera noreste (Reynosa, Laredo)'], ['America/Denver', 'Ciudad Juárez']];
 const aj = (k) => Number(cfg(k, AJ_D[k][3]));
-const ajV = (f, v) => f[7] === 'veces' ? (v === 0 ? 'No' : v + (v === 1 ? ' vez' : ' veces')) : f[7] === '★' ? v.toFixed(1) + '★' : f[7] === 'h' ? (v % 12 || 12) + ':00 am' : v + ' min';
+const ajV = (f, v) => f[7] === 'sino' ? (v ? 'Sí' : 'No') : f[7] === 'veces' ? (v === 0 ? 'No' : v + (v === 1 ? ' vez' : ' veces')) : f[7] === '★' ? v.toFixed(1) + '★' : f[7] === 'h' ? (v % 12 || 12) + ':00 am' : v + ' min';
 const AJ_G = { t: null, va: false, p: {}, antes: null };
 // La hora del restaurante, aunque el celular traiga otra
 const zPartes = (t) => { const o = {}; let z = cfg('zona', 'America/Monterrey'); const f = (tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date(t)); let l; try { l = f(z); } catch (e) { l = f(undefined); } l.forEach((x) => { o[x.type] = Number(x.value); }); return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute, o.second); };
@@ -2967,7 +2997,127 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) ajGua
 async function ajFresco() { if (!S.yo || document.hidden || AJ_G.va || AJ_G.antes || CR.el) return; try { const r = await sb.from('negocios').select('*').eq('id', S.yo.negocio_id).maybeSingle(); if (r.data && !AJ_G.antes && JSON.stringify(r.data.config) !== JSON.stringify(S.negocio.config)) { S.negocio = r.data; if (document.getElementById('ajE')) ajAbrir(); else pintar(); } } catch (e) {} }
 setInterval(ajFresco, 60000);
 
-const appLibre = () => !AJ_G.antes && S.yo && !TG && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
+// ---------- v21: inventario y recetas ----------
+let IV = { d: null, v: 'ing', q: '', e: '', bajos: 0, n: 0 }, IR = null, IM = null, IG = null, IC = null;
+const ivGr = (u) => u === 'pza' ? ['pza', 1] : u === 'g' ? ['kg', 1000] : ['L', 1000];
+const ivTxt = (n, d) => Number(n.toFixed(d == null ? 2 : d)).toLocaleString('es-MX', { maximumFractionDigits: 3 });
+const ivC = (n, u) => { n = Number(n); return u === 'pza' ? ivTxt(n, 1) + (Math.abs(n) === 1 ? ' pieza' : ' piezas') : Math.abs(n) >= 1000 ? ivTxt(n / 1000) + ' ' + ivGr(u)[0] : ivTxt(n, 0) + ' ' + u; };
+const ivPeso = (n) => '$' + Number(n).toLocaleString('es-MX', { minimumFractionDigits: n < 100 && n % 1 ? 2 : 0, maximumFractionDigits: n < 100 ? 2 : 0 });
+const ivNum = (t) => { const s = String(t == null ? '' : t).replace(/[\s$]/g, '').replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.'); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? Number(s) : null; };
+const ivI = (id) => IV.d.insumos.find((x) => x.id === id);
+const ivUsa = (id) => Object.keys(IV.d.recetas).filter((k) => IV.d.recetas[k].some((l) => l[0] === id));
+function ivEst(x) {
+  if (!x.contado) return { c: '', o: 2, t: 'Sin contar. Regístralo para que empiece a descontar.' }; const e = Number(x.existencia), di = Number(x.diario) ? e / x.diario : null;
+  const al = di == null ? '' : di < 1 ? 'Alcanza para menos de un día' : 'Alcanza para ' + crPlural(Math.floor(di), 'día', 'días');
+  return e <= 0 ? { c: 'r', o: 0, t: '<em class="iv-r">' + (e < 0 ? 'Se vendió más de lo que había. Cuéntalo.' : 'Se acabó') + '</em>' } : e <= x.minimo ? { c: 'n', o: 1, t: '<em class="iv-n">Queda poco.</em> ' + al } : { c: 'v', o: 3, t: al || 'Todavía sin ventas para calcular' };
+}
+function ivCosto(l) { let c = 0, f = []; l.forEach((x) => { const i = ivI(x[0]); if (!i) return; if (i.costo == null) f.push(i.nombre); else c += i.costo * x[1]; }); return { c, f }; }
+function vistaInventario() { queueMicrotask(ivPintar); return '<div id="iv"></div>'; }
+const ivFalta = (m) => /inv_|schema cache/i.test(m) ? 'Falta correr paso-17-inventario.sql en Supabase.' : m;
+async function ivLlama(f, a) { let r; try { r = await sb.rpc(f, a); } catch (e) { r = { error: { message: 'network' } }; } return r.error ? { error: sinRed(r.error) ? 'No hay conexión. No se guardó.' : ivFalta(r.error.message) } : { data: r.data }; }
+async function ivCargar() { const n = ++IV.n, r = await ivLlama('inv_ver'); if (n !== IV.n) return; IV.e = r.error || ''; if (r.data) { IV.d = r.data; IV.bajos = r.data.insumos.filter((x) => x.contado && (x.existencia <= 0 || Number(x.existencia) <= x.minimo) && ivUsa(x.id).length).length; } if (S.tab === 'inventario') ivPintar(); }
+async function ivBajos() { if (!S.yo || document.hidden || ['dueno', 'gerente'].indexOf(S.yo.rol) === -1) return; if (S.tab === 'inventario') { if (!document.querySelector('.hoja-fondo,#ivCo') && document.activeElement.id !== 'ivQ') ivCargar(); return; } try { const r = await sb.rpc('inv_bajos'); if (!r.error && r.data !== IV.bajos) { IV.bajos = r.data; pintar(); } } catch (e) {} }
+setInterval(ivBajos, 45000);
+function ivPintar() {
+  const c = document.getElementById('iv'); if (!c) return;
+  if (IV.e && !IV.d) { c.innerHTML = '<div class="rp-vacio"><b>' + esc(IV.e.replace(' No se guardó.', '')) + '</b><button class="btn sec pb" style="margin-top:14px" onclick="ivCargar()">Intentar de nuevo</button></div>'; return; }
+  if (!IV.d) { c.innerHTML = '<div class="rp-vacio" role="status">Abriendo el almacén...</div>'; ivCargar(); return; }
+  const d = IV.d, hay = d.insumos.length, seg = (k, t) => '<button class="pb" aria-pressed="' + (IV.v === k) + '" onclick="IV.v=\'' + k + '\';IV.q=\'\';ivPintar()">' + t + '</button>', sin = S.menu.filter((m) => !d.recetas[m.id]).length;
+  if (!hay) { c.innerHTML = '<div class="mn-cab"><h1>Inventario</h1></div><div class="rp-vacio" style="max-width:520px;margin:0 auto"><b>Que el almacén se cuente solo</b>Agrega un ingrediente, dile a Paddok cuánto lleva cada platillo y cada venta lo va descontando. Cuando algo ya no alcanza, el platillo se marca agotado.<br><button class="btn pb" style="margin-top:20px" onclick="ivForma()">Agregar mi primer ingrediente</button><p style="font-size:14.5px;margin:16px 0 0">Empieza por lo más caro: la carne y los mariscos. No tienes que meter todo.</p></div>'; return; }
+  c.innerHTML = '<div class="mn-cab iv"><h1>Inventario</h1><button class="btn chico sec pb" onclick="ivContar()">Contar todo</button><button class="btn chico pb" onclick="ivForma()">' + ICO_PL.mas + 'Ingrediente</button></div>' + ivAgotados() +
+    '<div class="iv-top"><div class="rp-seg" role="group" aria-label="Ver">' + seg('ing', 'Ingredientes') + seg('rec', 'Recetas' + (sin ? ' <span class="iv-n">' + sin + ' sin hacer</span>' : '')) + '</div><input id="ivQ" type="search" placeholder="' + (IV.v === 'ing' ? 'Buscar ingrediente' : 'Buscar platillo') + '" aria-label="Buscar" value="' + esc(IV.q) + '" oninput="IV.q=this.value;ivLista()"></div><div id="ivL"></div>'; ivLista();
+}
+function ivAgotados() {
+  const it = (e) => S.menu.filter((m) => IV.d.items[m.id] === e), falta = (m) => (IV.d.recetas[m.id] || []).map((l) => [ivI(l[0]), l[1]]).filter((x) => x[0] && x[0].contado && Number(x[0].existencia) < x[1]).map((x) => x[0].nombre), a = it('solo'), f = it('forzado');
+  return (a.length ? '<section class="iv-a"><h2>' + crPlural(a.length, 'platillo agotado', 'platillos agotados') + '</h2><p>Ya no alcanza para prepararl' + (a.length > 1 ? 'os. Al registrar la compra vuelven' : 'o. Al registrar la compra vuelve') + ' a la venta.</p>' + a.map((m) => '<div class="mn-fila"><div><b>' + esc(m.nombre) + '</b><p>Falta ' + esc(falta(m).join(', ') || 'contar') + '</p></div><button class="btn chico sec pb" onclick="ivSiHay(\'' + m.id + '\',this)">Sí hay</button></div>').join('') + '</section>' : '') +
+    (f.length ? '<section class="iv-a" style="background:rgba(251,146,60,.08);border-color:rgba(251,146,60,.4)"><h2>A la venta con el conteo mal</h2><p>Dijiste que sí hay. Cuenta estos ingredientes para que Paddok vuelva a avisarte a tiempo.</p>' + f.map((m) => '<div class="mn-fila"><div><b>' + esc(m.nombre) + '</b><p>Cuenta ' + esc(falta(m).join(', ')) + '</p></div></div>').join('') + '</section>' : '');
+}
+async function ivSiHay(id, b) { b.disabled = true; let r; try { r = await sb.from('menu_items').update({ disponible: true }).eq('id', id); } catch (e) { r = { error: { message: 'network' } }; } if (r.error) { b.disabled = false; avisar(sinRed(r.error) ? 'No hay conexión.' : r.error.message, true); return; } const m = S.menu.find((x) => x.id === id); m.disponible = true; await ivCargar(); avisar(m.nombre + ' está a la venta otra vez.'); }
+function ivLista() {
+  const c = document.getElementById('ivL'), q = IV.q.trim().toLowerCase(), si = (t) => !q || t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').indexOf(q.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) !== -1; let h = '';
+  if (IV.v === 'ing') {
+    const l = IV.d.insumos.filter((x) => si(x.nombre)).map((x) => [x, ivEst(x)]).sort((a, b) => a[1].o - b[1].o || a[0].nombre.localeCompare(b[0].nombre));
+    h = l.map(([x, e]) => { const tope = Math.max(x.minimo * 3, Number(x.existencia), 1); return '<button class="iv-f pb" onclick="ivHoja(\'' + x.id + '\')"><b>' + esc(x.nombre) + '</b><span class="q">' + (x.contado ? ivC(x.existencia, x.unidad) : '?') + '</span>' + (x.contado ? '<span class="iv-b ' + e.c + '"><i style="width:' + Math.max(0, Math.min(100, x.existencia / tope * 100)) + '%"></i></span>' : '') + '<p>' + e.t + (ivUsa(x.id).length ? '' : (x.contado ? '. ' : ' ') + 'Ninguna receta lo usa') + '</p></button>'; }).join('');
+  } else h = mnCats().map((k) => { const l = mnItems(k.id).filter((m) => si(m.nombre)); return l.length ? '<h3>' + esc(k.nombre) + '</h3>' + l.map((m) => { const r = IV.d.recetas[m.id], x = r && ivCosto(r), p = Number(m.precio); return '<button class="iv-f pb" onclick="ivReceta(\'' + m.id + '\')"><b>' + esc(m.nombre) + '</b><span class="q">' + (r ? (x.f.length === r.length ? '' : ivPeso(x.c)) : '') + '</span><p>' + (r ? crPlural(r.length, 'ingrediente', 'ingredientes') + (x.f.length ? '. Falta el costo de ' + esc(x.f.join(', ')) : p ? '. Es el ' + Math.round(x.c / p * 100) + '% de lo que cobras (' + ivPeso(p) + ')' : '') : '<em class="iv-n">Sin receta: no descuenta nada</em>') + '</p></button>'; }).join('') : ''; }).join('');
+  c.innerHTML = h ? '<div class="iv-l' + (IV.v === 'ing' ? ' ing' : '') + '">' + h + '</div>' : '<p class="rp-vacio">No encontré «' + esc(IV.q) + '».</p>';
+}
+// ---- Un ingrediente: compra, merma o conteo
+const ivMed = (u, g) => u === 'pza' ? '' : '<div class="mn-dest" role="group" aria-label="Medida">' + [ivGr(u)[0], u].map((x, i) => '<button type="button" class="pb" aria-pressed="' + (g === !i) + '" onclick="IM.g=' + !i + ';ivMedida(this)">' + x + '</button>').join('') + '</div>';
+function ivMedida(b) { b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); ivMira(); }
+function ivHoja(id) { IM = { id, t: 'compra', g: true, va: false, mv: null }; abrirHoja('<div id="ivH"></div>'); ivHojaPinta(); ivLlama('inv_movs', { p_insumo: id }).then((r) => { if (IM && IM.id === id) { IM.mv = r.data || []; ivMovs(); } }); }
+function ivHojaPinta() {
+  const x = ivI(IM.id), e = ivEst(x), T = { compra: ['¿Cuánto llegó?', 'Registrar compra'], merma: ['¿Cuánto se perdió?', 'Registrar merma'], conteo: ['¿Cuánto hay de verdad?', 'Guardar conteo'] }[IM.t];
+  document.getElementById('ivH').innerHTML = '<div class="iv-h"><h2>' + esc(x.nombre) + '</h2><div class="g">' + (x.contado ? ivC(x.existencia, x.unidad) : 'Sin contar') + '</div><p>' + (x.contado ? e.t : 'Cuéntalo una vez y Paddok empieza a descontar.') + '</p><div class="mn-ficha pe-ficha" style="gap:16px"><div class="mn-dest">' + [['compra', 'Llegó'], ['merma', 'Merma'], ['conteo', 'Conteo']].map((o) => '<button class="pb" aria-pressed="' + (IM.t === o[0]) + '" onclick="IM.t=\'' + o[0] + '\';ivHojaPinta()">' + o[1] + '</button>').join('') + '</div>' +
+    '<div><label class="et" for="ivN">' + T[0] + '</label><div class="iv-c"><input id="ivN" inputmode="decimal" autocomplete="off" placeholder="0" oninput="ivMira()" onkeydown="if(event.key===\'Enter\')ivMueve()">' + ivMed(x.unidad, IM.g) + '</div></div>' +
+    (IM.t === 'compra' ? '<div><label class="et" for="ivP">¿Cuánto pagaste en total?</label><div class="iv-pr"><input id="ivP" inputmode="decimal" autocomplete="off" placeholder="Opcional" oninput="ivMira()" onkeydown="if(event.key===\'Enter\')ivMueve()"></div></div>' : IM.t === 'merma' ? '<div><span class="et">¿Qué pasó?</span><div class="iv-s" style="margin:0">' + ['Se echó a perder', 'Se cayó', 'Comida del personal', 'Cortesía'].map((n) => '<button type="button" class="pb" aria-pressed="' + (IM.nota === n) + '" style="' + (IM.nota === n ? 'border-color:var(--acento);background:rgba(249,115,22,.14)' : '') + '" onclick="const v=document.getElementById(\'ivN\').value;IM.nota=IM.nota===\'' + n + '\'?\'\':\'' + n + '\';ivHojaPinta();document.getElementById(\'ivN\').value=v;ivMira()">' + n + '</button>').join('') + '</div></div>' : '') +
+    '<p class="pl-nota" id="ivD" style="margin:0;font-size:14.5px;min-height:21px" aria-live="polite"></p><p class="pl-error" id="ivE" role="alert" style="margin:0" hidden></p><button class="btn pb" id="ivG" onclick="ivMueve()" disabled>' + T[1] + '</button></div>' +
+    '<div class="iv-mv" id="ivM"></div><div style="display:flex;gap:10px;margin-top:14px"><button class="btn sec chico pb" style="flex:1;min-height:48px" onclick="ivForma(\'' + x.id + '\')">Editar ingrediente</button><button class="btn sec chico pb" style="flex:1;min-height:48px" onclick="cerrarHoja()">Cerrar</button></div></div>';
+  ivMovs(); if (matchMedia('(pointer: fine)').matches) document.getElementById('ivN').focus();
+}
+function ivMovs() { const c = document.getElementById('ivM'), x = ivI(IM.id); if (!c || !IM.mv) return; const N = { inicial: 'Primer conteo', compra: 'Llegó', merma: 'Merma', conteo: 'Conteo' }; c.innerHTML = (x.hoy > 0 ? '<div><span>Vendido hoy en platillos</span><b>−' + ivC(x.hoy, x.unidad) + '</b></div>' : '') + IM.mv.slice(0, 8).map((m) => '<div><span>' + N[m.tipo] + ', ' + new Date(m.creado_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }) + (m.quien ? ', ' + esc(m.quien) : '') + (m.nota ? '. ' + esc(m.nota) : '') + (m.total ? '. ' + ivPeso(Number(m.total)) : '') + '</span><b>' + (m.cantidad > 0 ? '+' : m.cantidad < 0 ? '−' : '') + ivC(Math.abs(m.cantidad), x.unidad) + '</b></div>').join(''); if (c.innerHTML) c.innerHTML = '<h3>Movimientos</h3>' + c.innerHTML; }
+const ivLee = (id, x, g) => { const n = ivNum(document.getElementById(id).value); return n == null ? null : Math.round(n * (g && x.unidad !== 'pza' ? 1000 : 1) * 1000) / 1000; };
+function ivMira() {
+  const x = ivI(IM.id), n = ivLee('ivN', x, IM.g), g = document.getElementById('ivG'), t = document.getElementById('ivD'), bien = n != null && (n > 0 || IM.t === 'conteo'); g.disabled = !bien || IM.va; let s = '';
+  if (bien) { const e = x.contado ? Number(x.existencia) : 0; if (IM.t === 'compra') { const p = ivNum(document.getElementById('ivP').value); s = 'Quedarían ' + ivC(e + n, x.unidad) + '.' + (p ? ' Te sale a ' + ivPeso(p / n * ivGr(x.unidad)[1]) + (x.unidad === 'pza' ? ' cada una.' : ' por ' + (x.unidad === 'g' ? 'kilo.' : 'litro.')) : ''); } else if (IM.t === 'merma') s = 'Quedarían ' + ivC(e - n, x.unidad) + '.' + (x.costo ? ' Se pierden ' + ivPeso(n * x.costo) + '.' : ''); else if (x.contado) { const d = n - e; s = Math.abs(d) < 0.5 ? 'Coincide con lo que Paddok calculaba.' : (d < 0 ? 'Faltan ' : 'Sobran ') + ivC(Math.abs(d), x.unidad) + (x.costo ? ' (' + ivPeso(Math.abs(d) * x.costo) + ')' : '') + ' contra lo que debería haber.'; } }
+  t.textContent = s; document.getElementById('ivE').hidden = true;
+}
+const ivError = (id, t) => { const e = document.getElementById(id); if (e) { e.textContent = t; e.hidden = !t; } };
+async function ivMueve() {
+  const x = ivI(IM.id), n = ivLee('ivN', x, IM.g), g = document.getElementById('ivG'); if (g.disabled) return; const pt = IM.t === 'compra' ? document.getElementById('ivP').value.trim() : '', p = pt ? ivNum(pt) : null; if (pt && p == null) { ivError('ivE', 'Revisa lo que pagaste.'); return; }
+  const antes = S.menu.filter((m) => IV.d.items[m.id] === 'solo').map((m) => m.id); IM.va = true; g.disabled = true; g.textContent = 'Guardando...'; const r = await ivLlama('inv_mover', { p_insumo: x.id, p_tipo: IM.t, p_cantidad: n, p_total: p, p_nota: IM.t === 'merma' ? IM.nota || null : null }); IM.va = false;
+  if (r.error) { g.disabled = false; g.textContent = 'Intentar de nuevo'; ivError('ivE', r.error); return; }
+  cerrarHoja(); await Promise.all([ivCargar(), cargarTodo()]); const v = antes.filter((i) => IV.d && !IV.d.items[i]).map((i) => (S.menu.find((m) => m.id === i) || {}).nombre).filter(Boolean); avisar(x.nombre + ': quedan ' + ivC(r.data, x.unidad) + '.' + (v.length ? ' ' + v.join(', ') + (v.length > 1 ? ' vuelven' : ' vuelve') + ' a la venta.' : ''));
+}
+// ---- Agregar o editar ingrediente
+function ivForma(id, nombre, luego) {
+  const x = id ? ivI(id) : { nombre: nombre || '', unidad: 'g', minimo: 0, costo: null }, k = ivGr(x.unidad)[1], f = (n) => n == null || n === 0 ? '' : String(Number((n).toFixed(3))); IG = { id: id || null, u: x.unidad, luego: luego || null, va: false };
+  abrirHoja('<div class="mn-ficha pe-ficha"><h2>' + (id ? 'Editar ' + esc(x.nombre) : 'Nuevo ingrediente') + '</h2><div><label class="et" for="igN">Nombre</label><input id="igN" maxlength="50" autocomplete="off" value="' + esc(x.nombre) + '" placeholder="Arrachera" oninput="igMira()"></div><div><span class="et">Cómo lo compras</span><div class="mn-dest" id="igU">' + [['g', 'Por kilo'], ['ml', 'Por litro'], ['pza', 'Por pieza']].map((u) => '<button class="pb" data-u="' + u[0] + '" aria-pressed="' + (x.unidad === u[0]) + '" onclick="igUni(\'' + u[0] + '\')">' + u[1] + '</button>').join('') + '</div></div>' +
+    (id ? '' : '<div><label class="et" for="igE">¿Cuánto hay ahorita?</label><div class="iv-u"><input id="igE" inputmode="decimal" autocomplete="off" placeholder="Si no sabes, déjalo vacío" oninput="igMira()"><i></i></div></div>') + '<div><label class="et" for="igM">Avísame cuando queden</label><div class="iv-u"><input id="igM" inputmode="decimal" autocomplete="off" value="' + f(x.minimo / k) + '" placeholder="0" oninput="igMira()"><i></i></div></div><div><label class="et" for="igC" id="igCt"></label><div class="iv-pr"><input id="igC" inputmode="decimal" autocomplete="off" value="' + f(x.costo == null ? null : x.costo * k) + '" placeholder="Si no sabes, déjalo vacío" oninput="igMira()"></div></div>' +
+    '<p class="pl-error" id="igX" role="alert" style="margin:0" hidden></p><div style="display:flex;gap:10px"><button class="btn sec pb" onclick="igSale()">Cancelar</button><button class="btn pb" id="igG" style="flex:1" onclick="igGuarda()">' + (id ? 'Guardar' : 'Agregar') + '</button></div>' + (id ? '<button class="btn chico linea pb pl-quitar" style="min-height:46px" onclick="igQuita(this)">Quitar ingrediente</button>' : '') + '</div>'); fijarHoja(); igUni(x.unidad); if (!id) document.getElementById('igN').focus();
+}
+function igSale() { const l = IG.luego; cerrarHoja(); if (l) irAbre(); }
+function igUni(u) { IG.u = u; document.querySelectorAll('#igU button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.u === u))); document.querySelectorAll('.hoja .iv-u i').forEach((i) => { i.textContent = ivGr(u)[0]; }); document.getElementById('igCt').textContent = 'Cuánto te cuesta ' + { g: 'el kilo', ml: 'el litro', pza: 'cada pieza' }[u]; igMira(); }
+function igMira() { const n = document.getElementById('igN').value.trim(), dup = IV.d.insumos.some((x) => x.id !== IG.id && x.nombre.toLowerCase() === n.toLowerCase()), mal = ['igE', 'igM', 'igC'].some((k) => { const e = document.getElementById(k); return e && e.value.trim() && ivNum(e.value) == null; }); ivError('igX', dup ? 'Ya tienes ese ingrediente.' : mal ? 'Escribe solo números.' : ''); document.getElementById('igG').disabled = IG.va || n.length < 2 || dup || mal; }
+async function igGuarda() {
+  const v = (k) => { const e = document.getElementById(k); return e && e.value.trim() ? ivNum(e.value) : null; }, k = ivGr(IG.u)[1], g = document.getElementById('igG'), c = v('igC'), e = v('igE'), m = v('igM'); if (g.disabled) return; IG.va = true; g.disabled = true; const t = g.textContent; g.textContent = 'Guardando...';
+  const p = { id: IG.id, nombre: document.getElementById('igN').value.trim(), unidad: IG.u, minimo: (m || 0) * k, costo: c == null ? null : c / k, existencia: e == null ? null : e * k }, r = await ivLlama('inv_guardar', { p }); IG.va = false; if (r.error) { g.disabled = false; g.textContent = t; ivError('igX', r.error); return; }
+  const l = IG.luego, nuevo = !IG.id; cerrarHoja(); await ivCargar(); if (l) { IR.l.push([r.data, '']); irAbre(r.data); return; } cargarTodo(); avisar(p.nombre + (nuevo ? ' agregado. Ahora ponlo en sus recetas.' : ': cambios guardados.'));
+}
+async function igQuita(b) { b.disabled = true; const r = await ivLlama('inv_quitar', { p_id: IG.id }); if (r.error) { b.disabled = false; ivError('igX', r.error); return; } const n = ivI(IG.id).nombre; cerrarHoja(); await ivCargar(); avisar(n + ' se quitó del inventario.'); }
+// ---- Receta de un platillo
+function ivReceta(id) { IR = { id, l: (IV.d.recetas[id] || []).map((x) => [x[0], String(Number(x[1]))]), q: '', va: false }; irAbre(); }
+function irAbre(foco) {
+  const m = S.menu.find((x) => x.id === IR.id); abrirHoja('<div class="mn-ficha pe-ficha" style="gap:16px"><div><h2>' + esc(m.nombre) + '</h2><p class="pl-nota" style="font-size:14.5px">Lo que lleva una porción.</p></div><div id="irL"></div><div><label class="et" for="irQ">Agregar ingrediente</label><input id="irQ" autocomplete="off" placeholder="Escribe su nombre" value="" oninput="IR.q=this.value;irSug()"><div class="iv-s" id="irS"></div></div><div id="irT"></div><p class="pl-error" id="irE" role="alert" style="margin:0" hidden></p><div style="display:flex;gap:10px"><button class="btn sec pb" onclick="cerrarHoja()">Cancelar</button><button class="btn pb" id="irG" style="flex:1" onclick="irGuarda()">Guardar receta</button></div></div>'); fijarHoja(); IR.q = ''; irLineas(); irSug(); const i = foco && document.querySelector('[data-ir="' + foco + '"]'); if (i) i.focus();
+}
+function irLineas() { document.getElementById('irL').innerHTML = IR.l.length ? IR.l.map((l, k) => { const x = ivI(l[0]); return '<div class="iv-li"><div><b>' + esc(x.nombre) + '</b><span data-c="' + k + '"></span></div><div class="iv-u"><input data-ir="' + x.id + '" inputmode="decimal" autocomplete="off" aria-label="Cantidad de ' + esc(x.nombre) + '" value="' + esc(l[1]) + '" placeholder="0" oninput="IR.l[' + k + '][1]=this.value;irTotal()"><i>' + x.unidad + '</i></div><button class="pl-bot pb" aria-label="Quitar ' + esc(x.nombre) + '" onclick="IR.l.splice(' + k + ',1);irLineas();irSug()">' + ICO_PL.x + '</button></div>'; }).join('') : '<p class="pl-nota" style="margin:0;font-size:15px">Todavía no lleva nada.</p>'; irTotal(); }
+function irSug() {
+  const q = IR.q.trim(), n = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), l = IV.d.insumos.filter((x) => !IR.l.some((y) => y[0] === x.id) && (!q || n(x.nombre).indexOf(n(q)) !== -1)).sort((a, b) => q ? n(a.nombre).indexOf(n(q)) - n(b.nombre).indexOf(n(q)) : ivUsa(b.id).length - ivUsa(a.id).length).slice(0, 6);
+  document.getElementById('irS').innerHTML = l.map((x) => '<button type="button" class="pb" onclick="irPon(\'' + x.id + '\')">' + esc(x.nombre) + '</button>').join('') + (q.length > 1 && !IV.d.insumos.some((x) => n(x.nombre) === n(q)) ? '<button type="button" class="nu pb" onclick="ivForma(null,IR.q.trim(),true)">Crear «' + esc(q) + '»</button>' : '');
+}
+function irPon(id) { IR.l.push([id, '']); IR.q = document.getElementById('irQ').value = ''; irLineas(); irSug(); document.querySelector('[data-ir="' + id + '"]').focus(); }
+function irTotal() {
+  const m = S.menu.find((x) => x.id === IR.id), l = IR.l.map((x) => [x[0], ivNum(x[1]) || 0]), t = ivCosto(l), p = Number(m.precio) || 0; let por = Infinity;
+  l.forEach((x, k) => { const i = ivI(x[0]), s = document.querySelector('[data-c="' + k + '"]'); s.textContent = i.costo == null ? 'Sin costo' : x[1] ? ivPeso(i.costo * x[1]) : ''; if (i.contado && x[1]) por = Math.min(por, Math.max(0, Math.floor(i.existencia / x[1]))); });
+  document.getElementById('irT').innerHTML = l.length && t.c ? '<dl class="iv-to"><div><dt>Te cuesta</dt><dd>' + ivPeso(t.c) + '</dd></div><div><dt>Del precio</dt><dd>' + (p ? Math.round(t.c / p * 100) + '%' : 'Sin precio') + '</dd></div><div><dt>Alcanza para</dt><dd>' + (por === Infinity ? 'Sin contar' : por) + '</dd></div></dl>' + (t.f.length ? '<p class="pl-nota">Falta el costo de ' + esc(t.f.join(', ')) + '.</p>' : '') : '';
+  document.getElementById('irG').disabled = IR.va || l.some((x) => !x[1]); ivError('irE', '');
+}
+async function irGuarda() { const g = document.getElementById('irG'); IR.va = true; g.disabled = true; g.textContent = 'Guardando...'; const r = await ivLlama('inv_receta', { p_item: IR.id, p_lineas: IR.l.map((x) => [x[0], ivNum(x[1])]) }); IR.va = false; if (r.error) { g.disabled = false; g.textContent = 'Guardar receta'; ivError('irE', r.error); return; } const n = S.menu.find((x) => x.id === IR.id).nombre; cerrarHoja(); await Promise.all([ivCargar(), cargarTodo()]); avisar('Receta de ' + n + ' guardada.'); }
+// ---- Contar todo
+function ivContar() {
+  IC = {}; const c = document.createElement('div'); c.className = 'tg'; c.id = 'ivCo'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-label', 'Contar todo');
+  c.innerHTML = '<header class="tg-cab"><div class="tg-top" style="padding-bottom:12px"><div><h1>Contar todo</h1><p>Escribe lo que hay de verdad. Lo que dejes vacío no cambia.</p></div><button class="cr-x pb" style="margin:0;width:44px;height:44px" aria-label="Cerrar" onclick="icSale()">' + CR_ICO_X + '</button></div></header><div class="tg-in"><div class="tg-l">' + IV.d.insumos.map((x) => '<div class="iv-k"><div><b>' + esc(x.nombre) + '</b><span data-ic="' + x.id + '">' + (x.contado ? 'Debe haber ' + ivC(x.existencia, x.unidad) : 'Sin contar') + '</span></div><div class="iv-u"><input inputmode="decimal" autocomplete="off" enterkeyhint="next" aria-label="Cuánto hay de ' + esc(x.nombre) + '" oninput="icPon(\'' + x.id + '\',this)" onkeydown="if(event.key===\'Enter\'){const l=[...document.querySelectorAll(\'#ivCo input\')],n=l[l.indexOf(this)+1];if(n)n.focus();else this.blur()}"><i>' + ivGr(x.unidad)[0] + '</i></div></div>').join('') + '</div><div class="iv-pie"><button class="btn pb" id="icG" onclick="icGuarda()" disabled>Guardar conteo</button></div></div>';
+  document.body.appendChild(c); document.body.style.overflow = 'hidden'; if (matchMedia('(pointer: fine)').matches) c.querySelector('input').focus();
+}
+function icPon(id, i) {
+  const x = ivI(id), v = i.value.trim(), n = v ? ivNum(v) : null, s = document.querySelector('[data-ic="' + id + '"]'); i.parentNode.classList.toggle('mal', Boolean(v) && n == null); if (n == null) { if (v) IC[id] = 'mal'; else delete IC[id]; } else IC[id] = n * ivGr(x.unidad)[1]; const d = n == null ? 0 : IC[id] - x.existencia;
+  s.className = ''; if (n == null || !x.contado) s.textContent = x.contado ? 'Debe haber ' + ivC(x.existencia, x.unidad) : n == null ? 'Sin contar' : 'Primer conteo'; else if (Math.abs(d) < 0.5) { s.textContent = 'Coincide'; s.className = 'iv-v'; } else { s.textContent = (d < 0 ? 'Faltan ' : 'Sobran ') + ivC(Math.abs(d), x.unidad) + (x.costo ? ', ' + ivPeso(Math.abs(d) * x.costo) : ''); s.className = d < 0 ? 'iv-r' : 'iv-n'; }
+  const k = Object.values(IC), g = document.getElementById('icG'); g.disabled = !k.length || k.indexOf('mal') !== -1; g.textContent = k.length ? 'Guardar ' + crPlural(k.length, 'conteo', 'conteos') : 'Guardar conteo';
+}
+function icCierra() { const c = document.getElementById('ivCo'); if (c) c.remove(); document.body.style.overflow = ''; IC = null; }
+function icSale() { if (!Object.keys(IC).length) { icCierra(); return; } abrirHoja('<h2 style="margin:4px 0 8px;font-size:20px">¿Salir sin guardar?</h2><p class="tenue" style="margin:0 0 18px;font-size:15.5px">Se pierde lo que ya contaste.</p><div style="display:flex;gap:10px"><button class="btn sec pb" style="flex:1" onclick="cerrarHoja();icCierra()">Salir</button><button class="btn pb" style="flex:1" onclick="cerrarHoja()">Seguir contando</button></div>'); document.querySelector('.hoja-fondo').style.zIndex = 90; }
+async function icGuarda() { const g = document.getElementById('icG'), t = g.textContent; g.disabled = true; g.textContent = 'Guardando...'; const l = Object.entries(IC), r = await ivLlama('inv_contar', { p: l }); if (r.error) { g.disabled = false; g.textContent = t; avisar(r.error, true); return; } let d = 0; l.forEach((e) => { const x = ivI(e[0]); if (x.contado && x.costo) d += (e[1] - x.existencia) * x.costo; }); icCierra(); await Promise.all([ivCargar(), cargarTodo()]); avisar('Conteo guardado.' + (d <= -1 ? ' Faltaban ' + ivPeso(-d) + ' de mercancía.' : d >= 1 ? ' Sobraban ' + ivPeso(d) + '.' : '')); }
+
+const appLibre = () => !AJ_G.antes && !IC && S.yo && !TG && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
 setInterval(() => { if (!document.hidden) revisarVersion(appLibre); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarVersion(appLibre); });
 const avLimpia = async () => { try { const g = await navigator.serviceWorker.getRegistration(); if (g) (await g.getNotifications()).forEach((n) => n.close()); } catch (e) {} };
