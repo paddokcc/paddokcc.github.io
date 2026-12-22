@@ -783,6 +783,7 @@ function suscribir() {
   ['visitas', 'pedidos', 'pedido_items', 'llamados', 'menu_items', 'mesas'].forEach((t) => {
     S.canal.on('postgres_changes', { event: '*', schema: 'public', table: t, filter: f }, () => recargarPronto());
   });
+  S.canal.on('broadcast', { event: 'menu' }, () => recargarPronto());  // v14
   S.canal.subscribe((st) => { S.conectado = st === 'SUBSCRIBED'; pintarConexion(); });
 }
 
@@ -1916,7 +1917,8 @@ const mnPrecio = (p) => p == null || p === '' ? 'Sin precio' : '$' + Number(p).t
 const mnFaltaEn = (it, i) => { const t = (it.traducciones || {})[i] || {}, v = it.variantes || []; return !(t.nombre || '').trim() || Boolean((it.descripcion || '').trim() && !(t.descripcion || '').trim()) || v.some((x, k) => (x || '').trim() && !((t.variantes || [])[k] || '').trim()); };
 const mnFalta = (it) => mnIdiomas().filter((i) => mnFaltaEn(it, i));
 const mnError = (m) => /menu_guardar|menu_quitar|menu_ordenar|schema cache|does not exist/i.test(m) ? 'Falta correr paso-11-menu.sql en Supabase.' : /fetch|network|red|load failed/i.test(m) && !/dueño|platillo|categor/i.test(m) ? 'No se guardó: no hay conexión. Tus cambios siguen aquí.' : m;
-async function mnRpc(fn, args) { try { return await sb.rpc(fn, args); } catch (e) { return { error: { message: 'network' } }; } }
+// Avisa a los demas aparatos del restaurante (Supabase no reparte los borrados con filtro)
+async function mnRpc(fn, args) { try { const r = await sb.rpc(fn, args); if (!r.error && S.canal) try { S.canal.send({ type: 'broadcast', event: 'menu', payload: {} }); } catch (e) {} return r; } catch (e) { return { error: { message: 'network' } }; } }
 
 function mnAbrir() {
   if (!MN) MN = mnNueva();
@@ -2264,6 +2266,18 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarHoja
 // Relojes y respaldo: repinta cada 20 s; recarga completa cada 60 s por si se perdio un aviso en vivo
 setInterval(() => { if (S.yo && !document.hidden && !document.querySelector('.hoja-fondo')) pintar(); }, 15000);
 setInterval(() => { if (S.yo && !document.hidden) recargarPronto(); }, 60000);
+// Si se publico una version nueva, esta pagina se actualiza sola (sin interrumpir a nadie)
+let tVersion = 0;
+async function revisarVersion(libre) {
+  if (Date.now() - tVersion < 60000 || !libre()) return; tVersion = Date.now();
+  try {
+    const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-cache' }), m = r.ok && r.headers.get('last-modified'); if (!m) return;
+    if (new Date(m) - new Date(document.lastModified) > 2000 && sessionStorage.getItem('pd_version') !== m && libre()) { sessionStorage.setItem('pd_version', m); location.reload(); }
+  } catch (e) {}
+}
+const appLibre = () => S.yo && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
+setInterval(() => { if (!document.hidden) revisarVersion(appLibre); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarVersion(appLibre); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.yo) { recargarPronto(); setTimeout(async () => { await demoFresca(); pintar(); }, 1500); } });
 iniciar();
 </script>
