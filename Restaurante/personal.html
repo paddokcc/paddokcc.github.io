@@ -1212,21 +1212,36 @@ function hojaAgotados() {
 }
 function tachar(id) { if (S.tachados.has(id)) S.tachados.delete(id); else S.tachados.add(id); pintar(); }
 let AUDIO = null, WAKE = null;
-function pitido() {
+// v16: sonidos fuertes. Se fabrican saturados y en el rango que mas suena una bocina de celular (2 a 3.5 kHz)
+const SON_N = {
+  aviso: [[0, 2093, 0.2], [0.22, 2794, 0.34], [0.75, 2093, 0.2], [0.97, 2794, 0.42]],
+  urgente: [0, 0.9, 1.8].flatMap((d) => [[d, 2960, 0.16], [d + 0.18, 2217, 0.16], [d + 0.36, 2960, 0.16], [d + 0.54, 2217, 0.16]]),
+  cocina: [[0, 2637, 0.2], [0.26, 2637, 0.2], [0.52, 2637, 0.36]]
+}, SON_B = {};
+function fabricar(tipo, sr) {
+  const n = SON_N[tipo], d = new Float32Array(Math.ceil(sr * (Math.max(...n.map((x) => x[0] + x[2])) + 0.05)));
+  n.forEach((x) => { const a = Math.floor(x[0] * sr), l = Math.floor(x[2] * sr); for (let i = 0; i < l; i++) {
+    const s = i / sr, w = 2 * Math.PI * x[1] * s, env = Math.min(1, i / (0.004 * sr), (l - i) / (0.03 * sr)) * (1 - 0.35 * i / l);
+    d[a + i] += 0.97 * env * Math.tanh(3.2 * (Math.sin(w) + 0.35 * Math.sin(w / 2) + 0.2 * Math.sin(w * 1.5)));
+  } });
+  return d;
+}
+function tocar(tipo) {
   try {
-    if (!AUDIO) return;
-    [0, 0.22].forEach((t0) => {
-      const o = AUDIO.createOscillator(), g = AUDIO.createGain(), t = AUDIO.currentTime + t0;
-      o.frequency.value = 988; o.connect(g); g.connect(AUDIO.destination);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
-      o.start(t); o.stop(t + 0.2);
-    });
+    if (!AUDIO) return; if (AUDIO.state !== 'running') AUDIO.resume();
+    if (!SON_B[tipo]) { const d = fabricar(tipo, AUDIO.sampleRate), b = AUDIO.createBuffer(1, d.length, AUDIO.sampleRate); b.getChannelData(0).set(d); SON_B[tipo] = b; }
+    if (tocar.s) try { tocar.s.stop(); } catch (e) {}
+    const s = AUDIO.createBufferSource(); s.buffer = SON_B[tipo]; s.connect(AUDIO.destination); s.start(); tocar.s = s;
   } catch (e) {}
 }
+// iPhone: que suene como musica (volumen completo y aunque este el switch de silencio)
+function sesionAudio() { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {} }
+function pitido() { tocar('cocina'); }
 async function mantenerEncendida() { try { if ('wakeLock' in navigator) WAKE = await navigator.wakeLock.request('screen'); } catch (e) {} }
 function pantallaCompleta() { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} }
 async function empezarTurno() {
-  try { AUDIO = new (window.AudioContext || window.webkitAudioContext)(); await AUDIO.resume(); } catch (e) {}
+  sesionAudio();
+  try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); await AUDIO.resume(); } catch (e) {}
   S.cocinaActiva = true; pintar(); pitido(); mantenerEncendida();
   try { document.documentElement.requestFullscreen(); } catch (e) {}
 }
@@ -2320,19 +2335,14 @@ function avMios() {
 }
 function avDesbloquear() {
   if (!AV.on) return;
+  sesionAudio();
   try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state !== 'running') AUDIO.resume(); } catch (e) {}
   if (AV.luz && S.yo && S.yo.rol === 'mesero' && (!WAKE || WAKE.released)) mantenerEncendida();
 }
 document.addEventListener('click', avDesbloquear, true);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { avDesbloquear(); avRevisar(); } });
 function avSonar(urgente) {
-  if (AV.on && AUDIO && AUDIO.state === 'running') try {
-    (urgente ? [[0, 1175], [0.16, 880], [0.32, 1175], [0.48, 880]] : [[0, 784], [0.17, 1175]]).forEach((x) => {
-      const o = AUDIO.createOscillator(), g = AUDIO.createGain(), t = AUDIO.currentTime + x[0];
-      o.type = 'triangle'; o.frequency.value = x[1]; o.connect(g); g.connect(AUDIO.destination);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + (urgente ? 0.15 : 0.3)); o.start(t); o.stop(t + 0.32);
-    });
-  } catch (e) {}
+  if (AV.on) tocar(urgente ? 'urgente' : 'aviso');
   try { if (navigator.vibrate) navigator.vibrate(urgente ? [260, 90, 260, 90, 260] : [180, 80, 180]); } catch (e) {}
 }
 function avRevisar() {
@@ -2366,7 +2376,7 @@ function hojaAvisos() {
   avDesbloquear(); const sw = (k, t, d) => '<div class="mn-fila" style="padding:12px 0"><div><b>' + t + '</b><p>' + d + '</p></div><button class="sw" role="switch" aria-label="' + t + '" aria-checked="' + AV[k] + '" onclick="avGuardar(\'' + k + '\',!AV.' + k + ');this.setAttribute(\'aria-checked\',AV.' + k + ')"></button></div>';
   abrirHoja('<h2 style="margin:4px 0 6px;font-size:21px">Avisos</h2><p class="tenue" style="margin:0 0 8px;line-height:1.5">' + (avJefe() ? 'Te avisamos cuando una mesa pasa de su tiempo y nadie la atiende, o cuando un cliente dice que algo no está bien.' : 'Te avisamos cuando una de tus mesas llama, pide o tiene algo listo. Si te tardas, le avisamos también al encargado.') + '</p>' +
     sw('on', 'Sonido', 'Suena distinto si es urgente.') + (S.yo.rol === 'mesero' ? sw('luz', 'Pantalla encendida', 'Evita que el celular se bloquee durante el turno.') : '') +
-    '<p class="pl-nota" style="margin:6px 0 16px">Con el celular bloqueado o en otra app todavía no suena. En iPhone, revisa que no esté en silencio.</p><div style="display:flex;gap:10px"><button class="btn sec pb" style="flex:1" onclick="avSonar(false)">Probar</button><button class="btn pb" style="flex:1" onclick="cerrarHoja()">Listo</button></div>');
+    '<p class="pl-nota" style="margin:6px 0 16px">Si lo oyes bajito, toca Probar y sube el volumen mientras está sonando. Con el celular bloqueado o en otra app todavía no suena.</p><div style="display:flex;gap:10px"><button class="btn sec pb" style="flex:1" onclick="avSonar(true)">Probar</button><button class="btn pb" style="flex:1" onclick="cerrarHoja()">Listo</button></div>');
 }
 setInterval(avRevisar, 5000);
 
