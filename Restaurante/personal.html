@@ -679,6 +679,17 @@ body:has(.hoja-fondo) #avs .av:not(:first-child){display:none}
 @media (max-width:700px){.rp-k{grid-template-columns:1fr 1fr}.rp-k div{padding:14px}.rp-k dd{font-size:20px}.rp-k.ch dd{font-size:16px}.rp-s{padding:16px 14px}.rp-seg{width:100%}.rp-seg button{padding:0 8px;font-size:14.5px}.rp-cal span{height:30px;font-size:12.5px;border-radius:5px}.rp-cab .btn span{display:none}.rp-fechas label{flex:1}.rp-fechas input{width:100%;padding:0 8px}}
 @media (prefers-reduced-motion:reduce){.rp-c u,.rp.va{transition:none}}
 
+/* v20: ajustes */
+.aj{max-width:760px}.aj-g{background:var(--capa);border:1px solid var(--linea);border-radius:18px;padding:18px 18px 4px;margin:0 0 16px}.aj-g h2{margin:0;font-size:17.5px}.aj-g>p{margin:4px 0 12px;font-size:14.5px;color:#A9AEB6;line-height:1.45}
+.aj-f{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--linea)}.aj-f>div:first-child{flex:1;min-width:0}.aj-f b,.aj-f label{font-size:16px;font-weight:650;display:block;line-height:1.35}.aj-f p{margin:3px 0 0;font-size:14px;color:#A9AEB6;line-height:1.45}
+.aj-p{flex:none;display:grid;grid-template-columns:46px 92px 46px;align-items:center;border-radius:13px;background:var(--hundido)}.aj-p button{width:46px;height:48px;border:0;background:transparent;color:var(--texto);border-radius:13px;display:flex;align-items:center;justify-content:center;touch-action:manipulation}.aj-p button svg{width:19px;height:19px}.aj-p button:disabled{opacity:.3}
+.aj-p output{text-align:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.aj-p button:not(:disabled):hover{background:rgba(255,255,255,.09)}}
+.aj-r{border:0;text-align:left;text-decoration:underline;text-underline-offset:3px;background:transparent;color:#FDBA74;font-weight:650;font-size:14px;padding:0;min-height:36px;margin:0 0 -8px}
+.aj-f select{min-height:48px;width:100%;max-width:340px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:var(--tarjeta);color:var(--texto);padding:0 12px;font:600 16px Inter,sans-serif}
+.aj-e{font-size:14.5px;color:#A9AEB6;font-weight:600}.aj-e.ok{color:#6EE7B7}.aj-e.mal{color:#FCA5A5}
+@media (max-width:560px){.aj-g{padding:16px 14px 2px}.aj-f{gap:10px}.aj-p{grid-template-columns:42px 72px 42px}.aj-p button{width:42px}.aj-p output{font-size:15px}.aj-f.z{flex-direction:column;align-items:stretch}.aj-f select{max-width:none}.cfg-nav button{padding:0 4px!important;font-size:14px!important}}
+
 /* Pantalla de cocina: comandas colgadas del riel (se lee a 3 metros, se toca con nudillos) */
 .k{--acero:#1B1F23;--acero2:#252A30;--acero3:#323840;--riel:#8E98A3;--papel:#F6F7F3;--tinta:#16130F;--tinta2:#5B554E;--marca:#FFE266;
   --ok:#22C55E;--ok-t:#052E16;--med:#F59E0B;--med-t:#3B2300;--mal:#EF4444;--mal-t:#FFFFFF;
@@ -794,7 +805,6 @@ const minDesde = (f) => f ? Math.max(0, Math.floor((Date.now() - new Date(f).get
 const fmtMin = (m) => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0');
 const hora = (f) => f ? new Date(f).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }) : '';
 const cfg = (k, d) => (S.negocio && S.negocio.config && S.negocio.config[k] != null ? S.negocio.config[k] : d);
-const inicioHoy = () => { const d = new Date(Date.now() - 5 * 3600000); d.setHours(5, 0, 0, 0); return d.toISOString(); };
 
 function avisar(texto, mal, deshacer) {
   document.querySelectorAll('.aviso').forEach((n) => n.remove());
@@ -972,12 +982,12 @@ function pendientes(filtroMesa) {
         if (ed >= lim) out.push({ clase: ed >= lim + 10 ? 'rojo' : 'naranja', prio: 4, mesa: m, edad: ed, que: 'Lleva mucho ' + LUGAR[destinoDe(p)] + ': revisa', det: textoItems(p.id), desde: p.capturado_at || p.creado_at, tipo: 'cocina', id: p.id, accion: null });
       } else if (p.estado === 'listo') {
         const ed = minDesde(p.listo_at || p.creado_at);
-        out.push({ clase: ed >= 4 ? 'rojo' : 'naranja', prio: 1, mesa: m, edad: ed, que: destinoDe(p) === 'mesero' ? 'Te toca servirlo: llévalo' : (destinoDe(p) === 'barra' ? 'Listo en barra: llévalo' : 'Listo en cocina: llévalo'), det: textoItems(p.id), desde: p.listo_at || p.creado_at, tipo: 'entregar', id: p.id, accion: 'Entregado' });
+        out.push({ clase: ed >= aj('min_listo') ? 'rojo' : 'naranja', prio: 1, mesa: m, edad: ed, que: destinoDe(p) === 'mesero' ? 'Te toca servirlo: llévalo' : (destinoDe(p) === 'barra' ? 'Listo en barra: llévalo' : 'Listo en cocina: llévalo'), det: textoItems(p.id), desde: p.listo_at || p.creado_at, tipo: 'entregar', id: p.id, accion: 'Entregado' });
       }
     });
     const peds = S.pedidos.filter((p) => p.visita_id === v.id && p.estado !== 'cancelado');
     const ed = minDesde(v.abierta_at);
-    if (!peds.length && ed >= 10) out.push({ clase: ed >= minOlv ? 'rojo' : 'naranja', prio: 3, mesa: m, edad: ed, que: 'Sentados sin ordenar', det: 'Pasa a tomarles la orden o a recomendarles algo.', desde: v.abierta_at, tipo: 'visita', id: v.id, accion: null });
+    if (!peds.length && ed >= Math.min(10, minOlv / 2)) out.push({ clase: ed >= minOlv ? 'rojo' : 'naranja', prio: 3, mesa: m, edad: ed, que: 'Sentados sin ordenar', det: 'Pasa a tomarles la orden o a recomendarles algo.', desde: v.abierta_at, tipo: 'visita', id: v.id, accion: null });
   });
   return out.sort((a, b) => (a.clase === b.clase ? 0 : a.clase === 'rojo' ? -1 : 1) || a.prio - b.prio || b.edad - a.edad);
 }
@@ -1313,7 +1323,7 @@ function vistaCocina() {
       '<div class="k-fila-t ' + est(e) + '">' + e + ' min</div></div>'; }).join('') + '</section>' : '';
   const ventana = listos.length ? '<section class="k-ventana" aria-label="En la ventana"><h2>' + (destino === 'barra' ? 'En la barra' : 'En la ventana') + '</h2><p>' + (destino === 'barra' ? 'Bebidas esperando al mesero' : 'Platos esperando al mesero') + '</p>' + listos.map((p) => {
       const e = minDesde(p.listo_at || p.creado_at), m = mesaDe(p.mesa_id);
-      return '<span class="k-plato ' + (e >= 4 ? 'mal' : '') + '">' + esc(numMesa(m)) + ' <small>' + e + ' min</small></span>';
+      return '<span class="k-plato ' + (e >= aj('min_listo') ? 'mal' : '') + '">' + esc(numMesa(m)) + ' <small>' + e + ' min</small></span>';
     }).join('') + '</section>' : '';
   const conteo = {};
   pend.forEach((p) => susItems(p).forEach((i) => { if (!S.tachados.has(i.id)) conteo[i.nombre] = (conteo[i.nombre] || 0) + i.cantidad; }));
@@ -1414,9 +1424,9 @@ function vistaResumen() {
       new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · se actualiza solo</div>' +
     '<div class="telemetria">' +
       kpi(hoy.length, 'Mesas atendidas hoy', '', 'atendidas') +
-      kpi(prom ? prom.toFixed(1) + '★' : '—', 'Calificación promedio (' + calif.length + ')', prom >= 4.5 ? 'verde' : prom >= 4 ? 'naranja' : prom ? 'rojo' : '', 'calif') +
-      kpi(tCapt ? Math.round(tCapt) + ' min' : '—', comandero() ? 'De que piden a que se envía a cocina' : 'De que piden a que se pasa a caja', !tCapt ? '' : tCapt <= 3 ? 'verde' : tCapt <= 5 ? 'naranja' : 'rojo', 'captura') +
-      kpi(tResp ? Math.round(tResp) + ' min' : '—', 'Respuesta a un llamado', !tResp ? '' : tResp <= 3 ? 'verde' : tResp <= 5 ? 'naranja' : 'rojo', 'respuesta') +
+      kpi(prom ? prom.toFixed(1) + '★' : '—', 'Calificación promedio (' + calif.length + ')', prom >= aj('meta_calif') - 0.05 ? 'verde' : prom >= aj('meta_calif') - 0.5 ? 'naranja' : prom ? 'rojo' : '', 'calif') +
+      kpi(tCapt ? Math.round(tCapt) + ' min' : '—', comandero() ? 'De que piden a que se envía a cocina' : 'De que piden a que se pasa a caja', !tCapt ? '' : tCapt < aj('meta_envio') + 0.5 ? 'verde' : tCapt < aj('meta_envio') + 2.5 ? 'naranja' : 'rojo', 'captura') +
+      kpi(tResp ? Math.round(tResp) + ' min' : '—', 'Respuesta a un llamado', !tResp ? '' : tResp < aj('meta_respuesta') + 0.5 ? 'verde' : tResp < aj('meta_respuesta') + 2.5 ? 'naranja' : 'rojo', 'respuesta') +
     '</div>' +
     '<div class="telemetria">' +
       kpi(calif.length ? Math.round(cinco * 100 / calif.length) + '%' : '—', 'Calificaron con 5 estrellas', '', 'cinco') +
@@ -1589,7 +1599,6 @@ function crPanel() {
   if (!CR.form) CR.form = { nombre: S.negocio.nombre, config: Object.assign({}, S.negocio.config) };
   if (!CR.form.destinos) { CR.form.destinos = {}; (S.cats || []).forEach((c) => { CR.form.destinos[c.id] = c.destino || 'cocina'; }); }
   const c = CR.form.config, idi = c.idiomas || ['es'];
-  const num = (k, label, def) => '<label class="cr-campo">' + label + '<input type="number" min="1" max="120" value="' + esc(c[k] != null ? c[k] : def) + '" oninput="CR.form.config.' + k + '=Number(this.value)||' + def + '"></label>';
   crMontar(crCabecera('Marca y forma de trabajo de este restaurante') +
     '<div class="cr-cuerpo">' + crTabs(0) +
       '<section class="cr-sec"><h3>Marca del restaurante</h3><p class="ayuda">Es lo que ve el cliente en su mesa.</p>' +
@@ -1605,9 +1614,6 @@ function crPanel() {
           [['cocina', 'Cocina'], ['barra', 'Barra'], ['mesero', 'Mesero']].map((d) => '<button type="button" class="pb" aria-pressed="' + ((CR.form.destinos[cat.id] || 'cocina') === d[0]) + '" onclick="CR.form.destinos[\'' + cat.id + '\']=\'' + d[0] + '\';crPanel()">' + d[1] + '</button>').join('') + '</div></div>').join('') + '</div></section>' +
       '<section class="cr-sec"><h3>Idiomas del menú</h3><p class="ayuda">Español siempre va.</p><div class="cr-checks">' +
         [['es', 'Español'], ['en', 'Inglés'], ['ko', 'Coreano']].map((x) => '<label><input type="checkbox" ' + (idi.indexOf(x[0]) !== -1 ? 'checked ' : '') + (x[0] === 'es' ? 'disabled ' : '') + 'onchange="crIdioma(\'' + x[0] + '\',this.checked)">' + x[1] + '</label>').join('') + '</div></section>' +
-      '<section class="cr-sec"><h3>Tiempos de alerta (minutos)</h3><p class="ayuda">Cuándo una mesa o una comanda se pone en naranja o en rojo.</p><div class="cr-tiempos">' +
-        num('min_alerta_pedido', 'Pedido sin enviar', 5) + num('min_alerta_llamado', 'Llamado sin atender', 3) + num('min_mesa_olvidada', 'Sentados sin ordenar', 20) + num('min_cocina', 'Mucho en cocina (mesero)', 20) +
-        num('cocina_naranja', 'Comanda en amarillo', 10) + num('cocina_rojo', 'Comanda en rojo', 15) + '</div></section>' +
       (S.negocio.config && S.negocio.config.demo ? '<section class="cr-sec"><h3>Demo</h3><p class="ayuda">Borra las visitas y pedidos de hoy y siembra un turno nuevo con casos reales.</p>' +
         '<button type="button" class="cr-hold" id="crHold"><span class="cr-hold-fill" aria-hidden="true"></span><span class="cr-hold-txt">Mantén presionado para reiniciar la demo</span></button></section>' : '') +
     '</div>' +
@@ -1617,7 +1623,7 @@ function crPanel() {
 function crIdioma(k, on) { const l = (CR.form.config.idiomas || ['es']).filter((x) => x !== k); if (on) l.push(k); CR.form.config.idiomas = ['es'].concat(l.filter((x) => x !== 'es')); }
 async function crGuardar(b) {
   b.disabled = true; b.textContent = 'Guardando...';
-  const { data, error } = await sb.rpc('creador_guardar', { p_clave: CR.clave, p_nombre: CR.form.nombre, p_config: CR.form.config });
+  const { data, error } = await sb.rpc('creador_guardar', { p_clave: CR.clave, p_nombre: CR.form.nombre, p_config: { color: CR.form.config.color, modo: CR.form.config.modo, idiomas: CR.form.config.idiomas || ['es'] } });
   if (error) { avisar(error.message, true); b.disabled = false; b.textContent = 'Guardar cambios'; return; }
   const cambios = {}; (S.cats || []).forEach((c) => { if ((c.destino || 'cocina') !== CR.form.destinos[c.id]) cambios[c.id] = CR.form.destinos[c.id]; });
   if (Object.keys(cambios).length) {
@@ -1711,7 +1717,7 @@ const plOcupada = (id) => Boolean(visitaAbierta(id));
 const plId = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 window.addEventListener('beforeunload', (e) => { if (plSucio()) { e.preventDefault(); e.returnValue = ''; } });
 
-function vistaConfig() { return '<nav class="cfg-nav" aria-label="Configuración">' + [['menu', 'Menú'], ['plano', 'Mesas y plano'], ['personal', 'Personal']].map((x) => '<button class="pb" data-c="' + x[0] + '" aria-current="' + (CFG === x[0]) + '" onclick="irConfig(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</nav><div id="cfg"></div>'; }
+function vistaConfig() { return '<nav class="cfg-nav" aria-label="Configuración">' + [['menu', 'Menú'], ['plano', 'Mesas'], ['personal', 'Personal'], ['ajustes', 'Ajustes']].map((x) => '<button class="pb" data-c="' + x[0] + '" aria-current="' + (CFG === x[0]) + '" onclick="irConfig(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</nav><div id="cfg"></div>'; }
 function plCargar(d) {
   PL = { version: d.version, areas: d.areas.map((a) => ({ id: a.id, nombre: a.nombre })), mesas: d.mesas, hist: [], sel: null, guardando: false };
   PL.orig = plFoto();
@@ -2075,7 +2081,7 @@ function irConfig(t) {
   document.querySelectorAll('.cfg-nav button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.c === t)));
   cfgAbrir(); window.scrollTo(0, 0);
 }
-function cfgAbrir() { document.getElementById('cfg').className = ''; if (CFG === 'plano') { document.getElementById('cfg').innerHTML = '<div class="pl-carga">Abriendo el plano...</div>'; plAbrir(); } else if (CFG === 'personal') peAbrir(); else mnAbrir(); }
+function cfgAbrir() { document.getElementById('cfg').className = ''; if (CFG === 'plano') { document.getElementById('cfg').innerHTML = '<div class="pl-carga">Abriendo el plano...</div>'; plAbrir(); } else if (CFG === 'personal') peAbrir(); else if (CFG === 'ajustes') ajAbrir(); else mnAbrir(); }
 window.addEventListener('beforeunload', (e) => { if (mnSucio()) { e.preventDefault(); e.returnValue = ''; } });
 
 const mnIdiomas = () => (cfg('idiomas', ['es']) || []).filter((i) => i !== 'es' && IDI_N[i]);
@@ -2796,7 +2802,7 @@ const RP = { k: 'hoy', d: null, va: false, error: '', desde: '', hasta: '', dia:
 const rpIso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const rpDia = (s) => { const p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2], 12); };
 const rpSuma = (s, n) => { const d = rpDia(s); d.setDate(d.getDate() + n); return rpIso(d); };
-const rpHoy = () => rpIso(new Date(inicioHoy()));
+const rpHoy = () => diaIso();
 const rpF = (s, o) => rpDia(s).toLocaleDateString('es-MX', o);
 const rpPesos = (n) => '$' + Math.round(Number(n || 0)).toLocaleString('es-MX');
 const rpN = (n) => Number(n || 0).toLocaleString('es-MX');
@@ -2838,7 +2844,7 @@ function rpPintar() {
     '<dl class="rp-k">' + k('Venta en pedidos', rpPesos(t.venta), hay && rpCambio(t.venta, a.venta)) + k('Mesas atendidas', rpN(t.mesas), hay && rpCambio(t.mesas, a.mesas)) + k('Promedio por mesa', t.con_pedido ? rpPesos(pm(t)) : 'Sin datos', hay && rpCambio(pm(t), pm(a))) + k('Calificación', t.calif ? Number(t.calif).toFixed(1) + '★' : 'Sin datos', hay && rpCambio(t.calif, a.calif, false, true), t.ncalif ? (t.ncalif === 1 ? '1 opinión' : rpN(t.ncalif) + ' opiniones') : '') + '</dl>' +
     '<dl class="rp-k ch">' + k('Responder a un llamado', rpMin(t.respuesta), hay && rpCambio(t.respuesta, a.respuesta, true)) + k('Preparar un pedido', rpMin(t.preparar), hay && rpCambio(t.preparar, a.preparar, true)) + k('Tiempo en la mesa', rpMin(t.estancia)) + k('«Algo no está bien»', rpN(t.fallas), '', t.fallas ? (t.fallas_ok === t.fallas ? 'Todos atendidos' : t.fallas_ok + ' atendidos') : 'Ningún problema') + '</dl>' +
     '<div class="rp-g">' + rpIdeas() + (n > 1 ? '<section class="rp-s an" id="rpDias"></section>' : '') + '<section class="rp-s an" id="rpHoras"></section><section class="rp-s" id="rpMes"></section><section class="rp-s" id="rpPla"></section>' + rpOpiniones() + '</div>' +
-    '<p class="rp-n">La venta es la suma de lo que se pidió en Paddok, al precio que tenía ese día. No incluye descuentos ni propinas; tu corte de caja es el que manda. Cada día va de 5 de la mañana a 5 de la mañana.</p></div>';
+    '<p class="rp-n">La venta es la suma de lo que se pidió en Paddok, al precio que tenía ese día. No incluye descuentos ni propinas; tu corte de caja es el que manda. Cada día va de ' + ajV(AJ_D.corte, aj('corte')) + ' a ' + ajV(AJ_D.corte, aj('corte')) + '.</p></div>';
   if (n > 1) rpPintaDias(); rpPintaHoras(); rpPintaMes(); rpPintaPla();
 }
 // Frases con lo que conviene ver primero (solo cuando hay datos suficientes)
@@ -2904,7 +2910,64 @@ async function rpBajar() {
   const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); avisar('Reporte descargado. Se abre con Excel.');
 }
 
-const appLibre = () => S.yo && !TG && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
+// ---------- v20: Configuracion / Ajustes ----------
+// [clave, titulo, explicacion, recomendado, minimo, maximo, paso, unidad]
+const AJ = [
+  ['Avisos', 'Si nadie atiende a tiempo, la mesa se pone en rojo y se le avisa al encargado.', [
+    ['min_alerta_llamado', 'Una mesa llama y nadie va', 'También cuando piden la cuenta.', 3, 1, 30, 1, 'min'],
+    ['min_alerta_pedido', 'Piden desde la mesa y nadie lo envía', '', 5, 1, 30, 1, 'min'],
+    ['min_listo', 'Un platillo está listo y nadie lo lleva', '', 4, 1, 30, 1, 'min'],
+    ['min_mesa_olvidada', 'Se sentaron y no han ordenado', '', 20, 5, 90, 5, 'min'],
+    ['min_cocina', 'Un pedido se tarda en salir', 'Primero se marca en naranja. Diez minutos después se pone en rojo y avisa.', 20, 5, 120, 5, 'min'],
+    ['insistir', 'Repetir el aviso al mesero', 'Una vez por minuto en su celular, hasta que atienda.', 3, 0, 5, 1, 'veces']]],
+  ['Cocina', 'El color de cada comanda en la pantalla de cocina y barra.', [
+    ['cocina_naranja', 'Comanda en amarillo', '', 10, 2, 90, 1, 'min'], ['cocina_rojo', 'Comanda en rojo', '', 15, 3, 120, 1, 'min']]],
+  ['Tus metas', 'Con esto se pinta de verde, naranja o rojo el resumen de hoy.', [
+    ['meta_respuesta', 'Responder a un llamado', 'En promedio, en este tiempo o menos.', 3, 1, 30, 1, 'min'], ['meta_envio', 'Enviar un pedido', 'Desde que el cliente lo pide.', 3, 1, 30, 1, 'min'], ['meta_calif', 'Calificación de los clientes', '', 4.5, 3, 5, 0.1, '★']]],
+  ['Tu día', 'Para que la venta de la madrugada cuente en la noche correcta.', [['corte', 'El día termina a las', 'Ponlo cuando ya cerraste y todavía no abres.', 5, 0, 9, 1, 'h']]]
+];
+const AJ_D = {}; AJ.forEach((g) => g[2].forEach((f) => { AJ_D[f[0]] = f; }));
+const AJ_Z = [['America/Monterrey', 'Centro (CDMX, Monterrey)'], ['America/Cancun', 'Quintana Roo (Cancún)'], ['America/Mazatlan', 'Pacífico (Mazatlán, La Paz)'], ['America/Hermosillo', 'Sonora (Hermosillo)'], ['America/Tijuana', 'Noroeste (Tijuana)'], ['America/Matamoros', 'Frontera noreste (Reynosa, Laredo)'], ['America/Denver', 'Ciudad Juárez']];
+const aj = (k) => Number(cfg(k, AJ_D[k][3]));
+const ajV = (f, v) => f[7] === 'veces' ? (v === 0 ? 'No' : v + (v === 1 ? ' vez' : ' veces')) : f[7] === '★' ? v.toFixed(1) + '★' : f[7] === 'h' ? (v % 12 || 12) + ':00 am' : v + ' min';
+const AJ_G = { t: null, va: false, p: {}, antes: null };
+// La hora del restaurante, aunque el celular traiga otra
+const zPartes = (t) => { const o = {}; let z = cfg('zona', 'America/Monterrey'); const f = (tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date(t)); let l; try { l = f(z); } catch (e) { l = f(undefined); } l.forEach((x) => { o[x.type] = Number(x.value); }); return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute, o.second); };
+function diaIso() { return new Date(zPartes(Date.now()) - aj('corte') * 36e5).toISOString().slice(0, 10); }
+function inicioHoy() { const d = diaIso().split('-'), l = Date.UTC(+d[0], d[1] - 1, +d[2], aj('corte')); let t = l; for (let i = 0; i < 2; i++) t = l - (zPartes(t) - t); return new Date(t).toISOString(); }
+function ajAbrir() {
+  const c = document.getElementById('cfg'), z = cfg('zona', 'America/Monterrey');
+  c.innerHTML = '<div class="aj"><div class="mn-cab"><h1>Ajustes</h1><span class="aj-e" id="ajE" role="status">Se guarda solo</span></div>' + AJ.map((g) => '<section class="aj-g"><h2>' + g[0] + '</h2><p>' + g[1] + '</p>' + g[2].map((f) => '<div class="aj-f" data-k="' + f[0] + '"></div>').join('') +
+    (g[0] === 'Tu día' ? '<div class="aj-f z"><div><label for="ajZ">Zona horaria</label><p>Para que las horas de los reportes salgan bien.</p></div><select id="ajZ" onchange="ajCambia(\'zona\',this.value)">' + AJ_Z.concat(AJ_Z.some((x) => x[0] === z) ? [] : [[z, z]]).map((x) => '<option value="' + esc(x[0]) + '"' + (x[0] === z ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('') + '</select></div>' : '') + '</section>').join('') + '</div>';
+  Object.keys(AJ_D).forEach(ajFila);
+}
+const ajLim = (k) => { const f = AJ_D[k]; return [k === 'cocina_rojo' ? Math.max(f[4], aj('cocina_naranja') + 1) : f[4], k === 'cocina_naranja' ? Math.min(f[5], aj('cocina_rojo') - 1) : f[5]]; };
+function ajFila(k) {
+  const n = document.querySelector('.aj-f[data-k="' + k + '"]'); if (!n) return; const f = AJ_D[k], v = aj(k), l = ajLim(k);
+  if (!n.firstChild) n.innerHTML = '<div><b id="aj_' + k + '">' + f[1] + '</b>' + (f[2] ? '<p>' + f[2] + '</p>' : '') + '<button class="aj-r pb" onclick="ajCambia(\'' + k + '\',' + f[3] + ')">Recomendado: ' + ajV(f, f[3]) + '</button></div><div class="aj-p" role="group" aria-labelledby="aj_' + k + '"><button aria-label="Menos" onclick="ajPaso(\'' + k + '\',-1)">' + ICO_PL.menos + '</button><output aria-live="polite"></output><button aria-label="Más" onclick="ajPaso(\'' + k + '\',1)">' + ICO_PL.mas + '</button></div>';
+  n.querySelector('output').textContent = ajV(f, v); n.querySelector('.aj-r').hidden = v === f[3]; const b = n.querySelectorAll('.aj-p button'); b[0].disabled = v <= l[0]; b[1].disabled = v >= l[1];
+}
+function ajPaso(k, s) { const f = AJ_D[k], l = ajLim(k); ajCambia(k, Math.round(Math.min(l[1], Math.max(l[0], aj(k) + s * f[6])) * 10) / 10); }
+function ajEstado(t, c) { const e = document.getElementById('ajE'); if (e) { e.textContent = t; e.className = 'aj-e' + (c ? ' ' + c : ''); } }
+function ajCambia(k, v) {
+  if (!AJ_G.antes) AJ_G.antes = Object.assign({}, S.negocio.config); S.negocio.config = Object.assign({}, S.negocio.config, { [k]: v }); AJ_G.p[k] = v;
+  // lo recomendado de cocina va en pareja: el rojo siempre despues del amarillo
+  if (k === 'cocina_naranja' && aj('cocina_rojo') <= v) { S.negocio.config.cocina_rojo = AJ_G.p.cocina_rojo = v + 5; } if (k === 'cocina_rojo' && aj('cocina_naranja') >= v) { S.negocio.config.cocina_naranja = AJ_G.p.cocina_naranja = v - 5; }
+  if (k !== 'zona') { ajFila(k); if (k === 'cocina_rojo') ajFila('cocina_naranja'); if (k === 'cocina_naranja') ajFila('cocina_rojo'); } ajEstado('Guardando...'); clearTimeout(AJ_G.t); AJ_G.t = setTimeout(ajGuardar, 600);
+}
+async function ajGuardar() {
+  if (AJ_G.va) return; const p = AJ_G.p; if (!Object.keys(p).length) return; AJ_G.p = {}; AJ_G.va = true; clearTimeout(AJ_G.t);
+  let r; try { r = await sb.rpc('config_ajustes_guardar', { p }); } catch (e) { r = { error: { message: 'network' } }; } AJ_G.va = false;
+  if (r.error) { S.negocio.config = AJ_G.antes || S.negocio.config; AJ_G.antes = null; AJ_G.p = {}; const t = sinRed(r.error) ? 'No se guardó: no hay conexión.' : /config_ajustes|schema cache/i.test(r.error.message) ? 'Falta correr paso-16-ajustes.sql en Supabase.' : r.error.message; if (document.getElementById('ajE')) { ajAbrir(); ajEstado('No se guardó', 'mal'); } avisar(t, true); return; }
+  AJ_G.antes = Object.keys(AJ_G.p).length ? Object.assign({}, r.data) : null; S.negocio.config = Object.assign({}, r.data, AJ_G.p); RP.d = null;
+  if (Object.keys(AJ_G.p).length) { ajGuardar(); return; } ajEstado('Guardado', 'ok'); if ('corte' in p || 'zona' in p) recargarPronto();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) ajGuardar(); });
+// Los demas aparatos toman los ajustes nuevos sin volver a entrar
+async function ajFresco() { if (!S.yo || document.hidden || AJ_G.va || AJ_G.antes || CR.el) return; try { const r = await sb.from('negocios').select('*').eq('id', S.yo.negocio_id).maybeSingle(); if (r.data && !AJ_G.antes && JSON.stringify(r.data.config) !== JSON.stringify(S.negocio.config)) { S.negocio = r.data; if (document.getElementById('ajE')) ajAbrir(); else pintar(); } } catch (e) {} }
+setInterval(ajFresco, 60000);
+
+const appLibre = () => !AJ_G.antes && S.yo && !TG && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
 setInterval(() => { if (!document.hidden) revisarVersion(appLibre); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarVersion(appLibre); });
 const avLimpia = async () => { try { const g = await navigator.serviceWorker.getRegistration(); if (g) (await g.getNotifications()).forEach((n) => n.close()); } catch (e) {} };
