@@ -719,6 +719,54 @@ body:has(.hoja-fondo) #avs .av:not(:first-child){display:none}
 @media (min-width:1000px){.iv-l.ing{display:grid;grid-template-columns:1fr 1fr}.iv-l.ing .iv-f:nth-child(2){border-top:0}.iv-l.ing .iv-f:nth-child(even){border-left:1px solid var(--linea)}}
 @media (min-width:761px) and (max-width:1180px){.barra-top .yo>span:not(.conexion){display:none}.barra-top>span{max-width:170px;overflow:hidden;text-overflow:ellipsis}.barra-top .tabs button{padding:8px 9px}}
 
+/* v23: reservaciones */
+.rv-b{position:absolute;top:-4px;right:-6px;z-index:2;font:700 11.5px/1 Inter,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;background:var(--texto);color:#0B0C0E;border-radius:7px;padding:4px 6px;white-space:nowrap}.rv-b.r{background:var(--rojo)}
+.mz,.pzm{overflow:visible!important}button.m{position:relative;overflow:visible!important}.pzm{position:relative}.pzm .rv-b,button.m .rv-b{top:-7px;right:-4px}
+.rv-aviso{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--hundido);border-radius:14px;padding:13px 14px;margin:6px 0 12px}.rv-aviso>div{flex:1;min-width:170px}.rv-aviso b{font-size:16.5px;display:block}.rv-aviso span{font-size:14.5px;color:#C7CBD1;line-height:1.4;display:block}.rv-aviso .btn{min-height:46px}
+.rv-dias{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:0 16px;scroll-snap-type:x proximity;scroll-padding:0 16px}.rv-dias::-webkit-scrollbar{display:none}
+.rv-dias button{flex:none;width:74px;min-height:84px;border-radius:14px;border:1px solid var(--linea);background:var(--capa);padding:9px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#C7CBD1;scroll-snap-align:start}
+.rv-dias small{font-size:13px;font-weight:600}.rv-dias b{font:400 20px/1.15 Michroma,Inter,sans-serif;color:var(--texto)}.rv-dias em{font-style:normal;font-size:13px;color:#A9AEB6}.rv-dias em.p{color:#FDBA74;font-weight:700}
+.rv-dias [aria-pressed="true"]{background:var(--texto);color:#3b3f46;border-color:var(--texto)}.rv-dias [aria-pressed="true"] :is(b,em){color:#0B0C0E}.rv-dias .c:not([aria-pressed="true"]){opacity:.55}
+.rv-dias label{flex:none;width:74px;min-height:84px;border-radius:14px;border:1px dashed rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600;color:#C7CBD1;position:relative}.rv-dias label svg{width:22px;height:22px}.rv-dias label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.rv-sum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}.rv-sum h2{margin:0;font-size:18px;flex:1;min-width:200px;line-height:1.35}.rv-sum h2 span{font-weight:500;color:#A9AEB6;font-size:15px;display:block}.rv-sum .rp-seg{margin:0}
+.rv-l{background:var(--capa);border:1px solid var(--linea);border-radius:18px;overflow:hidden;margin:0 0 16px}
+.rv-f{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--linea);position:relative}.rv-f:first-child{border-top:0}
+.rv-f>button:first-child{grid-column:1/3;display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;border:0;background:transparent;color:inherit;text-align:left;padding:14px 10px 14px 16px;min-height:78px;width:100%}
+@media (hover:hover) and (pointer:fine){.rv-f>button:first-child:hover{background:rgba(255,255,255,.04)}.rv-dias button:not([aria-pressed="true"]):hover{background:var(--hundido)}}
+.rv-h{font:400 20px/1.1 Michroma,Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.rv-h small{display:block;font:600 13px Inter,sans-serif;color:#A9AEB6;letter-spacing:0;margin-top:3px}
+.rv-q b{font-size:17px;display:block;line-height:1.3}.rv-q>span{display:block;font-size:14.5px;color:#C7CBD1;line-height:1.45;margin-top:2px}.rv-q>span.n{color:#A9AEB6}.rv-q em{font-style:normal;font-weight:700}.rv-r{color:#FCA5A5}.rv-n{color:#FDBA74}.rv-v{color:#6EE7B7}
+.rv-f>.btn{margin-right:14px;min-height:50px;white-space:nowrap}.rv-f.tarde{background:rgba(248,113,113,.08)}.rv-f.ya{opacity:.62}
+.rv-des{border:0;background:transparent;color:#C7CBD1;font-weight:650;font-size:15px;min-height:48px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+.rv-g{border:1px solid var(--linea);border-radius:18px;background:var(--capa);overflow:auto;max-height:min(74dvh,820px);position:relative;scrollbar-color:var(--hundido) transparent;overscroll-behavior:contain}
+.rv-g .cab,.rv-g .fi{display:flex;width:max-content}.rv-g .cab{position:sticky;top:0;z-index:4;background:var(--capa);border-bottom:1px solid var(--linea)}
+.rv-g .m0{position:sticky;left:0;z-index:3;width:86px;flex:none;white-space:nowrap;background:var(--capa);border-right:1px solid var(--linea);display:flex;flex-direction:column;justify-content:center;padding:0 10px;font-size:15px;font-weight:700}.rv-g .m0 small{font-size:12.5px;font-weight:500;color:#A9AEB6}
+.rv-g .cab span{flex:none;font-size:13px;font-weight:600;color:#A9AEB6;padding:11px 0 11px 6px;border-left:1px solid var(--linea)}
+.rv-g .fi{height:54px;border-top:1px solid rgba(255,255,255,.055)}.rv-g .pi{position:relative;flex:none;cursor:copy;background-image:repeating-linear-gradient(to right,rgba(255,255,255,.075) 0 1px,transparent 1px var(--h))}
+.rv-g .bl{position:absolute;top:5px;bottom:5px;border:0;border-radius:10px;background:#E8EAED;color:#0B0C0E;padding:0 9px;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:center;font-size:14px;font-weight:700;line-height:1.2;cursor:pointer}.rv-g .bl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rv-g .bl small{font-size:12.5px;font-weight:600;opacity:.75}
+.rv-g .bl.pendiente{background:transparent;color:#FDBA74;box-shadow:inset 0 0 0 2px var(--naranja)}.rv-g .bl.tarde{background:var(--rojo)}.rv-g .bl.sentada{background:#1D5B45;color:#D9FBEC}.rv-g .bl.vis{background:repeating-linear-gradient(135deg,#2A2E35 0 7px,#23272D 7px 14px);color:#C7CBD1;cursor:default}
+.rv-g .ya{position:absolute;top:0;bottom:0;width:2px;background:var(--acento);z-index:2;pointer-events:none}
+.rv-det h2{margin:4px 0 2px;font-size:23px}.rv-det .g{font:400 23px/1.25 Michroma,Inter,sans-serif;letter-spacing:-.03em;margin:8px 0 4px}.rv-det>p{margin:0 0 6px;font-size:15.5px;color:#C7CBD1;line-height:1.5}.rv-det .no{background:var(--hundido);border-radius:12px;padding:12px 14px;color:var(--texto);margin:12px 0}
+.rv-bt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.rv-bt .btn{min-height:52px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:15.5px;padding:0 10px}.rv-bt .rv-u{grid-column:1/-1}
+.rv-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rv-per{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;border-radius:13px;background:var(--hundido)}.rv-per button{height:56px;border:0;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center;border-radius:13px}.rv-per button svg{width:22px;height:22px}.rv-per output{text-align:center;font-size:18px;font-weight:700}
+.rv-ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}.rv-ms button{min-height:58px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:var(--tarjeta);color:inherit;padding:4px;text-align:center}.rv-ms b{display:block;font-size:17px}.rv-ms small{font-size:12.5px;color:#A9AEB6}.rv-ms button:disabled{opacity:.38}.rv-ms [aria-pressed="true"]{border-color:var(--acento);background:rgba(249,115,22,.16)}
+.mn-ficha input:is([type=date],[type=time]){color-scheme:dark;min-width:0;-webkit-appearance:none;appearance:none;text-align:left}
+.rv-link{display:flex;gap:14px;align-items:center;margin:6px 0 14px}.rv-link .q{width:104px;height:104px;background:#fff;border-radius:12px;padding:4px;flex:none}.rv-link .q svg{width:100%;height:100%;display:block}.rv-link p{margin:0;font-size:14.5px;line-height:1.45;color:#C7CBD1;overflow-wrap:anywhere}.rv-link p b{color:var(--texto);font-size:15px;display:block;margin-bottom:4px}
+.rv-se{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--linea)}.rv-se>button{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#A9AEB6;font-weight:700;font-size:15px}.rv-se>button[aria-pressed="true"]{background:var(--texto);color:#0B0C0E}.rv-se i{grid-column:2/4;font-style:normal;color:#A9AEB6;font-size:15px}
+.aj .rv-se select,.aj .rv-in{min-height:46px;width:100%;max-width:none;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:var(--tarjeta);color:var(--texto);padding:0 10px;font:600 16px Inter,sans-serif;color-scheme:dark}
+.rv-ce{display:flex;gap:8px;flex-wrap:wrap}.rv-ce button{min-height:44px;padding:0 13px;border-radius:12px;border:0;background:var(--hundido);color:inherit;font-weight:650;font-size:15px;display:inline-flex;align-items:center;gap:8px}.rv-ce svg{width:16px;height:16px}
+.iv-al{background:rgba(251,146,60,.08);border-color:rgba(251,146,60,.42)}.iv-al .pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;border:0;border-top:1px solid rgba(255,255,255,.1);background:transparent;color:inherit;text-align:left;padding:11px 0;min-height:60px;align-items:center}.iv-al .pl b{font-size:16px}.iv-al .pl span{font-size:14.5px;color:#C7CBD1}.iv-al .pl .d{font-weight:700;color:var(--texto);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}.iv-al .pl .d s{font-weight:500;color:#A9AEB6;text-decoration:none}.iv-al .pl p{grid-column:1/-1;margin:0;font-size:14.5px;color:#C7CBD1}
+@media (min-width:1100px){.rv-dos{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);gap:16px;align-items:start}.rv-sum .rp-seg{display:none}main:has(.rv-dos){max-width:1500px}}
+@media (max-width:1099px){.rv-dos.v-lista .rv-g,.rv-dos.v-mesas .rv-iz{display:none}}
+@media (max-width:760px){.tabs.tabs-varias{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.tabs.tabs-varias button{padding:6px 0!important}}
+@media (max-width:560px){.rv-sum .rp-seg{width:auto}.rv-f>button:first-child{grid-template-columns:74px minmax(0,1fr);padding-left:13px}.rv-f{grid-template-columns:74px minmax(0,1fr) auto}.rv-h{font-size:18px}.rv-f>.btn{margin-right:11px;padding:0 12px}.cfg-nav button{padding:0 2px!important;font-size:13.5px!important}.rv-dias{margin-right:-16px}}
+.mn-cab.rv{flex-wrap:nowrap}
+@media (max-width:760px){.mn-cab.rv h1{flex-basis:auto}.mn-cab.rv .btn{flex:none}}
+.aviso{width:max-content;max-width:min(480px,calc(100vw - 32px))}
+button.m.rv-ap{opacity:1!important}button.m.rv-ap .e{color:var(--texto);font-weight:600}
+@media (max-width:760px){body:has(.tabs-varias) .btn-flotante{bottom:calc(84px + env(safe-area-inset-bottom))}body:has(.tabs-varias) main:has(.btn-flotante){padding-bottom:calc(110px + env(safe-area-inset-bottom))}}
+@media (min-width:761px) and (max-width:1360px){.tabs.tabs-varias .tl{display:none}.tabs.tabs-varias .tc{display:inline}.tabs.tabs-varias button{padding:8px 9px;gap:6px}.engrane em{display:none}}
+@media (min-width:761px) and (max-width:1120px){.tabs.tabs-varias .ti{display:none}.tabs.tabs-varias{gap:0}}@media (min-width:761px) and (max-width:900px){.barra-top>span{display:none}.tabs.tabs-varias button{padding:8px 7px;font-size:13.5px}}
+
 /* Pantalla de cocina: comandas colgadas del riel (se lee a 3 metros, se toca con nudillos) */
 .k{--acero:#1B1F23;--acero2:#252A30;--acero3:#323840;--riel:#8E98A3;--papel:#F6F7F3;--tinta:#16130F;--tinta2:#5B554E;--marca:#FFE266;
   --ok:#22C55E;--ok-t:#052E16;--med:#F59E0B;--med-t:#3B2300;--mal:#EF4444;--mal-t:#FFFFFF;
@@ -946,7 +994,7 @@ async function cargarTodo() {
       const it = await sb.from('pedido_items').select('*').in('pedido_id', ids);
       S.items = it.data || [];
     } else S.items = [];
-    S.conectado = true;
+    S.conectado = true; if (rvOn()) await rvTraer();
   } catch (e) {
     S.conectado = false;
     avisar('Sin conexión. Reintentando...', true);
@@ -1022,7 +1070,7 @@ function pendientes(filtroMesa) {
 }
 function estadoMesa(m) {
   const v = visitaAbierta(m.id);
-  if (!v) return { clase: 'libre', texto: 'Libre', v: null };
+  if (!v) { const j = rvJunta(m.id), a = rvDeMesa(m.id); return j ? { clase: 'verde', texto: 'Con la ' + etiquetaMesa(j), v: null } : { clase: 'libre', texto: a ? 'Reservada ' + rvHT(a.min) : 'Libre', v: null }; }
   const p = pendientes((x) => x.id === m.id);
   const ed = minDesde(v.abierta_at);
   if (p.length) return { clase: p[0].clase, texto: p[0].que, v, edad: ed, pend: p };
@@ -1084,15 +1132,17 @@ function pintar() {
   if (TOCANDO) { PINTAR_LUEGO = true; return; }
   if (S.tab === 'resumen' && RP.k !== 'hoy' && document.getElementById('rp')) return;  // v19: el reporte se pinta solo
   if (S.tab === 'inventario' && document.getElementById('iv')) return;  // v21: se pinta solo
+  if (S.tab === 'reservas' && document.getElementById('rv') && rvOn()) { rvPintar(); rvGlobo(); return; }
   const y = window.scrollY;
   const esJefe = ['dueno', 'gerente'].indexOf(S.yo.rol) !== -1;
   const nCoc = S.pedidos.filter((p) => p.estado === 'capturado' || p.estado === 'preparando').length;
   const nRojo = S.mesas.filter((m) => estadoMesa(m).clase === 'rojo').length;
   const nPend = esJefe ? pendientes().length : 0;
   // [clave, etiqueta, etiqueta corta (celular), icono, globito, globito en rojo]
-  const tabs = esJefe ? [['salon', 'Salón en vivo', 'Salón', 'salon', nRojo, true], ['mesero', 'Mesas', 'Mesas', 'mesas', nPend, false], ['cocina', hayBarra() ? 'Cocina y barra' : 'Cocina', hayBarra() ? 'Cocina/Barra' : 'Cocina', 'cocina', nCoc, false], ['inventario', 'Inventario', 'Inventario', 'inventario', IV.bajos, false], ['resumen', 'Reportes', 'Reportes', 'resumen', 0, false]]
-    : S.yo.rol === 'mesero' ? [['mesero', 'Mis mesas', 'Mis mesas', 'mesas', 0, false]] : [['cocina', S.yo.rol === 'barra' ? 'Barra' : 'Cocina', '', 'cocina', 0, false]];
-  const cuerpo = { salon: vistaSalon, mesero: vistaMesero, cocina: vistaCocina, resumen: vistaReporte, inventario: vistaInventario, config: vistaConfig }[S.tab]();
+  const tabs = esJefe ? [['salon', 'Salón en vivo', 'Salón', 'salon', nRojo, true], ['mesero', 'Mesas', 'Mesas', 'mesas', nPend, false], ...(rvOn() ? [['reservas', 'Reservas', 'Reservas', 'reservas', rvUrge(), false]] : []), ['cocina', hayBarra() ? 'Cocina y barra' : 'Cocina', hayBarra() && !rvOn() ? 'Cocina/Barra' : 'Cocina', 'cocina', nCoc, false], ['inventario', 'Inventario', 'Inventario', 'inventario', IV.bajos, false], ['resumen', 'Reportes', 'Reportes', 'resumen', 0, false]]
+    : S.yo.rol === 'mesero' ? [['mesero', 'Mis mesas', 'Mis mesas', 'mesas', 0, false], ...(rvOn() ? [['reservas', 'Reservas', 'Reservas', 'reservas', 0, false]] : [])] : [['cocina', S.yo.rol === 'barra' ? 'Barra' : 'Cocina', '', 'cocina', 0, false]];
+  if (S.tab === 'reservas' && !rvOn()) S.tab = esJefe ? 'salon' : 'mesero';
+  const cuerpo = { salon: vistaSalon, mesero: vistaMesero, cocina: vistaCocina, resumen: vistaReporte, inventario: vistaInventario, reservas: vistaReservas, config: vistaConfig }[S.tab]();
   if (S.yo.rol === 'cocina' || S.yo.rol === 'barra') { $app.innerHTML = cuerpo; window.scrollTo(0, y); return; }
   $app.innerHTML = '<header class="barra-top">' +
       '<img class="mono-paddok" src="' + MONO_SRC + '" alt="Paddok CC" onclick="toqueSecreto()">' +
@@ -1104,17 +1154,19 @@ function pintar() {
   if (S.tab === 'config') cfgAbrir();
 }
 const ICO_TAB = {
+  reservas: '<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.800V6.500M16 2.800V6.500M9 15l2 2 4-4"/></svg>',
   inventario: '<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>',
   salon: '<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>',
   mesas: '<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
   cocina: '<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13.5V20h12v-6.5"/><path d="M6 13.5a4 4 0 1 1 1.6-7.7 4.5 4.5 0 0 1 8.8 0A4 4 0 1 1 18 13.5Z"/><path d="M6 17h12"/></svg>',
   resumen: '<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
 };
+function rvGlobo() { const b = document.querySelector('.tabs button[aria-current="page"]'); if (!b) return; const n = esJefeK() ? rvUrge() : 0; let g = b.querySelector('.glob'); if (!n) { if (g) g.remove(); return; } if (!g) { g = document.createElement('b'); g.className = 'glob'; b.appendChild(g); } g.textContent = n; }
 function pintarConexion() { const c = document.getElementById('conexion'); if (c) c.className = 'conexion' + (S.conectado ? '' : ' mal'); }
 function irTab(t) {
   if (S.tab === 'config' && t !== 'config' && cfgSucio()) { cfgPreguntar(() => irTab(t)); return; }
   if (S.tab === 'config' && t !== 'config') { PL = null; if (MN) mnTirarFotos(); MN = null; PE = null; }
-  const rp = document.getElementById('rp'); if (rp) rp.id = ''; const iv = document.getElementById('iv'); if (iv) iv.id = ''; if (t === 'inventario' && IV.d) ivCargar(); S.tab = t; pintar(); window.scrollTo(0, 0);
+  const rp = document.getElementById('rp'); if (rp) rp.id = ''; const iv = document.getElementById('iv'); if (iv) iv.id = ''; const rv = document.getElementById('rv'); if (rv) rv.id = ''; if (t === 'inventario' && IV.d) ivCargar(); if (t !== 'reservas' && RV.dia) { RV.dia = null; rvTraer(); } S.tab = t; pintar(); window.scrollTo(0, 0);
 }
 
 function reloj(desde) {
@@ -1139,10 +1191,10 @@ function tarjetaPendiente(p, enHoja, pos, conMesero) {
 function tarjetaMesa(m) {
   const e = estadoMesa(m);
   const color = { libre: 'var(--libre)', verde: 'var(--verde)', naranja: 'var(--naranja)', rojo: 'var(--rojo)' }[e.clase];
-  return '<button class="m pb ' + e.clase + '" onclick="hojaMesa(\'' + m.id + '\')" aria-label="Mesa ' + m.numero + ': ' + esc(e.texto) + '">' +
+  return '<button class="m pb ' + e.clase + (/^Reservada/.test(e.texto) ? ' rv-ap' : '') + '" onclick="hojaMesa(\'' + m.id + '\')" aria-label="Mesa ' + m.numero + ': ' + esc(e.texto) + '">' +
     '<span class="punto' + (e.clase === 'rojo' ? ' vivo' : '') + '" style="background:' + color + '"></span>' +
     '<span class="n">' + esc(etiquetaMesa(m)) + '</span>' +
-    '<span class="e">' + esc(e.texto) + (e.v ? '<br><span class="m-reloj" data-desde="' + e.v.abierta_at + '">' + reloj(e.v.abierta_at) + '</span>' : '') + '</span></button>';
+    '<span class="e">' + esc(e.texto) + (e.v ? '<br><span class="m-reloj" data-desde="' + e.v.abierta_at + '">' + reloj(e.v.abierta_at) + '</span>' : '') + '</span>' + (e.v ? rvMarca(m) : '') + '</button>';
 }
 
 function vistaMesero() {
@@ -1185,7 +1237,7 @@ function vistaSalon() {
   const plano = S.mesas.map((m) => {
     const e = estadoMesa(m);
     return '<button class="mz pb ' + e.clase + (pasaFiltroMesa(m) ? '' : ' atenuada') + '" style="left:' + m.pos_x + '%;top:' + m.pos_y + '%;width:' + anchoMesa(m, tam) + '%" onclick="hojaMesa(\'' + m.id + '\')" aria-label="' + esc(m.nombre || 'Mesa ' + m.numero) + ': ' + esc(e.texto) + '">' +
-      dibujoMesa(m, e.v ? e.v.abierta_at : null) + '</button>';
+      dibujoMesa(m, e.v ? e.v.abierta_at : null) + rvMarca(m) + '</button>';
   }).join('');
   // v11: en celular el plano se ve por areas (sin encimar mesas)
   const porArea = S.areas.map((a) => {
@@ -1194,7 +1246,7 @@ function vistaSalon() {
     return '<section class="pz"><h3>' + esc(a.nombre) + ' <span>' + ms.filter((m) => visitaAbierta(m.id)).length + '/' + ms.length + '</span></h3><div class="pz-grid">' + ms.map((m) => {
       const e = estadoMesa(m);
       return '<button class="pzm pb ' + e.clase + ' ' + m.forma + (pasaFiltroMesa(m) ? '' : ' atenuada') + '" onclick="hojaMesa(\'' + m.id + '\')" aria-label="Mesa ' + m.numero + ': ' + esc(e.texto) + '">' +
-        '<span class="n">' + esc(etiquetaMesa(m)) + '</span>' + (e.v ? '<span class="t" data-desde="' + e.v.abierta_at + '">' + reloj(e.v.abierta_at) + '</span>' : '<span class="t">libre</span>') + '</button>';
+        '<span class="n">' + esc(etiquetaMesa(m)) + '</span>' + (e.v ? '<span class="t" data-desde="' + e.v.abierta_at + '">' + reloj(e.v.abierta_at) + '</span>' : '<span class="t">' + (e.clase === 'verde' ? esc(e.texto) : 'libre') + '</span>') + rvMarca(m) + '</button>';
     }).join('') + '</div></section>';
   }).join('');
   return (fallas.length ? fallas.map((f) => '<div class="banner entra"><span class="vivo" style="width:10px;height:10px;border-radius:50%;background:var(--rojo);flex:none"></span>' +
@@ -1748,7 +1800,7 @@ const plOcupada = (id) => Boolean(visitaAbierta(id));
 const plId = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 window.addEventListener('beforeunload', (e) => { if (plSucio()) { e.preventDefault(); e.returnValue = ''; } });
 
-function vistaConfig() { return '<nav class="cfg-nav" aria-label="Configuración">' + [['menu', 'Menú'], ['plano', 'Mesas'], ['personal', 'Personal'], ['ajustes', 'Ajustes']].map((x) => '<button class="pb" data-c="' + x[0] + '" aria-current="' + (CFG === x[0]) + '" onclick="irConfig(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</nav><div id="cfg"></div>'; }
+function vistaConfig() { return '<nav class="cfg-nav" aria-label="Configuración">' + [['menu', 'Menú'], ['plano', 'Mesas'], ['personal', 'Personal'], ['reservas', 'Reservas'], ['ajustes', 'Ajustes']].map((x) => '<button class="pb" data-c="' + x[0] + '" aria-current="' + (CFG === x[0]) + '" onclick="irConfig(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</nav><div id="cfg"></div>'; }
 function plCargar(d) {
   PL = { version: d.version, areas: d.areas.map((a) => ({ id: a.id, nombre: a.nombre })), mesas: d.mesas, hist: [], sel: null, guardando: false };
   PL.orig = plFoto();
@@ -2095,7 +2147,7 @@ async function plSalir(guardar) { cerrarHoja(); if (guardar) { if (!(await plGua
 let CFG = 'menu';
 const IDI_N = { en: 'English', ko: '한국어', fr: 'Français', de: 'Deutsch', it: 'Italiano', pt: 'Português', ja: '日本語', zh: '中文' };
 Object.assign(ICO_PL, {
-  campana: trazo('<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.500 2.500 7.500h-17S6 15 6 9"/><path d="M10 20.500a2.300 2.300 0 0 0 4 0"/>'), muda: trazo('<path d="M8.500 4.200A6 6 0 0 1 18 9c0 2.400.4 4 .9 5.200M16 16.500H3.500S6 15 6 9M10 20.500a2.300 2.300 0 0 0 4 0M3 3l18 18"/>'),
+  cal: trazo('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/>'), campana: trazo('<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.500 2.500 7.500h-17S6 15 6 9"/><path d="M10 20.500a2.300 2.300 0 0 0 4 0"/>'), muda: trazo('<path d="M8.500 4.200A6 6 0 0 1 18 9c0 2.400.4 4 .9 5.200M16 16.500H3.500S6 15 6 9M10 20.500a2.300 2.300 0 0 0 4 0M3 3l18 18"/>'),
   foto: trazo('<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6l1.5-2.5h5L16 6"/><circle cx="12" cy="13" r="3.6"/>'),
   asa: trazo('<path d="M5 9h14M5 15h14"/>'), atras: trazo('<path d="M15 5l-7 7 7 7"/>'), ojo: trazo('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>'),
   arriba: trazo('<path d="M12 19V5M6 11l6-6 6 6"/>'), abajo: trazo('<path d="M12 5v14M6 13l6 6 6-6"/>')
@@ -2112,7 +2164,7 @@ function irConfig(t) {
   document.querySelectorAll('.cfg-nav button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.c === t)));
   cfgAbrir(); window.scrollTo(0, 0);
 }
-function cfgAbrir() { document.getElementById('cfg').className = ''; if (CFG === 'plano') { document.getElementById('cfg').innerHTML = '<div class="pl-carga">Abriendo el plano...</div>'; plAbrir(); } else if (CFG === 'personal') peAbrir(); else if (CFG === 'ajustes') ajAbrir(); else mnAbrir(); }
+function cfgAbrir() { document.getElementById('cfg').className = ''; if (CFG === 'plano') { document.getElementById('cfg').innerHTML = '<div class="pl-carga">Abriendo el plano...</div>'; plAbrir(); } else if (CFG === 'personal') peAbrir(); else if (CFG === 'ajustes') ajAbrir(); else if (CFG === 'reservas') rcAbrir(); else mnAbrir(); }
 window.addEventListener('beforeunload', (e) => { if (mnSucio()) { e.preventDefault(); e.returnValue = ''; } });
 
 const mnIdiomas = () => (cfg('idiomas', ['es']) || []).filter((i) => i !== 'es' && IDI_N[i]);
@@ -2458,7 +2510,7 @@ function hojaMesa(mesaId) {
   }
   if (comandero()) cuerpo = '<button class="btn pb" style="width:100%;margin:4px 0 6px" onclick="tomarPedido(\'' + m.id + '\')">+ Tomar pedido</button>' + cuerpo;
   abrirHoja('<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="marca" style="font-size:24px">' + esc(m.nombre || 'Mesa ' + m.numero) + '</div><span class="tenue chico">' + esc(nombreDe(m.mesero_id) || 'Sin mesero') + '</span></div>' +
-    '<div class="chico" style="margin:4px 0 8px;color:' + ({ libre: 'var(--tenue)', verde: 'var(--verde)', naranja: 'var(--naranja)', rojo: 'var(--rojo)' }[e.clase]) + '">' + esc(e.texto) + '</div>' + cuerpo);
+    '<div class="chico" style="margin:4px 0 8px;color:' + ({ libre: 'var(--tenue)', verde: 'var(--verde)', naranja: 'var(--naranja)', rojo: 'var(--rojo)' }[e.clase]) + '">' + esc(e.texto) + '</div>' + rvEnHoja(m, v) + cuerpo);
   if (alto) document.querySelector('.hoja').scrollTop = alto;
 }
 function abrirHoja(html) {
@@ -2953,7 +3005,7 @@ const AJ = [
     ['insistir', 'Repetir el aviso al mesero', 'Una vez por minuto en su celular, hasta que atienda.', 3, 0, 5, 1, 'veces']]],
   ['Cocina', 'El color de cada comanda en la pantalla de cocina y barra.', [
     ['cocina_naranja', 'Comanda en amarillo', '', 10, 2, 90, 1, 'min'], ['cocina_rojo', 'Comanda en rojo', '', 15, 3, 120, 1, 'min']]],
-  ['Inventario', 'Para los platillos que ya tienen receta.', [['agotar_solo', 'Marcar agotado solo', 'Cuando ya no alcanza un ingrediente. Al registrar la compra vuelve a la venta.', 1, 0, 1, 1, 'sino']]],
+  ['Inventario', 'Para los platillos que ya tienen receta.', [['agotar_solo', 'Marcar agotado solo', 'Cuando ya no alcanza un ingrediente. Al registrar la compra vuelve a la venta.', 1, 0, 1, 1, 'sino'], ['alza_costo', 'Avisar si un ingrediente sube', 'Desde qué tanto. Te decimos qué platillos toca y cuánto te cuestan ahora.', 10, 0, 50, 5, '%']]],
   ['Tus metas', 'Con esto se pinta de verde, naranja o rojo el resumen de hoy.', [
     ['meta_respuesta', 'Responder a un llamado', 'En promedio, en este tiempo o menos.', 3, 1, 30, 1, 'min'], ['meta_envio', 'Enviar un pedido', 'Desde que el cliente lo pide.', 3, 1, 30, 1, 'min'], ['meta_calif', 'Calificación de los clientes', '', 4.5, 3, 5, 0.1, '★']]],
   ['Tu día', 'Para que la venta de la madrugada cuente en la noche correcta.', [['corte', 'El día termina a las', 'Ponlo cuando ya cerraste y todavía no abres.', 5, 0, 9, 1, 'h']]]
@@ -2961,7 +3013,7 @@ const AJ = [
 const AJ_D = {}; AJ.forEach((g) => g[2].forEach((f) => { AJ_D[f[0]] = f; }));
 const AJ_Z = [['America/Monterrey', 'Centro (CDMX, Monterrey)'], ['America/Cancun', 'Quintana Roo (Cancún)'], ['America/Mazatlan', 'Pacífico (Mazatlán, La Paz)'], ['America/Hermosillo', 'Sonora (Hermosillo)'], ['America/Tijuana', 'Noroeste (Tijuana)'], ['America/Matamoros', 'Frontera noreste (Reynosa, Laredo)'], ['America/Denver', 'Ciudad Juárez']];
 const aj = (k) => Number(cfg(k, AJ_D[k][3]));
-const ajV = (f, v) => f[7] === 'sino' ? (v ? 'Sí' : 'No') : f[7] === 'veces' ? (v === 0 ? 'No' : v + (v === 1 ? ' vez' : ' veces')) : f[7] === '★' ? v.toFixed(1) + '★' : f[7] === 'h' ? (v % 12 || 12) + ':00 am' : v + ' min';
+const ajV = (f, v) => f[7] === '%' ? (v ? v + '%' : 'No') : f[7] === 'sino' ? (v ? 'Sí' : 'No') : f[7] === 'veces' ? (v === 0 ? 'No' : v + (v === 1 ? ' vez' : ' veces')) : f[7] === '★' ? v.toFixed(1) + '★' : f[7] === 'h' ? (v % 12 || 12) + ':00 am' : v + ' min';
 const AJ_G = { t: null, va: false, p: {}, antes: null };
 // La hora del restaurante, aunque el celular traiga otra
 const zPartes = (t) => { const o = {}; let z = cfg('zona', 'America/Monterrey'); const f = (tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date(t)); let l; try { l = f(z); } catch (e) { l = f(undefined); } l.forEach((x) => { o[x.type] = Number(x.value); }); return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute, o.second); };
@@ -2996,7 +3048,7 @@ async function ajGuardar() {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) ajGuardar(); });
 // Los demas aparatos toman los ajustes nuevos sin volver a entrar
-async function ajFresco() { if (!S.yo || document.hidden || AJ_G.va || AJ_G.antes || CR.el) return; try { const r = await sb.from('negocios').select('*').eq('id', S.yo.negocio_id).maybeSingle(); if (r.data && !AJ_G.antes && JSON.stringify(r.data.config) !== JSON.stringify(S.negocio.config)) { S.negocio = r.data; if (document.getElementById('ajE')) ajAbrir(); else pintar(); } } catch (e) {} }
+async function ajFresco() { if (!S.yo || document.hidden || AJ_G.va || AJ_G.antes || RCG.antes || CR.el) return; try { const r = await sb.from('negocios').select('*').eq('id', S.yo.negocio_id).maybeSingle(); if (r.data && !AJ_G.antes && JSON.stringify(r.data.config) !== JSON.stringify(S.negocio.config)) { S.negocio = r.data; if (document.getElementById('ajE')) ajAbrir(); else if (document.getElementById('rcE')) rcAbrir(); else { if (rvOn() && !RV.d) await rvTraer(); pintar(); } } } catch (e) {} }
 setInterval(ajFresco, 60000);
 
 // ---------- v21: inventario y recetas ----------
@@ -3036,7 +3088,7 @@ function ivPintar() {
   if (!IV.d) { c.innerHTML = '<div class="rp-vacio" role="status">Abriendo el almacén...</div>'; ivCargar(); return; }
   const d = IV.d, hay = d.insumos.length, seg = (k, t) => '<button class="pb" aria-pressed="' + (IV.v === k) + '" onclick="IV.v=\'' + k + '\';IV.q=\'\';ivPintar()">' + t + '</button>', sin = S.menu.filter((m) => !d.recetas[m.id]).length;
   if (!hay) { c.innerHTML = '<div class="mn-cab"><h1>Inventario</h1></div><div class="rp-vacio" style="max-width:520px;margin:0 auto"><b>Que el almacén se cuente solo</b>Agrega un ingrediente, dile a Paddok cuánto lleva cada platillo y cada venta lo va descontando. Cuando algo ya no alcanza, el platillo se marca agotado.<br><button class="btn pb" style="margin-top:20px" onclick="ivForma()">Agregar mi primer ingrediente</button><p style="font-size:14.5px;margin:16px 0 0">Empieza por lo más caro: la carne y los mariscos. No tienes que meter todo.</p></div>'; return; }
-  c.innerHTML = '<div class="mn-cab iv"><h1>Inventario</h1><button class="btn chico sec pb" onclick="ivContar()">Contar todo</button>' + (IV.v === 'pre' ? '<button class="btn chico pb" onclick="ivPrep()">' + ICO_PL.mas + 'Preparación</button>' : '<button class="btn chico pb" onclick="ivForma()">' + ICO_PL.mas + 'Ingrediente</button>') + '</div>' + ivAgotados() +
+  c.innerHTML = '<div class="mn-cab iv"><h1>Inventario</h1><button class="btn chico sec pb" onclick="ivContar()">Contar todo</button>' + (IV.v === 'pre' ? '<button class="btn chico pb" onclick="ivPrep()">' + ICO_PL.mas + 'Preparación</button>' : '<button class="btn chico pb" onclick="ivForma()">' + ICO_PL.mas + 'Ingrediente</button>') + '</div>' + ivAgotados() + ivAlzas() +
     '<div class="iv-top"><div class="rp-seg" role="group" aria-label="Ver">' + seg('ing', 'Ingredientes') + seg('pre', 'Preparaciones') + seg('rec', 'Recetas' + (sin ? ' <span class="iv-n">' + sin + ' sin hacer</span>' : '')) + '</div><input id="ivQ" type="search" placeholder="' + ({ ing: 'Buscar ingrediente', pre: 'Buscar preparación', rec: 'Buscar platillo' })[IV.v] + '" aria-label="Buscar" value="' + esc(IV.q) + '" oninput="IV.q=this.value;ivLista()"></div><div id="ivL"></div>'; ivLista();
 }
 function ivAgotados() {
@@ -3074,7 +3126,7 @@ function ivMovs() { const c = document.getElementById('ivM'), x = ivI(IM.id); if
 const ivLee = (id, x, g) => { const n = ivNum(document.getElementById(id).value); return n == null ? null : Math.round(n * (g && x.unidad !== 'pza' ? 1000 : 1) * 1000) / 1000; };
 function ivMira() {
   const x = ivI(IM.id), pr = IM.t === 'preparado', n = pr ? ivNum(document.getElementById('ivN').value) : ivLee('ivN', x, IM.g), g = document.getElementById('ivG'), t = document.getElementById('ivD'), bien = n != null && (n > 0 || IM.t === 'conteo'); g.disabled = !bien || IM.va; let s = '';
-  if (bien) { const e = x.contado ? Number(x.existencia) : 0; if (pr) { const f = ivHojas((IV.d.preps[x.id] || []).map((l) => [l[0], l[1] * n])).map((l) => [ivI(l[0]), l[1]]).filter((l) => l[0].contado && l[0].existencia < l[1]).map((l) => l[0].nombre); s = 'Quedarían ' + ivC(e + n * x.rinde, x.unidad) + '. Se descuentan sus ingredientes.' + (f.length ? ' Según el conteo no alcanza: ' + f.join(', ') + '.' : ''); } else if (IM.t === 'compra') { const p = ivNum(document.getElementById('ivP').value); s = 'Quedarían ' + ivC(e + n, x.unidad) + '.' + (p ? ' Te sale a ' + ivPeso(p / n * ivGr(x.unidad)[1]) + (x.unidad === 'pza' ? ' cada una.' : ' por ' + (x.unidad === 'g' ? 'kilo.' : 'litro.')) : ''); } else if (IM.t === 'merma') s = 'Quedarían ' + ivC(e - n, x.unidad) + '.' + (x.costo ? ' Se pierden ' + ivPeso(n * x.costo) + '.' : ''); else if (x.contado) { const d = n - e; s = Math.abs(d) < 0.5 ? 'Coincide con lo que Paddok calculaba.' : (d < 0 ? 'Faltan ' : 'Sobran ') + ivC(Math.abs(d), x.unidad) + (x.costo ? ' (' + ivPeso(Math.abs(d) * x.costo) + ')' : '') + ' contra lo que debería haber.'; } }
+  if (bien) { const e = x.contado ? Number(x.existencia) : 0; if (pr) { const f = ivHojas((IV.d.preps[x.id] || []).map((l) => [l[0], l[1] * n])).map((l) => [ivI(l[0]), l[1]]).filter((l) => l[0].contado && l[0].existencia < l[1]).map((l) => l[0].nombre); s = 'Quedarían ' + ivC(e + n * x.rinde, x.unidad) + '. Se descuentan sus ingredientes.' + (f.length ? ' Según el conteo no alcanza: ' + f.join(', ') + '.' : ''); } else if (IM.t === 'compra') { const p = ivNum(document.getElementById('ivP').value); s = 'Quedarían ' + ivC(e + n, x.unidad) + '.' + (p ? ' Te sale a ' + ivPeso(p / n * ivGr(x.unidad)[1]) + (x.unidad === 'pza' ? ' cada una.' : ' por ' + (x.unidad === 'g' ? 'kilo.' : 'litro.')) + ivSube(x, p / n) : ''); } else if (IM.t === 'merma') s = 'Quedarían ' + ivC(e - n, x.unidad) + '.' + (x.costo ? ' Se pierden ' + ivPeso(n * x.costo) + '.' : ''); else if (x.contado) { const d = n - e; s = Math.abs(d) < 0.5 ? 'Coincide con lo que Paddok calculaba.' : (d < 0 ? 'Faltan ' : 'Sobran ') + ivC(Math.abs(d), x.unidad) + (x.costo ? ' (' + ivPeso(Math.abs(d) * x.costo) + ')' : '') + ' contra lo que debería haber.'; } }
   t.textContent = s; document.getElementById('ivE').hidden = true;
 }
 const ivError = (id, t) => { const e = document.getElementById(id); if (e) { e.textContent = t; e.hidden = !t; } };
@@ -3162,7 +3214,192 @@ function icCierra() { const c = document.getElementById('ivCo'); if (c) c.remove
 function icSale() { if (!Object.keys(IC).length) { icCierra(); return; } abrirHoja('<h2 style="margin:4px 0 8px;font-size:20px">¿Salir sin guardar?</h2><p class="tenue" style="margin:0 0 18px;font-size:15.5px">Se pierde lo que ya contaste.</p><div style="display:flex;gap:10px"><button class="btn sec pb" style="flex:1" onclick="cerrarHoja();icCierra()">Salir</button><button class="btn pb" style="flex:1" onclick="cerrarHoja()">Seguir contando</button></div>'); document.querySelector('.hoja-fondo').style.zIndex = 90; }
 async function icGuarda() { const g = document.getElementById('icG'), t = g.textContent; g.disabled = true; g.textContent = 'Guardando...'; const l = Object.entries(IC), r = await ivLlama('inv_contar', { p: l }); if (r.error) { g.disabled = false; g.textContent = t; avisar(r.error, true); return; } let d = 0; l.forEach((e) => { const x = ivI(e[0]); if (x.contado && x.costo) d += (e[1] - x.existencia) * x.costo; }); icCierra(); await Promise.all([ivCargar(), cargarTodo()]); avisar('Conteo guardado.' + (d <= -1 ? ' Faltaban ' + ivPeso(-d) + ' de mercancía.' : d >= 1 ? ' Sobraban ' + ivPeso(d) + '.' : '')); }
 
-const appLibre = () => !AJ_G.antes && !IC && S.yo && !TG && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
+// ---------- v23: reservaciones ----------
+const RV = { d: null, dia: null, e: '', n: 0, modo: 'lista', vistos: null, canal: null, fuera: false }; let RF = null, RC = null;
+const rvC = () => Object.assign({ on: 0, web: 1, auto: 1, semana: [1, 1, 1, 1, 1, 1, 1].map(() => [780, 1320]), cada: 30, dura: 90, max: 8, antes: 2, dias: 30, cupo: 50, tolera: 15, cerrados: [], tel: '' }, cfg('reservas', {}));
+const rvOn = () => Boolean(S.yo && S.negocio && rvC().on === 1 && ['dueno', 'gerente', 'mesero'].indexOf(S.yo.rol) !== -1);
+const rvHora = (m) => { const h = Math.floor(m / 60) % 24; return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0'); }, rvAp = (m) => Math.floor(m / 60) % 24 < 12 ? 'am' : 'pm', rvHT = (m) => rvHora(m) + ' ' + rvAp(m);
+const rvMas = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10), rvF = (d, o) => new Date(d + 'T12:00:00Z').toLocaleDateString('es-MX', Object.assign({ timeZone: 'UTC' }, o));
+const rvAhora = (hoy) => (zPartes(Date.now()) - Date.parse((hoy || RV.d.hoy) + 'T00:00:00Z')) / 6e4, rvDia = (d) => d === RV.d.hoy ? 'hoy' : d === rvMas(RV.d.hoy, 1) ? 'mañana' : 'el ' + rvF(d, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+const rvViva = (r) => r.estado === 'confirmada' || r.estado === 'pendiente', rvGente = (n) => crPlural(n, 'persona', 'personas');
+const rvMesas = (ids) => ids.map((i) => mesaDe(i)).filter((m) => m.id).map((m) => m.nombre || 'Mesa ' + m.numero).join(', ').replace(/, ([^,]*)$/, ' y $1');
+const rvHoyL = () => RV.d ? RV.d.hoyl || RV.d.lista : [], rvBusca = (id) => RV.d && (RV.d.lista.find((r) => r.id === id) || rvHoyL().find((r) => r.id === id));
+const rvTel = (x) => { const m = /^\+52(\d{10})$/.exec(x || ''); if (!m) return x || ''; const n = m[1], k = /^(33|55|56|81)/.test(n) ? 2 : 3; return n.slice(0, k) + ' ' + n.slice(k, 6) + ' ' + n.slice(6); };
+async function rvLlama(f, a) { let r; try { r = await sb.rpc(f, a); } catch (e) { r = { error: { message: 'network' } }; } return r.error ? { error: sinRed(r.error) ? 'No hay conexión. No se guardó.' : /res_|schema cache/i.test(r.error.message) ? 'Falta correr paso-19-reservaciones.sql en Supabase.' : r.error.message } : { data: r.data }; }
+// Lo de hoy siempre esta cargado: lo usan el salon y las mesas
+async function rvTraer() {
+  if (!rvOn()) return; const n = ++RV.n, r = await rvLlama('res_ver', { p_dia: RV.dia }); if (n !== RV.n) return; RV.e = r.error || ''; if (!r.data) return; RV.d = r.data; if (RV.dia === r.data.hoy) RV.dia = null;
+  const nuevas = RV.vistos ? rvTodas().filter((x) => x.origen === 'web' && rvViva(x) && !RV.vistos.has(x.id) && Date.now() - new Date(x.creado_at) < 6e5) : []; RV.vistos = new Set([...(RV.vistos || []), ...rvTodas().map((x) => x.id)]);
+  if (nuevas.length && esJefeK()) { const x = nuevas[0]; avSonar(false); avisar('Nueva reservación: ' + x.nombre + ', ' + rvGente(x.personas) + ', ' + rvHT(x.min) + '.'); }
+  if (!RV.canal) { RV.canal = sb.channel('res-' + S.yo.negocio_id); RV.canal.on('postgres_changes', { event: '*', schema: 'public', table: 'reservas', filter: 'negocio_id=eq.' + S.yo.negocio_id }, () => recargarPronto()); RV.canal.subscribe(() => {}); }
+}
+const rvTodas = () => RV.d.lista.concat(RV.d.hoyl || []);
+async function rvRefresca() { await cargarTodo(); pintar(); rvPintar(); if (S.hojaMesa) hojaMesa(S.hojaMesa); }
+// Que le pasa a cada una ahorita
+function rvEst(r, hoy) {
+  const f = r.min - rvAhora(), oc = r.mesas.map((i) => mesaDe(i)).filter((m) => m.id && visitaAbierta(m.id));
+  if (r.estado === 'cancelada') return { c: 'ya', t: 'Canceló' + (r.cancelo === 'cliente' ? ' desde su celular' : '') }; if (r.estado === 'no_llego') return { c: 'ya', t: 'No llegó' };
+  if (r.estado === 'sentada') { const v = S.visitas.find((x) => x.id === r.visita_id); return { c: 'ya', t: v && v.estado !== 'cerrada' ? 'Ya están en la mesa' : 'Ya se fueron' }; }
+  const m = r.mesas.length ? '' : '<em class="rv-n">Falta darle mesa</em>'; if (r.estado === 'pendiente') return { c: '', t: '<em class="rv-n">Falta confirmarla</em>', b: ['Confirmar', 'rvCambia(\'' + r.id + '\',\'confirmada\',this)'], u: 1 }; if (!hoy) return { c: '', t: m || (r.ira ? '<em class="rv-v">Dijo que sí viene</em>' : ''), u: m ? 1 : 0 };
+  const b = f < 60 ? ['Ya llegaron', 'rvLlegan(\'' + r.id + '\',this)'] : null;
+  if (f < -0.99) return { c: f <= -rvC().tolera ? 'tarde' : '', t: '<em class="' + (f <= -rvC().tolera ? 'rv-r' : 'rv-n') + '">' + fmtMin(Math.floor(-f)) + ' tarde</em>' + (m ? '. ' + m : ''), b, u: f <= -rvC().tolera ? 1 : 0 };
+  if (oc.length && f <= 30) return { c: 'tarde', t: '<em class="rv-r">Su mesa sigue ocupada</em>', b, u: 1 };
+  return { c: '', t: m || (f < 60 ? '<em class="rv-v">Llegan en ' + Math.max(1, Math.ceil(f)) + ' min</em>' : r.ira ? '<em class="rv-v">Dijo que sí viene</em>' : ''), b, u: m ? 1 : 0 };
+}
+const rvUrge = () => rvOn() && RV.d ? rvHoyL().filter((r) => rvViva(r) && r.estado !== 'pendiente' && rvEst(r, true).u).length + RV.d.pend : 0;
+// La reservacion que le toca a una mesa pronto (dos horas antes)
+const rvDeMesa = (id) => rvOn() && RV.d ? rvHoyL().find((r) => rvViva(r) && r.mesas.indexOf(id) !== -1 && r.min - rvAhora() < 120) : null;
+const rvJunta = (id) => { if (!rvOn() || !RV.d) return null; const r = rvHoyL().find((x) => x.estado === 'sentada' && x.mesas.indexOf(id) > 0 && S.visitas.some((v) => v.id === x.visita_id && v.estado !== 'cerrada')); return r ? mesaDe(r.mesas[0]) : null; };
+function rvMarca(m) { const r = rvDeMesa(m.id); if (!r) return ''; const f = r.min - rvAhora(); return '<i class="rv-b' + ((visitaAbierta(m.id) && f <= 30) || f <= -rvC().tolera ? ' r' : '') + '" title="Reservada a las ' + rvHT(r.min) + '">' + rvHora(r.min) + '</i>'; }
+function rvEnHoja(m, v) {
+  if (!rvOn() || !RV.d) return ''; const s = v && rvHoyL().find((r) => r.visita_id === v.id), r = rvDeMesa(m.id), j = rvJunta(m.id), nom = (x) => esc(x.nombre) + ', ' + rvGente(x.personas);
+  return (j ? '<div class="rv-aviso"><div><b>Junta con ' + esc((j.nombre || 'la mesa ' + j.numero)) + '</b><span>Es el mismo grupo. Su pedido va en esa mesa.</span></div></div>' : '') + (s ? '<div class="rv-aviso"><div><b>A nombre de ' + nom(s) + '</b>' + (s.nota ? '<span>' + esc(s.nota) + '</span>' : '') + '</div></div>' : '') +
+    (r ? '<div class="rv-aviso"><div><b>' + rvHT(r.min) + ': ' + nom(r) + '</b><span>' + (r.nota ? esc(r.nota) + '. ' : '') + (v ? 'Esta mesa está reservada para ellos.' : 'Mesa reservada.') + '</span></div><button class="btn chico pb" onclick="rvLlegan(\'' + r.id + '\',this)">Ya llegaron</button></div>' : '');
+}
+
+// ---- La libreta
+function vistaReservas() { queueMicrotask(() => { rvPintar(); rvCentra(); }); return '<div id="rv"></div>'; }
+function rvIr(d) { RV.dia = d === RV.d.hoy ? null : d; RV.fuera = false; RV.d = Object.assign({}, RV.d, { dia: d, hoyl: d === RV.d.hoy ? null : rvHoyL(), lista: d === RV.d.hoy ? rvHoyL() : null }); rvPintar(); rvTraer().then(() => { if (RV.d && !RV.d.lista) RV.d.lista = []; rvPintar(); rvCentra(); }); }
+function rvPintar() {
+  const c = document.getElementById('rv'); if (!c) return;
+  if (!RV.d) { c.innerHTML = '<div class="rp-vacio"' + (RV.e ? '' : ' role="status"') + '>' + (RV.e ? '<b>' + esc(RV.e.replace(' No se guardó.', '')) + '</b><button class="btn sec pb" onclick="rvTraer().then(rvPintar)">Intentar de nuevo</button>' : 'Abriendo la libreta...') + '</div>'; if (!RV.e) rvTraer().then(() => { rvPintar(); rvCentra(); }); return; }
+  const d = RV.d, hoy = d.dia === d.hoy, C = rvC(), l = d.lista, viv = l && l.filter((r) => rvViva(r) || r.estado === 'sentada'), no = l && l.filter((r) => !rvViva(r) && r.estado !== 'sentada'), tira = document.querySelector('.rv-dias'), sx = tira ? tira.scrollLeft : 0, g = document.querySelector('.rv-g'), gx = g ? [g.scrollLeft, g.scrollTop] : null;
+  const dias = Array.from({ length: 14 }, (_, k) => rvMas(d.hoy, k)); if (dias.indexOf(d.dia) === -1) dias.push(d.dia);
+  c.innerHTML = '<div class="mn-cab rv"><h1>Reservaciones</h1><button class="btn chico pb" onclick="rvForma()">' + ICO_PL.mas + 'Reservación</button></div><div class="rv-dias" role="group" aria-label="Día">' + dias.map((x, k) => { const n = d.dias[x], cer = !Array.isArray(C.semana[new Date(x + 'T12:00:00Z').getUTCDay()]) || C.cerrados.indexOf(x) !== -1; return '<button class="pb' + (cer ? ' c' : '') + '" aria-pressed="' + (x === d.dia) + '" onclick="rvIr(\'' + x + '\')"><small>' + (k === 0 ? 'Hoy' : rvF(x, { weekday: 'short' }).replace('.', '').replace(/^./, (z) => z.toUpperCase())) + '</small><b>' + Number(x.slice(8)) + '</b><em' + (n && n[2] ? ' class="p"' : '') + '>' + (n ? (n[2] ? n[2] + ' sin conf.' : n[0] + (n[0] === 1 ? ' mesa' : ' mesas')) : cer ? 'Cerrado' : 'Libre') + '</em></button>'; }).join('') + '<label>' + ICO_PL.cal + 'Otro día<input type="date" min="' + d.hoy + '" aria-label="Ir a otro día" onchange="if(this.value)rvIr(this.value)"></label></div>' +
+    (!l ? '<div class="rp-vacio" role="status">Abriendo...</div>' : '<div class="rv-sum"><h2>' + (viv.length ? crPlural(viv.length, 'reservación', 'reservaciones') + ', ' + rvGente(viv.reduce((a, r) => a + r.personas, 0)) : 'Sin reservaciones') + '<span>' + rvDia(d.dia).replace(/^./, (z) => z.toUpperCase()) + rvLleno(viv) + '</span></h2><div class="rp-seg" role="group" aria-label="Ver">' + [['lista', 'Lista'], ['mesas', 'Por mesa']].map((x) => '<button class="pb" aria-pressed="' + (RV.modo === x[0]) + '" onclick="RV.modo=\'' + x[0] + '\';rvPintar();rvCentra()">' + x[1] + '</button>').join('') + '</div></div>' +
+    '<div class="rv-dos v-' + RV.modo + '"><div class="rv-iz">' + (viv.length ? '<div class="rv-l">' + viv.slice().sort((a, b) => (a.estado === 'sentada') - (b.estado === 'sentada') || a.min - b.min).map((r) => rvFila(r, hoy)).join('') + '</div>' : '<div class="rp-vacio" style="padding:40px 16px"><b>' + (hoy ? 'Hoy nadie ha reservado' : 'Ese día está libre') + '</b>Comparte tu link para que aparten desde su celular.<br><button class="btn sec pb" style="margin-top:16px" onclick="rvCopia(this)">Copiar mi link</button></div>') +
+      (no.length ? '<button class="rv-des pb" aria-expanded="' + RV.fuera + '" onclick="RV.fuera=!RV.fuera;rvPintar()">' + (RV.fuera ? 'Ocultar' : 'Ver') + ' ' + crPlural(no.length, 'que no vino', 'que no vinieron') + '</button>' + (RV.fuera ? '<div class="rv-l">' + no.map((r) => rvFila(r, hoy)).join('') + '</div>' : '') : '') + '</div>' + rvTabla(viv, hoy) + '</div>');
+  const t2 = document.querySelector('.rv-dias'); if (tira) t2.scrollLeft = sx; else { const p = t2.querySelector('[aria-pressed="true"]'); t2.scrollLeft = Math.max(0, p.offsetLeft - 90); } const g2 = document.querySelector('.rv-g'); if (g2 && gx) { g2.scrollLeft = gx[0]; g2.scrollTop = gx[1]; }
+}
+function rvLleno(l) { const h = {}; l.forEach((r) => { h[r.min] = (h[r.min] || 0) + r.personas; }); const t = Object.entries(h).sort((a, b) => b[1] - a[1])[0]; return t && l.length > 2 ? '. Lo más lleno: ' + rvHT(+t[0]) + ', ' + rvGente(t[1]) : ''; }
+function rvFila(r, hoy) {
+  const e = rvEst(r, hoy), h = r.falto ? '<em class="rv-n">Ya faltó ' + crPlural(r.falto, 'vez', 'veces') + '</em>' : r.vino ? 'Ha venido ' + crPlural(r.vino, 'vez', 'veces') : '';
+  return '<div class="rv-f ' + e.c + '"><button class="pb" onclick="rvHoja(\'' + r.id + '\')"><span class="rv-h">' + rvHora(r.min) + '<small>' + rvAp(r.min) + '</small></span><span class="rv-q"><b>' + esc(r.nombre) + '</b><span>' + [rvGente(r.personas), esc(rvMesas(r.mesas))].filter(Boolean).join(', ') + '</span>' + (r.nota ? '<span class="n">' + esc(r.nota) + '</span>' : '') + ([e.t, h].some(Boolean) ? '<span class="n">' + [e.t, h].filter(Boolean).join('. ') + '</span>' : '') + '</span></button>' + (e.b ? '<button class="btn chico pb' + (e.c === 'tarde' || r.estado === 'pendiente' || e.t.indexOf('Llegan') !== -1 || /tarde/.test(e.t) ? '' : ' sec') + '" onclick="' + e.b[1] + '">' + e.b[0] + '</button>' : '') + '</div>';
+}
+// ---- La noche completa: una linea por mesa
+const RV_P = 1.7;
+function rvTabla(l, hoy) {
+  const C = rvC(), s = C.semana[new Date(RV.d.dia + 'T12:00:00Z').getUTCDay()], vis = hoy ? S.visitas.filter((v) => v.estado !== 'cerrada' && !l.some((r) => r.visita_id === v.id)).map((v) => { const a = (zPartes(new Date(v.abierta_at).getTime()) - Date.parse(RV.d.hoy + 'T00:00:00Z')) / 6e4; return { v, a, b: Math.max(a + C.dura, rvAhora() + 30) }; }) : [];
+  const ini = Math.floor(Math.min(...(Array.isArray(s) ? [s[0]] : [780]), ...l.map((r) => r.min), ...(hoy ? [Math.max(300, rvAhora() - 60)] : [])) / 60) * 60, fin = Math.ceil(Math.max(...(Array.isArray(s) ? [s[1] + C.dura] : [1380]), ...l.map((r) => r.min + r.minutos), ...vis.map((x) => x.b)) / 60) * 60, W = (fin - ini) * RV_P, X = (m) => (m - ini) * RV_P;
+  const bl = (r) => { const e = rvEst(r, hoy); return '<button class="bl ' + (r.estado === 'confirmada' ? (e.c === 'tarde' ? 'tarde' : '') : r.estado) + '" style="left:' + X(r.min).toFixed(1) + 'px;width:' + (r.minutos * RV_P - 3).toFixed(1) + 'px" onclick="event.stopPropagation();rvHoja(\'' + r.id + '\')" aria-label="' + esc(r.nombre) + ', ' + rvHT(r.min) + '"><span>' + esc(r.nombre) + '</span><small>' + rvHora(r.min) + ', ' + r.personas + '</small></button>'; };
+  const orden = S.areas.map((a) => a.id), ms = S.mesas.slice().sort((a, b) => orden.indexOf(a.area_id) - orden.indexOf(b.area_id) || a.numero - b.numero).filter((m) => m.forma !== 'barra' || l.some((r) => r.mesas.indexOf(m.id) !== -1)), sin = l.filter((r) => !r.mesas.length), ya = hoy && rvAhora() > ini && rvAhora() < fin ? '<i class="ya" style="left:' + X(rvAhora()).toFixed(1) + 'px"></i>' : '';
+  const fi = (n, s2, id, h) => '<div class="fi"><div class="m0">' + n + '<small>' + s2 + '</small></div><div class="pi" style="width:' + W + 'px;--h:' + 60 * RV_P + 'px"' + (id ? ' onclick="rvEn(event,\'' + id + '\',' + ini + ')"' : '') + '>' + ya + h + '</div></div>';
+  return '<div class="rv-g" tabindex="0" role="region" aria-label="Reservaciones por mesa" data-ini="' + ini + '"><div class="cab"><div class="m0" style="z-index:5"></div>' + Array.from({ length: (fin - ini) / 60 }, (_, k) => '<span style="width:' + 60 * RV_P + 'px">' + rvHT(ini + k * 60) + '</span>').join('') + '</div>' + (sin.length ? sin.map((r) => fi('Sin mesa', 'Elígela', null, bl(r))).join('') : '') +
+    ms.map((m) => fi(esc(m.nombre || 'Mesa ' + m.numero), m.asientos + ' lugares', m.id, vis.filter((x) => x.v.mesa_id === m.id).map((x) => '<span class="bl vis" style="left:' + Math.max(0, X(x.a)).toFixed(1) + 'px;width:' + (X(x.b) - Math.max(0, X(x.a)) - 3).toFixed(1) + 'px"><span>Ocupada</span></span>').join('') + l.filter((r) => r.mesas.indexOf(m.id) !== -1).map(bl).join(''))).join('') + '</div>';
+}
+function rvCentra() { const g = document.querySelector('.rv-g'); if (!g || !RV.d || !RV.d.lista) return; const p = RV.d.lista.filter(rvViva).map((r) => r.min)[0], m = RV.d.dia === RV.d.hoy ? rvAhora() - 45 : p != null ? p - 45 : +g.dataset.ini; g.scrollLeft = (m - g.dataset.ini) * RV_P; }
+function rvEn(e, id, ini) { const m = Math.round((ini + e.offsetX / RV_P - 10) / 30) * 30; rvForma(null, { min: m, mesas: [id], personas: Math.min(4, mesaDe(id).asientos) }); }
+
+// ---- Una reservacion
+function rvWa(r) {
+  const u = new URL('reservar.html?t=' + r.token, location.href).href, n = r.nombre.split(' ')[0], en = r.idioma === 'en', d = RV.d.dia, cu = en ? (d === RV.d.hoy ? 'today' : new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })) : rvDia(d), al = Math.floor(r.min / 60) % 12 === 1 ? 'a la ' : 'a las ';
+  return 'https://wa.me/' + r.telefono.replace(/\D/g, '') + '?text=' + encodeURIComponent(en ? 'Hi ' + n + ', this is ' + S.negocio.nombre + '. We have your table for ' + r.personas + ' ' + cu + ' at ' + rvHT(r.min) + '. Are you still coming? You can confirm or cancel here: ' + u : 'Hola ' + n + ', te escribimos de ' + S.negocio.nombre + '. Tenemos tu mesa para ' + r.personas + ' ' + cu + ' ' + al + rvHT(r.min) + '. ¿Nos confirmas que vienes? Aquí puedes confirmar o cancelar: ' + u);
+}
+function rvHoja(id) {
+  const r = rvBusca(id); if (!r) return; const hoy = rvHoyL().indexOf(r) !== -1, e = rvEst(r, hoy), v = rvViva(r), dd = hoy ? RV.d.hoy : RV.d.dia;
+  abrirHoja('<div class="rv-det"><h2>' + esc(r.nombre) + '</h2><div class="g">' + rvHT(r.min) + '</div><p>' + [rvDia(dd).replace(/^./, (z) => z.toUpperCase()), rvGente(r.personas), esc(rvMesas(r.mesas)) || 'sin mesa todavía'].join(', ') + '.</p>' + (e.t ? '<p>' + e.t + '.</p>' : '') + (r.nota ? '<p class="no">' + esc(r.nota) + '</p>' : '') + '<p>' + (r.origen === 'web' ? 'Reservó desde el link' : 'La apuntó ' + esc(r.quien || 'el personal')) + (r.falto ? '. Ya faltó ' + crPlural(r.falto, 'vez', 'veces') : '') + (r.vino ? '. Ha venido ' + crPlural(r.vino, 'vez', 'veces') : '') + '.</p><p class="pl-error" id="rvE" role="alert" hidden></p><div class="rv-bt" id="rvB">' +
+    (r.estado === 'pendiente' ? '<button class="btn pb rv-u" onclick="rvCambia(\'' + id + '\',\'confirmada\',this)">Confirmar reservación</button>' : r.estado === 'confirmada' && hoy ? '<button class="btn pb rv-u" onclick="rvLlegan(\'' + id + '\',this)">Ya llegaron</button>' : '') +
+    (r.telefono ? '<a class="btn sec pb" href="tel:' + esc(r.telefono) + '">Llamar</a><a class="btn sec pb" target="_blank" rel="noopener" href="' + esc(rvWa(r)) + '">WhatsApp</a>' : '') +
+    (v ? '<button class="btn sec pb' + (r.estado === 'confirmada' && hoy ? '' : ' rv-u') + '" onclick="rvForma(\'' + id + '\')">Cambiar</button>' + (r.estado === 'confirmada' && hoy ? '<button class="btn sec pb" onclick="rvOtra(\'' + id + '\')">Sentar en otra</button>' : '') + (hoy && r.min < rvAhora() ? '<button class="btn sec pb" onclick="rvCambia(\'' + id + '\',\'no_llego\',this)">No llegó</button>' : '') + '<button class="btn linea pb' + (hoy && r.min < rvAhora() ? '' : ' rv-u') + '" style="color:#FCA5A5" onclick="rvCambia(\'' + id + '\',\'cancelada\',this)">Cancelar reservación</button>' : r.estado === 'sentada' ? '<button class="btn sec pb rv-u" onclick="rvCambia(\'' + id + '\',\'confirmada\',this)">Todavía no llegan, fue un error</button>' : '<button class="btn sec pb rv-u" onclick="rvCambia(\'' + id + '\',\'confirmada\',this)">Regresarla a la libreta</button>') +
+    '</div>' + (r.telefono ? '<p style="margin-top:14px">' + esc(rvTel(r.telefono)) + '</p>' : '') + '</div>');
+}
+const rvMal = (t) => { const e = document.getElementById('rvE'); if (e) { e.textContent = t; e.hidden = false; } else avisar(t, true); };
+async function rvCambia(id, est, b, callado) {
+  const r = rvBusca(id), antes = r && r.estado; if (b) b.disabled = true; const x = await rvLlama('res_estado', { p_id: id, p_estado: est }); if (x.error) { if (b) b.disabled = false; rvMal(x.error); return; } cerrarHoja(); await rvRefresca();
+  if (!callado) avisar(x.data.sin_mesa ? 'Regresó a la libreta, pero su mesa ya se apartó. Dale otra.' : r.nombre + ({ confirmada: ': reservación confirmada.', cancelada: ': reservación cancelada.', no_llego: ' no llegó. Su mesa queda libre.' })[est], false, (est === 'cancelada' || est === 'no_llego') && antes !== 'sentada' ? () => rvCambia(id, antes, null, true) : null);
+}
+async function rvLlegan(id, b, mesas, son) {
+  const r = rvBusca(id); if (!r) return; const ms = mesas || r.mesas, oc = ms.map((i) => mesaDe(i)).find((m) => visitaAbierta(m.id));
+  if (!ms.length) { rvOtra(id); return; }
+  if (oc && !son) { abrirHoja('<div class="rv-det"><h2>' + esc(oc.nombre || 'Mesa ' + oc.numero) + ' ya está abierta</h2><p>Quizá ' + esc(r.nombre) + ' ya se sentó y tocó el tag, o siguen ahí los de antes.</p><p class="pl-error" id="rvE" role="alert" hidden></p><div class="rv-bt"><button class="btn pb rv-u" onclick="rvLlegan(\'' + id + '\',this,null,true)">Son ellos, ya se sentaron</button><button class="btn sec pb rv-u" onclick="rvOtra(\'' + id + '\')">Sentarlos en otra mesa</button><button class="btn sec pb rv-u" onclick="cerrarHoja()">Todavía no</button></div></div>'); return; }
+  if (b) { b.disabled = true; } const x = await rvLlama('res_sentar', { p_id: id, p_ids: mesas || null, p_son: Boolean(son) }); if (x.error) { if (b) b.disabled = false; rvMal(x.error); return; }
+  cerrarHoja(); await rvRefresca(); avisar(r.nombre + ' ya está en ' + rvMesas(ms) + '.', false, () => rvCambia(id, 'confirmada', null, true));
+}
+function rvOtra(id) {
+  const r = rvBusca(id), l = S.mesas.filter((m) => !visitaAbierta(m.id) && !rvJunta(m.id)).map((m) => ({ m, x: rvDeMesa(m.id) })).filter((o) => !o.x || o.x.id === id || o.x.min - rvAhora() > 60).sort((a, b) => (a.m.asientos < r.personas) - (b.m.asientos < r.personas) || a.m.asientos - b.m.asientos || a.m.numero - b.m.numero);
+  abrirHoja('<div class="rv-det"><h2>¿En qué mesa se sientan?</h2><p>' + esc(r.nombre) + ', ' + rvGente(r.personas) + '. Estas están libres.</p><p class="pl-error" id="rvE" role="alert" hidden></p>' + (l.length ? '<div class="rv-ms" style="margin-top:12px">' + l.map((o) => '<button class="pb" onclick="rvLlegan(\'' + id + '\',this,[\'' + o.m.id + '\'])"><b>' + esc(etiquetaMesa(o.m)) + '</b><small>' + (o.x && o.x.id !== id ? 'hasta ' + rvHora(o.x.min) : o.m.asientos + ' lugares') + '</small></button>').join('') + '</div>' : '<p class="no">No hay ninguna mesa libre ahorita.</p>') + '<button class="btn sec pb" style="width:100%;margin-top:16px" onclick="cerrarHoja()">Cerrar</button></div>');
+}
+
+// ---- Apuntar o cambiar
+function rvForma(id, pre) {
+  const r = id ? rvBusca(id) : null, C = rvC(), hoy = RV.d.hoy, ah = Math.ceil((rvAhora() + 15) / 30) * 30, dia = r ? (rvHoyL().indexOf(r) !== -1 ? hoy : RV.d.dia) : RV.d.dia, s = C.semana[new Date(dia + 'T12:00:00Z').getUTCDay()];
+  RF = Object.assign({ id: id || null, nombre: r ? r.nombre : '', tel: r ? rvTel(r.telefono) : '', nota: r ? r.nota || '' : '', personas: r ? r.personas : 2, dia, min: r ? r.min : dia === hoy ? ah : Array.isArray(s) ? Math.max(s[0], Math.min(s[1], 1200)) : 1200, minutos: r ? r.minutos : C.dura, mesas: r ? r.mesas.slice() : [], mano: Boolean(r && r.mesas.length), l: null, va: false }, pre || {}, pre && pre.mesas ? { mano: true } : {}); RF.antes = JSON.stringify([RF.dia, RF.min, RF.minutos, RF.mesas]);
+  const t2 = String(Math.floor(RF.min / 60) % 24).padStart(2, '0') + ':' + String(RF.min % 60).padStart(2, '0'), du = [60, 90, 120, 150, 180, 240]; if (du.indexOf(RF.minutos) === -1) du.push(RF.minutos);
+  abrirHoja('<div class="mn-ficha pe-ficha" style="gap:16px"><h2>' + (id ? 'Cambiar reservación' : 'Nueva reservación') + '</h2><div><label class="et" for="rfN">A nombre de</label><input id="rfN" maxlength="60" autocomplete="off" autocapitalize="words" value="' + esc(RF.nombre) + '" oninput="RF.nombre=this.value;rfMira()"></div><div class="rv-per" role="group" aria-label="Personas"><button type="button" class="pb" aria-label="Una menos" onclick="rfPer(-1)">' + ICO_PL.menos + '</button><output id="rfP" aria-live="polite"></output><button type="button" class="pb" aria-label="Una más" onclick="rfPer(1)">' + ICO_PL.mas + '</button></div>' +
+    '<div class="rv-2"><div><label class="et" for="rfD">Día</label><input id="rfD" type="date" min="' + hoy + '" value="' + RF.dia + '" onchange="if(this.value){RF.dia=this.value;RF.l=null;rfTrae()}"></div><div><label class="et" for="rfH">Hora</label><input id="rfH" type="time" value="' + t2 + '" onchange="rfHora(this.value)"></div></div><div><label class="et" for="rfT">Celular</label><input id="rfT" type="tel" inputmode="tel" autocomplete="off" maxlength="20" placeholder="Para avisarle por WhatsApp" value="' + esc(RF.tel) + '" oninput="RF.tel=this.value;rfMira()"></div>' +
+    '<div><span class="et" id="rfMt">Mesa</span><div class="rv-ms" id="rfM"></div><p class="pl-nota" id="rfMn"></p></div><div class="rv-2"><div><label class="et" for="rfU">¿Cuánto se quedan?</label><select id="rfU" onchange="RF.minutos=+this.value;rfMesas()">' + du.sort((a, b) => a - b).map((x) => '<option value="' + x + '"' + (x === RF.minutos ? ' selected' : '') + '>' + (x < 60 ? x + ' min' : (x / 60).toString().replace('.5', ' ½').replace(/^(\d+\.\d+)$/, fmtMin(x)) + (x === 60 ? ' hora' : ' horas')) + '</option>').join('') + '</select></div><div><label class="et" for="rfO">Nota</label><input id="rfO" maxlength="200" autocomplete="off" placeholder="Opcional" value="' + esc(RF.nota) + '" oninput="RF.nota=this.value"></div></div>' +
+    '<p class="pl-error" id="rfE" role="alert" style="margin:0" hidden></p><div style="display:flex;gap:10px"><button class="btn sec pb" onclick="cerrarHoja()">Cancelar</button><button class="btn pb" id="rfG" style="flex:1" onclick="rfGuarda()">' + (id ? 'Guardar cambios' : 'Apuntar') + '</button></div></div>'); fijarHoja(); document.getElementById('rfP').textContent = rvGente(RF.personas); rfTrae(); if (!id && matchMedia('(pointer:fine)').matches) document.getElementById('rfN').focus();
+}
+function rfPer(k) { RF.personas = Math.max(1, Math.min(200, RF.personas + k)); document.getElementById('rfP').textContent = rvGente(RF.personas); rfMesas(); }
+function rfHora(v) { const x = v.split(':').map(Number); if (x.length < 2 || isNaN(x[0])) return; RF.min = x[0] * 60 + x[1]; if (RF.min < 300) RF.min += 1440; rfMesas(); }
+async function rfTrae() { const f = RF; if (f.dia === RV.d.dia && RV.d.lista) f.l = RV.d.lista; else if (f.dia === RV.d.hoy) f.l = rvHoyL(); else { rfMesas(); const r = await rvLlama('res_ver', { p_dia: f.dia }); if (RF !== f) return; f.l = r.data ? r.data.lista : []; } rfMesas(); }
+function rfLibres() {
+  const f = RF, a = f.min, b = f.min + f.minutos, o = new Set(); f.l.forEach((r) => { if (rvViva(r) && r.id !== f.id && r.min < b && r.min + r.minutos > a) r.mesas.forEach((m) => o.add(m)); });
+  if (f.dia === RV.d.hoy) { const ah = rvAhora(), D = Date.parse(f.dia + 'T00:00:00Z'); S.visitas.forEach((v) => { if (v.estado === 'cerrada') return; const i = (zPartes(new Date(v.abierta_at).getTime()) - D) / 6e4; if (i < b && Math.max(i + rvC().dura, ah + 30) > a) { o.add(v.mesa_id); const r = rvHoyL().find((x) => x.visita_id === v.id); if (r) r.mesas.forEach((m) => o.add(m)); } }); }
+  return o;
+}
+function rfMesas() {
+  const c = document.getElementById('rfM'), f = RF; if (!c) return; if (!f.l) { c.innerHTML = '<span class="pl-nota">Buscando...</span>'; return; } const o = rfLibres(), igual = f.id && JSON.stringify([f.dia, f.min, f.minutos, f.mesas]) === f.antes;
+  if (!igual) f.mesas = f.mesas.filter((m) => !o.has(m)); const orden = S.areas.map((a) => a.id), ms = S.mesas.slice().sort((a, b) => orden.indexOf(a.area_id) - orden.indexOf(b.area_id) || a.numero - b.numero);
+  if (!f.mano) { const m = ms.filter((x) => x.forma !== 'barra' && !o.has(x.id) && x.asientos >= f.personas).sort((a, b) => a.asientos - b.asientos || a.numero - b.numero)[0]; f.mesas = m ? [m.id] : []; }
+  c.innerHTML = ms.map((m) => { const si = f.mesas.indexOf(m.id) !== -1; return '<button type="button" class="pb" aria-pressed="' + si + '"' + (o.has(m.id) && !si ? ' disabled' : '') + ' onclick="rfMesa(\'' + m.id + '\')" aria-label="' + esc(m.nombre || 'Mesa ' + m.numero) + ', ' + m.asientos + ' lugares' + (o.has(m.id) ? ', ocupada' : '') + '"><b>' + esc(etiquetaMesa(m)) + '</b><small>' + (o.has(m.id) && !si ? 'Ocupada' : m.asientos + ' lug.') + '</small></button>'; }).join(''); rfMira();
+}
+function rfMesa(id) { const k = RF.mesas.indexOf(id); RF.mano = true; if (k >= 0) RF.mesas.splice(k, 1); else { const cab = RF.mesas.reduce((t, m) => t + mesaDe(m).asientos, 0); if (RF.mesas.length && cab >= RF.personas) RF.mesas = [id]; else RF.mesas.push(id); } rfMesas(); }
+function rfMira(t) {
+  const f = RF, g = document.getElementById('rfG'), n = document.getElementById('rfMn'); if (!g) return; const cab = f.mesas.reduce((a, m) => a + (mesaDe(m).asientos || 0), 0), s = rvC().semana[new Date(f.dia + 'T12:00:00Z').getUTCDay()];
+  n.textContent = !f.mesas.length ? 'No le has dado mesa. Se puede guardar así y dársela después.' : cab < f.personas ? 'Ahí caben ' + cab + '. Toca otra mesa para juntarlas.' : f.mesas.length > 1 ? 'Mesas juntas: caben ' + cab + '.' : !f.mano ? 'La más chica donde caben. Toca otra si prefieres.' : ''; if (!Array.isArray(s) || rvC().cerrados.indexOf(f.dia) !== -1) n.textContent += ' Ojo: ese día aparece cerrado.';
+  const e = document.getElementById('rfE'); e.textContent = t || ''; e.hidden = !t; g.disabled = f.va || f.nombre.trim().length < 2 || !f.l;
+}
+async function rfGuarda() {
+  const f = RF, di = f.tel.replace(/\D/g, ''); if (f.va) return; if (di && !(/^\s*(\+|00)/.test(f.tel) ? di.length >= 9 : di.length === 10 || di.length === 12 || di.length === 13)) { rfMira('Revisa el celular: son 10 números.'); document.getElementById('rfT').focus(); return; }
+  f.va = true; const g = document.getElementById('rfG'); g.disabled = true; g.textContent = 'Guardando...'; const r = await rvLlama('res_guardar', { p: { id: f.id, dia: f.dia, min: f.min, minutos: f.minutos, personas: f.personas, nombre: f.nombre, telefono: f.tel, nota: f.nota, mesas: f.mesas, forzar: Boolean(f.id) && JSON.stringify([f.dia, f.min, f.minutos, f.mesas]) === f.antes } }); f.va = false;
+  if (r.error) { g.textContent = 'Intentar de nuevo'; await rvTraer(); f.l = null; await rfTrae(); rfMira(r.error); return; } if (RV.vistos) RV.vistos.add(r.data); cerrarHoja(); RV.dia = f.dia === RV.d.hoy ? null : f.dia; await rvRefresca(); avisar(f.nombre.trim() + ', ' + rvDia(f.dia) + ' ' + rvHT(f.min) + (f.mesas.length ? ', ' + rvMesas(f.mesas) : '') + '.');
+}
+
+// ---- Configuracion / Reservas
+const rvLink = () => new URL('reservar.html?r=' + S.negocio.slug, location.href).href;
+async function rvCopia(b) { try { await navigator.clipboard.writeText(rvLink()); if (b) { const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => { b.textContent = t; }, 1600); } } catch (e) { prompt('Copia tu link:', rvLink()); } }
+const RV_AJ = [['dura', 'Tiempo que se aparta cada mesa', 'Para saber a qué hora se vuelve a ocupar.', 90, 45, 300, 15, fmtMin], ['tolera', 'Cuánto se le espera', 'Si no llega, te avisamos y tú decides si liberas la mesa.', 15, 5, 60, 5, (v) => v + ' min'], ['max', 'Hasta cuántas personas', 'Los grupos más grandes ven tu teléfono.', 8, 2, 30, 1, (v) => String(v)], ['cupo', 'Mesas que se apartan por internet', 'Las demás quedan para quien llega sin reservar.', 50, 10, 100, 10, (v) => v + '%'], ['antes', 'Con cuánta anticipación', 'Lo mínimo para apartar el mismo día.', 2, 0, 48, 1, (v) => v ? v + ' h' : 'Al momento'], ['dias', 'Qué tan lejos pueden reservar', '', 30, 5, 180, 5, (v) => v + ' días']];
+const RCG = { t: null, p: {}, va: false };
+function rcAbrir() {
+  const c = document.getElementById('cfg'), C = rvC(), sw = (k, t, d) => '<div class="aj-f"><div><b>' + t + '</b><p>' + d + '</p></div><button class="sw" role="switch" aria-label="' + t + '" aria-checked="' + (C[k] === 1) + '" onclick="rcPone(\'' + k + '\',' + (C[k] === 1 ? 0 : 1) + ');rcAbrir()"></button></div>', op = (v, a, b) => { let h = ''; for (let m = a; m <= b; m += 30) h += '<option value="' + m + '"' + (m === v ? ' selected' : '') + '>' + rvHT(m) + '</option>'; return v % 30 ? '<option value="' + v + '" selected>' + rvHT(v) + '</option>' + h : h; }, D = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], y = scrollY;
+  c.innerHTML = '<div class="aj"><div class="mn-cab"><h1>Reservaciones</h1><span class="aj-e" id="rcE" role="status">Se guarda solo</span></div><section class="aj-g"><h2>Libreta</h2><p>Todos ven quién llega, a qué hora y en qué mesa.</p>' + sw('on', 'Usar reservaciones', 'Aparece «Reservas» en el menú y la hora en cada mesa apartada.') + (C.on ? sw('web', 'Que reserven desde un link', 'Tus clientes apartan solos, a cualquier hora.') : '') + (C.on && C.web ? sw('auto', 'Confirmar solas', 'Si lo apagas, tú revisas y confirmas cada una.') : '') + '</section>' +
+    (!C.on ? '' : (C.web ? '<section class="aj-g" style="padding-bottom:18px"><h2>Tu link</h2><p>Ponlo en tu Instagram, en Google Maps y en tu mensaje de WhatsApp. El código QR sirve para la entrada.</p><div class="rv-link"><div class="q">' + qrSvg(rvLink()) + '</div><p><b>' + esc(S.negocio.nombre) + '</b>' + esc(rvLink().replace('https://', '')) + '</p></div><div class="rv-2"><button class="btn pb" onclick="rvCopia(this)">Copiar link</button><a class="btn sec pb" style="display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:0 8px;text-decoration:none" target="_blank" rel="noopener" href="' + esc(rvLink()) + '">Verlo</a></div></section>' : '') +
+    '<section class="aj-g"><h2>Días y horas</h2><p>La primera y la última hora a la que pueden llegar.</p>' + [1, 2, 3, 4, 5, 6, 0].map((d) => { const s = C.semana[d], si = Array.isArray(s); return '<div class="rv-se"><button class="pb" aria-pressed="' + si + '" aria-label="' + D[d] + (si ? ', abierto' : ', cerrado') + '" onclick="rcDia(' + d + ')">' + D[d] + '</button>' + (si ? '<select aria-label="' + D[d] + ', primera hora" onchange="rcHora(' + d + ',0,+this.value)">' + op(s[0], 360, 1410) + '</select><select aria-label="' + D[d] + ', última hora" onchange="rcHora(' + d + ',1,+this.value)">' + op(s[1], s[0], 1590) + '</select>' : '<i>Cerrado</i>') + '</div>'; }).join('') +
+      '<div class="aj-f z"><div><label for="rcC">Días que no abres</label><p>Navidad, vacaciones o un evento privado.</p></div><div class="rv-ce">' + C.cerrados.filter((x) => x >= diaIso()).sort().map((x) => '<button class="pb" aria-label="Quitar ' + x + '" onclick="rcPone(\'cerrados\',rvC().cerrados.filter((z)=>z!==\'' + x + '\'));rcAbrir()">' + rvF(x, { weekday: 'short', day: 'numeric', month: 'short' }).replace(/[.,]/g, '') + ICO_PL.x + '</button>').join('') + '</div><input class="rv-in" id="rcC" type="date" min="' + diaIso() + '" onchange="if(this.value&&rvC().cerrados.indexOf(this.value)<0){rcPone(\'cerrados\',rvC().cerrados.concat(this.value));rcAbrir()}"></div></section>' +
+    '<section class="aj-g"><h2>Reglas</h2><p>Funcionan bien como vienen. Muévelas si tu lugar es distinto.</p><div class="aj-f"><div><b>Cada cuánto hay una hora</b></div><div class="rp-seg" style="margin:0;width:auto">' + [15, 30, 60].map((x) => '<button class="pb" style="padding:0 11px" aria-pressed="' + (C.cada === x) + '" onclick="rcPone(\'cada\',' + x + ');rcAbrir()">' + x + '</button>').join('') + '</div></div>' + RV_AJ.map((f) => '<div class="aj-f" data-r="' + f[0] + '"></div>').join('') + '<div class="aj-f z"><div><label for="rcT">Teléfono para reservaciones</label><p>Lo ven los grupos grandes y quien ya reservó.</p></div><input class="rv-in" id="rcT" type="tel" inputmode="tel" maxlength="20" placeholder="10 números" value="' + esc(rvTel(C.tel)) + '" onchange="rcTel(this)"></div></section>') + '</div>'; RV_AJ.forEach(rcFila); window.scrollTo(0, y);
+}
+function rcFila(f) { const n = document.querySelector('.aj-f[data-r="' + f[0] + '"]'); if (!n) return; const v = rvC()[f[0]]; n.innerHTML = '<div><b>' + f[1] + '</b>' + (f[2] ? '<p>' + f[2] + '</p>' : '') + '</div><div class="aj-p" role="group" aria-label="' + f[1] + '"><button aria-label="Menos" onclick="rcPaso(\'' + f[0] + '\',-1)"' + (v <= f[4] ? ' disabled' : '') + '>' + ICO_PL.menos + '</button><output aria-live="polite">' + f[7](v) + '</output><button aria-label="Más" onclick="rcPaso(\'' + f[0] + '\',1)"' + (v >= f[5] ? ' disabled' : '') + '>' + ICO_PL.mas + '</button></div>'; }
+function rcPaso(k, s) { const f = RV_AJ.find((x) => x[0] === k); rcPone(k, Math.min(f[5], Math.max(f[4], rvC()[k] + s * f[6]))); rcFila(f); }
+function rcDia(d) { const s = rvC().semana.slice(), o = s.find((x) => Array.isArray(x)); s[d] = Array.isArray(s[d]) ? null : (o || [780, 1320]).slice(); rcPone('semana', s); rcAbrir(); }
+function rcHora(d, i, v) { const s = rvC().semana.map((x) => Array.isArray(x) ? x.slice() : null); s[d][i] = v; if (s[d][1] < s[d][0]) s[d][1] = s[d][0]; rcPone('semana', s); rcAbrir(); }
+function rcTel(n) { const d = n.value.replace(/\D/g, ''); if (d && d.length !== 10 && d.length !== 12 && !(/^\s*\+/.test(n.value) && d.length > 8)) { avisar('Revisa el teléfono: son 10 números.', true); return; } rcPone('tel', n.value.trim()); }
+const rcDice = (t, c) => { const e = document.getElementById('rcE'); if (e) { e.textContent = t; e.className = 'aj-e' + (c ? ' ' + c : ''); } };
+function rcPone(k, v) { if (!RCG.antes) RCG.antes = S.negocio.config; S.negocio.config = Object.assign({}, S.negocio.config, { reservas: Object.assign({}, S.negocio.config.reservas, { [k]: v }) }); RCG.p[k] = v; setTimeout(() => rcDice('Guardando...'), 0); clearTimeout(RCG.t); RCG.t = setTimeout(rcGuarda, 500); }
+async function rcGuarda() {
+  if (RCG.va || !Object.keys(RCG.p).length) return; const p = RCG.p; RCG.p = {}; RCG.va = true; const r = await rvLlama('res_config', { p }); RCG.va = false;
+  if (r.error) { S.negocio.config = RCG.antes || S.negocio.config; RCG.antes = null; RCG.p = {}; if (document.getElementById('rcE')) { rcAbrir(); rcDice('No se guardó', 'mal'); } avisar(r.error, true); return; }
+  if (Object.keys(RCG.p).length) { S.negocio.config = Object.assign({}, r.data, { reservas: Object.assign({}, r.data.reservas, RCG.p) }); rcGuarda(); return; } RCG.antes = null; S.negocio.config = r.data; rcDice('Guardado', 'ok'); if ('on' in p) { RV.d = null; await rvTraer(); rvTabs(); }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) rcGuarda(); });
+// Al prender o apagar, el menu de arriba cambia sin salir de Configuracion
+function rvTabs() { if (S.tab !== 'config') { pintar(); return; } const c = document.getElementById('cfg'); if (!c) return; const y = scrollY; c.id = ''; pintar(); window.scrollTo(0, y); }
+
+// ---- Ingredientes que subieron
+// Cuanto lleva de verdad un platillo, desglosando tambien las ollas
+function ivCrudo(l, id, n) { return l.reduce((t, y) => { const x = ivI(y[0]); if (!x) return t; return t + (x.id === id ? Number(y[1]) : 0) + (x.prep && Number(x.rinde) && (n || 0) < 6 ? ivCrudo(IV.d.preps[x.id] || [], id, (n || 0) + 1) * y[1] / x.rinde : 0); }, 0); }
+const ivPor = (u) => u === 'pza' ? 'La pieza' : u === 'g' ? 'El kilo' : 'El litro', ivP2 = (n) => '$' + Number(n).toLocaleString('es-MX', { minimumFractionDigits: n < 100 && Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: n < 100 ? 2 : 0 });
+function ivAlzas() {
+  return (IV.d.alzas || []).map((a) => { const x = ivI(a.insumo); if (!x) return ''; const k = ivGr(x.unidad)[1], pl = S.menu.map((m) => { const r = IV.d.recetas[m.id]; if (!r) return null; const c = ivCosto(r), dif = ivCrudo(r, x.id) * (a.ahora - a.antes); return dif >= 0.01 && !c.f.length ? { m, c: c.c, dif } : null; }).filter(Boolean).sort((p, q) => q.dif - p.dif);
+    return '<section class="iv-a iv-al"><h2>' + esc(x.nombre) + ' subió ' + Math.round((a.ahora / a.antes - 1) * 100) + '%</h2><p>' + ivPor(x.unidad) + ' pasó de ' + ivP2(a.antes * k) + ' a ' + ivP2(a.ahora * k) + '.' + (pl.length ? ' Así te pega en ' + (pl.length === 1 ? 'este platillo' : 'estos platillos') + ':' : ' No lo usa ninguna receta.') + '</p>' +
+      pl.slice(0, 4).map((o) => { const p = Number(o.m.precio), nuevo = Math.ceil(p + o.dif); return '<button class="pl pb" onclick="ivPrecio(\'' + o.m.id + '\')"><b>' + esc(o.m.nombre) + '</b><span class="d"><s>' + ivP2(o.c - o.dif) + ' → </s>' + ivP2(o.c) + '</span>' + (p ? '<p>' + (o.dif >= 1 ? 'Lo cobras a ' + ivP2(p) + '. Para que te deje lo mismo: ' + ivP2(nuevo) + '.' : 'Te cuesta ' + ivP2(o.dif) + ' más cada uno. No hace falta moverle.') + '</p>' : '') + '</button>'; }).join('') +
+      (pl.length > 4 ? '<p style="margin:6px 0 0">Y ' + crPlural(pl.length - 4, 'platillo más', 'platillos más') + '.</p>' : '') + '<button class="btn sec chico pb" style="width:100%;margin-top:12px" onclick="ivEnterado(' + a.id + ',this)">Enterado</button></section>'; }).join('');
+}
+async function ivEnterado(id, b) { b.disabled = true; const r = await ivLlama('inv_alza_vista', { p_id: id }); if (r.error) { b.disabled = false; avisar(r.error, true); return; } await ivCargar(); }
+function ivPrecio(id) { CFG = 'menu'; irTab('config'); let n = 0; const t = setInterval(() => { if (MN && document.querySelector('.mn')) { clearInterval(t); mnElegir(id); } else if (++n > 40) clearInterval(t); }, 60); }
+function ivSube(x, c) { const a = Number(x.costo); if (!a || !c) return ''; const p = Math.round((c / a - 1) * 100); return p === 0 ? ' Igual que la última vez.' : Math.abs(p) >= 60 ? ' La última vez salió a ' + ivP2(a * ivGr(x.unidad)[1]) + '. Revisa que esté bien escrito.' : p > 0 ? ' Subió ' + p + '% desde la última vez.' : ' Bajó ' + -p + '% desde la última vez.'; }
+
+const appLibre = () => !AJ_G.antes && !RCG.antes && !IC && S.yo && !TG && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
 setInterval(() => { if (!document.hidden) revisarVersion(appLibre); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarVersion(appLibre); });
 const avLimpia = async () => { try { const g = await navigator.serviceWorker.getRegistration(); if (g) (await g.getNotifications()).forEach((n) => n.close()); } catch (e) {} };
