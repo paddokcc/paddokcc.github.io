@@ -96,6 +96,20 @@ img{display:block}
 .pila img{width:36px;height:36px;border-radius:50%;object-fit:cover;margin-left:-12px;box-shadow:0 0 0 2px var(--orilla,var(--fondo))}
 .pila img:first-child{margin-left:0}
 
+/* Puntos: tarjeta de sellos */
+.pu{display:block;width:100%;padding:20px;border-bottom:1px solid var(--linea);text-align:left}
+.pu h3{font-size:22px;line-height:1.12}.pu p{margin-top:6px;color:var(--tenue);font-size:15.5px;line-height:1.4}
+.pu .ve{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--acento-txt);font-weight:700;font-size:16px}.pu .ve span{width:16px;display:flex}
+.sellos{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;list-style:none;padding:0}
+.sellos i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,236,220,.28);display:flex;align-items:center;justify-content:center;color:var(--tinta)}
+.sellos i svg{width:18px;height:18px;opacity:0}.sellos i.si{background:var(--acento);box-shadow:none}.sellos i.si svg{opacity:1}.sellos i.va{box-shadow:inset 0 0 0 2px var(--acento)}
+.sellos i.fin{width:auto;border-radius:17px;padding:0 13px;font:700 14.5px var(--c);font-style:normal;color:var(--texto)}
+.pbar{height:12px;border-radius:6px;background:var(--alto);overflow:hidden;margin:16px 0 4px}.pbar b{display:block;height:100%;border-radius:6px;background:var(--acento)}
+.pu.gana{background:var(--acento);color:var(--tinta);border:0}.pu.gana p{color:inherit}.pu.gana .ve{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.hoja input{display:block;width:100%;min-height:58px;border-radius:13px;border:1.5px solid rgba(255,236,220,.2);background:var(--alto);color:var(--texto);padding:12px 15px;font:600 19px var(--c);caret-color:var(--acento)}.hoja input::placeholder{color:#A39386;font-weight:500}.hoja input:focus-visible{outline:2px solid var(--acento-txt);outline-offset:2px}
+.premios{margin:18px 0 0;padding:0;list-style:none}.premios li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:15px 0;border-top:1px solid var(--linea)}.premios b{font-size:18px}.premios span{color:var(--tenue);font-size:15.5px}.premios button{min-height:46px;padding:0 18px;border-radius:12px;background:var(--acento);color:var(--tinta);font-weight:800}
+.per{color:var(--mal);font-weight:600;margin-top:12px}.centro .pu{border:0;padding:18px 0 0}
+
 /* Pestañas del menu */
 #tabs{position:fixed;top:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:8;background:var(--fondo);border-bottom:1px solid var(--linea);padding-top:env(safe-area-inset-top);transform:translateY(-102%);visibility:hidden;transition:transform 240ms var(--ease),visibility 0s 240ms}
 #tabs.ver{transform:none;visibility:visible;transition:transform 240ms var(--ease)}
@@ -274,6 +288,7 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { pe
 
 const T = {
   es: {
+    pt: { tit: 'Esta visita te puede dar puntos', titC: 'Lo que consumes te da puntos', sub: (p, n) => 'Con ' + p + ' te llevas: ' + n + '.', pon: 'Poner mi celular', cel: 'Tu celular', ej: '10 números', nom: 'Tu nombre (opcional)', guarda: 'Juntar puntos', nota: 'Solo se usa para tus puntos en este restaurante.', mal: 'Revisa tu celular: son 10 números.', llevas: (n) => n === 1 ? 'Llevas 1 punto' : 'Llevas ' + n + ' puntos', falta: (n, x) => (n === 1 ? 'Te falta 1 para: ' : 'Te faltan ' + n + ' para: ') + x, suma: (n) => 'Esta visita te suma ' + n + ' al cerrar tu cuenta.', suma0: 'Pide algo y esta visita te suma puntos.', toca: 'Ya te toca premio', pedir: 'Pedirlo', ver: 'Ver mis premios', pide: (n) => n === 1 ? '1 punto' : n + ' puntos', ok: 'Listo. Tu mesero ya sabe de tu premio.', otro: 'Cambiar de número', gano: (n) => n === 1 ? 'Ganaste 1 punto' : 'Ganaste ' + n + ' puntos', visita: 'Cada visita vale 1 punto.', consumo: (m) => 'Cada $' + m + ' vale 1 punto.' },
     abriendo: 'Abriendo tu mesa...',
     llevas: 'Llevas', verCuenta: 'Ver detalle', tuCuenta: 'Lo que llevas', total: 'Total', cuentaNota: 'Tu mesero te confirma el total al cobrar.', mesaN: 'Mesa', enviando: 'Mandando...', teAtiende: 'Te atiende', bienvenido: 'Bienvenido',
     verMenu: 'Ver menú y pedir', pedirMas: 'Pedir algo más', llamar: 'Llamar mesero', todoBien: '¿Todo bien?', cuenta: 'Pedir la cuenta',
@@ -303,6 +318,7 @@ const T = {
     reintentar: 'Intentar otra vez', cerrar: 'Cerrar', cancelar: 'Cancelar'
   },
   en: {
+    pt: { tit: 'This visit can earn you points', titC: 'What you order earns points', sub: (p, n) => 'Get ' + p + ' and you win: ' + n + '.', pon: 'Add my phone', cel: 'Your phone', ej: 'With country code, like +1 512...', nom: 'Your name (optional)', guarda: 'Collect points', nota: 'Only used for your points at this restaurant.', mal: 'Check your phone number. Add your country code, like +1.', llevas: (n) => n === 1 ? 'You have 1 point' : 'You have ' + n + ' points', falta: (n, x) => n + ' more for: ' + x, suma: (n) => 'This visit adds ' + n + ' when your bill is closed.', suma0: 'Order something and this visit earns points.', toca: 'You have a reward', pedir: 'Ask for it', ver: 'See my rewards', pide: (n) => n === 1 ? '1 point' : n + ' points', ok: 'Done. Your server knows about your reward.', otro: 'Use another number', gano: (n) => n === 1 ? 'You earned 1 point' : 'You earned ' + n + ' points', visita: 'Each visit is worth 1 point.', consumo: (m) => 'Every $' + m + ' is worth 1 point.' },
     abriendo: 'Opening your table...',
     llevas: 'So far', verCuenta: 'See details', tuCuenta: 'Your tab so far', total: 'Total', cuentaNota: 'Your server confirms the total when you pay.', mesaN: 'Table', enviando: 'Sending...', teAtiende: 'Your server is', bienvenido: 'Welcome',
     verMenu: 'See menu and order', pedirMas: 'Order something else', llamar: 'Call server', todoBien: 'All good?', cuenta: 'Ask for the check',
@@ -332,6 +348,7 @@ const T = {
     reintentar: 'Try again', cerrar: 'Close', cancelar: 'Cancel'
   },
   ko: {
+    pt: { tit: '이번 방문으로 포인트를 받으세요', titC: '주문하면 포인트가 쌓여요', sub: (p, n) => p + '포인트를 모으면: ' + n, pon: '전화번호 입력', cel: '전화번호', ej: '국가 번호 포함, 예: +82 10...', nom: '이름 (선택)', guarda: '포인트 모으기', nota: '이 식당의 포인트에만 사용됩니다.', mal: '전화번호를 확인해 주세요. 국가 번호(+82)를 포함해 주세요.', llevas: (n) => n + '포인트 보유', falta: (n, x) => n + '포인트 더 모으면: ' + x, suma: (n) => '계산이 끝나면 ' + n + '포인트가 추가됩니다.', suma0: '주문하시면 포인트가 쌓입니다.', toca: '받을 수 있는 선물이 있어요', pedir: '요청하기', ver: '선물 보기', pide: (n) => n + '포인트', ok: '직원에게 선물 요청을 전달했습니다.', otro: '다른 번호 사용', gano: (n) => n + '포인트를 받았습니다', visita: '방문할 때마다 1포인트.', consumo: (m) => '$' + m + '마다 1포인트.' },
     abriendo: '테이블을 여는 중...',
     llevas: '현재 금액', verCuenta: '자세히 보기', tuCuenta: '지금까지 주문', total: '합계', cuentaNota: '최종 금액은 결제 시 서버가 확인해 드립니다.', mesaN: '테이블', enviando: '전송 중...', teAtiende: '담당 서버', bienvenido: '환영합니다',
     verMenu: '메뉴 보고 주문하기', pedirMas: '추가 주문', llamar: '서버 호출', todoBien: '괜찮으세요?', cuenta: '계산서 요청',
@@ -413,7 +430,7 @@ async function abrir() {
   document.documentElement.lang = S.idioma;
   ponerColor((data.negocio.config || {}).color);
   await refrescar();
-  pintar();
+  pintar(); puntos();
 }
 async function refrescar() {
   if (!S.datos) return;
@@ -425,7 +442,7 @@ async function refrescar() {
   if (antes && antes.menu_v && data.menu_v && antes.menu_v !== data.menu_v && data.estado !== 'cerrada' && !(await recargarMenu())) data.menu_v = antes.menu_v; // si fallo la red, reintenta en la siguiente vuelta
   if (data.calificacion) S.calificado = true;
   if (antes && antes.estado !== 'cerrada' && data.estado === 'cerrada') cerrarHoja();
-  if (antes) pintar();
+  if (antes) { pintar(); puntos(); }
 }
 
 // ---------- Utilidades de pantalla ----------
@@ -434,7 +451,7 @@ function poner(id, html) { const n = $(id); if (n && n._h !== html) { n.innerHTM
 const trazo = (d, w) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const ICO = {
   mas: trazo('<path d="M12 5v14M5 12h14"/>', 2.6), menos: trazo('<path d="M5 12h14"/>', 2.6), x: trazo('<path d="M18 6L6 18M6 6l12 12"/>', 2.4), ir: trazo('<path d="M9 5l7 7-7 7"/>', 2.6),
-  campana: trazo('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
+  ok: trazo('<path d="M5 13l4 4L19 7"/>', 3), campana: trazo('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
   mano: trazo('<path d="M7 11v9H4v-9z"/><path d="M7 11l4-7a2 2 0 0 1 3 2l-1 4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"/>'),
   cuenta: trazo('<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>'),
   fuego: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 2c.5 3.4-1.2 5-2.7 6.7C8.300 10.500 7 12.200 7 14.800A5.300 5.300 0 0 0 12.300 20.400c3.200 0 5.700-2.400 5.700-5.900 0-2.300-1-4.200-2.200-5.700-.2 1.500-.8 2.400-1.900 3C14.500 8.300 14.600 4.500 12.600 2z"/></svg>',
@@ -503,12 +520,12 @@ function pantallaError(titulo, sub, reintentar) {
 }
 function armar() {
   if ($('portada')) return;
-  $('app').innerHTML = '<div id="tabs"></div><div id="portada"></div><div id="vivo"></div><div id="resto"></div><main id="menu"></main><div id="hueco"></div><div id="pie"><div id="canasta"></div><div id="dock"></div></div>';
+  $('app').innerHTML = '<div id="tabs"></div><div id="portada"></div><div id="vivo"></div><div id="resto"></div><div id="pts"></div><main id="menu"></main><div id="hueco"></div><div id="pie"><div id="canasta"></div><div id="dock"></div></div>';
 }
 function pintar() {
   if (!S.datos) return;
   if (S.estado && S.estado.estado === 'cerrada') { pintarCerrada(); return; }
-  armar(); pintarPortada(); pintarVivo(); pintarMenu(); pintarPie(); alScroll();
+  armar(); pintarPortada(); pintarVivo(); pintarPuntos(); pintarMenu(); pintarPie(); alScroll();
 }
 function pintarPortada() {
   const d = S.datos, c = d.negocio.config || {}, peds = (S.estado && S.estado.pedidos) || [], idi = c.idiomas || ['es'];
@@ -578,7 +595,7 @@ const totalCarrito = () => S.carrito.reduce((a, x) => a + x.cantidad * (Number(x
 function pintarCerrada() {
   if (S.cerradaVista) return; S.cerradaVista = true;
   const f = (itemsTodos().filter((i) => i.foto).pop() || {}).foto;
-  $('app').innerHTML = '<div class="centro">' + (f ? img(f, '') : '') + '<h1>' + esc(t('cerrada')) + '</h1><p>' + esc(t('cerradaSub')) + '</p>' + (S.calificado ? '' : bloqueCalificar()) + '</div>';
+  $('app').innerHTML = '<div class="centro">' + (f ? img(f, '') : '') + '<h1>' + esc(t('cerrada')) + '</h1><p>' + esc(t('cerradaSub')) + '</p>' + '<div id="ptsF"></div>' + (S.calificado ? '' : bloqueCalificar()) + '</div>'; puntos();
   encender(document.querySelector('.centro'), 26);
 }
 
@@ -620,6 +637,45 @@ function hojaDetalleCuenta() {
     '<button class="btn linea pb" onclick="cerrarHoja()">' + esc(t('cerrar')) + '</button><button class="btn pb" onclick="hojaCuenta()">' + esc(t('cuenta')) + '</button>', { nombre: t('tuCuenta') });
 }
 
+// ---------- Puntos ----------
+// El celular se queda en este aparato: la siguiente visita ya cuenta sola
+const PT = { d: null, va: false };
+const ptLlave = () => 'pd_tel_' + S.datos.negocio.nombre;
+async function ptRpc(a) { let r; try { r = await sb.rpc('cliente_puntos', Object.assign({ p_token: S.datos.token }, a || {})); } catch (e) { r = { error: { message: 'network' } }; } return r; }
+async function puntos() {
+  if (PREVIA || !S.datos || PT.va) return; PT.va = true; let r = await ptRpc();
+  if (!r.error && r.data.on && !r.data.mio && !PT.probo && S.estado && S.estado.estado !== 'cerrada') { PT.probo = true; let g = null; try { g = localStorage.getItem(ptLlave()); } catch (e) {} if (g) { const x = await ptRpc({ p_tel: g }); if (!x.error) r = x; } }
+  PT.va = false; if (r.error) return; PT.d = r.data; pintarPuntos();
+}
+function ptProximo(d) { const p = d.premios.slice().sort((a, b) => a.p - b.p), n = d.mio ? d.mio.puntos : 0; return { ya: p.filter((x) => x.p <= n).pop(), sig: p.find((x) => x.p > n) }; }
+function ptSellos(d, sig) {
+  const n = d.mio.puntos, g = d.mio && d.gana || 0; if (sig.p > 12) return '<div class="pbar" role="img" aria-label="' + n + '/' + sig.p + '"><b style="width:' + Math.min(100, n / sig.p * 100) + '%"></b></div>';
+  return '<div class="sellos"' + (sig.p > 8 ? ' style="max-width:' + (Math.ceil(sig.p / 2) * 42) + 'px"' : '') + ' role="img" aria-label="' + n + '/' + sig.p + '">' + Array.from({ length: sig.p }, (_, k) => '<i class="' + (k < n ? 'si' : k < n + g ? 'va' : '') + '">' + ICO.ok + '</i>').join('') + '</div>';
+}
+function pintarPuntos() {
+  const d = PT.d, P = t('pt'); if (S.estado && S.estado.estado === 'cerrada') { const f = $('ptsF'); if (f && d && d.on && d.mio) { const x = ptProximo(d); poner('ptsF', '<div class="pu"><h3>' + esc(d.gano ? P.gano(d.gano) : P.llevas(d.mio.puntos)) + '</h3>' + (x.sig ? ptSellos(Object.assign({}, d, { gana: 0 }), x.sig) + '<p>' + esc(P.falta(x.sig.p - d.mio.puntos, x.sig.n)) + '</p>' : '') + '</div>'); } return; }
+  if (!d || !d.on || !d.premios.length) { poner('pts', ''); return; } const x = ptProximo(d);
+  poner('pts', !d.mio ? '<button class="pu pb" onclick="hojaPuntos()"><h3>' + esc(d.modo === 'visitas' ? P.tit : P.titC) + '</h3><p>' + esc(P.sub(d.premios[0].p, d.premios[0].n)) + '</p><span class="ve">' + esc(P.pon) + '<span>' + ICO.ir + '</span></span></button>'
+    : x.ya ? '<button class="pu gana pb" onclick="hojaPremios()"><h3>' + esc(P.toca) + '</h3><p>' + esc(x.ya.n) + '</p><span class="ve">' + esc(P.ver) + '</span></button>'
+    : '<button class="pu pb" onclick="hojaPremios()"><h3>' + esc(P.falta(x.sig.p - d.mio.puntos, x.sig.n)) + '</h3>' + ptSellos(d, x.sig) + '<p>' + esc(d.gana ? P.suma(d.gana) : P.suma0) + '</p></button>');
+}
+function hojaPuntos() {
+  const P = t('pt'), d = PT.d; let g = ''; try { g = localStorage.getItem(ptLlave()) || ''; } catch (e) {}
+  abrirHoja('<h2>' + esc(d.modo === 'visitas' ? P.tit : P.titC) + '</h2><p class="sub">' + esc(d.modo === 'visitas' ? P.visita : P.consumo(d.monto)) + ' ' + esc(P.sub(d.premios[0].p, d.premios[0].n)) + '</p><label class="et" for="ptT">' + esc(P.cel) + '</label><input id="ptT" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="' + esc(P.ej) + '" value="' + esc(g) + '" onkeydown="if(event.key===\'Enter\')ponerPuntos()"><label class="et" for="ptN">' + esc(P.nom) + '</label><input id="ptN" autocomplete="given-name" maxlength="40" onkeydown="if(event.key===\'Enter\')ponerPuntos()"><p class="per" id="ptE" role="alert" hidden></p><p class="sub" style="font-size:15px;margin-top:16px">' + esc(P.nota) + '</p>',
+    '<button class="btn pb" id="ptB" onclick="ponerPuntos()">' + esc(P.guarda) + '</button>', { nombre: P.pon });
+}
+async function ponerPuntos() {
+  const P = t('pt'), v = $('ptT').value, d = v.replace(/\D/g, ''), e = $('ptE'), mal = (x) => { e.textContent = x; e.hidden = false; };
+  if (!(/^\s*(\+|00)/.test(v) ? d.length >= 10 : d.length === 10 || (d.length === 12 && d.indexOf('52') === 0))) { mal(P.mal); $('ptT').focus(); return; }
+  const b = $('ptB'); b.disabled = true; const r = await ptRpc({ p_tel: v, p_nombre: $('ptN').value || null }); if (r.error) { b.disabled = false; mal(mensajeError(r.error)); return; }
+  try { localStorage.setItem(ptLlave(), v.trim()); } catch (x) {} PT.d = r.data; PT.probo = true; hojaPremios();
+}
+function hojaPremios() {
+  const P = t('pt'), d = PT.d; if (!d || !d.mio) return; const x = ptProximo(d);
+  abrirHoja('<h2>' + esc(P.llevas(d.mio.puntos)) + '</h2>' + (x.sig ? ptSellos(d, x.sig) : '') + '<p class="sub">' + esc(d.gana ? P.suma(d.gana) : P.suma0) + '</p><ul class="premios">' + d.premios.map((p, k) => '<li><b>' + esc(p.n) + '</b>' + (p.p <= d.mio.puntos ? '<button class="pb" onclick="pedirPremio(' + k + ',this)">' + esc(P.pedir) + '</button>' : '<span class="num">' + esc(P.pide(p.p)) + '</span>') + '</li>').join('') + '</ul><p class="per" id="ptE" role="alert" hidden></p>', '<button class="btn linea pb" onclick="hojaPuntos()">' + esc(P.otro) + '</button>', { nombre: P.ver });
+}
+async function pedirPremio(k, b) { b.disabled = true; const { error } = await llamar_('mesero', 'Quiere su premio: ' + PT.d.premios[k].n); if (error) { b.disabled = false; $('ptE').textContent = mensajeError(error); $('ptE').hidden = false; return; } cerrarHoja(); avisar(t('pt').ok); refrescar(); }
+
 // ---------- Hojas ----------
 let ORIGEN = null;
 function abrirHoja(html, acc, o) {
@@ -644,7 +700,7 @@ document.addEventListener('keydown', (e) => {
   const h = document.querySelector('.fondo:not(.sale) .hoja'); if (!h) return;
   if (e.key === 'Escape') { cerrarHoja(); return; }
   if (e.key !== 'Tab') return;
-  const l = [...h.querySelectorAll('button:not(:disabled),textarea,a[href]')]; if (!l.length) return;
+  const l = [...h.querySelectorAll('button:not(:disabled),input,textarea,a[href]')]; if (!l.length) return;
   if (e.shiftKey && (document.activeElement === l[0] || document.activeElement === h)) { e.preventDefault(); l[l.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === l[l.length - 1]) { e.preventDefault(); l[0].focus(); }
 });
 // Se cierra jalandola hacia abajo
