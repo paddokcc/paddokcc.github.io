@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prueba de tablet, Paddok</title>
+<style>
+/* Escrito a proposito para navegadores viejos (iOS 10): sin funciones modernas */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#0B0C0E;color:#EDEDED;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.c{max-width:760px;margin:0 auto;padding:28px 20px 40px}
+h1{font-size:30px;line-height:1.15;font-weight:700}
+.sub{font-size:18px;line-height:1.4;color:#B4B8C0;margin:8px 0 22px}
+#res{border-radius:16px;padding:22px 24px;background:#1B1D22;margin-bottom:22px}
+#res b{display:block;font-size:44px;line-height:1.05;font-weight:800}
+#res span{display:block;font-size:18px;line-height:1.4;margin-top:8px}
+#res.si{background:#0F7A4D;color:#fff}
+#res.no{background:#B3261E;color:#fff}
+.f{border-top:1px solid #2C2F36;padding:16px 0;overflow:hidden}
+.p{float:left;width:30px;height:30px;border-radius:15px;background:#3A3E47;color:#fff;font-size:19px;line-height:30px;text-align:center;font-weight:700}
+.f.si .p{background:#0F9D63}
+.f.no .p{background:#D93A30}
+.t{margin-left:46px}
+.t b{display:block;font-size:21px;line-height:30px}
+.t span{display:block;font-size:17px;line-height:1.4;color:#B4B8C0;margin-top:2px}
+button{-webkit-appearance:none;appearance:none;border:0;border-radius:12px;font-family:inherit;font-weight:700;font-size:20px;padding:0 24px;height:60px;margin:12px 10px 0 0;background:#EDEDED;color:#0B0C0E}
+button.g{background:#F97316;color:#17100B;width:100%;height:92px;font-size:34px;margin-right:0}
+button.g:active{background:#fff}
+button.o{background:#2C2F36;color:#fff}
+.pie{font-size:14px;line-height:1.5;color:#9499A3;margin-top:22px;word-wrap:break-word}
+.oc{display:none}
+</style>
+</head>
+<body>
+<div class="c">
+  <h1>Prueba de tablet</h1>
+  <p class="sub">Revisa si este equipo sirve como pantalla de cocina. No cambia nada en Paddok.</p>
+  <div id="res"><b id="rb">Revisando...</b><span id="rs">Espera unos segundos.</span></div>
+
+  <div class="f" id="f1"><div class="p" id="p1">1</div><div class="t"><b>Página</b><span id="s1">Este navegador no pudo leer la página completa.</span></div></div>
+  <div class="f" id="f2"><div class="p" id="p2">2</div><div class="t"><b>Conexión</b><span id="s2">Esperando...</span><button id="otra" class="o oc">Intentar otra vez</button></div></div>
+  <div class="f" id="f3"><div class="p" id="p3">3</div><div class="t"><b>Velocidad</b><span id="s3">Esperando...</span></div></div>
+  <div class="f" id="f4"><div class="p" id="p4">4</div><div class="t"><b>Sonido</b><span id="s4">Sube el volumen y toca el botón.</span><button id="son">Tocar sonido</button><button id="oi" class="oc">Sí lo oí</button><button id="noi" class="o oc">No lo oí</button></div></div>
+  <div class="f" id="f5"><div class="p" id="p5">5</div><div class="t"><b>Toque</b><span id="s5">Toca LISTO 3 veces, como lo harías en la cocina.</span><button id="lis" class="g">LISTO</button></div></div>
+
+  <p class="pie" id="pie"></p>
+</div>
+<script>
+(function () {
+  var URL_BASE = 'https://ifqjxywiarokhsypqvoh.supabase.co', LLAVE = 'sb_publishable_P6rGQIrZ2V2yxqvnOk8sVQ_6sh9IZo-';
+  var VUELTAS = 8, est = { 1: '', 2: '', 3: '', 4: '', 5: '' }, toques = 0, audio = null, corre = 0;
+  function $(i) { return document.getElementById(i); }
+  function texto(i, x) { $(i).textContent = x; }
+  function ver(i, si) { $(i).style.display = si ? 'inline-block' : 'none'; }
+  function pon(n, e, x) {
+    est[n] = e; $('f' + n).className = 'f ' + e; texto('p' + n, e === 'si' ? '\u2713' : e === 'no' ? '\u00d7' : String(n)); if (x) texto('s' + n, x); final();
+  }
+  function final() {
+    var r = $('res');
+    if (est[1] === 'no' || est[2] === 'no') { r.className = 'no'; texto('rb', 'NO SIRVE'); texto('rs', est[2] === 'no' ? 'No logr\u00f3 conectarse. Revisa el WiFi y que la fecha y la hora est\u00e9n bien, e intenta otra vez.' : 'Este navegador es demasiado viejo.'); return; }
+    if (est[3] === 'no' || est[5] === 'no') { r.className = 'no'; texto('rb', 'NO CONVIENE'); texto('rs', 'La conexi\u00f3n es muy lenta o se corta. Prueba m\u00e1s cerca del WiFi.'); return; }
+    if (est[2] !== 'si' || est[3] !== 'si') { r.className = ''; texto('rb', 'Revisando...'); texto('rs', 'Espera unos segundos.'); return; }
+    if (!est[4] || !est[5]) { r.className = ''; texto('rb', 'Va bien'); texto('rs', 'Falta ' + (!est[4] && !est[5] ? 'el sonido y el toque.' : !est[4] ? 'el sonido.' : 'el toque.')); return; }
+    r.className = 'si'; texto('rb', 'S\u00cd SIRVE'); texto('rs', est[4] === 'si' ? 'M\u00e1ndale una foto de esta pantalla a Claude.' : 'Pero sin sonido: habr\u00eda que estar viendo la pantalla. M\u00e1ndale una foto a Claude.');
+  }
+
+  // Solo lee el nombre del restaurante de la demo, que ya es publico en su link de pedidos
+  function pide(cb) {
+    var x = new XMLHttpRequest(), t0 = new Date().getTime(), ya = false;
+    function fin(ok, m, d) { if (ya) return; ya = true; cb(ok, new Date().getTime() - t0, m, d); }
+    try {
+      x.open('POST', URL_BASE + '/rest/v1/rpc/pedir_info', true); x.timeout = 12000;
+      x.setRequestHeader('Content-Type', 'application/json'); x.setRequestHeader('apikey', LLAVE);
+      x.onload = function () { var d = null; try { d = JSON.parse(x.responseText); } catch (e) {} fin(x.status === 200 && !!d, 'c\u00f3digo ' + x.status, d); };
+      x.onerror = function () { fin(false, 'sin respuesta'); }; x.ontimeout = function () { fin(false, 'tard\u00f3 demasiado'); };
+      x.send('{"p_slug":"brasa-y-barra"}');
+    } catch (e) { fin(false, String(e.message || e)); }
+  }
+  function conecta() {
+    var yo = ++corre, ms = [], malas = 0, n = 0; ver('otra', false); pon(2, '', 'Conectando...'); pon(3, '', 'Esperando...');
+    function sigue() {
+      pide(function (ok, t, m, d) {
+        if (yo !== corre) return; n++;
+        if (n === 1) {
+          if (!ok) { pon(2, 'no', 'No conect\u00f3 (' + m + ').'); texto('s3', 'No se pudo medir.'); ver('otra', true); return; }
+          pon(2, 'si', 'Conect\u00f3 bien' + (d && d.nombre ? ' con ' + d.nombre : '') + '.');
+        } else if (ok) ms.push(t); else malas++;
+        if (n < VUELTAS) { texto('s3', 'Midiendo ' + n + ' de ' + (VUELTAS - 1) + '...'); setTimeout(sigue, 500); return; }
+        ms.sort(function (a, b) { return a - b; }); var medio = ms.length ? ms[Math.floor(ms.length / 2)] : 0, seg = (medio / 1000).toFixed(1);
+        if (malas > 1 || !ms.length || medio > 3000) { pon(3, 'no', malas ? 'Fallaron ' + malas + ' de ' + (VUELTAS - 1) + ' intentos.' : 'Tarda ' + seg + ' segundos por consulta.'); ver('otra', true); }
+        else pon(3, 'si', 'Contesta en ' + seg + ' segundos' + (malas ? ', con una falla.' : ', sin fallas.'));
+      });
+    }
+    sigue();
+  }
+
+  function suena() {
+    var A = window.AudioContext || window.webkitAudioContext; if (!A) { pon(4, 'no', 'Este navegador no puede sonar.'); return; }
+    try {
+      if (!audio) audio = new A(); if (audio.resume) audio.resume(); var t = audio.currentTime + 0.05, i, o, g;
+      for (i = 0; i < 4; i++) { o = audio.createOscillator(); g = audio.createGain(); o.type = 'square'; o.frequency.value = i % 2 ? 1180 : 880; g.gain.setValueAtTime(0.0001, t + i * 0.28); g.gain.linearRampToValueAtTime(0.5, t + i * 0.28 + 0.02); g.gain.linearRampToValueAtTime(0.0001, t + i * 0.28 + 0.24); o.connect(g); g.connect(audio.destination); o.start(t + i * 0.28); o.stop(t + i * 0.28 + 0.26); }
+      texto('s4', '\u00bfLo o\u00edste?'); ver('oi', true); ver('noi', true); texto('son', 'Otra vez');
+    } catch (e) { pon(4, 'no', 'No pudo sonar (' + (e.message || e) + ').'); }
+  }
+
+  var v = /OS (\d+)[_.](\d+)/.exec(navigator.userAgent); pon(1, 'si', 'Abri\u00f3 bien' + (v ? ' en iOS ' + v[1] + '.' + v[2] : '') + '.');
+  $('otra').onclick = conecta; $('son').onclick = suena;
+  $('oi').onclick = function () { pon(4, 'si', 'Se oye.'); ver('oi', false); ver('noi', false); };
+  $('noi').onclick = function () { pon(4, 'no', 'No se oy\u00f3. Quita el modo silencio del bot\u00f3n de un lado, sube el volumen y toca Otra vez.'); ver('oi', false); ver('noi', false); };
+  $('lis').onclick = function () { toques++; if (toques < 3) texto('s5', 'Van ' + toques + ' de 3.'); else if (toques === 3) pon(5, 'si', 'Responde bien.'); };
+  texto('pie', 'Equipo: ' + navigator.userAgent + '. Pantalla: ' + (window.innerWidth || 0) + ' por ' + (window.innerHeight || 0) + '.');
+  conecta();
+})();
+</script>
+</body>
+</html>
