@@ -53,6 +53,8 @@ async function trae() {
   if (nu.length) { sonar(); $('voz').textContent = 'Listo el pedido ' + nu.join(', '); }
 }
 document.body.insertAdjacentHTML('beforeend', '<button id="son" onclick="prende()">Activar sonido y pantalla completa</button>');
+let qt; function raton() { document.body.style.cursor = ''; clearTimeout(qt); qt = setTimeout(() => { document.body.style.cursor = 'none'; }, 3000); }
+document.addEventListener('mousemove', raton); raton();
 trae(); setInterval(() => { if (!document.hidden) trae(); }, 4000);
 </script>
 </body>
