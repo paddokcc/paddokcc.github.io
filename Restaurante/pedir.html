@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0807">
+<title>Pedir en línea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Hanken+Grotesk:wght@400..800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --fondo:#0B0807; --capa:#15100D; --alto:#211915; --linea:rgba(255,236,220,.13);
+  --texto:#F8EEE4; --tenue:#BDAD9F; --acento:#F97316; --tinta:#160B04; --acento-txt:#FF8A3C; --mal:#FF8A80; --ok:#5BD69B;
+  --ease:cubic-bezier(.23,1,.32,1); --t:Bevan,Rockwell,Georgia,serif; --c:'Hanken Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--fondo);-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;color:var(--texto);font:400 17px/1.45 var(--c);-webkit-tap-highlight-color:transparent;min-height:100dvh;overflow-x:clip}
+body.fija{overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+:is(button,a,input,textarea):focus-visible{outline:2px solid var(--acento-txt);outline-offset:3px;border-radius:8px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--t);font-weight:400;text-wrap:balance;letter-spacing:-.015em}
+a{color:var(--acento-txt);font-weight:700;text-underline-offset:3px}
+.pb{transition:transform 150ms var(--ease),background-color 160ms ease,color 160ms ease}.pb:active{transform:scale(.97)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border-radius:14px;background:var(--acento);color:var(--tinta);font-weight:800;font-size:18px;padding:10px 20px;text-align:center;text-decoration:none}
+.btn:disabled{background:var(--alto);color:var(--tenue)}
+.btn.linea{background:none;color:var(--texto);box-shadow:inset 0 0 0 1.5px rgba(255,236,220,.28)}
+main{position:relative;max-width:720px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(130px + env(safe-area-inset-bottom));isolation:isolate}
+
+#foto{position:absolute;inset:0 0 auto;height:min(56vh,460px);overflow:hidden;z-index:-1}
+#foto img{width:100%;height:100%;object-fit:cover;filter:brightness(.78)}
+#foto::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,8,7,.62),rgba(11,8,7,.08) 34%,rgba(11,8,7,.7) 74%,var(--fondo))}
+#foto.sin{background:radial-gradient(120% 100% at 100% 0,color-mix(in srgb,var(--acento) 55%,transparent),transparent 72%)}#foto.sin::after{display:none}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-weight:700;font-size:18px;text-shadow:0 1px 10px #000}
+.idi{display:flex;border-radius:999px;background:rgba(11,8,7,.7);padding:3px}
+.idi button{min-height:38px;min-width:44px;border-radius:999px;font-size:14px;font-weight:700;text-align:center}.idi [aria-pressed="true"]{background:var(--texto);color:#17100B}
+.gran{font-size:clamp(46px,14.5vw,92px);line-height:.98;letter-spacing:-.03em;margin:min(17vh,150px) 0 14px;text-shadow:0 2px 26px rgba(0,0,0,.6);max-width:8ch}
+.est{font-size:17.5px;font-weight:600;color:#EFE2D6;max-width:36ch;text-shadow:0 1px 12px #000}
+.cerrado{background:var(--texto);color:#1D130C;border-radius:18px;padding:18px 20px;margin-top:22px}.cerrado b{display:block;font:400 25px/1.1 var(--t)}.cerrado p{margin-top:6px;font-weight:600}.cerrado a{color:#9A3B06}
+.otra{display:flex;align-items:center;gap:14px;width:100%;margin-top:20px;padding:15px 18px;border-radius:16px;background:var(--alto)}.otra span{flex:1;min-width:0}.otra b{display:block;font-size:17px}.otra small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.35;color:var(--tenue)}.otra i{font-style:normal;font-weight:800;color:var(--acento-txt)}
+
+.cats{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:30px -20px 0;padding:10px 20px;background:linear-gradient(var(--fondo) 82%,transparent)}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;min-height:46px;padding:0 15px;border-radius:12px;font-weight:700;font-size:16.5px;color:var(--tenue)}.cats [aria-current="true"]{background:var(--texto);color:#17100B}
+.sec h2{font-size:33px;line-height:1.05;margin:30px 0 6px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:16px 0;border-top:1px solid var(--linea);min-height:88px}
+.sec h2+.pl{border-top:0}
+.pl b{display:block;font-size:18.5px;line-height:1.22}.pl p{font-size:15px;line-height:1.38;color:var(--tenue);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pl .p{display:block;font-weight:700;margin-top:7px;font-variant-numeric:tabular-nums}
+.pl .im{position:relative;width:112px;height:104px}.pl .im img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+.pl .mas{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--acento);color:var(--tinta);font:800 19px/1 var(--c)}.pl .mas svg{width:22px;height:22px}.pl .im .mas{position:absolute;right:-6px;bottom:-6px;box-shadow:0 0 0 4px var(--fondo)}
+.pl:disabled{cursor:default;opacity:.5}.pl:disabled img{filter:grayscale(1)}.pl:disabled .mas{display:none}
+
+.bar{position:fixed;left:50%;translate:-50% 0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;width:min(680px,calc(100vw - 32px));display:flex;justify-content:space-between;align-items:center;min-height:66px;padding:0 24px;border-radius:18px;background:var(--acento);color:var(--tinta);font-weight:800;font-size:19px;box-shadow:0 14px 40px rgba(0,0,0,.6);transition:transform 260ms var(--ease),opacity 200ms ease}.bar.no{transform:translateY(120px);opacity:0;pointer-events:none}
+
+.velo{position:fixed;inset:0;z-index:20;background:rgba(5,3,2,.72);display:flex;align-items:flex-end;justify-content:center;animation:vel 180ms ease}
+.hoja{width:100%;max-width:560px;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--capa);border-radius:24px 24px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom));animation:sube 280ms cubic-bezier(.32,.72,0,1);position:relative}
+@keyframes vel{from{opacity:0}}@keyframes sube{from{transform:translateY(60px);opacity:0}}
+.hoja .h{position:relative;height:min(34vh,270px)}.hoja .h img{width:100%;height:100%;object-fit:cover}.hoja .h::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,var(--capa))}
+.hoja .in{padding:22px 22px 0}.hoja .h+.in{padding-top:0;margin-top:-26px;position:relative}
+.hoja h2{font-size:32px;line-height:1.05;padding-right:52px}.hoja .de{color:var(--tenue);margin-top:8px}
+.x{position:absolute;z-index:2;right:14px;top:14px;width:46px;height:46px;border-radius:999px;background:rgba(11,8,7,.78);display:grid;place-items:center}.x svg{width:22px;height:22px}
+.op{display:grid;gap:8px;margin-top:20px}.op button{min-height:56px;padding:0 18px;border-radius:14px;background:var(--alto);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:space-between}
+[aria-pressed="true"].se,.op [aria-pressed="true"]{background:var(--texto);color:#17100B}
+.pie{display:flex;gap:10px;margin-top:22px}
+.can{display:flex;align-items:center;background:var(--alto);border-radius:14px;flex:none}.can button{width:48px;height:60px;display:grid;place-items:center}.can svg{width:21px;height:21px}.can b{min-width:28px;text-align:center;font-size:19px;font-variant-numeric:tabular-nums}
+
+label,.lb{display:block;font-weight:700;font-size:16px;margin:0 0 7px}
+.campo{margin-top:20px}
+input,textarea{display:block;width:100%;min-height:58px;border-radius:13px;border:1.5px solid rgba(255,236,220,.2);background:var(--capa);padding:14px 15px;font-size:18px;caret-color:var(--acento)}
+.hoja input{background:var(--fondo)}
+textarea{min-height:84px;resize:none}[aria-invalid="true"]{border-color:var(--mal)!important}
+::placeholder{color:#A39386;opacity:1}
+.error{color:var(--mal);font-weight:700;margin:18px 0 0}
+.trampa{position:absolute;left:-9999px}
+.nota{color:var(--tenue);font-size:15.5px;margin-top:12px}
+
+/* Tu pedido */
+.vuel{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:700;padding-right:12px}.vuel svg{width:22px;height:22px}
+.ped h1{font-size:clamp(42px,12vw,62px);line-height:1;letter-spacing:-.025em;margin:14px 0 14px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--linea)}.li b{display:block;line-height:1.25}.li small{display:block;font-size:15px;color:var(--tenue);line-height:1.35}.li .can button{width:42px;height:46px}.li .can b{min-width:20px;font-size:17px}.li>span{font-weight:700;min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dos button,.pag button{min-height:58px;padding:8px 14px;border-radius:14px;background:var(--alto);font-weight:700;font-size:17px;text-align:center;line-height:1.2}.pag{display:grid;gap:8px}.pag button{text-align:left;padding:10px 18px}.pag small{display:block;font-weight:500;font-size:15px;opacity:.78;margin-top:2px}
+.bil{display:flex;flex-wrap:wrap;gap:8px}.bil button{flex:1 0 27%;min-height:52px;border-radius:13px;background:var(--alto);font-weight:700;text-align:center}
+.tot{margin:26px 0 18px;border-top:1px solid var(--linea);padding-top:14px}.tot div{display:flex;justify-content:space-between;align-items:baseline;color:var(--tenue);padding:3px 0}.tot .g{color:var(--texto);font-weight:700;font-size:18px}.tot .g b{font:400 42px/1.1 var(--t);letter-spacing:-.02em}
+
+/* Seguimiento: el boleto */
+.bol{background:var(--texto);color:#1D130C;border-radius:22px;padding:24px 22px 22px;margin-top:min(9vh,80px)}
+.bol .f{font:400 clamp(110px,38vw,190px)/.8 var(--t);letter-spacing:-.05em;color:#9A3B06;margin:12px 0 20px -4px}
+.bol h1{font-size:clamp(33px,9.4vw,46px);line-height:1.03}.bol .sub{font-weight:600;margin-top:9px;font-size:17.5px;max-width:34ch}
+.pas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:22px}.pas i{height:8px;border-radius:9px;background:rgba(29,19,12,.16);position:relative;overflow:hidden}.pas i.si{background:#1D130C}.pas i.ya::after{content:'';position:absolute;inset:0;background:#C2410C;border-radius:9px;transform-origin:left;animation:lle 1.8s cubic-bezier(.77,0,.175,1) infinite}@keyframes lle{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+.bol.mal .f{opacity:.35}
+.ban{margin-top:20px;padding:20px 22px;border-radius:20px;background:var(--alto)}.ban h2{font-size:25px}.ban pre{font:600 18px/1.55 var(--c);white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 16px;user-select:text}.ban .btn+.btn{margin-top:10px}
+.res{margin-top:26px}.res .li{grid-template-columns:minmax(0,1fr) auto}
+.acc{display:grid;gap:10px;margin-top:24px}
+.carga{padding:42vh 0 0;text-align:center;color:var(--tenue)}
+.avi{position:fixed;left:50%;translate:-50% 0;bottom:100px;z-index:30;background:var(--texto);color:#17100B;border-radius:14px;padding:14px 20px;font-weight:700;width:max-content;max-width:calc(100vw - 40px);animation:sube 220ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.op button:hover,.dos button:hover,.pag button:hover,.bil button:hover,.otra:hover{background:#31261f}.op [aria-pressed="true"]:hover,.se[aria-pressed="true"]:hover{background:var(--texto)}.pl:not(:disabled):hover b{color:var(--acento-txt)}.pl:hover .mas b{color:inherit}}
+@media (min-width:760px){.velo{align-items:center;padding:24px}.hoja{border-radius:24px}#foto{left:calc(50% - 50vw);right:calc(50% - 50vw)}.gran{max-width:9ch}}
+@media (prefers-reduced-motion:reduce){.hoja,.velo,.avi{animation:none}.pb,.bar{transition:none}.pb:active{transform:none}.pas i.ya::after{animation:none;transform:scaleX(.5)}}
+</style>
+</head>
+<body>
+<main id="app"><p class="carga" role="status">Abriendo...</p></main>
+<button class="bar no pb" id="bar" onclick="irPedido()"></button>
+<div id="voz" class="sr" aria-live="polite"></div>
+<script>
+const sb = window.supabase.createClient('https://ifqjxywiarokhsypqvoh.supabase.co', 'sb_publishable_P6rGQIrZ2V2yxqvnOk8sVQ_6sh9IZo-', { auth: { persistSession: false } });
+const Q = new URLSearchParams(location.search), $app = document.getElementById('app'), $ = (i) => document.getElementById(i);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $$ = (n) => '$' + Number(n).toLocaleString('es-MX', { maximumFractionDigits: 2 });
+const lee = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, pon = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const uid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+const IC = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>', MAS = IC('<path d="M12 5v14M5 12h14"/>'), MEN = IC('<path d="M5 12h14"/>'), EQU = IC('<path d="M6 6l12 12M18 6L6 18"/>'), ATR = IC('<path d="M15 5l-7 7 7 7"/>');
+const T = {
+  es: { anto: '¿Qué se te antoja?', en: 'Listo en unos', min: 'min', y: 'o', lle: 'Para llevar', env: 'A domicilio', envc: 'A domicilio, envío de', gratis: 'envío gratis', entre: 'Entregamos en', mini: 'Mínimo para envío:', hasta: 'Recibimos pedidos hasta las', cer: 'Ahorita está cerrado', pau: 'Ahorita no recibimos pedidos', abre: 'Abrimos', hoy: 'hoy', man: 'mañana', el: 'el', alas: 'a las', ala: 'a la', mira: 'Mientras, puedes ver el menú.', pauT: 'Intenta en un rato.', dud: 'Llamar al', agot: 'Agotado', eli: 'Elige una opción', nota: '¿Algo especial?', notap: 'Sin cebolla, salsa aparte', agr: 'Agregar', ver: 'Ver pedido', uno: 'platillo', var: 'platillos', reco: 'La recomendación de la casa', misma: 'Lo mismo de la otra vez', tu: 'Tu pedido', seguir: 'Seguir viendo', como: '¿Cómo lo quieres?', nom: 'Tu nombre', tel: 'Tu celular', telp: '10 números', dir: '¿A dónde lo llevamos?', dirp: 'Calle, número, colonia y una referencia', pago: '¿Cómo pagas?', ef: 'Efectivo', efl: 'Al recoger', efe: 'Al recibir', tr: 'Transferencia', trs: 'Te damos los datos al pedir', ta: 'Tarjeta', tal: 'Al recoger', tae: 'El repartidor lleva terminal', con: '¿Con cuánto pagas?', exa: 'Exacto', platos: 'Platillos', envio: 'Envío', total: 'Total', pedir: 'Pedir', pidi: 'Mandando tu pedido...', pie: 'Tus datos solo se usan para este pedido.', fn: 'Escribe tu nombre.', ft: 'Revisa tu celular: son 10 números.', fd: 'Escribe tu dirección completa.', fp: 'Elige cómo vas a pagar.', fm: 'El mínimo para envío es de', vac: 'Tu pedido está vacío.', red: 'No hay internet. Tu pedido sigue aquí, intenta otra vez.', reint: 'Intentar otra vez',
+    e_espera: 'Ya lo recibimos', s_espera: 'En cuanto lo acepten, aquí ves en cuánto está. Deja esta página abierta.', e_paga: 'Falta tu transferencia', s_paga: 'Entra a cocina cuando el restaurante confirme que llegó.', s_avise: 'Ya les avisamos que transferiste. En cuanto lo confirmen, entra a cocina.', e_cocina: 'Ya está en cocina', s_coc1: 'Queda listo como a las', s_coc2: 'Llega como a las', e_listo: 'Ya está listo', s_listo: 'Pasa por él y di tu número.', s_listoe: 'Ya casi sale para tu casa.', e_camino: 'Va en camino', s_camino: 'Ten listo', s_camino2: 'Ya está pagado, solo recíbelo.', e_entregado: 'Buen provecho', s_entregado: 'Gracias por pedir con nosotros.', e_cancelado: 'No se pudo', r_cliente: 'Cancelaste este pedido.', r_nadie: 'El restaurante no alcanzó a contestar. Llámales o intenta otra vez.', r_agotado: 'Se les acabó algo de lo que pediste.', r_lleno: 'Están llenos y no alcanzan a prepararlo.', r_zona: 'No llegan hasta tu dirección.', r_pago: 'No les llegó tu transferencia.', r_cerrado: 'Ya van a cerrar.', r_otro: 'El restaurante canceló este pedido. Llámales para saber qué pasó.', r_din: 'Si ya transferiste, pídeles que te regresen tu dinero.', manda: 'Transfiere', cop: 'Copiar datos', copd: 'Copiado', ya: 'Ya transferí', can: 'Cancelar pedido', can2: 'Toca otra vez para cancelarlo', otro: 'Pedir otra cosa', pag: 'Pagado', pone: 'Pones', d: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'] },
+  en: { anto: 'What are you craving?', en: 'Ready in about', min: 'min', y: 'or', lle: 'Pickup', env: 'Delivery', envc: 'Delivery for', gratis: 'free delivery', entre: 'We deliver to', mini: 'Delivery minimum:', hasta: 'Taking orders until', cer: 'We are closed right now', pau: 'Not taking orders right now', abre: 'We open', hoy: 'today', man: 'tomorrow', el: 'on', alas: 'at', ala: 'at', mira: 'You can still browse the menu.', pauT: 'Please try again in a while.', dud: 'Call', agot: 'Sold out', eli: 'Choose one', nota: 'Anything special?', notap: 'No onion, sauce on the side', agr: 'Add', ver: 'View order', uno: 'item', var: 'items', reco: 'House favorite', misma: 'Same as last time', tu: 'Your order', seguir: 'Keep browsing', como: 'How would you like it?', nom: 'Your name', tel: 'Your phone', telp: 'With country code, like +1 512...', dir: 'Where should we bring it?', dirp: 'Street, number, neighborhood and a landmark', pago: 'How will you pay?', ef: 'Cash', efl: 'At pickup', efe: 'On delivery', tr: 'Bank transfer', trs: 'You get the details after ordering', ta: 'Card', tal: 'At pickup', tae: 'The driver carries a terminal', con: 'What bill will you pay with?', exa: 'Exact', platos: 'Items', envio: 'Delivery', total: 'Total', pedir: 'Order', pidi: 'Sending your order...', pie: 'Your details are only used for this order.', fn: 'Enter your name.', ft: 'Check your phone number. Add your country code, like +1.', fd: 'Enter your full address.', fp: 'Choose how you will pay.', fm: 'The delivery minimum is', vac: 'Your order is empty.', red: 'No internet. Your order is still here, try again.', reint: 'Try again',
+    e_espera: 'We got your order', s_espera: 'Once it is accepted you will see the time here. Keep this page open.', e_paga: 'Waiting for your transfer', s_paga: 'It goes to the kitchen once the restaurant confirms it.', s_avise: 'We told them you sent it. Once confirmed, it goes to the kitchen.', e_cocina: 'It is in the kitchen', s_coc1: 'Ready around', s_coc2: 'Arriving around', e_listo: 'It is ready', s_listo: 'Come pick it up and say your number.', s_listoe: 'It is about to leave for your place.', e_camino: 'On its way', s_camino: 'Have ready', s_camino2: 'Already paid, just receive it.', e_entregado: 'Enjoy your meal', s_entregado: 'Thanks for ordering with us.', e_cancelado: 'It could not be done', r_cliente: 'You cancelled this order.', r_nadie: 'The restaurant could not answer in time. Call them or try again.', r_agotado: 'They ran out of something you ordered.', r_lleno: 'They are full and cannot make it.', r_zona: 'They do not deliver to your address.', r_pago: 'Your transfer did not arrive.', r_cerrado: 'They are about to close.', r_otro: 'The restaurant cancelled this order. Call them to find out why.', r_din: 'If you already paid, ask them for a refund.', manda: 'Transfer', cop: 'Copy details', copd: 'Copied', ya: 'I sent the transfer', can: 'Cancel order', can2: 'Tap again to cancel', otro: 'Order something else', pag: 'Paid', pone: 'You pay', d: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] }
+};
+const S = { i: null, slug: '', l: [], v: 'menu', idi: 'es', tipo: null, pago: null, con: null, d: { nombre: '', tel: '', dir: '' }, ref: uid(), va: false, r: null, h: null, y: 0 };
+const t = (k) => T[S.idi][k], tr = (o, k) => (S.idi !== 'es' && o.tr && o.tr[S.idi] && o.tr[S.idi][k]) || o[k === 'descripcion' ? 'd' : k];
+const trv = (i, v) => { const a = S.idi !== 'es' && i.tr && i.tr[S.idi] && i.tr[S.idi].variantes, k = i.v.indexOf(v); return (a && k >= 0 && a[k]) || v; };
+const hr = (m) => { const h = Math.floor(m / 60) % 24; return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); }, alas = (m) => (Math.floor(m / 60) % 12 === 1 ? t('ala') : t('alas')) + ' ' + hr(m);
+const telB = (x) => { const m = /^\+52(\d{10})$/.exec(x || ''); if (!m) return x || ''; const n = m[1], k = /^(33|55|56|81)/.test(n) ? 2 : 3; return n.slice(0, k) + ' ' + n.slice(k, 6) + ' ' + n.slice(6); };
+const it = (id) => S.i.items.find((x) => x.id === id), sub = () => S.l.reduce((a, y) => a + y.c * (it(y.id) || { p: 0 }).p, 0), env = () => S.tipo === 'envio' ? Number(S.i.costo) : 0, cu = () => S.l.reduce((a, y) => a + y.c, 0);
+async function rpc(f, a) { let r; try { r = await sb.rpc(f, a); } catch (e) { r = { error: { message: 'network' } }; } if (!r.error) return r; const m = r.error.message || ''; return { red: /fetch|network|timeout|load failed|connection/i.test(m), error: /fetch|network|timeout|load failed|connection/i.test(m) ? t('red') : /schema cache/i.test(m) ? t('pau') : m }; }
+function color(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return; const c = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
+  const lum = (v) => v.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }).reduce((a, x, i) => a + x * [0.2126, 0.7152, 0.0722][i], 0);
+  const r = document.documentElement.style; let cl = c.slice(); for (let k = 0; k < 20 && lum(cl) < 0.27; k++) cl = cl.map((x) => Math.round(x + (255 - x) * 0.12));
+  r.setProperty('--acento', '#' + m[1]); r.setProperty('--tinta', lum(c) > 0.2 ? '#160B04' : '#FFFFFF'); r.setProperty('--acento-txt', 'rgb(' + cl.join(',') + ')');
+}
+const pista = () => 'pd_ped_' + S.slug;
+function lengua(l) { const g = lee('pd_ped_idi'); S.idi = l.indexOf('en') !== -1 && (g === 'en' || (!g && !/^es/i.test(navigator.language || 'es'))) ? 'en' : 'es'; document.documentElement.lang = S.idi; }
+async function empezar() {
+  const tk = Q.get('t'); S.slug = Q.get('r') || '';
+  if (tk) { const r = await rpc('pedir_ver', { p_token: tk }); if (r.error) return mal(r.error, r.red); S.r = r.data; S.slug = r.data.slug; color(r.data.color); document.title = r.data.negocio; lengua(r.data.idiomas); pintar(); return; }
+  if (!S.slug) return mal('Falta el nombre del restaurante en el link.');
+  const r = await rpc('pedir_info', { p_slug: S.slug }); if (r.error) return mal(r.error, true); S.i = r.data; S.slug = S.slug.toLowerCase(); color(S.i.color); document.title = S.i.nombre; lengua(S.i.idiomas);
+  const yo = lee('pd_yo'); if (yo) S.d = Object.assign(S.d, yo); const g = lee(pista()); if (g && Date.now() - g.at < 6 * 36e5) { S.l = g.l.filter((y) => { const i = it(y.id); return i && i.si && (!i.v.length || i.v.indexOf(y.v) !== -1); }); S.ref = g.ref || S.ref; S.tipo = g.tipo; }
+  const b = S.i.llevar === 1 && S.i.envio === 1; if (!b) S.tipo = S.i.envio === 1 ? 'envio' : 'llevar'; else if (['llevar', 'envio'].indexOf(S.tipo) === -1) S.tipo = 'llevar'; if (S.i.pagos.length === 1) S.pago = S.i.pagos[0]; pintar();
+}
+function mal(x, otra) { $app.innerHTML = '<div class="ped"><h1 style="margin-top:22vh">' + esc(x) + '</h1>' + (otra ? '<button class="btn linea pb" onclick="location.reload()">' + t('reint') + '</button>' : '') + '</div>'; }
+const guarda = () => pon(pista(), S.l.length ? { l: S.l, ref: S.ref, tipo: S.tipo, at: Date.now() } : null);
+const cab = (n, l) => '<div class="cab"><span>' + esc(n) + '</span>' + (l.indexOf('en') !== -1 ? '<div class="idi" role="group" aria-label="Idioma">' + ['es', 'en'].map((x) => '<button class="pb" aria-pressed="' + (S.idi === x) + '" onclick="idioma(\'' + x + '\')">' + x.toUpperCase() + '</button>').join('') + '</div>' : '') + '</div>';
+function idioma(x) { S.idi = x; pon('pd_ped_idi', x); document.documentElement.lang = x; pintar(); }
+function avi(x) { document.querySelectorAll('.avi').forEach((n) => n.remove()); const n = document.createElement('div'); n.className = 'avi'; n.setAttribute('role', 'status'); n.textContent = x; document.body.appendChild(n); setTimeout(() => n.remove(), 3200); }
+function pintar() { if (S.r) pintaBol(); else if (S.v === 'pedido') pintaPed(); else pintaMenu(); barra(); }
+function barra() { const b = $('bar'), n = cu(), si = !S.r && S.v === 'menu' && n > 0; b.classList.toggle('no', !si); b.tabIndex = si ? 0 : -1; b.setAttribute('aria-hidden', String(!si)); if (n) b.innerHTML = '<span>' + n + ' ' + t(n === 1 ? 'uno' : 'var') + '</span><span>' + t('ver') + ' ' + $$(sub()) + '</span>'; }
+
+// ---- Menú
+function estado() {
+  const i = S.i, h = i.hora; if (h.abierto) return '<p class="est">' + t('en') + ' ' + i.espera + ' ' + t('min') + '. ' + [i.llevar === 1 ? t('lle') : '', i.envio === 1 ? (i.costo > 0 ? t('envc') + ' ' + $$(i.costo) : t('env') + ', ' + t('gratis')) : ''].filter(Boolean).map((x, k) => k ? x.charAt(0).toLowerCase() + x.slice(1) : x).join(' ' + t('y') + ' ') + '.' + (i.envio === 1 && i.zona ? ' ' + t('entre') + ' ' + esc(i.zona) + '.' : '') + '</p>';
+  const c = h.por === 'hora'; return '<div class="cerrado"><b>' + t(c ? 'cer' : 'pau') + '</b><p>' + (c ? t('abre') + ' ' + (h.en === 0 ? t('hoy') : h.en === 1 ? t('man') : t('el') + ' ' + t('d')[h.dia]) + ' ' + alas(h.min) + '. ' + t('mira') : t('pauT')) + (i.tel ? ' <a href="tel:' + esc(i.tel) + '">' + t('dud') + ' ' + esc(telB(i.tel)) + '</a>' : '') + '</p></div>';
+}
+function fila(i) { const n = S.l.filter((y) => y.id === i.id).reduce((a, y) => a + y.c, 0), m = '<span class="mas">' + (n || MAS) + '</span>', no = !i.si; return '<button class="pl pb" id="i' + i.id + '"' + (no ? ' disabled' : '') + ' onclick="abre(\'' + i.id + '\')"><span><b>' + esc(tr(i, 'nombre')) + '</b>' + (i.d ? '<p>' + esc(tr(i, 'descripcion')) + '</p>' : '') + '<span class="p">' + (no ? t('agot') : $$(i.p)) + '</span></span>' + (i.foto ? '<span class="im"><img src="' + esc(i.foto) + '" alt="" loading="lazy">' + m + '</span>' : m) + '</button>'; }
+function pintaMenu() {
+  const i = S.i, f = i.items.find((x) => x.foto && x.re && x.si) || i.items.find((x) => x.foto), u = lee('pd_ult_' + S.slug), ul = u && !S.l.length && i.hora.abierto && u.every((y) => { const x = it(y.id); return x && x.si && (!x.v.length || x.v.indexOf(y.v) !== -1); }) ? u : null;
+  $app.innerHTML = '<div id="foto" class="' + (f ? '' : 'sin') + '" aria-hidden="true">' + (f ? '<img src="' + esc(f.foto) + '" alt="">' : '') + '</div>' + cab(i.nombre, i.idiomas) + '<h1 class="gran">' + t('anto') + '</h1>' + estado() +
+    (ul ? '<button class="otra pb" onclick="misma()"><span><b>' + t('misma') + '</b><small>' + ul.map((y) => y.c + ' ' + esc(tr(it(y.id), 'nombre'))).join(', ') + '</small></span><i>' + $$(ul.reduce((a, y) => a + y.c * it(y.id).p, 0)) + '</i></button>' : '') +
+    '<nav class="cats" id="cats">' + i.cats.map((c, k) => '<button class="pb" data-c="' + c.id + '"' + (k ? '' : ' aria-current="true"') + ' onclick="irCat(\'' + c.id + '\')">' + esc(tr(c, 'nombre')) + '</button>').join('') + '</nav>' +
+    i.cats.map((c) => '<section class="sec" id="c' + c.id + '" data-c="' + c.id + '"><h2>' + esc(tr(c, 'nombre')) + '</h2>' + i.items.filter((x) => x.c === c.id).map(fila).join('') + '</section>').join('');
+  mira();
+}
+let OB = null;
+function mira() { if (OB) OB.disconnect(); const v = new Set(); OB = new IntersectionObserver((e) => { e.forEach((x) => x.isIntersecting ? v.add(x.target.dataset.c) : v.delete(x.target.dataset.c)); const c = S.i.cats.find((x) => v.has(x.id)); if (c) marca(c.id); }, { rootMargin: '-84px 0px -62% 0px' }); document.querySelectorAll('.sec').forEach((n) => OB.observe(n)); }
+function marca(id) { const n = $('cats'); if (!n) return; n.querySelectorAll('button').forEach((b) => { const si = b.dataset.c === id; if (si && b.getAttribute('aria-current') !== 'true') n.scrollTo({ left: b.offsetLeft - 20, behavior: 'smooth' }); b.setAttribute('aria-current', String(si)); }); }
+function irCat(id) { $('c' + id).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+function misma() { S.l = lee('pd_ult_' + S.slug); guarda(); irPedido(); }
+function abre(id) {
+  const i = it(id); if (!S.i.hora.abierto) { avi(t(S.i.hora.por === 'hora' ? 'cer' : 'pau')); return; } S.h = { id, v: i.v.length === 1 ? i.v[0] : null, c: 1, x: '', de: document.activeElement };
+  const d = document.createElement('div'); d.className = 'velo'; d.id = 'velo'; d.onclick = (e) => { if (e.target === d) cierra(); };
+  d.innerHTML = '<div class="hoja" role="dialog" aria-modal="true" aria-label="' + esc(tr(i, 'nombre')) + '"><button class="x pb" aria-label="Cerrar" onclick="cierra()">' + EQU + '</button>' + (i.foto ? '<div class="h"><img src="' + esc(i.foto) + '" alt=""></div>' : '') + '<div class="in"><h2>' + esc(tr(i, 'nombre')) + '</h2>' + (i.d ? '<p class="de">' + esc(tr(i, 'descripcion')) + '</p>' : '') +
+    (i.v.length ? '<div class="op" role="group" aria-label="' + t('eli') + '"><span class="lb" style="margin:0">' + t('eli') + '</span>' + i.v.map((v, k) => '<button class="pb" aria-pressed="' + (S.h.v === v) + '" onclick="opc(' + k + ')">' + esc(trv(i, v)) + '</button>').join('') + '</div>' : '') +
+    '<div class="campo"><label for="hx">' + t('nota') + '</label><input id="hx" maxlength="140" autocomplete="off" placeholder="' + t('notap') + '" oninput="S.h.x=this.value"></div><div class="pie"><div class="can"><button class="pb" aria-label="Menos" onclick="can(-1)">' + MEN + '</button><b id="hc">1</b><button class="pb" aria-label="Más" onclick="can(1)">' + MAS + '</button></div><button class="btn pb" id="ha" onclick="agrega()"></button></div></div></div>';
+  document.body.appendChild(d); document.body.classList.add('fija'); botA(); d.querySelector('.x').focus({ preventScroll: true });
+}
+function botA() { const i = it(S.h.id), b = $('ha'), f = i.v.length && !S.h.v; b.disabled = Boolean(f); b.textContent = f ? t('eli') : t('agr') + ' ' + $$(i.p * S.h.c); $('hc').textContent = S.h.c; }
+function opc(k) { S.h.v = it(S.h.id).v[k]; document.querySelectorAll('.op button').forEach((b, n) => b.setAttribute('aria-pressed', String(n === k))); botA(); }
+function can(d) { S.h.c = Math.min(30, Math.max(1, S.h.c + d)); botA(); }
+function cierra() { const v = $('velo'); if (!v) return; v.remove(); document.body.classList.remove('fija'); if (S.h && S.h.de && S.h.de.isConnected) S.h.de.focus({ preventScroll: true }); S.h = null; }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cierra(); });
+function agrega() { const h = S.h, x = h.x.trim(), y = S.l.find((l) => l.id === h.id && l.v === h.v && l.x === x); if (y) y.c = Math.min(30, y.c + h.c); else S.l.push({ id: h.id, v: h.v, c: h.c, x }); S.ref = uid(); guarda(); cierra(); const n = $('i' + h.id); if (n) { n.outerHTML = fila(it(h.id)); } barra(); $('voz').textContent = cu() + ' ' + t(cu() === 1 ? 'uno' : 'var'); }
+
+// ---- Tu pedido
+function irPedido() { S.y = scrollY; S.v = 'pedido'; history.pushState({ p: 1 }, ''); pintar(); scrollTo(0, 0); }
+function volver() { if (history.state && history.state.p) history.back(); else { S.v = 'menu'; pintar(); } }
+addEventListener('popstate', () => { if (S.r) { location.href = 'pedir.html?r=' + S.slug; return; } cierra(); if (S.v === 'pedido') { S.v = 'menu'; pintar(); scrollTo(0, S.y); } });
+const PG = () => ({ efectivo: [t('ef'), t(S.tipo === 'envio' ? 'efe' : 'efl')], transferencia: [t('tr'), t('trs')], tarjeta: [t('ta'), t(S.tipo === 'envio' ? 'tae' : 'tal')] });
+function pintaPed() {
+  const i = S.i, s = sub(), tot = s + env(), P = PG(), dos = i.llevar === 1 && i.envio === 1, bi = [...new Set([50, 100, 200, 500, 1000].map((b) => Math.ceil(tot / b) * b).filter((x) => x > tot))].sort((a, b) => a - b).slice(0, 4); if (S.con && S.con !== 'x' && bi.indexOf(S.con) === -1) S.con = null;
+  $app.innerHTML = '<div class="ped"><button class="vuel pb" onclick="volver()">' + ATR + t('seguir') + '</button><h1>' + t('tu') + '</h1>' + (S.l.length ? S.l.map((y, k) => { const x = it(y.id); return '<div class="li"><div><b>' + esc(tr(x, 'nombre')) + '</b>' + (y.v ? '<small>' + esc(trv(x, y.v)) + '</small>' : '') + (y.x ? '<small>' + esc(y.x) + '</small>' : '') + '</div><div class="can"><button class="pb" aria-label="Quitar uno, ' + esc(x.nombre) + '" onclick="canL(' + k + ',-1)">' + MEN + '</button><b>' + y.c + '</b><button class="pb" aria-label="Agregar uno, ' + esc(x.nombre) + '" onclick="canL(' + k + ',1)">' + MAS + '</button></div><span>' + $$(y.c * x.p) + '</span></div>'; }).join('') : '<p class="est">' + t('vac') + '</p>') +
+    (!S.l.length ? '' : (dos ? '<div class="campo"><span class="lb">' + t('como') + '</span><div class="dos">' + ['llevar', 'envio'].map((x) => '<button class="se pb" aria-pressed="' + (S.tipo === x) + '" onclick="S.tipo=\'' + x + '\';guarda();repinta()">' + t(x === 'llevar' ? 'lle' : 'env') + '</button>').join('') + '</div></div>' : '') +
+    '<form novalidate onsubmit="event.preventDefault();pide()"><div class="campo"><label for="nombre">' + t('nom') + '</label><input id="nombre" maxlength="40" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="' + esc(S.d.nombre) + '" oninput="dato(this)"></div><div class="campo"><label for="tel">' + t('tel') + '</label><input id="tel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" enterkeyhint="next" placeholder="' + t('telp') + '" value="' + esc(S.d.tel) + '" oninput="dato(this)"></div>' +
+    (S.tipo === 'envio' ? '<div class="campo"><label for="dir">' + t('dir') + '</label><textarea id="dir" maxlength="200" autocomplete="street-address" placeholder="' + t('dirp') + '" oninput="dato(this)">' + esc(S.d.dir) + '</textarea>' + (i.zona ? '<p class="nota">' + t('entre') + ' ' + esc(i.zona) + '.</p>' : '') + '</div>' : '') +
+    '<div class="campo"><span class="lb">' + t('pago') + '</span><div class="pag" id="pag" role="group" aria-label="' + t('pago') + '">' + i.pagos.map((x) => '<button type="button" class="se pb" aria-pressed="' + (S.pago === x) + '" onclick="S.pago=\'' + x + '\';repinta()">' + P[x][0] + '<small>' + P[x][1] + '</small></button>').join('') + '</div></div>' +
+    (S.pago === 'efectivo' && bi.length ? '<div class="campo"><span class="lb">' + t('con') + '</span><div class="bil">' + ['x'].concat(bi).map((b) => '<button type="button" class="se pb" aria-pressed="' + (S.con === b) + '" onclick="S.con=' + (b === 'x' ? '\'x\'' : b) + ';repinta()">' + (b === 'x' ? t('exa') : $$(b)) + '</button>').join('') + '</div></div>' : '') +
+    '<div class="tot">' + (S.tipo === 'envio' ? '<div><span>' + t('platos') + '</span><span>' + $$(s) + '</span></div><div><span>' + t('envio') + '</span><span>' + $$(env()) + '</span></div>' : '') + '<div class="g"><span>' + t('total') + '</span><b>' + $$(tot) + '</b></div></div><input class="trampa" id="web" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="error" id="err" role="alert" style="margin:0 0 16px" hidden></p><button class="btn pb" id="ok"' + (S.va ? ' disabled' : '') + '>' + (S.va ? t('pidi') : t('pedir') + ' ' + $$(tot)) + '</button><p class="nota">' + t('pie') + '</p></form>') + '</div>';
+}
+function repinta() { const y = scrollY; pintaPed(); scrollTo(0, y); }
+function dato(n) { S.d[n.id === 'nombre' ? 'nombre' : n.id] = n.value; n.removeAttribute('aria-invalid'); $('err').hidden = true; }
+function canL(k, d) { S.l[k].c = Math.min(30, S.l[k].c + d); if (S.l[k].c < 1) S.l.splice(k, 1); S.ref = uid(); guarda(); repinta(); }
+function falla(m, id) { const e = $('err'); e.textContent = m; e.hidden = false; const n = id && $(id); if (n) { if (n.matches('input,textarea')) { n.setAttribute('aria-invalid', 'true'); n.focus(); } n.scrollIntoView({ block: 'center' }); } }
+async function pide() {
+  if (S.va || $('web').value) return; const d = S.d, di = d.tel.replace(/\D/g, ''), ex = /^\s*(\+|00)/.test(d.tel);
+  if (d.nombre.trim().length < 2) return falla(t('fn'), 'nombre'); if (!(ex ? di.length >= 10 : di.length === 10 || (di.length === 12 && di.startsWith('52')))) return falla(t('ft'), 'tel'); if (S.tipo === 'envio' && d.dir.trim().length < 8) return falla(t('fd'), 'dir'); if (!S.pago) return falla(t('fp'), 'pag'); if (S.tipo === 'envio' && sub() < S.i.minimo) return falla(t('fm') + ' ' + $$(S.i.minimo) + '.');
+  S.va = true; const b = $('ok'), a = b.textContent; b.disabled = true; b.textContent = t('pidi');
+  const r = await rpc('pedir_hacer', { p_slug: S.slug, p: { ref: S.ref, tipo: S.tipo, pago: S.pago, con: typeof S.con === 'number' ? S.con : S.con === 'x' ? sub() + env() : null, nombre: d.nombre, telefono: d.tel, direccion: S.tipo === 'envio' ? d.dir : null, idioma: S.idi, items: S.l.map((y) => ({ id: y.id, v: y.v, c: y.c, x: y.x })) } }); S.va = false;
+  if (r.error) { b.disabled = false; b.textContent = a; falla(r.error); if (!r.red) { const n = await rpc('pedir_info', { p_slug: S.slug }); if (n.data) S.i = n.data; } return; }
+  pon('pd_yo', d); pon('pd_ult_' + S.slug, S.l); S.l = []; S.ref = uid(); guarda(); S.r = r.data; history.replaceState({ p: 1 }, '', 'pedir.html?t=' + r.data.token); pintar(); scrollTo(0, 0);
+}
+
+// ---- Cómo va
+let ANT = '';
+function pintaBol() {
+  const r = S.r, e = r.estado, en = r.tipo === 'envio', tr2 = r.sera === 'transferencia' && !r.pagado, k = e === 'espera' && tr2 ? 'paga' : e, P = en ? ['espera', 'cocina', 'camino', 'entregado'] : ['espera', 'cocina', 'listo', 'entregado'], q = P.indexOf(e === 'listo' && en ? 'cocina' : e); const lista = r.aceptado_at ? new Date(new Date(r.aceptado_at).getTime() + r.minutos * 6e4).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\./g, '').replace(/\s([ap])\s?m/, ' $1m') : '';
+  const s = e === 'espera' ? (tr2 ? t(r.avise ? 's_avise' : 's_paga') : t('s_espera')) : e === 'cocina' ? t(en ? 's_coc2' : 's_coc1') + ' ' + lista + '.' : e === 'listo' ? t(en ? 's_listoe' : 's_listo') : e === 'camino' ? (r.pagado ? t('s_camino2') : t('s_camino') + ' ' + $$(r.total) + '.') : e === 'entregado' ? t('s_entregado') : (T.es['r_' + r.rechazo] ? t('r_' + r.rechazo) : t('r_otro')) + (r.avise && r.rechazo !== 'cliente' ? ' ' + t('r_din') : '');
+  document.title = r.folio + ', ' + t('e_' + k); $app.innerHTML = '<div id="foto" class="sin" aria-hidden="true"></div>' + cab(r.negocio, r.idiomas) + '<div class="bol' + (e === 'cancelado' ? ' mal' : '') + '"><div class="f" aria-label="Pedido ' + r.folio + '">' + r.folio + '</div><h1>' + t('e_' + k) + '</h1><p class="sub">' + esc(s) + '</p>' + (e === 'cancelado' ? '' : '<div class="pas" aria-hidden="true">' + P.map((x, n) => '<i class="' + (n < q || e === 'entregado' ? 'si' : n === q ? 'ya' : '') + '"></i>').join('') + '</div>') + '</div>' +
+    (r.banco && tr2 && e === 'espera' ? '<section class="ban"><h2>' + t('manda') + ' ' + $$(r.total) + '</h2><pre id="ban">' + esc(r.banco) + '</pre><button class="btn linea pb" onclick="copia(this)">' + t('cop') + '</button>' + (r.avise ? '' : '<button class="btn pb" onclick="mio(\'pague\',this)">' + t('ya') + '</button>') + '</section>' : '') +
+    '<section class="res">' + r.items.map((y) => '<div class="li"><div><b>' + y.c + ' ' + esc(y.n) + '</b>' + (y.v ? '<small>' + esc(y.v) + '</small>' : '') + (y.x ? '<small>' + esc(y.x) + '</small>' : '') + '</div><span>' + $$(y.c * y.p) + '</span></div>').join('') + (en ? '<div class="li"><div><b>' + t('envio') + '</b><small>' + esc(r.direccion) + '</small></div><span>' + $$(r.envio) + '</span></div>' : '') + '<div class="tot" style="margin:0;padding-top:12px"><div class="g"><span>' + (r.pagado ? t('pag') : t('total')) + '</span><b>' + $$(r.total) + '</b></div></div></section>' +
+    '<div class="acc">' + (r.tel && e !== 'entregado' ? '<a class="btn linea pb" href="tel:' + esc(r.tel) + '">' + t('dud') + ' ' + esc(telB(r.tel)) + '</a>' : '') + (e === 'espera' ? '<button class="btn linea pb" onclick="cancela(this)">' + t('can') + '</button>' : '') + (e === 'cancelado' || e === 'entregado' ? '<a class="btn pb" href="pedir.html?r=' + encodeURIComponent(r.slug) + '">' + t('otro') + '</a>' : '') + '</div>';
+  if (ANT && ANT !== e) { $('voz').textContent = t('e_' + k); try { navigator.vibrate && navigator.vibrate([180, 80, 180]); } catch (x) {} } ANT = e;
+}
+async function copia(b) { try { await navigator.clipboard.writeText(S.r.banco); b.textContent = t('copd'); setTimeout(() => { b.textContent = t('cop'); }, 1600); } catch (e) { const g = getSelection(), a = document.createRange(); a.selectNodeContents($('ban')); g.removeAllRanges(); g.addRange(a); } }
+async function mio(x, b) { b.disabled = true; const r = await rpc('pedir_mio', { p_token: S.r.token, p_accion: x }); if (r.error) { b.disabled = false; avi(r.error); if (!r.red) sigue(true); return; } S.r = r.data; pintar(); }
+function cancela(b) { if (!b.dataset.si) { b.dataset.si = 1; b.textContent = t('can2'); setTimeout(() => { if (b.isConnected) { delete b.dataset.si; b.textContent = t('can'); } }, 4000); return; } mio('cancelar', b); }
+async function sigue(ya) { if (!S.r || document.hidden || (!ya && ['cancelado', 'entregado'].indexOf(S.r.estado) !== -1)) return; const r = await rpc('pedir_ver', { p_token: S.r.token }); if (!r.data) return; const f = (x) => JSON.stringify(Object.assign({}, x, { ahora: 0 })); if (f(r.data) !== f(S.r)) { S.r = r.data; const y = scrollY; pintar(); scrollTo(0, y); } }
+setInterval(sigue, 5000); document.addEventListener('visibilitychange', () => { if (!document.hidden) sigue(); });
+empezar();
+</script>
+</body>
+</html>

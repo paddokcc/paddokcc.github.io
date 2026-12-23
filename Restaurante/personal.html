@@ -836,6 +836,25 @@ button.m.rv-ap{opacity:1!important}button.m.rv-ap .e{color:var(--texto);font-wei
 @media (max-width:380px){.tabs.t7 button{font-size:9.3px!important}}
 @media (max-width:380px){.k .k-fila{grid-template-columns:62px minmax(0,1fr) auto;gap:8px;padding:8px 12px}}
 
+/* v27: pedidos por el link y receta desde el menu */
+.ln-n{border:2px solid var(--acento)!important;background:rgba(249,115,22,.08)!important}
+.ln-n .no a{color:#FDBA74;font-weight:700;text-underline-offset:3px}
+.ln-n .ac .btn.no-p{flex:0 0 auto;padding:0 16px}
+.ln-tr{grid-column:1/-1;margin:2px 0;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.07);font-size:15px;line-height:1.45;color:#E2E4E8}.ln-tr.si{background:rgba(52,211,153,.14);color:#C9F7E3}
+.ln-mi{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.ln-mi button{min-height:74px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:var(--tarjeta);color:inherit;font:400 25px/1 Michroma,Inter,sans-serif;letter-spacing:-.05em}.ln-mi button small{display:block;font:600 13.5px/1 Inter,sans-serif;letter-spacing:0;color:#A9AEB6;margin-top:7px}.ln-mi button.su{background:var(--acento);border-color:var(--acento);color:#120E0C}.ln-mi button.su small{color:#120E0C}.ln-mi button:disabled{opacity:.45}
+.ln-pa{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 10px 10px 16px;border-radius:14px;border:1px solid var(--linea);background:var(--capa);font-size:15px;color:#C7CBD1;max-width:620px}.ln-pa span{flex:1;min-width:0;line-height:1.35}.ln-pa b{color:var(--texto)}.ln-pa .btn{min-height:46px;padding:0 16px;flex:none}.ln-pa.mal{border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.09)}
+.aj .ln-ta{width:100%;min-height:132px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:var(--tarjeta);color:var(--texto);padding:12px 14px;font:500 16px/1.45 Inter,sans-serif;resize:vertical;max-width:440px}
+.aj .ln-in{max-width:440px!important}
+.ln-re{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:16px;border:1px solid var(--linea);background:rgba(255,255,255,.03)}.ln-re>div{flex:1;min-width:0}.ln-re b{display:block;font-size:16px;line-height:1.3}.ln-re p{margin:3px 0 0;font-size:14.5px;line-height:1.4;color:#A9AEB6}.ln-re .btn{flex:none;min-height:48px;padding:0 16px}
+.ln-re.toca{border-color:var(--acento);background:rgba(249,115,22,.1);animation:lnToca 900ms cubic-bezier(.23,1,.32,1)}@keyframes lnToca{from{box-shadow:0 0 0 0 rgba(249,115,22,.55)}to{box-shadow:0 0 0 14px rgba(249,115,22,0)}}
+@media (prefers-reduced-motion:reduce){.ln-re.toca{animation:none}}
+@media (max-width:520px){.ln-re{flex-wrap:wrap}.ln-re>div{flex:1 1 100%}.ln-re .btn{flex:1}}
+/* El menu de Configuracion se queda a la vista al bajar */
+.cfg-fija{position:sticky;top:calc(61px + env(safe-area-inset-top));z-index:8;margin:-16px -16px 6px;padding:12px 16px 10px;background:linear-gradient(var(--fondo) 88%,transparent)}.cfg-fija .cfg-nav{margin:0;vertical-align:top}
+@media (min-width:761px){.mn .mn-ficha,.mn .mn-tel{top:140px}.mn .mn-ficha{max-height:calc(100dvh - 156px)}}
+@media (max-width:760px){.cfg-fija{top:calc(64px + env(safe-area-inset-top))}main:has(.mn.editando) .cfg-fija{display:none}}
+@media (min-width:1121px) and (max-width:1570px){.tabs.t7 .ti{display:none}}
+
 /* Pantalla de cocina: comandas colgadas del riel (se lee a 3 metros, se toca con nudillos) */
 .k{--acero:#1B1F23;--acero2:#252A30;--acero3:#323840;--riel:#8E98A3;--papel:#F6F7F3;--tinta:#16130F;--tinta2:#5B554E;--marca:#FFE266;
   --ok:#22C55E;--ok-t:#052E16;--med:#F59E0B;--med-t:#3B2300;--mal:#EF4444;--mal-t:#FFFFFF;
@@ -952,15 +971,15 @@ const fmtMin = (m) => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(
 const hora = (f) => f ? new Date(f).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }) : '';
 const cfg = (k, d) => (S.negocio && S.negocio.config && S.negocio.config[k] != null ? S.negocio.config[k] : d);
 
-function avisar(texto, mal, deshacer) {
+function avisar(texto, mal, deshacer, etiqueta) {
   document.querySelectorAll('.aviso').forEach((n) => n.remove());
   const n = document.createElement('div');
   n.className = 'aviso' + (mal ? ' mal' : '') + (S.tab === 'cocina' ? ' grande' : '');
   n.setAttribute('role', 'status');
-  n.innerHTML = '<span>' + esc(texto) + '</span>' + (deshacer ? '<button class="pb">Deshacer</button>' : '');
+  n.innerHTML = '<span>' + esc(texto) + '</span>' + (deshacer ? '<button class="pb">' + (etiqueta || 'Deshacer') + '</button>' : '');
   if (deshacer) n.querySelector('button').onclick = () => { n.remove(); deshacer(); };
   document.body.appendChild(n);
-  setTimeout(() => n.remove(), deshacer ? 5000 : 3200);
+  setTimeout(() => n.remove(), etiqueta ? 9000 : deshacer ? 5000 : 3200);
 }
 
 // ---------- Entrada ----------
@@ -1206,8 +1225,8 @@ function pintar() {
   const nRojo = S.mesas.filter((m) => estadoMesa(m).clase === 'rojo').length;
   const nPend = esJefe ? pendientes().length : 0;
   // [clave, etiqueta, etiqueta corta (celular), icono, globito, globito en rojo]
-  let tabs = esJefe ? [['salon', 'Salón en vivo', 'Salón', 'salon', nRojo, true], ['mesero', 'Mesas', 'Mesas', 'mesas', nPend, false], ...(rvOn() ? [['reservas', 'Reservas', 'Reservas', 'reservas', rvUrge(), false]] : []), ...(moOn() ? [['mostrador', 'Mostrador', 'Mostrador', 'mostrador', moListos(), false]] : []), ['cocina', hayBarra() ? 'Cocina y barra' : 'Cocina', hayBarra() ? 'Cocina/Barra' : 'Cocina', 'cocina', nCoc, false], ['inventario', 'Inventario', 'Inventario', 'inventario', IV.bajos, false], ['resumen', 'Reportes', 'Reportes', 'resumen', 0, false]]
-    : S.yo.rol === 'mesero' ? [['mesero', 'Mis mesas', 'Mis mesas', 'mesas', 0, false], ...(rvOn() ? [['reservas', 'Reservas', 'Reservas', 'reservas', 0, false]] : []), ...(moOn() ? [['mostrador', 'Mostrador', 'Mostrador', 'mostrador', moListos(), false]] : [])] : [['cocina', S.yo.rol === 'barra' ? 'Barra' : 'Cocina', '', 'cocina', 0, false]];
+  let tabs = esJefe ? [['salon', 'Salón en vivo', 'Salón', 'salon', nRojo, true], ['mesero', 'Mesas', 'Mesas', 'mesas', nPend, false], ...(rvOn() ? [['reservas', 'Reservas', 'Reservas', 'reservas', rvUrge(), false]] : []), ...(moOn() ? [['mostrador', 'Mostrador', 'Mostrador', 'mostrador', moListos(), lnEsperas().length > 0]] : []), ['cocina', hayBarra() ? 'Cocina y barra' : 'Cocina', hayBarra() ? 'Cocina/Barra' : 'Cocina', 'cocina', nCoc, false], ['inventario', 'Inventario', 'Inventario', 'inventario', IV.bajos, false], ['resumen', 'Reportes', 'Reportes', 'resumen', 0, false]]
+    : S.yo.rol === 'mesero' ? [['mesero', 'Mis mesas', 'Mis mesas', 'mesas', 0, false], ...(rvOn() ? [['reservas', 'Reservas', 'Reservas', 'reservas', 0, false]] : []), ...(moOn() ? [['mostrador', 'Mostrador', 'Mostrador', 'mostrador', moListos(), lnEsperas().length > 0]] : [])] : [['cocina', S.yo.rol === 'barra' ? 'Barra' : 'Cocina', '', 'cocina', 0, false]];
   if (moSolo()) { tabs = tabs.filter((t) => ['salon', 'mesero', 'reservas'].indexOf(t[0]) === -1); if (['salon', 'mesero', 'reservas'].indexOf(S.tab) !== -1) S.tab = 'mostrador'; }
   if (S.tab === 'reservas' && !rvOn()) S.tab = esJefe ? 'salon' : 'mesero'; if (S.tab === 'mostrador' && !moOn()) S.tab = esJefe ? 'salon' : 'mesero'; const muchas = tabs.length > 6;
   const cuerpo = { salon: vistaSalon, mesero: vistaMesero, cocina: vistaCocina, resumen: vistaReporte, inventario: vistaInventario, reservas: vistaReservas, mostrador: vistaMostrador, config: vistaConfig }[S.tab]();
@@ -1870,7 +1889,7 @@ const plOcupada = (id) => Boolean(visitaAbierta(id));
 const plId = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 window.addEventListener('beforeunload', (e) => { if (plSucio()) { e.preventDefault(); e.returnValue = ''; } });
 
-function vistaConfig() { return '<nav class="cfg-nav" aria-label="Configuración">' + [['menu', 'Menú'], ['plano', 'Mesas'], ['personal', 'Personal'], ['reservas', 'Reservas'], ['mostrador', 'Mostrador'], ['puntos', 'Puntos'], ['ajustes', 'Ajustes']].map((x) => '<button class="pb" data-c="' + x[0] + '" aria-current="' + (CFG === x[0]) + '" onclick="irConfig(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</nav><div id="cfg"></div>'; }
+function vistaConfig() { return '<div class="cfg-fija"><nav class="cfg-nav" aria-label="Configuración">' + [['menu', 'Menú'], ['plano', 'Mesas'], ['personal', 'Personal'], ['reservas', 'Reservas'], ['mostrador', 'Mostrador'], ['puntos', 'Puntos'], ['ajustes', 'Ajustes']].map((x) => '<button class="pb" data-c="' + x[0] + '" aria-current="' + (CFG === x[0]) + '" onclick="irConfig(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</nav></div><div id="cfg"></div>'; }
 function plCargar(d) {
   PL = { version: d.version, areas: d.areas.map((a) => ({ id: a.id, nombre: a.nombre })), mesas: d.mesas, hist: [], sel: null, guardando: false };
   PL.orig = plFoto();
@@ -2400,7 +2419,7 @@ function mnFicha() {
     '<div><label class="et" for="mnCat">Categoría</label><select id="mnCat" onchange="mnD(\'categoria_id\',this.value)">' + cats.map((c) => '<option value="' + c.id + '"' + (c.id === d.categoria_id ? ' selected' : '') + '>' + esc(c.nombre) + '</option>').join('') + '</select></div>' +
     '<div><span class="et">Opciones para elegir</span><div class="mn-ops">' + d.variantes.map((v, k) => '<div class="mn-op"><input id="mnV' + k + '" maxlength="40" aria-label="Opción ' + (k + 1) + '" value="' + esc(v) + '" oninput="mnV(' + k + ',this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();mnMasOp()}"><button class="pb" aria-label="Quitar opción ' + (k + 1) + '" onclick="mnQuitaOp(' + k + ')">' + ICO_PL.x + '</button></div>').join('') +
       (d.variantes.length < 12 ? '<button class="btn chico sec pb" style="min-height:48px" onclick="mnMasOp()">Agregar opción</button>' : '') + '</div><p class="pl-nota">El cliente elige una al pedir. Por ejemplo, el término de la carne.</p></div>' +
-    '<div class="mn-fila"><div><b id="mnRe">Recomendado de la casa</b><p>Sale destacado en el menú.</p></div><button class="sw" role="switch" aria-labelledby="mnRe" aria-checked="' + d.recomendado + '" onclick="mnD(\'recomendado\',!MN.d.recomendado);this.setAttribute(\'aria-checked\',MN.d.recomendado)"></button></div>' +
+    '<div class="mn-fila"><div><b id="mnRe">Recomendado de la casa</b><p>Sale destacado en el menú.</p></div><button class="sw" role="switch" aria-labelledby="mnRe" aria-checked="' + d.recomendado + '" onclick="mnD(\'recomendado\',!MN.d.recomendado);this.setAttribute(\'aria-checked\',MN.d.recomendado)"></button></div><div id="lnRe">' + lnReceta() + '</div>' +
     idiomas + (MN.nuevo ? '' : '<button class="btn chico linea pb pl-quitar" style="min-height:46px" onclick="mnQuitar()">Quitar del menú</button>') + '</div>' + pie;
   else { const k = cats.findIndex((c) => c.id === d.id), n = mnItems(d.id).length;
     caja.innerHTML = '<div class="mn-cuerpo">' + cab + mnCampo('mnNombre', 'Nombre de la categoría', d.nombre, 'maxlength="40" oninput="mnD(\'nombre\',this.value)"', '<p class="pl-error" id="mnEr" role="alert" hidden></p>') +
@@ -2453,7 +2472,7 @@ async function mnGuardar() {
   if (fotoVieja && fotoVieja !== r.data.foto_url) M.subidas.push(fotoVieja);
   M.subidas = M.subidas.filter((u) => u !== r.data.foto_url); mnTirarFotos();
   M.d = item ? mnCopia(r.data) : mnCopiaCat(r.data); M.orig = JSON.stringify(M.d); M.nuevo = false;
-  mnFiltro(); mnLista(); mnFicha(); mnEnviar(item ? M.d.id : null);
+  LN.re = item && nuevo; mnFiltro(); mnLista(); mnFicha(); mnEnviar(item ? M.d.id : null); if (LN.re) { const n = document.getElementById('lnRe'); if (n) n.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); setTimeout(() => { LN.re = false; }, 0); }
   avisar(r.data.nombre + (nuevo ? item ? ' ya está en el menú.' : ' creada. Agrégale platillos.' : ' guardado. Ya lo ven las mesas.'));
   return true;
 }
@@ -3119,7 +3138,7 @@ async function ajGuardar() {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) ajGuardar(); });
 // Los demas aparatos toman los ajustes nuevos sin volver a entrar
-async function ajFresco() { if (!S.yo || document.hidden || AJ_G.va || AJ_G.antes || RCG.antes || PTS.antes || MOG.antes || CR.el) return; try { const r = await sb.from('negocios').select('*').eq('id', S.yo.negocio_id).maybeSingle(); if (r.data && !AJ_G.antes && JSON.stringify(r.data.config) !== JSON.stringify(S.negocio.config)) { S.negocio = r.data; if (document.getElementById('ajE')) ajAbrir(); else if (document.getElementById('rcE')) rcAbrir(); else if (document.getElementById('mcE')) { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') mcAbrir(); } else if (document.getElementById('ptS')) { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') ptPagina(); } else { if (rvOn() && !RV.d) await rvTraer(); pintar(); } } } catch (e) {} }
+async function ajFresco() { if (!S.yo || document.hidden || AJ_G.va || AJ_G.antes || RCG.antes || PTS.antes || MOG.antes || CR.el) return; try { const r = await sb.from('negocios').select('*').eq('id', S.yo.negocio_id).maybeSingle(); if (r.data && !AJ_G.antes && JSON.stringify(r.data.config) !== JSON.stringify(S.negocio.config)) { S.negocio = r.data; if (document.getElementById('ajE')) ajAbrir(); else if (document.getElementById('rcE')) rcAbrir(); else if (document.getElementById('mcE')) { if (!document.activeElement || ['INPUT', 'TEXTAREA', 'SELECT'].indexOf(document.activeElement.tagName) === -1) mcAbrir(); } else if (document.getElementById('ptS')) { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') ptPagina(); } else { if (rvOn() && !RV.d) await rvTraer(); pintar(); } } } catch (e) {} }
 setInterval(ajFresco, 60000);
 
 // ---------- v21: inventario y recetas ----------
@@ -3267,7 +3286,7 @@ function irTotal() {
 async function irGuarda() {
   const g = document.getElementById('irG'), p = IR.prep, tx = g.textContent, L = IR.l.map((x) => [x[0], ivNum(x[1]), x[2]]), cda = {}; IR.l.forEach((x) => { const i = ivI(x[0]); if (i.unidad === 'g' && ['cda', 'cdta', 'taza'].indexOf(x[2]) !== -1) cda[i.id] = IR.cda[i.id] != null ? ivNum(IR.cda[i.id]) : ivCda(i); });
   IR.va = true; g.disabled = true; g.textContent = 'Guardando...'; const k = p && ivGr(p.u)[1], r = p ? await ivLlama('inv_prep_guardar', { p: { id: IR.id, nombre: p.n.trim(), unidad: p.u, rinde: ivNum(p.r) * k, olla: p.o, minimo: p.o ? (ivNum(p.m) || 0) * k : 0, lineas: L, cda } }) : await ivLlama('inv_receta', { p_item: IR.id, p_lineas: L, p_cda: cda }); IR.va = false;
-  if (r.error) { g.disabled = false; g.textContent = tx; ivError('irE', r.error); return; } const n = p ? p.n.trim() : S.menu.find((x) => x.id === IR.id).nombre, nuevo = p && !IR.id; cerrarHoja(); await Promise.all([ivCargar(), cargarTodo()]); avisar(p ? n + (nuevo ? ' lista. Ahora úsala en tus recetas.' : ': cambios guardados.') : 'Receta de ' + n + ' guardada.');
+  if (r.error) { g.disabled = false; g.textContent = tx; ivError('irE', r.error); return; } const n = p ? p.n.trim() : S.menu.find((x) => x.id === IR.id).nombre, nuevo = p && !IR.id; cerrarHoja(); await Promise.all([ivCargar(), cargarTodo()]); lnRepinta(); avisar(p ? n + (nuevo ? ' lista. Ahora úsala en tus recetas.' : ': cambios guardados.') : 'Receta de ' + n + ' guardada.');
 }
 async function irQuita(b) { b.disabled = true; const r = await ivLlama('inv_quitar', { p_id: IR.id }); if (r.error) { b.disabled = false; ivError('irE', r.error); return; } const n = ivI(IR.id).nombre; cerrarHoja(); await ivCargar(); avisar(n + ' se quitó.'); }
 // ---- Contar todo
@@ -3556,23 +3575,24 @@ async function ptCguarda() { const g = document.getElementById('ptG'); g.disable
 async function ptBorra(b) { if (!b.dataset.si) { b.dataset.si = 1; b.textContent = 'Toca otra vez para borrarlo con sus puntos'; return; } b.disabled = true; const r = await ptLlama('pts_borrar', { p_cliente: PTS.c.id }); if (r.error) { b.disabled = false; ptMal(r.error); return; } cerrarHoja(); PTS.m = {}; await ptAbrir(); avisar('Cliente borrado.'); }
 
 // ---------- v26: mostrador, para llevar y envios ----------
-const moC = () => Object.assign({ on: 0, mesas: 1, llevar: 1, envio: 0, costo: 40, efectivo: 1, tarjeta: 1, transferencia: 1 }, cfg('mostrador', {}));
+const moC = () => Object.assign({ on: 0, mesas: 1, llevar: 1, envio: 0, costo: 40, efectivo: 1, tarjeta: 1, transferencia: 1, web: 0, pausa: 0, w_efectivo: 1, w_transferencia: 0, w_tarjeta: 0, espera: 30, minimo: 0, zona: '', banco: '', tel: '', semana: Array(7).fill([780, 1320]) }, cfg('mostrador', {}));
 const moOn = () => Boolean(S.yo && S.negocio && moC().on === 1 && ['dueno', 'gerente', 'mesero'].indexOf(S.yo.rol) !== -1), moSolo = () => moOn() && moC().mesas !== 1;
 const moNuevo = () => ({ l: [], tipo: 'aqui', nombre: '', tel: '', dir: '', envio: null, ref: plId(), va: false, sera: 'efectivo' });
 const MO = { v: 'nuevo', cat: null, q: '', o: null, c: null, dia: null, vistos: null, canal: null, fin: false };
 const MO_T = { aqui: 'Para aquí', llevar: 'Para llevar', envio: 'Con envío' }, MO_P = { efectivo: 'Efectivo', tarjeta: 'Tarjeta', transferencia: 'Transferencia' };
 const MO_I = { efectivo: trazo('<rect x="2.500" y="6" width="19" height="12" rx="2.500"/><circle cx="12" cy="12" r="2.800"/><path d="M6 9.500v5M18 9.500v5"/>'), tarjeta: trazo('<rect x="2.500" y="5" width="19" height="14" rx="3"/><path d="M2.500 10h19M6.500 15h4"/>'), transferencia: trazo('<path d="M4 9h15l-4-4M20 15H5l4 4"/>') };
 const moPagos = () => Object.keys(MO_P).filter((k) => moC()[k] === 1), moDe = (id) => (S.ordenes || []).find((o) => o.id === id);
-async function moLlama(f, a) { let r; try { r = await sb.rpc(f, a); } catch (e) { r = { error: { message: 'network' } }; } return r.error ? { error: sinRed(r.error) ? 'No hay internet. No se guardó.' : /mos_|schema cache/i.test(r.error.message) ? 'Falta correr paso-21-mostrador.sql en Supabase.' : r.error.message, red: sinRed(r.error) } : { data: r.data }; }
+async function moLlama(f, a) { let r; try { r = await sb.rpc(f, a); } catch (e) { r = { error: { message: 'network' } }; } return r.error ? { error: sinRed(r.error) ? 'No hay internet. No se guardó.' : /mos_|schema cache/i.test(r.error.message) ? 'Falta correr el último paso de SQL en Supabase.' : r.error.message, red: sinRed(r.error) } : { data: r.data }; }
 // Los pedidos sin mesa van aparte: S.visitas se queda solo con mesas
 async function moTraer() {
   const v = S.visitas.filter((x) => x.tipo && x.tipo !== 'mesa'); S.visitas = S.visitas.filter((x) => !x.tipo || x.tipo === 'mesa'); S.ordenes = S.ordenes || [];
   if (!v.length) { S.ordenes = []; } else { const r = await sb.from('ordenes').select('*').eq('negocio_id', S.yo.negocio_id).in('id', v.map((x) => x.id)); if (!r.error) S.ordenes = r.data; }
+  lnRevisar();
   if (moOn() || S.ordenes.length) { if (!MO.canal) { MO.canal = sb.channel('mos-' + S.yo.negocio_id); MO.canal.on('postgres_changes', { event: '*', schema: 'public', table: 'ordenes', filter: 'negocio_id=eq.' + S.yo.negocio_id }, () => recargarPronto()); MO.canal.subscribe(() => {}); } }
   const li = new Set(S.ordenes.filter((o) => moEst(o) === 'listo').map((o) => o.id)); if (MO.vistos && moOn() && S.tab === 'mostrador') { const n = [...li].filter((x) => !MO.vistos.has(x)); if (n.length) { avSonar(false); const o = moDe(n[0]); if (MO.v !== 'curso') avisar('Listo el pedido ' + o.folio + (o.nombre ? ', ' + o.nombre : '') + '.'); } } MO.vistos = li;
 }
 const moPeds = (o) => S.pedidos.filter((p) => p.visita_id === o.id && p.estado !== 'cancelado');
-function moEst(o) { if (o.cancelado_at) return 'cancel'; if (o.entregado_at) return 'fin'; if (o.salio_at) return 'camino'; const p = moPeds(o); return p.length && p.every((x) => x.estado === 'listo' || x.estado === 'entregado') ? 'listo' : 'cocina'; }
+function moEst(o) { if (o.cancelado_at) return 'cancel'; if (o.origen === 'web' && !o.aceptado_at) return 'espera'; if (o.entregado_at) return 'fin'; if (o.salio_at) return 'camino'; const p = moPeds(o); return p.length && p.every((x) => x.estado === 'listo' || x.estado === 'entregado') ? 'listo' : 'cocina'; }
 // En cocina y barra: de quien es cada comanda
 const moArea = { cocina: 'cocina', barra: 'barra' }, moPend = (o) => moPeds(o).filter((p) => p.estado === 'capturado' || p.estado === 'preparando');
 // si una parte ya salio y la otra no, se dice cual falta y que lleva
@@ -3587,11 +3607,11 @@ function lugarDe(p) { const o = moDe(p.visita_id); return o ? { nombre: 'Pedido 
 
 // ---- Pantalla
 function vistaMostrador() { queueMicrotask(moPintar); return '<div id="mo"></div>'; }
-const moListos = () => (S.ordenes || []).filter((o) => moEst(o) === 'listo').length;
+const moListos = () => (S.ordenes || []).filter((o) => ['listo', 'espera'].indexOf(moEst(o)) !== -1).length;
 function moIr(v) { MO.v = v; MO.fin = false; moPintar(); window.scrollTo(0, 0); if (v === 'corte') moCorte(); }
 function moPintar() {
   const c = document.getElementById('mo'); if (!c) return; if (!MO.o) MO.o = moNuevo();
-  const cu = (S.ordenes || []).filter((o) => ['cocina', 'listo', 'camino'].indexOf(moEst(o)) !== -1).length, jefe = esJefeK();
+  const cu = (S.ordenes || []).filter((o) => ['espera', 'cocina', 'listo', 'camino'].indexOf(moEst(o)) !== -1).length, jefe = esJefeK();
   const seg = '<div class="rp-seg" role="group" aria-label="Ver">' + [['nuevo', 'Pedido nuevo'], ['curso', 'En curso' + (cu ? ' <span>' + cu + '</span>' : '')]].concat(jefe ? [['corte', 'Corte']] : []).map((x) => '<button class="pb" aria-pressed="' + (MO.v === x[0]) + '" onclick="moIr(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</div>';
   if (MO.v === 'nuevo') {
     if (!document.getElementById('moG')) c.innerHTML = '<div class="mo-con"><div class="mo-t"><span id="moS">' + seg + '</span><input id="moQ" type="search" placeholder="Buscar platillo" aria-label="Buscar platillo" autocomplete="off" value="' + esc(MO.q) + '" onfocus="this.select()" oninput="MO.q=this.value;moMenu()"></div><div class="mo-2"><div><div class="mo-c" id="moC" role="group" aria-label="Categorías"></div><div class="mo-g" id="moG"></div></div><aside class="mo-k" id="moK" aria-label="Pedido"></aside></div><button class="mo-bar pb" id="moB" onclick="moHoja()" hidden></button></div>';
@@ -3651,14 +3671,14 @@ function moVuelto(b, v) { b.parentNode.querySelectorAll('button').forEach((x) =>
 
 // ---- En curso
 function moCurso() {
-  const g = { listo: [], cocina: [], camino: [], fin: [], cancel: [] }; (S.ordenes || []).slice().sort((a, b) => a.folio - b.folio).forEach((o) => g[moEst(o)].push(o)); const n = g.listo.length + g.cocina.length + g.camino.length, sec = (t, k) => g[k].length ? '<h2 class="mo-h">' + t + ' <span>' + g[k].length + '</span></h2><div class="mo-os">' + g[k].map(moTarjeta).join('') + '</div>' : '', fin = g.fin.concat(g.cancel).sort((a, b) => b.folio - a.folio);
-  return (n ? sec('Listos para entregar', 'listo') + sec('En cocina', 'cocina') + sec('En camino', 'camino') : '<div class="rp-vacio"><b>Nada pendiente</b>Los pedidos que mandes a cocina aparecen aquí.</div>') + (fin.length ? '<button class="rv-des pb" style="margin-top:14px" aria-expanded="' + MO.fin + '" onclick="MO.fin=!MO.fin;moPintar()">' + (MO.fin ? 'Ocultar' : 'Ver') + ' ' + crPlural(fin.length, 'entregado hoy', 'entregados hoy') + '</button>' + (MO.fin ? '<div class="mo-os">' + fin.map(moTarjeta).join('') + '</div>' : '') : '');
+  const g = { espera: [], listo: [], cocina: [], camino: [], fin: [], cancel: [] }; (S.ordenes || []).slice().sort((a, b) => a.folio - b.folio).forEach((o) => g[moEst(o)].push(o)); const n = g.espera.length + g.listo.length + g.cocina.length + g.camino.length, sec = (t, k) => g[k].length ? '<h2 class="mo-h">' + t + ' <span>' + g[k].length + '</span></h2><div class="mo-os">' + g[k].map(k === 'espera' ? lnTarjeta : moTarjeta).join('') + '</div>' : '', fin = g.fin.concat(g.cancel).sort((a, b) => b.folio - a.folio);
+  return lnPausa() + (n ? sec('Por aceptar', 'espera') + sec('Listos para entregar', 'listo') + sec('En cocina', 'cocina') + sec('En camino', 'camino') : '<div class="rp-vacio"><b>Nada pendiente</b>Los pedidos que mandes a cocina aparecen aquí.</div>') + (fin.length ? '<button class="rv-des pb" style="margin-top:14px" aria-expanded="' + MO.fin + '" onclick="MO.fin=!MO.fin;moPintar()">' + (MO.fin ? 'Ocultar' : 'Ver') + ' ' + crPlural(fin.length, 'entregado hoy', 'entregados hoy') + '</button>' + (MO.fin ? '<div class="mo-os">' + fin.map(moTarjeta).join('') + '</div>' : '') : '');
 }
 const moItems = (o) => moPeds(o).map((p) => textoItems(p.id)).filter(Boolean).join(', ') || (S.pedidos.filter((p) => p.visita_id === o.id).map((p) => textoItems(p.id)).join(', '));
 function moTarjeta(o) {
   const e = moEst(o), viva = e !== 'fin' && e !== 'cancel', falta = !o.pago && viva, b = e === 'listo' || e === 'camino' ? (o.tipo === 'envio' && e === 'listo' ? ['Ya salió', 'moAvanza(\'' + o.id + '\',\'salio\',this)'] : falta ? ['Cobrar ' + dinero(o.total), 'moCobra(\'' + o.id + '\',true)'] : ['Entregado', 'moAvanza(\'' + o.id + '\',\'entregado\',this)']) : falta && o.tipo !== 'envio' ? ['Cobrar ' + dinero(o.total), 'moCobra(\'' + o.id + '\')'] : null, md = e === 'cocina' ? moMedio(o) : null;
-  return '<article class="mo-o ' + e + '"><span class="nu">' + o.folio + '</span><div class="q"><b>' + esc(o.nombre || MO_T[o.tipo]) + '</b><span>' + (o.nombre ? MO_T[o.tipo] : 'Sin nombre') + '</span></div><span class="mo-tm"' + (viva ? ' data-desde="' + esc(o.salio_at || o.creado_at) + '">' + reloj(o.salio_at || o.creado_at) : '>' + hora(o.entregado_at || o.cancelado_at)) + '</span><p class="it" style="margin:0">' + esc(moItems(o)) + '</p>' + (md ? '<p class="mo-md"><b>' + (md.hecha === 'barra' ? 'Barra lista' : 'Cocina lista') + '.</b> Falta la ' + md.area + ': ' + esc(md.que) + '</p>' : '') +
-    '<p class="no">' + (e === 'cancel' ? '<em>Cancelado.</em> ' : '') + (o.pago ? dinero(o.total) + ', pagado en ' + MO_P[o.pago].toLowerCase() : '<em>Falta cobrar ' + dinero(o.total) + '</em>' + (o.sera ? ' en ' + MO_P[o.sera].toLowerCase() + (o.con && o.con > o.total ? '. Paga con ' + dinero(o.con) + ': llevar ' + dinero(o.con - o.total) + ' de cambio' : '') : '')) + '.' + (o.direccion ? '<br>' + esc(o.direccion) + (o.telefono ? ', ' + esc(rvTel(o.telefono)) : '') : '') + '</p><div class="ac">' + (b ? '<button class="btn pb' + (e === 'cocina' ? ' sec' : '') + '" onclick="' + b[1] + '">' + b[0] + '</button>' : '') + (md ? '<button class="btn sec pb" onclick="moListo(\'' + o.id + '\',this)">' + (md.area === 'barra' ? 'Barra lista' : 'Cocina lista') + '</button>' : '') + '<button class="btn sec pb mm" aria-label="Más opciones del pedido ' + o.folio + '" onclick="moMas(\'' + o.id + '\')">⋯</button></div></article>';
+  return '<article class="mo-o ' + e + '"><span class="nu">' + o.folio + '</span><div class="q"><b>' + esc(o.nombre || MO_T[o.tipo]) + '</b><span>' + (o.nombre ? MO_T[o.tipo] + (o.origen === 'web' ? ', por el link' : '') : 'Sin nombre') + '</span></div><span class="mo-tm"' + (viva ? ' data-desde="' + esc(o.salio_at || o.creado_at) + '">' + reloj(o.salio_at || o.creado_at) : '>' + hora(o.entregado_at || o.cancelado_at)) + '</span><p class="it" style="margin:0">' + esc(moItems(o)) + '</p>' + (md ? '<p class="mo-md"><b>' + (md.hecha === 'barra' ? 'Barra lista' : 'Cocina lista') + '.</b> Falta la ' + md.area + ': ' + esc(md.que) + '</p>' : '') +
+    '<p class="no">' + (e === 'cancel' ? '<em>' + (o.origen === 'web' && !o.aceptado_at ? o.rechazo === 'cliente' ? 'Lo canceló el cliente' : o.rechazo === 'nadie' ? 'Nadie lo aceptó a tiempo' : 'No se aceptó' : 'Cancelado') + '.</em> ' : '') + (e === 'cancel' && !o.pago ? dinero(o.total) : o.pago ? dinero(o.total) + ', pagado en ' + MO_P[o.pago].toLowerCase() : '<em>Falta cobrar ' + dinero(o.total) + '</em>' + (o.sera ? ' en ' + MO_P[o.sera].toLowerCase() + (o.con && o.con > o.total ? '. Paga con ' + dinero(o.con) + (o.tipo === 'envio' ? ': llevar ' : ': son ') + dinero(o.con - o.total) + ' de cambio' : '') : '')) + '.' + (o.direccion ? '<br>' + esc(o.direccion) + (o.telefono ? ', ' + esc(rvTel(o.telefono)) : '') : '') + '</p><div class="ac">' + (b ? '<button class="btn pb' + (e === 'cocina' ? ' sec' : '') + '" onclick="' + b[1] + '">' + b[0] + '</button>' : '') + (md ? '<button class="btn sec pb" onclick="moListo(\'' + o.id + '\',this)">' + (md.area === 'barra' ? 'Barra lista' : 'Cocina lista') + '</button>' : '') + '<button class="btn sec pb mm" aria-label="Más opciones del pedido ' + o.folio + '" onclick="moMas(\'' + o.id + '\')">⋯</button></div></article>';
 }
 async function moHaz(f, a, b) { if (b) b.disabled = true; const r = await moLlama(f, a); if (r.error) { if (b) b.disabled = false; avisar(r.error, true); return false; } await cargarTodo(); pintar(); return true; }
 async function moAvanza(id, a, b) { const o = moDe(id); if (!(await moHaz('mos_avanza', { p_id: id, p_a: a }, b))) return; cerrarHoja(); avisar('Pedido ' + o.folio + (a === 'salio' ? ' va en camino.' : a === 'entregado' ? ' entregado.' : ' regresó a la lista.'), false, a === 'salio' || a === 'entregado' ? () => moHaz('mos_avanza', { p_id: id, p_a: a === 'salio' ? 'no_salio' : 'regresa' }) : null); }
@@ -3687,12 +3707,80 @@ function moCorteP() {
 // ---- Lo que no cabe abajo en el celular
 function moMasTabs() { const l = [...document.querySelectorAll('.tabs .ex')]; abrirHoja('<div class="mo-mas" style="padding-top:6px">' + l.map((b) => '<button class="pb" onclick="cerrarHoja();irTab(\'' + b.dataset.t + '\')">' + b.querySelector('svg').outerHTML + b.querySelector('.tl').textContent + (b.querySelector('.glob') ? b.querySelector('.glob').outerHTML : '') + '</button>').join('') + '</div>'); }
 
+// ---------- v27: pedidos por el link ----------
+const LN = { vistos: null, t: 0, pide: false, re: false }, lnEsperas = () => (S.ordenes || []).filter((o) => moEst(o) === 'espera');
+const lnLink = () => new URL('pedir.html?r=' + encodeURIComponent(S.negocio.slug), location.href).href;
+function lnRevisar() {
+  const l = lnEsperas(); l.forEach((o) => S.pedidos.forEach((p) => { if (p.visita_id === o.id && p.estado === 'nuevo') p.estado = 'espera'; }));   // asi no cuentan como pedidos de mesa sin enviar
+  if (!moOn()) return; const v = new Set(l.map((o) => o.id)), n = LN.vistos ? l.filter((o) => !LN.vistos.has(o.id)) : []; LN.vistos = v;
+  if (n.length) { LN.t = Date.now(); avSonar(true); const o = n[n.length - 1]; setTimeout(() => avisar('Pedido nuevo del link: ' + o.nombre + ', ' + dinero(o.total) + '.', false, lnVer, 'Ver'), 60); }
+}
+// mientras alguien espera respuesta, suena cada 45 segundos
+setInterval(() => { if (S.yo && S.negocio && moOn() && lnEsperas().some((o) => o.telefono.indexOf('+521000000') !== 0) && Date.now() - LN.t > 45000) { LN.t = Date.now(); avSonar(true); } }, 5000);
+function lnVer() { MO.v = 'curso'; if (S.tab !== 'mostrador') irTab('mostrador'); else moPintar(); window.scrollTo(0, 0); }
+function lnTarjeta(o) {
+  const tr = o.sera === 'transferencia', c = o.con && o.con > o.total;
+  return '<article class="mo-o ln-n"><span class="nu">' + o.folio + '</span><div class="q"><b>' + esc(o.nombre) + '</b><span>' + MO_T[o.tipo] + ', por el link</span></div><span class="mo-tm" data-desde="' + esc(o.creado_at) + '">' + reloj(o.creado_at) + '</span><p class="it" style="margin:0">' + esc(moItems(o)) + '</p>' +
+    '<p class="no"><em>' + dinero(o.total) + '</em>' + (tr ? ' por transferencia' : ' en ' + MO_P[o.sera].toLowerCase() + (o.tipo === 'envio' ? ' al recibir' : ' al recoger') + (c ? '. Paga con ' + dinero(o.con) + ': son ' + dinero(o.con - o.total) + ' de cambio' : '')) + '.<br>' + (o.direccion ? esc(o.direccion) + ', ' : '') + '<a href="tel:' + esc(o.telefono) + '">' + esc(rvTel(o.telefono)) + '</a></p>' +
+    (tr ? '<p class="ln-tr' + (o.aviso_pago_at ? ' si' : '') + '">' + (o.aviso_pago_at ? 'Dice que ya transfirió. Busca ' + dinero(o.total) + ' en tu banco antes de aceptar.' : 'Todavía no avisa que transfirió.') + '</p>' : '') +
+    '<div class="ac"><button class="btn pb" onclick="lnAcepta(\'' + o.id + '\')">' + (tr ? 'Ya llegó, aceptar' : 'Aceptar') + '</button><button class="btn sec pb no-p" onclick="lnNo(\'' + o.id + '\')">No puedo</button></div></article>';
+}
+function lnAcepta(id) {
+  const o = moDe(id), e = moC().espera, l = [...new Set([15, 20, 30, 45, 60, 90, e])].sort((a, b) => a - b).slice(0, 7), tr = o.sera === 'transferencia'; if (l.length > 6) l.splice(l.indexOf(e) > 3 ? 0 : 6, 1);
+  abrirHoja('<div class="mo-ok"><p>Pedido ' + o.folio + ', ' + esc(o.nombre) + '</p><h3 style="font-size:22px;margin:6px 0 4px">¿En cuánto ' + (o.tipo === 'envio' ? 'llega' : 'está listo') + '?</h3><p style="font-size:15px">' + (tr ? 'Al elegir, confirmas que ya te llegaron ' + dinero(o.total) + '.' : 'El cliente lo ve al momento y se va a cocina.') + '</p><div class="ln-mi">' + l.map((m) => '<button class="pb' + (m === e ? ' su' : '') + '" onclick="lnSi(\'' + id + '\',' + m + ',this)">' + m + '<small>minutos</small></button>').join('') + '</div></div>');
+}
+async function lnSi(id, m, b) {
+  const o = moDe(id); document.querySelectorAll('.ln-mi button').forEach((x) => { x.disabled = true; }); const r = await moLlama('mos_aceptar', { p_id: id, p_min: m, p_pagado: o.sera === 'transferencia' });
+  if (r.error) { document.querySelectorAll('.ln-mi button').forEach((x) => { x.disabled = false; }); avisar(r.error, true); if (!r.red) { cerrarHoja(); await cargarTodo(); pintar(); } return; }
+  cerrarHoja(); await cargarTodo(); pintar(); avisar('Pedido ' + o.folio + ' aceptado. Ya está en cocina.');
+}
+const LN_NO = [['agotado', 'Se nos acabó algo'], ['lleno', 'Estamos llenos'], ['zona', 'No llegamos a esa zona'], ['pago', 'No llegó la transferencia'], ['cerrado', 'Ya vamos a cerrar']];
+function lnNo(id) {
+  const o = moDe(id), tr = o.sera === 'transferencia'; abrirHoja('<div class="rv-det"><h2>¿Por qué no se puede?</h2><p>' + esc(o.nombre) + ' lo ve en su pantalla.' + (tr && o.aviso_pago_at ? ' Dice que ya transfirió ' + dinero(o.total) + ': si te llegó, regrésale su dinero.' : '') + '</p><div class="rv-bt">' + LN_NO.filter((x) => (x[0] !== 'zona' || o.tipo === 'envio') && (x[0] !== 'pago' || tr)).map((x) => '<button class="btn sec pb rv-u" onclick="lnFuera(\'' + id + '\',\'' + x[0] + '\',this)">' + x[1] + '</button>').join('') + '<button class="btn linea pb rv-u" onclick="cerrarHoja()">Regresar</button></div></div>');
+}
+async function lnFuera(id, m, b) { const o = moDe(id); if (await moHaz('mos_rechazar', { p_id: id, p_motivo: m }, b)) { cerrarHoja(); avisar('Pedido ' + o.folio + ' rechazado. Ya se le avisó.'); } }
+function lnPausa() {
+  const C = moC(); if (C.web !== 1) return ''; const p = C.pausa === 1; if (!p && !esJefeK()) return '';
+  return '<div class="ln-pa' + (p ? ' mal' : '') + '"><span>' + (p ? '<b>El link está en pausa.</b> Nadie puede pedir en línea.' : 'Recibiendo pedidos del link.') + '</span>' + (esJefeK() ? '<button class="btn ' + (p ? '' : 'sec ') + 'pb" onclick="mcPone(\'pausa\',' + (p ? 0 : 1) + ',true);moPintar()">' + (p ? 'Reanudar' : 'Pausar') + '</button>' : '') + '</div>';
+}
+// ---- Configuracion / Mostrador / link
+const LN_P = [['w_efectivo', 'Efectivo al recibir', 'Dice con cuánto paga, para que lleves cambio.'], ['w_transferencia', 'Transferencia', 'Ve tus datos y no entra a cocina hasta que confirmes que llegó.'], ['w_tarjeta', 'Tarjeta al recibir', 'Solo si llevas terminal.']];
+const LN_AJ = [['espera', 'Cuánto tardas normalmente', 'Lo ve antes de pedir. Al aceptar pones el tiempo real.', 5, 180, 5, (v) => v + ' min'], ['minimo', 'Mínimo para envío', 'Sin contar el envío.', 0, 5000, 50, (v) => v ? dinero(v) : 'Sin mínimo']];
+function lnFila(f) { const v = moC()[f[0]]; return '<div class="aj-f" data-l="' + f[0] + '"><div><b>' + f[1] + '</b><p>' + f[2] + '</p></div><div class="aj-p" role="group" aria-label="' + f[1] + '"><button aria-label="Menos" onclick="lnPaso(\'' + f[0] + '\',-1)"' + (v <= f[3] ? ' disabled' : '') + '>' + ICO_PL.menos + '</button><output aria-live="polite">' + f[6](v) + '</output><button aria-label="Más" onclick="lnPaso(\'' + f[0] + '\',1)"' + (v >= f[4] ? ' disabled' : '') + '>' + ICO_PL.mas + '</button></div></div>'; }
+function lnPaso(k, d) { const f = LN_AJ.find((x) => x[0] === k); mcPone(k, Math.min(f[4], Math.max(f[3], moC()[k] + d * f[5])), true); document.querySelector('.aj-f[data-l="' + k + '"]').outerHTML = lnFila(f); }
+function lnConfig(sw) {
+  const C = moC(), D = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], op = (v, a, b) => { let h = ''; for (let m = a; m <= b; m += 30) h += '<option value="' + m + '"' + (m === v ? ' selected' : '') + '>' + rvHT(m) + '</option>'; return h; };
+  let h = '<section class="aj-g"' + (C.web ? ' style="padding-bottom:18px"' : '') + '><h2>Que pidan solos desde un link</h2><p>El mismo link sirve para WhatsApp, Instagram, un llavero NFC o un código QR. Tú aceptas cada pedido antes de que entre a cocina.</p>' + sw('web', 'Recibir pedidos por el link', C.envio ? 'Para llevar y con envío, según lo que tengas prendido arriba.' : 'Para llevar. Si prendes «Con envío», también a domicilio.');
+  if (!C.web) return h + '</section>';
+  h += '<div class="rv-link" style="margin-top:16px"><div class="q">' + qrSvg(lnLink()) + '</div><p><b>' + esc(S.negocio.nombre) + '</b>' + esc(lnLink().replace('https://', '')) + '</p></div><div class="rv-2"><button class="btn pb" onclick="lnCopia(this)">Copiar link</button><a class="btn sec pb" style="display:flex;align-items:center;justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="' + esc(lnLink()) + '">Verlo</a></div></section>';
+  h += '<section class="aj-g"><h2>Cómo te pagan desde el link</h2><p>Paddok no cobra: solo te dice cómo va a pagar cada quien.</p>' + LN_P.map((x) => '<div class="aj-f"><div><b>' + x[1] + '</b><p>' + x[2] + '</p></div><button class="sw" role="switch" aria-label="' + x[1] + '" aria-checked="' + (C[x[0]] === 1) + '" onclick="lnPago(\'' + x[0] + '\')"></button></div>').join('') +
+    (C.w_transferencia || LN.pide ? '<div class="aj-f rv-z"><div><label for="lnB">Datos para la transferencia</label><p>Banco, CLABE y a nombre de quién. Solo los ve quien ya hizo su pedido.</p></div><textarea class="ln-ta" id="lnB" maxlength="300" onchange="lnBanco(this)">' + esc(C.banco) + '</textarea></div>' : '') + '</section>';
+  h += '<section class="aj-g"><h2>Horario del link</h2><p>A qué hora empiezas a recibir pedidos y cuál es la última hora para pedir.</p>' + [1, 2, 3, 4, 5, 6, 0].map((d) => { const s = C.semana[d], si = Array.isArray(s); return '<div class="rv-se"><button class="pb" aria-pressed="' + si + '" aria-label="' + D[d] + (si ? ', abierto' : ', cerrado') + '" onclick="lnDia(' + d + ')">' + D[d] + '</button>' + (si ? '<select aria-label="' + D[d] + ', abre" onchange="lnHora(' + d + ',0,+this.value)">' + op(s[0], 360, 1410) + '</select><select aria-label="' + D[d] + ', último pedido" onchange="lnHora(' + d + ',1,+this.value)">' + op(s[1], s[0], 1710) + '</select>' : '<i>Cerrado</i>') + '</div>'; }).join('') + '<p style="padding:14px 0 16px;margin:0">Los días que marques como cerrados en Reservas también cuentan aquí.</p></section>';
+  h += '<section class="aj-g"><h2>Tiempos y zona</h2><p>Para que el cliente sepa qué esperar.</p>' + LN_AJ.filter((f) => f[0] !== 'minimo' || C.envio).map(lnFila).join('') + (C.envio ? '<div class="aj-f rv-z"><div><label for="lnZ">Hasta dónde entregas</label><p>Lo lee antes de pedir.</p></div><input class="rv-in ln-in" id="lnZ" maxlength="120" placeholder="Centro y zona norte" value="' + esc(C.zona) + '" onchange="mcPone(\'zona\',this.value.trim(),true)"></div>' : '') + '<div class="aj-f rv-z"><div><label for="lnT">Teléfono para dudas</label><p>Le sale el botón de llamar.</p></div><input class="rv-in" id="lnT" type="tel" inputmode="tel" maxlength="20" placeholder="10 números" value="' + esc(rvTel(C.tel)) + '" onchange="lnTel(this)"></div></section>'; return h;
+}
+function lnPago(k) {
+  const C = moC(); if (C[k] === 1) { if (LN_P.filter((x) => C[x[0]] === 1).length === 1) { avisar('Deja al menos una forma de pago.', true); return; } LN.pide = false; mcPone(k, 0); return; }
+  if (k === 'w_transferencia' && !C.banco) { LN.pide = !LN.pide; mcAbrir(); if (LN.pide) { document.getElementById('lnB').focus(); mcDice('Escribe tus datos'); } return; } mcPone(k, 1);
+}
+function lnBanco(n) { const v = n.value.trim(), C = moC(); if (!v && C.w_transferencia === 1) { if (LN_P.filter((x) => C[x[0]] === 1).length === 1) { n.value = C.banco; avisar('Es tu única forma de pago: deja los datos.', true); return; } mcPone('w_transferencia', 0, true); } mcPone('banco', v, true); if (v && LN.pide) { LN.pide = false; mcPone('w_transferencia', 1); } }
+function lnDia(d) { const s = moC().semana.slice(), o = s.find((x) => Array.isArray(x)); s[d] = Array.isArray(s[d]) ? null : (o || [780, 1320]).slice(); mcPone('semana', s); }
+function lnHora(d, i, v) { const s = moC().semana.map((x) => Array.isArray(x) ? x.slice() : null); s[d][i] = v; if (s[d][1] < s[d][0]) s[d][1] = s[d][0]; mcPone('semana', s); }
+function lnTel(n) { const d = n.value.replace(/\D/g, ''); if (d && d.length !== 10 && d.length !== 12 && !(/^\s*\+/.test(n.value) && d.length > 8)) { avisar('Revisa el teléfono: son 10 números.', true); return; } mcPone('tel', n.value.trim(), true); }
+async function lnCopia(b) { try { await navigator.clipboard.writeText(lnLink()); b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar link'; }, 1600); } catch (e) { avisar('No se pudo copiar. Ábrelo y copia la dirección.', true); } }
+// ---- Receta desde la ficha del platillo
+function lnReceta() {
+  if (MN.nuevo) return '<div class="ln-re"><div><b>Receta</b><p>La agregas en cuanto lo guardes: ingredientes y cantidades.</p></div></div>';
+  if (!IV.d) { if (!LN.iv) { LN.iv = true; ivCargar().then(() => { LN.iv = false; lnRepinta(); }); } return '<div class="ln-re"><div><b>Receta</b><p>' + (IV.e ? esc(IV.e) : 'Revisando...') + '</p></div></div>'; }
+  const r = IV.d.recetas[MN.d.id], n = r ? r.length : 0, c = n ? ivCosto(r) : null;
+  return '<div class="ln-re' + (LN.re && !n ? ' toca' : '') + '"><div><b>' + (n ? 'Receta' : LN.re ? 'Ahora su receta' : 'Sin receta') + '</b><p>' + (n ? crPlural(n, 'ingrediente', 'ingredientes') + (c.f.length ? '. Falta el costo de ' + esc(c.f[0]) + '.' : '. Te cuesta ' + dinero(c.c) + ' hacerlo.') : 'Para que descuente inventario y sepas cuánto te cuesta.') + '</p></div><button class="btn ' + (n ? 'sec ' : '') + 'pb" onclick="ivReceta(MN.d.id)">' + (n ? 'Cambiarla' : 'Agregar su receta') + '</button></div>';
+}
+function lnRepinta() { const n = document.getElementById('lnRe'); if (n && MN && MN.d && MN.tipo === 'item') n.innerHTML = lnReceta(); }
 // ---- Configuracion / Mostrador
 const MOG = { t: null, p: {}, va: false, antes: null, cod: null };
 function mcAbrir() {
   const c = document.getElementById('cfg'), C = moC(), y = scrollY, sw = (k, t, d) => '<div class="aj-f"><div><b>' + t + '</b>' + (d ? '<p>' + d + '</p>' : '') + '</div><button class="sw" role="switch" aria-label="' + t + '" aria-checked="' + (C[k] === 1) + '" onclick="mcPone(\'' + k + '\',' + (C[k] === 1 ? 0 : 1) + ')"></button></div>', u = MOG.cod ? new URL('turnos.html?c=' + MOG.cod, location.href).href : '';
   c.innerHTML = '<div class="aj"><div class="mn-cab"><h1>Mostrador</h1><span class="aj-e" id="mcE" role="status">Se guarda solo</span></div><section class="aj-g"><h2>Pedidos sin mesa</h2><p>Cada pedido lleva su número del día y se va directo a cocina.</p>' + sw('on', 'Usar mostrador', 'Aparece «Mostrador» en el menú de meseros y encargados.') + (C.on ? sw('mesas', 'También tengo mesas', 'Si lo apagas, se esconden Salón, Mesas y Reservas.') + sw('llevar', 'Para llevar') + sw('envio', 'Con envío', 'Pide dirección y celular.') : '') + '</section>' +
-    (!C.on ? '' : (C.envio ? '<section class="aj-g"><h2>Envío</h2><p>Se puede cambiar en cada pedido.</p><div class="aj-f"><div><label for="mcC">Costo de envío</label></div><div class="iv-pr" style="width:124px"><input class="pt-i" style="padding-left:30px" id="mcC" inputmode="numeric" maxlength="4" value="' + C.costo + '" onchange="mcCosto(this)"></div></div></section>' : '') + '<section class="aj-g"><h2>Cómo te pagan</h2><p>Paddok solo lo anota para tu corte. La tarjeta se cobra en tu terminal.</p>' + Object.keys(MO_P).map((k) => sw(k, MO_P[k])).join('') + '</section>' +
+    (!C.on ? '' : (C.envio ? '<section class="aj-g"><h2>Envío</h2><p>Se puede cambiar en cada pedido.</p><div class="aj-f"><div><label for="mcC">Costo de envío</label></div><div class="iv-pr" style="width:124px"><input class="pt-i" style="padding-left:30px" id="mcC" inputmode="numeric" maxlength="4" value="' + C.costo + '" onchange="mcCosto(this)"></div></div></section>' : '') + '<section class="aj-g"><h2>Cómo te pagan en el mostrador</h2><p>Paddok solo lo anota para tu corte. La tarjeta se cobra en tu terminal.</p>' + Object.keys(MO_P).map((k) => sw(k, MO_P[k])).join('') + '</section>' + lnConfig(sw) +
       '<section class="aj-g" style="padding-bottom:18px"><h2>Pantalla de «ya está listo»</h2><p>Ábrela en una tele o tablet que vean tus clientes. Solo enseña el número y el primer nombre.</p>' + (u ? '<div class="rv-2"><a class="btn pb" style="display:flex;align-items:center;justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="' + esc(u) + '">Abrirla</a><button class="btn sec pb" onclick="mcCopia(this)">Copiar link</button></div>' : '<p>Abriendo...</p>') + '</section>') + '</div>'; window.scrollTo(0, y);
   if (C.on && !MOG.cod && !MOG.p.on) moLlama('mos_codigo').then((r) => { if (r.data) { MOG.cod = r.data; if (document.getElementById('mcE')) mcAbrir(); } });
 }
