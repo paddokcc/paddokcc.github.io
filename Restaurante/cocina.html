@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Cocina">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icono-180.png">
+<title>Cocina, Paddok</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Atkinson+Hyperlegible:400,700|Big+Shoulders+Display:800,900">
+<style>
+/* Paddok, pantalla de cocina ligera. Escrita para tablets viejas (iOS 10): sin gap, sin funciones modernas */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#23282E;color:#F1F3F5;font-family:"Atkinson Hyperlegible","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:20px;line-height:1.3;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
+button,input{font-family:inherit;-webkit-appearance:none;appearance:none;border:0;border-radius:12px}
+button{touch-action:manipulation;cursor:pointer}
+button:focus,input:focus{outline:3px solid #F9B074;outline-offset:2px}
+.n{font-family:"Big Shoulders Display","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:900}
+.oc{display:none!important}
+#top{overflow:hidden;background:#15181C;padding:12px 18px}
+#top h1{float:left;font-size:30px;line-height:52px;margin-right:18px}
+#top .z{float:left;margin-right:16px;background:#2C3239;border-radius:12px;padding:4px}
+#top .z button{float:left;height:44px;padding:0 18px;font-size:19px;font-weight:700;background:none;color:#F1F3F5;border-radius:9px}
+#top .z button.si{background:#F1F3F5;color:#15181C}
+#cif{float:left;font-size:19px;line-height:52px;color:#C3CAD2}
+#cif b{color:#fff;font-size:24px;margin-right:6px}#cif span{margin-right:20px;white-space:nowrap}
+#top .d{float:right}#hor{float:left;font-size:21px;line-height:52px;margin-right:14px;color:#C3CAD2}
+.bt{height:52px;padding:0 18px;font-size:18px;font-weight:700;background:#2C3239;color:#fff}
+#red{position:fixed;top:0;left:0;right:0;z-index:4;background:#B91C1C;color:#fff;font-size:20px;font-weight:700;padding:12px 18px}
+#cue{padding:8px 8px 120px;overflow:hidden}
+.tk{float:left;width:33.333%;padding:8px}
+.sal{clear:both}
+.pa{background:#FBFBF4;color:#15181C;border-radius:6px;overflow:hidden;padding-bottom:14px}
+.ca{overflow:hidden;padding:12px 16px 10px;background:#15803D;color:#fff}
+.med .ca{background:#FBBF24;color:#15181C}.mal .ca{background:#C81E1E;color:#fff}
+.me{float:left;font-size:48px;line-height:46px}.me small{display:block;font-family:"Atkinson Hyperlegible","Helvetica Neue",Helvetica,sans-serif;font-size:16px;line-height:20px;font-weight:700}
+.ti{float:right;font-size:46px;line-height:66px}.ti small{font-size:22px;margin-left:4px}
+.mt{padding:9px 16px 7px;font-size:17px;color:#454B52}
+.al{display:block;margin:2px 12px 10px;padding:10px 12px;border-radius:8px;background:#B91C1C;color:#fff;font-size:21px;line-height:1.3;font-weight:700}
+.al small{display:block;font-size:17px;margin-top:2px}
+.it{position:relative;padding:9px 14px 9px 58px;min-height:50px;font-size:25px;line-height:1.2;font-weight:700;border-top:2px dashed #D3D5CC;word-wrap:break-word}
+.it i{position:absolute;left:16px;top:5px;font-style:normal;font-size:36px;line-height:38px}
+.it u,.nt u{text-decoration:none;background:#FFE86B;padding:1px 5px;font-size:21px;line-height:1.35;-webkit-box-decoration-break:clone}
+.it u{display:table;margin-top:4px}
+.it.x{color:#5F656C;text-decoration:line-through}
+.nt{padding:9px 16px;border-top:2px dashed #D3D5CC}
+.li{display:block;width:100%;width:-webkit-calc(100% - 28px);width:calc(100% - 28px);margin:10px 14px 0;height:84px;border-radius:12px;background:#15181C;color:#FBFBF4;font-size:36px;letter-spacing:1px}
+.li:active{background:#15803D}.li[disabled]{background:#5F656C}
+.nue .pa{-webkit-animation:br 1s ease-in-out 5;animation:br 1s ease-in-out 5}
+@-webkit-keyframes br{50%{-webkit-box-shadow:0 0 0 7px #F97316}}@keyframes br{50%{box-shadow:0 0 0 7px #F97316}}
+@media (prefers-reduced-motion:reduce){.nue .pa{-webkit-animation:none;animation:none;box-shadow:0 0 0 7px #F97316}}
+h2{clear:both;font-size:24px;padding:22px 8px 8px}
+.ve{float:left;margin:4px 8px;padding:8px 16px;border-radius:10px;background:#15181C;font-size:26px;line-height:34px}.ve small{font-family:"Atkinson Hyperlegible","Helvetica Neue",Helvetica,sans-serif;font-size:17px;font-weight:400;margin-left:6px;color:#C3CAD2}
+.ve.mal{background:#C81E1E}.ve.mal small{color:#fff}
+.vac{text-align:center;padding:90px 20px}.vac b{display:block;font-size:38px;margin-bottom:8px}.vac{color:#C3CAD2}.vac b{color:#fff}
+#avi{position:fixed;left:16px;right:16px;bottom:16px;background:#FBFBF4;color:#15181C;border-radius:14px;padding:12px 14px 12px 22px;font-size:22px;font-weight:700;line-height:56px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.5);z-index:5}
+#avi button{float:right;height:56px;padding:0 24px;font-size:21px;font-weight:700;background:#15181C;color:#fff}
+#avi.mal{background:#B91C1C;color:#fff;line-height:1.35;padding:18px 22px}
+.pan{max-width:440px;margin:0 auto;padding:48px 24px}
+.pan .m{font-size:46px;line-height:1.05;letter-spacing:.5px}.pan p{font-size:19px;color:#C3CAD2;margin:8px 0 22px}
+.pan label{display:block;font-size:18px;font-weight:700;margin-bottom:16px}
+.pan input{display:block;width:100%;height:60px;margin-top:6px;padding:0 16px;font-size:22px;background:#FBFBF4;color:#15181C}
+.go{display:block;width:100%;min-height:72px;padding:10px 20px;background:#F97316;color:#17100B;font-size:26px;font-weight:700}
+.go small{display:block;font-size:17px;font-weight:400;margin-top:2px}.go[disabled]{opacity:.6}
+.er{background:#B91C1C;color:#fff;border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:18px;font-weight:700}
+@media (max-width:900px){.tk{width:50%}}
+@media (min-width:1400px){.tk{width:25%}}
+@media (max-width:560px){.tk{width:100%}#cif span+span{display:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="pan"><div class="m n">Abriendo...</div><p>Si se queda aquí, revisa el WiFi y vuelve a cargar la página.</p></div></div>
+<script>
+(function () {
+  var URL_BASE = window.PD_URL || 'https://ifqjxywiarokhsypqvoh.supabase.co', LLAVE = 'sb_publishable_P6rGQIrZ2V2yxqvnOk8sVQ_6sh9IZo-', DOMINIO = '@personal.paddokcc.github.io';
+  var CADA = 4000, app = document.getElementById('app');
+  var S = { ses: null, yo: null, neg: null, zona: 'cocina', barra: false, mesas: {}, per: {}, ord: {}, ped: [], vistos: null, nuevos: {}, tach: {}, sale: {}, dif: 0, bien: 0, turno: false, firma: '', guarda: {} };
+
+  function $(i) { return document.getElementById(i); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function lee(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function pon(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ahora() { return new Date().getTime() + S.dif; }
+  // iOS viejo no entiende todas las fechas de la base: se leen a mano
+  function ms(f) { var m = /^(\d+)-(\d+)-(\d+)[T ](\d+):(\d+):(\d+)(?:\.(\d+))?(Z|[+-]\d\d(?::?\d\d)?)?$/.exec(f || ''); if (!m) return ahora(); var z = m[8] && m[8] !== 'Z' ? m[8].replace(':', '') : '+0000', o = (Number(z.substr(1, 2)) * 60 + Number(z.substr(3, 2) || 0)) * (z.charAt(0) === '-' ? -1 : 1); return Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) - o * 60000; }
+  function min(f) { return Math.max(0, Math.floor((ahora() - ms(f)) / 60000)); }
+  function hora(t) { var d = new Date(t), h = d.getHours(), m = d.getMinutes(); return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' am' : ' pm'); }
+
+  // ---------- Comunicacion ----------
+  function manda(met, ruta, cuerpo, cb, cab) {
+    var x = new XMLHttpRequest(), ya = false;
+    function fin(e, d) { if (ya) return; ya = true; cb(e, d); }
+    x.open(met, URL_BASE + ruta, true); x.timeout = 15000; x.setRequestHeader('apikey', LLAVE); x.setRequestHeader('Content-Type', 'application/json');
+    if (S.ses && ruta.indexOf('/auth/') !== 0) x.setRequestHeader('Authorization', 'Bearer ' + S.ses.a); if (cab) x.setRequestHeader('Prefer', cab);
+    x.onload = function () { var d = null; try { d = x.responseText ? JSON.parse(x.responseText) : null; } catch (e) {} if (x.status >= 200 && x.status < 300) fin(null, d); else fin({ st: x.status, m: (d && (d.message || d.msg || d.error_description || d.error_code)) || '', c: d && d.error_code }, null); };
+    x.onerror = x.ontimeout = function () { fin({ st: 0, m: '' }, null); };
+    x.send(cuerpo ? JSON.stringify(cuerpo) : null);
+  }
+  function guardaSes(d) { S.ses = { a: d.access_token, r: d.refresh_token, v: new Date().getTime() + (d.expires_in || 3600) * 1000, u: d.user.id }; pon('pd_cocina', S.ses); }
+  // La llave dura una hora: se renueva sola, una sola a la vez
+  var esperan = null;
+  function renueva(cb) {
+    if (esperan) { esperan.push(cb); return; } esperan = [cb];
+    manda('POST', '/auth/v1/token?grant_type=refresh_token', { refresh_token: S.ses.r }, function (e, d) {
+      var l = esperan, i = 0; esperan = null; if (!e) guardaSes(d);
+      if (e && (e.st === 400 || e.st === 401 || e.st === 403)) { sal('Tu sesi\u00f3n termin\u00f3. Entra otra vez.'); return; }
+      for (; i < l.length; i++) l[i](e);
+    });
+  }
+  function pide(met, ruta, cuerpo, cb, cab) {
+    function va(otra) { manda(met, ruta, cuerpo, function (e, d) { if (e && e.st === 401 && !otra) { renueva(function (x) { if (x) cb(x); else va(true); }); return; } cb(e, d); }, cab); }
+    if (S.ses.v - new Date().getTime() < 300000) renueva(function (x) { if (x) cb(x); else va(false); }); else va(false);
+  }
+
+  // ---------- Entrada ----------
+  function entrada(err, us) {
+    app.innerHTML = '<form class="pan" id="fo"><div class="m n">Pantalla de cocina</div><p>Entra con el usuario de cocina o barra.</p>' + (err ? '<div class="er" role="alert">' + esc(err) + '</div>' : '') +
+      '<label>Usuario o correo<input id="us" type="text" autocapitalize="none" autocorrect="off" autocomplete="username" spellcheck="false" value="' + esc(us || lee('pd_cocina_us') || '') + '"></label><label>PIN o contrase\u00f1a<input id="pi" type="password" autocomplete="current-password"></label><button class="go" id="en" type="submit">Entrar</button></form>';
+    $('fo').onsubmit = function (ev) {
+      ev.preventDefault(); var u = $('us').value.replace(/\s/g, '').toLowerCase(), c = $('pi').value, corto = u.indexOf('@') === -1; if (!u || !c) { entrada('Escribe tu usuario y tu PIN.', u); return; }
+      $('en').disabled = true; $('en').innerHTML = 'Entrando...';
+      manda('POST', '/auth/v1/token?grant_type=password', { email: corto ? u + DOMINIO : u, password: corto ? c.replace(/\s/g, '') : c }, function (e, d) {
+        if (e) { entrada(e.st === 0 ? 'No hay internet. Intenta otra vez.' : /ban/i.test(e.m + e.c) ? 'Tu acceso est\u00e1 dado de baja. Habla con tu encargado.' : e.st === 429 ? 'Demasiados intentos. Espera unos minutos.' : e.st === 400 ? 'Ese usuario o PIN no es correcto.' : 'No se pudo entrar. Intenta otra vez.', u); return; }
+        guardaSes(d); pon('pd_cocina_us', u); arranca();
+      });
+    };
+  }
+  function sal(m) { S.ses = null; S.yo = null; S.turno = false; S.vistos = null; S.ped = []; S.nuevos = {}; S.sale = {}; pon('pd_cocina', null); clearTimeout(tVu); entrada(typeof m === 'string' ? m : ''); }
+  function arranca() {
+    app.innerHTML = '<div class="pan"><div class="m n">Abriendo...</div></div>';
+    pide('GET', '/rest/v1/personal?select=id,nombre,rol,activo,negocio_id&id=eq.' + S.ses.u, null, function (e, d) {
+      if (e) { falloAbrir(); return; } var y = d && d[0]; if (!y || !y.activo) { sal('Tu usuario no est\u00e1 dado de alta en ning\u00fan restaurante.'); return; }
+      if (['cocina', 'barra', 'dueno', 'gerente'].indexOf(y.rol) === -1) { sal('Este usuario no es de cocina ni de barra.'); return; }
+      S.yo = y; S.zona = y.rol === 'barra' ? 'barra' : y.rol === 'cocina' ? 'cocina' : lee('pd_cocina_z') || 'cocina';
+      datos(function (e2) { if (e2) { falloAbrir(); return; } empieza(); });
+    });
+  }
+  function falloAbrir() { if (!S.ses) return; app.innerHTML = '<div class="pan"><div class="m n">Sin internet</div><p>Revisa el WiFi. Lo intento otra vez solo en unos segundos.</p><button class="go" id="ot">Intentar ahora</button></div>'; var t = setTimeout(arranca, 8000); $('ot').onclick = function () { clearTimeout(t); arranca(); }; }
+  function empieza() {
+    app.innerHTML = '<div class="pan"><div class="m n">' + esc(S.neg.nombre) + '</div><p>' + (S.zona === 'barra' ? 'Pantalla de barra' : 'Pantalla de cocina') + '. Sube el volumen antes de empezar.</p><button class="go" id="em">Empezar turno<small>Activa el sonido de los pedidos</small></button></div>';
+    $('em').onclick = function () { S.turno = true; S.ini = 0; S.bien = 0; suena(1); pantalla(); vuelta(); };
+  }
+
+  // ---------- Datos ----------
+  function datos(cb) {
+    var n = S.yo.negocio_id, faltan = 4, mal = null; function uno(e) { mal = mal || e; if (--faltan === 0) { S.dat = new Date().getTime(); cb(mal); } }
+    pide('GET', '/rest/v1/negocios?select=nombre,config&id=eq.' + n, null, function (e, d) { if (!e && d[0]) S.neg = d[0]; uno(e); });
+    pide('GET', '/rest/v1/mesas?select=id,numero,nombre,mesero_id&negocio_id=eq.' + n, null, function (e, d) { if (!e) { S.mesas = {}; for (var i = 0; i < d.length; i++) S.mesas[d[i].id] = d[i]; } uno(e); });
+    pide('GET', '/rest/v1/personal?select=id,nombre&negocio_id=eq.' + n, null, function (e, d) { if (!e) for (var i = 0; i < d.length; i++) S.per[d[i].id] = d[i].nombre; uno(e); });
+    pide('GET', '/rest/v1/menu_items?select=id&destino=eq.barra&limit=1&negocio_id=eq.' + n, null, function (e, d) { if (!e) S.barra = d.length > 0; uno(e); });
+  }
+  // La hora de una tablet vieja puede estar mal: se compara con la del servidor de la pagina
+  function reloj() { try { var x = new XMLHttpRequest(); x.open('HEAD', location.pathname + '?h=' + new Date().getTime(), true); x.onload = function () { var d = x.getResponseHeader('Date'), v = d ? Date.parse(d) - new Date().getTime() : 0; if (!isNaN(v)) S.dif = Math.abs(v) > 20000 ? v : 0; }; x.send(); } catch (e) {} }
+  var tVu = null, corre = 0;
+  function vuelta() {
+    clearTimeout(tVu); if (!S.turno) return; var yo = ++corre; function otra() { if (yo === corre && S.turno) { clearTimeout(tVu); tVu = setTimeout(vuelta, CADA); } }
+    if (document.hidden) { otra(); return; }
+    if (new Date().getTime() - S.dat > 300000) { S.dat = new Date().getTime(); datos(function () {}); reloj(); }
+    var desde = new Date(ahora() - 18 * 3600000).toISOString();
+    pide('GET', '/rest/v1/pedidos?select=id,estado,destino,nota,alergia,alergia_ok_por,alergia_ok_at,creado_at,capturado_at,listo_at,visita_id,mesa_id,pedido_items(id,nombre,variante,nota,cantidad)&negocio_id=eq.' + S.yo.negocio_id + '&estado=in.(capturado,preparando,listo)&creado_at=gte.' + desde + '&order=creado_at', null, function (e, d) {
+      if (yo !== corre || !S.turno) return; if (e) { pinta(); otra(); return; }
+      var pi = [], i, fm = false; for (i = 0; i < d.length; i++) { if (!S.mesas[d[i].mesa_id]) fm = true; if (S.ord[d[i].visita_id] === undefined && (!S.mesas[d[i].mesa_id] || S.mesas[d[i].mesa_id].numero === 0)) pi.push(d[i].visita_id); }
+      if (fm) S.dat = 0;
+      function listo() { S.bien = new Date().getTime(); llega(d); otra(); }
+      if (!pi.length) { listo(); return; }
+      pide('GET', '/rest/v1/ordenes?select=id,folio,nombre,tipo&id=in.(' + pi.join(',') + ')', null, function (e2, o) { if (yo !== corre || !S.turno) return; var k; if (!e2) { for (k = 0; k < pi.length; k++) S.ord[pi[k]] = null; for (k = 0; k < o.length; k++) S.ord[o[k].id] = o[k]; } listo(); });
+    });
+  }
+  function porHacer(p) { return p.estado === 'capturado' || p.estado === 'preparando'; }
+  function mio(p) { return (p.destino || 'cocina') === S.zona && p.pedido_items.length > 0; }
+  function llega(d) {
+    var i, p, hay = false, v = {};
+    for (i = 0; i < d.length; i++) { p = d[i]; if (S.sale[p.id]) { if (S.sale[p.id].a === p.estado) { if (!S.sale[p.id].va) delete S.sale[p.id]; } else p.estado = S.sale[p.id].a; } }
+    S.ped = d; d.sort(function (a, b) { return ms(a.capturado_at || a.creado_at) - ms(b.capturado_at || b.creado_at); });
+    for (i = 0; i < d.length; i++) if (mio(d[i]) && porHacer(d[i])) { v[d[i].id] = 1; if (S.vistos && !S.vistos[d[i].id]) { hay = true; S.nuevos[d[i].id] = new Date().getTime(); } }
+    S.vistos = v; pinta(); if (hay) suena(3);
+  }
+
+  // ---------- Pantalla ----------
+  function lugar(p) {
+    var o = S.ord[p.visita_id], m = S.mesas[p.mesa_id], x; if (o) return { pre: 'Pedido', num: String(o.folio), meta: [o.nombre, { aqui: 'Para aqu\u00ed', llevar: 'Para llevar', envio: 'A domicilio' }[o.tipo]].filter(Boolean).join(', '), voz: 'Pedido ' + o.folio };
+    if (!m) return { pre: 'Mesa', num: '?', meta: '', voz: 'Mesa' }; var q = S.per[m.mesero_id] || 'Sin mesero';
+    if (!m.nombre) return { pre: 'Mesa', num: String(m.numero), meta: q, voz: 'Mesa ' + m.numero };
+    x = /^(\S.*?)\s*(\d+)$/.exec(m.nombre); return x ? { pre: x[1], num: x[2], meta: q, voz: m.nombre } : { pre: '', num: m.nombre, meta: q, voz: m.nombre };
+  }
+  function cfg(k, d) { var c = S.neg.config || {}; return c[k] != null ? c[k] : d; }
+  function pantalla() {
+    var jefe = S.yo.rol === 'dueno' || S.yo.rol === 'gerente'; S.firma = '';
+    app.innerHTML = '<div id="top">' + (jefe && S.barra ? '<div class="z"><button data-z="cocina">Cocina</button><button data-z="barra">Barra</button></div>' : '<h1>' + (S.zona === 'barra' ? 'Barra' : 'Cocina') + '</h1>') + '<div id="cif"></div><div class="d"><span id="hor"></span><button class="bt" data-s="1">Salir</button></div></div><div id="red" class="oc" role="alert"></div><div id="cue"><div class="vac"><b>Cargando...</b></div></div>';
+  }
+  function pinta() {
+    if (!S.turno || !$('cue')) return;
+    var r = $('red'); if (!S.ini) S.ini = new Date().getTime();
+    r.className = new Date().getTime() - (S.bien || S.ini) > 15000 ? '' : 'oc'; r.textContent = S.bien ? 'Sin internet. Lo que ves es de las ' + hora(S.bien + S.dif) + ' y pueden faltar pedidos.' : 'Sin internet. Todav\u00eda no se pudieron traer los pedidos.';
+    $('hor').textContent = hora(ahora()); if (!S.bien) return;
+    var h = [], l = [], i, k, p, u, e, c, t, nar = cfg('cocina_naranja', 10), roj = cfg('cocina_rojo', 15), ml = cfg('min_listo', 4), b = document.querySelectorAll('#top [data-z]');
+    for (i = 0; i < b.length; i++) b[i].className = b[i].getAttribute('data-z') === S.zona ? 'si' : '';
+    for (i = 0; i < S.ped.length; i++) if (mio(S.ped[i])) (porHacer(S.ped[i]) ? h : S.ped[i].estado === 'listo' ? l : []).push(S.ped[i]);
+    l.sort(function (a, z) { return ms(a.listo_at) - ms(z.listo_at); });
+    $('cif').innerHTML = '<span><b>' + h.length + '</b>por hacer</span>' + (h.length ? '<span><b>' + min(h[0].capturado_at || h[0].creado_at) + ' min</b>la m\u00e1s vieja</span>' : '');
+    var col = window.innerWidth <= 560 ? 1 : window.innerWidth <= 900 ? 2 : window.innerWidth >= 1400 ? 4 : 3, out = '';
+    for (i = 0; i < h.length; i++) {
+      p = h[i]; u = lugar(p); e = min(p.capturado_at || p.creado_at); c = e >= roj ? 'mal' : e >= nar ? 'med' : ''; t = '';
+      for (k = 0; k < p.pedido_items.length; k++) { var x = p.pedido_items[k], s = [x.variante, x.nota].filter(Boolean).join(', '); t += '<div class="it' + (S.tach[x.id] ? ' x' : '') + '" data-t="' + x.id + '"><i class="n">' + x.cantidad + '</i>' + esc(x.nombre) + (s ? '<u>' + esc(s) + '</u>' : '') + '</div>'; }
+      out += (i && i % col === 0 ? '<div class="sal"></div>' : '') + '<div class="tk ' + c + (S.nuevos[p.id] ? ' nue' : '') + '"><div class="pa"><div class="ca"><div class="me n"><small>' + esc(u.pre) + '</small>' + esc(u.num) + '</div><div class="ti n">' + e + '<small>min</small></div></div><div class="mt">' + esc(u.meta) + (u.meta ? ', ' : '') + hora(ms(p.capturado_at || p.creado_at)) + '</div>' +
+        (p.alergia ? '<span class="al">ALERGIA: ' + esc(p.alergia) + '<small>' + (p.alergia_ok_at ? 'Confirmada por ' + esc(p.alergia_ok_por || 'el personal') + ', ' + hora(ms(p.alergia_ok_at)) : 'Sin confirmar: pregunta antes de prepararlo') + '</small></span>' : '') + t + (p.nota ? '<div class="nt"><u>' + esc(p.nota) + '</u></div>' : '') + '<button class="li n" data-l="' + p.id + '" aria-label="' + esc(u.voz) + ' listo">LISTO</button></div></div>';
+    }
+    if (!h.length) out = '<div class="vac"><b>Sin comandas</b>Cuando llegue un pedido, aparece aqu\u00ed y suena.</div>';
+    if (l.length) { out += '<h2>' + (S.zona === 'barra' ? 'En la barra, por entregar' : 'En la ventana, por entregar') + '</h2>'; for (i = 0; i < l.length; i++) { u = lugar(l[i]); e = min(l[i].listo_at || l[i].creado_at); out += '<div class="ve n' + (e >= ml ? ' mal' : '') + '">' + esc(u.pre ? u.pre + ' ' + u.num : u.num) + '<small>' + e + ' min</small></div>'; } }
+    if (out !== S.firma) { S.firma = out; $('cue').innerHTML = out; }
+  }
+  var tAv = null;
+  function avisa(x, mal, id) { var n = $('avi'); if (n) n.parentNode.removeChild(n); n = document.createElement('div'); n.id = 'avi'; n.className = mal ? 'mal' : ''; n.setAttribute('role', 'status'); n.innerHTML = (id ? '<button data-d="' + id + '">Deshacer</button>' : '') + esc(x); document.body.appendChild(n); clearTimeout(tAv); tAv = setTimeout(quita, mal ? 7000 : 8000); }
+  function quita() { var n = $('avi'); if (n) n.parentNode.removeChild(n); }
+  function busca(id) { for (var i = 0; i < S.ped.length; i++) if (String(S.ped[i].id) === String(id)) return S.ped[i]; return null; }
+  // Se mueve al instante y se guarda por detras; si no se pudo, regresa y lo dice
+  function cambia(id, a) {
+    var p = busca(id), de, si = a === 'listo'; if (!p || p.estado === a || (S.sale[p.id] && S.sale[p.id].va)) return; de = { e: p.estado, l: p.listo_at };
+    S.sale[p.id] = { a: a, va: true }; p.estado = a; p.listo_at = si ? new Date(ahora()).toISOString() : null; delete S.nuevos[p.id]; pinta(); if (si) avisa(lugar(p).voz + ': listo. Ya le avisamos al mesero.', false, id);
+    pide('PATCH', '/rest/v1/pedidos?select=id&id=eq.' + p.id + '&estado=' + (si ? 'in.(capturado,preparando)' : 'eq.listo'), { estado: a, listo_at: p.listo_at }, function (e, d) {
+      if (!S.turno) return; if (S.sale[p.id]) S.sale[p.id].va = false;
+      if (e) { delete S.sale[p.id]; var q = busca(id); if (q) { q.estado = de.e; q.listo_at = de.l; if (S.vistos) S.vistos[q.id] = 1; } pinta(); avisa('No se guard\u00f3: ' + lugar(p).voz + ' sigue ' + (si ? 'por hacer' : 'en la ventana') + '. ' + (e.st === 0 ? 'Revisa el internet y toca otra vez.' : 'Toca otra vez.'), true); return; }
+      if (!d || !d.length) { delete S.sale[p.id]; if (!si) avisa('Ya no se puede deshacer: el mesero ya lo recogi\u00f3.', true); } else if (S.vistos) S.vistos[p.id] = 1;
+      vuelta();
+    }, 'return=representation');
+  }
+  function sube(n, a) { while (n && n !== document) { if (n.getAttribute && n.getAttribute(a) != null) return n.getAttribute(a); n = n.parentNode; } return null; }
+  document.addEventListener('click', function (ev) {
+    var v, n = ev.target; if (!S.turno) return;
+    if ((v = sube(n, 'data-l'))) cambia(v, 'listo'); else if ((v = sube(n, 'data-d'))) { quita(); cambia(v, 'preparando'); }
+    else if ((v = sube(n, 'data-t'))) { if (S.tach[v]) delete S.tach[v]; else S.tach[v] = 1; pinta(); }
+    else if ((v = sube(n, 'data-z'))) { S.zona = v; pon('pd_cocina_z', v); S.vistos = null; S.nuevos = {}; pinta(); vuelta(); }
+    else if (sube(n, 'data-s')) { if (n.getAttribute('data-c')) { quita(); manda2(); sal(''); } else { n.setAttribute('data-c', '1'); n.textContent = '\u00bfSalir? Toca otra vez'; setTimeout(function () { n.removeAttribute('data-c'); n.textContent = 'Salir'; }, 4000); } }
+  });
+  function manda2() { try { var x = new XMLHttpRequest(); x.open('POST', URL_BASE + '/auth/v1/logout?scope=local', true); x.setRequestHeader('apikey', LLAVE); x.setRequestHeader('Authorization', 'Bearer ' + S.ses.a); x.send(); } catch (e) {} }
+
+  // ---------- Sonido ----------
+  var au = null;
+  function suena(n) {
+    var A = window.AudioContext || window.webkitAudioContext, i, k, o, g, t; if (!A) return;
+    try { if (!au) au = new A(); if (au.resume) au.resume(); t = au.currentTime + 0.06; for (k = 0; k < n; k++) for (i = 0; i < 3; i++) { o = au.createOscillator(); g = au.createGain(); o.type = 'square'; o.frequency.value = [880, 1180, 1480][i]; var z = t + k * 0.95 + i * 0.22; g.gain.setValueAtTime(0.0001, z); g.gain.linearRampToValueAtTime(0.55, z + 0.02); g.gain.linearRampToValueAtTime(0.0001, z + 0.2); o.connect(g); g.connect(au.destination); o.start(z); o.stop(z + 0.22); } } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && S.turno) { if (au && au.resume) try { au.resume(); } catch (e) {} vuelta(); } });
+  document.addEventListener('touchend', function () { if (au && au.state !== 'running' && au.resume) try { au.resume(); } catch (e) {} });
+  setInterval(function () { var k, t = new Date().getTime(); for (k in S.nuevos) if (t - S.nuevos[k] > 6000) delete S.nuevos[k]; pinta(); }, 5000);
+  window.onresize = pinta;
+
+  reloj(); S.ses = lee('pd_cocina'); if (S.ses && S.ses.r && S.ses.u) arranca(); else { S.ses = null; entrada(''); }
+  window.PDC = S;
+})();
+</script>
+</body>
+</html>
