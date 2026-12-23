@@ -767,6 +767,17 @@ button.m.rv-ap{opacity:1!important}button.m.rv-ap .e{color:var(--texto);font-wei
 @media (min-width:761px) and (max-width:1360px){.tabs.tabs-varias .tl{display:none}.tabs.tabs-varias .tc{display:inline}.tabs.tabs-varias button{padding:8px 9px;gap:6px}.engrane em{display:none}}
 @media (min-width:761px) and (max-width:1120px){.tabs.tabs-varias .ti{display:none}.tabs.tabs-varias{gap:0}}@media (min-width:761px) and (max-width:900px){.barra-top>span{display:none}.tabs.tabs-varias button{padding:8px 7px;font-size:13.5px}}
 
+/* v24: cerrar mesa */
+.rv-bu{position:relative;margin:0 0 14px}.rv-bu input{width:100%;min-height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:var(--capa);color:var(--texto);padding:0 52px 0 46px;font:500 16px Inter,sans-serif;-webkit-appearance:none;appearance:none}.rv-bu input::placeholder{color:#A9AEB6}.rv-bu input::-webkit-search-cancel-button{display:none}.rv-bu>svg{position:absolute;left:15px;top:16px;width:20px;height:20px;color:#A9AEB6;pointer-events:none}.rv-bu button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:transparent;color:#C7CBD1;display:flex;align-items:center;justify-content:center;border-radius:11px}.rv-bu button svg{width:20px;height:20px}.rv-bu button[hidden]{display:none}
+#rv.busca #rvD{display:none}#rvR h3{margin:18px 0 10px;font-size:16.5px}#rvR h3:first-child{margin-top:0}#rvR h3::first-letter{text-transform:uppercase}
+.rv-gt{margin:0 0 10px;font-size:15px;color:#C7CBD1;line-height:1.45}.rv-gt b{color:var(--texto);font-size:17px}
+.rv-g .m0.t{border-top:0;border-bottom:0;border-left:0;color:inherit;text-align:left;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.rv-g .m0.t:hover{background:var(--hundido)}}
+@media (max-width:1099px){.rv-dos.v-lista .rv-de{display:none}}
+@media (max-width:560px){.rv-h{font-size:16.5px!important;letter-spacing:-.05em}}
+.ce h2{margin:4px 0 0;font-size:24px;letter-spacing:-.02em}.ce .ce-t{font:400 40px/1.1 Michroma,Inter,sans-serif;letter-spacing:-.045em;margin:16px 0 6px;font-variant-numeric:tabular-nums}.ce>p{margin:0;font-size:16px;line-height:1.5;color:#C7CBD1}
+.ce-f{background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.45);border-radius:14px;padding:13px 15px;margin:16px 0 0}.ce-f b{display:block;font-size:16px;color:#FDBA74;margin-bottom:3px}.ce-f span{display:block;font-size:15px;line-height:1.45}
+.ce-b{display:grid;gap:10px;margin-top:20px}.ce-b .btn{min-height:56px;font-size:17px}
 /* Pantalla de cocina: comandas colgadas del riel (se lee a 3 metros, se toca con nudillos) */
 .k{--acero:#1B1F23;--acero2:#252A30;--acero3:#323840;--riel:#8E98A3;--papel:#F6F7F3;--tinta:#16130F;--tinta2:#5B554E;--marca:#FFE266;
   --ok:#22C55E;--ok-t:#052E16;--med:#F59E0B;--med-t:#3B2300;--mal:#EF4444;--mal-t:#FFFFFF;
@@ -1099,12 +1110,19 @@ async function accion(tipo, id, btn) {
     : tipo === 'listo' ? async () => { await sb.from('pedidos').update({ estado: 'preparando', listo_at: null }).eq('id', id); await cargarTodo(); pintar(); } : null;
   avisar(tipo === 'listo' && S.tab === 'cocina' ? 'Listo: ' + (mesaDe((S.pedidos.find((x) => x.id === id) || {}).mesa_id).nombre || 'Mesa ' + mesaDe((S.pedidos.find((x) => x.id === id) || {}).mesa_id).numero) + '. Ya le avisamos al mesero.' : { capturar: comandero() ? 'Enviado a cocina.' : 'Capturado. La cocina ya lo tiene.', llamado: 'Atendido.', entregar: 'Entregado.', empezar: 'En preparación.', listo: 'Listo: ya le avisamos al mesero.' }[tipo] || 'Hecho.', false, deshacer);
 }
-async function cerrarMesa(mesaId, btn) {
-  if (!confirm('¿Cerrar la mesa? Úsalo cuando el cliente ya pagó y se fue.')) return;
-  if (btn) btn.disabled = true;
-  const { error } = await sb.rpc('personal_cerrar_mesa', { p_mesa: mesaId });
-  if (error) { avisar(error.message, true); if (btn) btn.disabled = false; return; }
-  cerrarHoja(); await cargarTodo(); pintar(); avisar('Mesa cerrada. Queda libre.');
+// v24: letrero propio. Ensena la cuenta y avisa si algo quedo a medias
+function cerrarMesa(mesaId) {
+  const m = mesaDe(mesaId), v = visitaAbierta(mesaId); if (!v) { cerrarHoja(); return; }
+  const ps = S.pedidos.filter((p) => p.visita_id === v.id && p.estado !== 'cancelado'), total = ps.reduce((a, p) => a + itemsDe(p.id).reduce((t, i) => t + i.cantidad * Number(i.precio || 0), 0), 0);
+  const nom = m.nombre || 'Mesa ' + m.numero, falta = ps.filter((p) => p.estado !== 'entregado'), que = { nuevo: comandero() ? 'sin enviar a cocina' : 'sin pasar a caja', capturado: 'en preparación', preparando: 'en preparación', listo: 'listo y sin entregar' };
+  abrirHoja('<div class="ce"><h2>' + (ps.length ? '¿Ya pagaron en ' : '¿Dejar libre ') + esc(/^Mesa /.test(nom) ? nom.replace('Mesa', 'la mesa') : nom) + '?</h2>' + (comandero() && total ? '<div class="ce-t">' + dinero(total) + '</div>' : '<div style="height:10px"></div>') + '<p>' + (ps.length ? 'Llevan ' + fmtMin(minDesde(v.abierta_at)) + ' sentados. ' : 'No pidieron nada. ') + 'Al cerrarla queda libre para los que siguen.</p>' +
+    (falta.length ? '<div class="ce-f"><b>' + (falta.length === 1 ? 'Hay un pedido a medias' : 'Hay ' + falta.length + ' pedidos a medias') + '</b>' + falta.slice(0, 3).map((p) => '<span>' + esc(textoItems(p.id)) + ': ' + que[p.estado] + '</span>').join('') + (falta.length > 3 ? '<span>y ' + (falta.length - 3) + ' más</span>' : '') + '</div>' : '') +
+    '<p class="pl-error" id="ceE" role="alert" style="margin:14px 0 0" hidden></p><div class="ce-b"><button class="btn pb" id="ceS" onclick="cerrarMesaYa(\'' + mesaId + '\',this)">' + (ps.length ? 'Sí, cerrar mesa' : 'Dejarla libre') + '</button><button class="btn sec pb" onclick="hojaMesa(\'' + mesaId + '\')">Todavía no</button></div></div>'); S.hojaMesa = null;
+}
+async function cerrarMesaYa(mesaId, b) {
+  b.disabled = true; b.textContent = 'Cerrando...'; let r; try { r = await sb.rpc('personal_cerrar_mesa', { p_mesa: mesaId }); } catch (e) { r = { error: { message: 'network' } }; }
+  if (r.error) { b.disabled = false; b.textContent = 'Intentar de nuevo'; const e = document.getElementById('ceE'); if (e) { e.textContent = sinRed(r.error) ? 'No hay internet. La mesa sigue abierta.' : r.error.message; e.hidden = false; } return; }
+  const m = mesaDe(mesaId); cerrarHoja(); await cargarTodo(); pintar(); avisar((m.nombre || 'Mesa ' + m.numero) + ' quedó libre.');
 }
 async function alternarAgotado(itemId) {
   const it = S.menu.find((x) => x.id === itemId);
@@ -1113,16 +1131,6 @@ async function alternarAgotado(itemId) {
   await cargarTodo(); pintar();
   avisar(it.disponible ? it.nombre + ' marcado como agotado. Ya no se puede pedir desde las mesas.' : it.nombre + ' disponible otra vez.');
 }
-async function reiniciarDemo(btn) {
-  if (!confirm('¿Reiniciar la demo? Se borran las visitas y pedidos de hoy y se siembra un turno nuevo.')) return;
-  btn.disabled = true; btn.textContent = 'Reiniciando...';
-  const { error } = await sb.rpc('demo_reiniciar');
-  if (error) { avisar(error.message, true); btn.disabled = false; btn.textContent = 'Reiniciar demo'; return; }
-  await cargarTodo(); pintar(); avisar('Demo lista con casos reales.');
-}
-
-// ---------- Pintar ----------
-// v10: no redibujar mientras el dedo esta encima de algo (si no, el toque se pierde)
 let TOCANDO = false, PINTAR_LUEGO = false;
 document.addEventListener('pointerdown', () => { TOCANDO = true; }, true);
 ['pointerup', 'pointercancel'].forEach((n) => document.addEventListener(n, () => { setTimeout(() => { TOCANDO = false; if (PINTAR_LUEGO) { PINTAR_LUEGO = false; pintar(); } }, 60); }, true));
@@ -1166,7 +1174,7 @@ function pintarConexion() { const c = document.getElementById('conexion'); if (c
 function irTab(t) {
   if (S.tab === 'config' && t !== 'config' && cfgSucio()) { cfgPreguntar(() => irTab(t)); return; }
   if (S.tab === 'config' && t !== 'config') { PL = null; if (MN) mnTirarFotos(); MN = null; PE = null; }
-  const rp = document.getElementById('rp'); if (rp) rp.id = ''; const iv = document.getElementById('iv'); if (iv) iv.id = ''; const rv = document.getElementById('rv'); if (rv) rv.id = ''; if (t === 'inventario' && IV.d) ivCargar(); if (t !== 'reservas' && RV.dia) { RV.dia = null; rvTraer(); } S.tab = t; pintar(); window.scrollTo(0, 0);
+  const rp = document.getElementById('rp'); if (rp) rp.id = ''; const iv = document.getElementById('iv'); if (iv) iv.id = ''; const rv = document.getElementById('rv'); if (rv) { rv.id = ''; const x = document.getElementById('rvD'); if (x) x.id = ''; } if (t !== 'reservas') { RV.q = ''; RV.todas = null; } if (t === 'inventario' && IV.d) ivCargar(); if (t !== 'reservas' && RV.dia) { RV.dia = null; rvTraer(); } S.tab = t; pintar(); window.scrollTo(0, 0);
 }
 
 function reloj(desde) {
@@ -2511,6 +2519,7 @@ function hojaMesa(mesaId) {
   if (comandero()) cuerpo = '<button class="btn pb" style="width:100%;margin:4px 0 6px" onclick="tomarPedido(\'' + m.id + '\')">+ Tomar pedido</button>' + cuerpo;
   abrirHoja('<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="marca" style="font-size:24px">' + esc(m.nombre || 'Mesa ' + m.numero) + '</div><span class="tenue chico">' + esc(nombreDe(m.mesero_id) || 'Sin mesero') + '</span></div>' +
     '<div class="chico" style="margin:4px 0 8px;color:' + ({ libre: 'var(--tenue)', verde: 'var(--verde)', naranja: 'var(--naranja)', rojo: 'var(--rojo)' }[e.clase]) + '">' + esc(e.texto) + '</div>' + rvEnHoja(m, v) + cuerpo);
+  if (rvOn()) document.querySelector('.hoja').insertAdjacentHTML('beforeend', '<button class="btn linea pb" style="width:100%;margin-top:10px" onclick="rvDeEsta(\'' + m.id + '\')">Reservaciones de esta mesa</button>');
   if (alto) document.querySelector('.hoja').scrollTop = alto;
 }
 function abrirHoja(html) {
@@ -3234,7 +3243,7 @@ async function rvTraer() {
   if (!RV.canal) { RV.canal = sb.channel('res-' + S.yo.negocio_id); RV.canal.on('postgres_changes', { event: '*', schema: 'public', table: 'reservas', filter: 'negocio_id=eq.' + S.yo.negocio_id }, () => recargarPronto()); RV.canal.subscribe(() => {}); }
 }
 const rvTodas = () => RV.d.lista.concat(RV.d.hoyl || []);
-async function rvRefresca() { await cargarTodo(); pintar(); rvPintar(); if (S.hojaMesa) hojaMesa(S.hojaMesa); }
+async function rvRefresca() { await cargarTodo(); if (rvLim(RV.q)) rvTodasTrae(); pintar(); rvPintar(); if (S.hojaMesa) hojaMesa(S.hojaMesa); }
 // Que le pasa a cada una ahorita
 function rvEst(r, hoy) {
   const f = r.min - rvAhora(), oc = r.mesas.map((i) => mesaDe(i)).filter((m) => m.id && visitaAbierta(m.id));
@@ -3261,11 +3270,13 @@ function rvEnHoja(m, v) {
 function vistaReservas() { queueMicrotask(() => { rvPintar(); rvCentra(); }); return '<div id="rv"></div>'; }
 function rvIr(d) { RV.dia = d === RV.d.hoy ? null : d; RV.fuera = false; RV.d = Object.assign({}, RV.d, { dia: d, hoyl: d === RV.d.hoy ? null : rvHoyL(), lista: d === RV.d.hoy ? rvHoyL() : null }); rvPintar(); rvTraer().then(() => { if (RV.d && !RV.d.lista) RV.d.lista = []; rvPintar(); rvCentra(); }); }
 function rvPintar() {
-  const c = document.getElementById('rv'); if (!c) return;
+  const caja = document.getElementById('rv'); if (!caja) return;
+  if (!document.getElementById('rvD')) caja.innerHTML = '<div class="mn-cab rv"><h1>Reservaciones</h1><button class="btn chico pb" onclick="if(RV.d&&RV.d.lista)rvForma()">' + ICO_PL.mas + 'Reservación</button></div><div class="rv-bu">' + trazo('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/>') + '<input id="rvQ" type="search" autocomplete="off" enterkeyhint="search" aria-label="Buscar reservaciones" placeholder="Buscar mesa, nombre o celular" value="' + esc(RV.q || '') + '" oninput="rvBuscar(this.value)" onkeydown="if(event.key===\'Enter\')this.blur()"><button class="pb" id="rvX" aria-label="Quitar búsqueda" onclick="rvBuscar(\'\',true)"' + (RV.q ? '' : ' hidden') + '>' + ICO_PL.x + '</button></div><div id="rvR" aria-live="polite"></div><div id="rvD"></div>';
+  caja.classList.toggle('busca', Boolean((RV.q || '').trim())); rvResultados(); const c = document.getElementById('rvD');
   if (!RV.d) { c.innerHTML = '<div class="rp-vacio"' + (RV.e ? '' : ' role="status"') + '>' + (RV.e ? '<b>' + esc(RV.e.replace(' No se guardó.', '')) + '</b><button class="btn sec pb" onclick="rvTraer().then(rvPintar)">Intentar de nuevo</button>' : 'Abriendo la libreta...') + '</div>'; if (!RV.e) rvTraer().then(() => { rvPintar(); rvCentra(); }); return; }
   const d = RV.d, hoy = d.dia === d.hoy, C = rvC(), l = d.lista, viv = l && l.filter((r) => rvViva(r) || r.estado === 'sentada'), no = l && l.filter((r) => !rvViva(r) && r.estado !== 'sentada'), tira = document.querySelector('.rv-dias'), sx = tira ? tira.scrollLeft : 0, g = document.querySelector('.rv-g'), gx = g ? [g.scrollLeft, g.scrollTop] : null;
   const dias = Array.from({ length: 14 }, (_, k) => rvMas(d.hoy, k)); if (dias.indexOf(d.dia) === -1) dias.push(d.dia);
-  c.innerHTML = '<div class="mn-cab rv"><h1>Reservaciones</h1><button class="btn chico pb" onclick="rvForma()">' + ICO_PL.mas + 'Reservación</button></div><div class="rv-dias" role="group" aria-label="Día">' + dias.map((x, k) => { const n = d.dias[x], cer = !Array.isArray(C.semana[new Date(x + 'T12:00:00Z').getUTCDay()]) || C.cerrados.indexOf(x) !== -1; return '<button class="pb' + (cer ? ' c' : '') + '" aria-pressed="' + (x === d.dia) + '" onclick="rvIr(\'' + x + '\')"><small>' + (k === 0 ? 'Hoy' : rvF(x, { weekday: 'short' }).replace('.', '').replace(/^./, (z) => z.toUpperCase())) + '</small><b>' + Number(x.slice(8)) + '</b><em' + (n && n[2] ? ' class="p"' : '') + '>' + (n ? (n[2] ? n[2] + ' sin conf.' : n[0] + (n[0] === 1 ? ' mesa' : ' mesas')) : cer ? 'Cerrado' : 'Libre') + '</em></button>'; }).join('') + '<label>' + ICO_PL.cal + 'Otro día<input type="date" min="' + d.hoy + '" aria-label="Ir a otro día" onchange="if(this.value)rvIr(this.value)"></label></div>' +
+  c.innerHTML = '<div class="rv-dias" role="group" aria-label="Día">' + dias.map((x, k) => { const n = d.dias[x], cer = !Array.isArray(C.semana[new Date(x + 'T12:00:00Z').getUTCDay()]) || C.cerrados.indexOf(x) !== -1; return '<button class="pb' + (cer ? ' c' : '') + '" aria-pressed="' + (x === d.dia) + '" onclick="rvIr(\'' + x + '\')"><small>' + (k === 0 ? 'Hoy' : rvF(x, { weekday: 'short' }).replace('.', '').replace(/^./, (z) => z.toUpperCase())) + '</small><b>' + Number(x.slice(8)) + '</b><em' + (n && n[2] ? ' class="p"' : '') + '>' + (n ? (n[2] ? n[2] + ' sin conf.' : n[0] + (n[0] === 1 ? ' mesa' : ' mesas')) : cer ? 'Cerrado' : 'Libre') + '</em></button>'; }).join('') + '<label>' + ICO_PL.cal + 'Otro día<input type="date" min="' + d.hoy + '" aria-label="Ir a otro día" onchange="if(this.value)rvIr(this.value)"></label></div>' +
     (!l ? '<div class="rp-vacio" role="status">Abriendo...</div>' : '<div class="rv-sum"><h2>' + (viv.length ? crPlural(viv.length, 'reservación', 'reservaciones') + ', ' + rvGente(viv.reduce((a, r) => a + r.personas, 0)) : 'Sin reservaciones') + '<span>' + rvDia(d.dia).replace(/^./, (z) => z.toUpperCase()) + rvLleno(viv) + '</span></h2><div class="rp-seg" role="group" aria-label="Ver">' + [['lista', 'Lista'], ['mesas', 'Por mesa']].map((x) => '<button class="pb" aria-pressed="' + (RV.modo === x[0]) + '" onclick="RV.modo=\'' + x[0] + '\';rvPintar();rvCentra()">' + x[1] + '</button>').join('') + '</div></div>' +
     '<div class="rv-dos v-' + RV.modo + '"><div class="rv-iz">' + (viv.length ? '<div class="rv-l">' + viv.slice().sort((a, b) => (a.estado === 'sentada') - (b.estado === 'sentada') || a.min - b.min).map((r) => rvFila(r, hoy)).join('') + '</div>' : '<div class="rp-vacio" style="padding:40px 16px"><b>' + (hoy ? 'Hoy nadie ha reservado' : 'Ese día está libre') + '</b>Comparte tu link para que aparten desde su celular.<br><button class="btn sec pb" style="margin-top:16px" onclick="rvCopia(this)">Copiar mi link</button></div>') +
       (no.length ? '<button class="rv-des pb" aria-expanded="' + RV.fuera + '" onclick="RV.fuera=!RV.fuera;rvPintar()">' + (RV.fuera ? 'Ocultar' : 'Ver') + ' ' + crPlural(no.length, 'que no vino', 'que no vinieron') + '</button>' + (RV.fuera ? '<div class="rv-l">' + no.map((r) => rvFila(r, hoy)).join('') + '</div>' : '') : '') + '</div>' + rvTabla(viv, hoy) + '</div>');
@@ -3283,12 +3294,37 @@ function rvTabla(l, hoy) {
   const ini = Math.floor(Math.min(...(Array.isArray(s) ? [s[0]] : [780]), ...l.map((r) => r.min), ...(hoy ? [Math.max(300, rvAhora() - 60)] : [])) / 60) * 60, fin = Math.ceil(Math.max(...(Array.isArray(s) ? [s[1] + C.dura] : [1380]), ...l.map((r) => r.min + r.minutos), ...vis.map((x) => x.b)) / 60) * 60, W = (fin - ini) * RV_P, X = (m) => (m - ini) * RV_P;
   const bl = (r) => { const e = rvEst(r, hoy); return '<button class="bl ' + (r.estado === 'confirmada' ? (e.c === 'tarde' ? 'tarde' : '') : r.estado) + '" style="left:' + X(r.min).toFixed(1) + 'px;width:' + (r.minutos * RV_P - 3).toFixed(1) + 'px" onclick="event.stopPropagation();rvHoja(\'' + r.id + '\')" aria-label="' + esc(r.nombre) + ', ' + rvHT(r.min) + '"><span>' + esc(r.nombre) + '</span><small>' + rvHora(r.min) + ', ' + r.personas + '</small></button>'; };
   const orden = S.areas.map((a) => a.id), ms = S.mesas.slice().sort((a, b) => orden.indexOf(a.area_id) - orden.indexOf(b.area_id) || a.numero - b.numero).filter((m) => m.forma !== 'barra' || l.some((r) => r.mesas.indexOf(m.id) !== -1)), sin = l.filter((r) => !r.mesas.length), ya = hoy && rvAhora() > ini && rvAhora() < fin ? '<i class="ya" style="left:' + X(rvAhora()).toFixed(1) + 'px"></i>' : '';
-  const fi = (n, s2, id, h) => '<div class="fi"><div class="m0">' + n + '<small>' + s2 + '</small></div><div class="pi" style="width:' + W + 'px;--h:' + 60 * RV_P + 'px"' + (id ? ' onclick="rvEn(event,\'' + id + '\',' + ini + ')"' : '') + '>' + ya + h + '</div></div>';
-  return '<div class="rv-g" tabindex="0" role="region" aria-label="Reservaciones por mesa" data-ini="' + ini + '"><div class="cab"><div class="m0" style="z-index:5"></div>' + Array.from({ length: (fin - ini) / 60 }, (_, k) => '<span style="width:' + 60 * RV_P + 'px">' + rvHT(ini + k * 60) + '</span>').join('') + '</div>' + (sin.length ? sin.map((r) => fi('Sin mesa', 'Elígela', null, bl(r))).join('') : '') +
-    ms.map((m) => fi(esc(m.nombre || 'Mesa ' + m.numero), m.asientos + ' lugares', m.id, vis.filter((x) => x.v.mesa_id === m.id).map((x) => '<span class="bl vis" style="left:' + Math.max(0, X(x.a)).toFixed(1) + 'px;width:' + (X(x.b) - Math.max(0, X(x.a)) - 3).toFixed(1) + 'px"><span>Ocupada</span></span>').join('') + l.filter((r) => r.mesas.indexOf(m.id) !== -1).map(bl).join(''))).join('') + '</div>';
+  const fi = (n, s2, id, h) => '<div class="fi">' + (id ? '<button class="m0 t" onclick="rvBuscar(\'' + esc(n).replace(/&#39;/g, '') + '\',true)" aria-label="Reservaciones de ' + n + '">' + n + '<small>' + s2 + '</small></button>' : '<div class="m0">' + n + '<small>' + s2 + '</small></div>') + '<div class="pi" style="width:' + W + 'px;--h:' + 60 * RV_P + 'px"' + (id ? ' onclick="rvEn(event,\'' + id + '\',' + ini + ')"' : '') + '>' + ya + h + '</div></div>';
+  return '<div class="rv-de"><p class="rv-gt"><b>Por mesa</b><br>Toca un espacio libre para apartarlo, o el nombre de una mesa para ver todas sus reservaciones.</p><div class="rv-g" tabindex="0" role="region" aria-label="Reservaciones por mesa" data-ini="' + ini + '"><div class="cab"><div class="m0" style="z-index:5"></div>' + Array.from({ length: (fin - ini) / 60 }, (_, k) => '<span style="width:' + 60 * RV_P + 'px">' + rvHT(ini + k * 60) + '</span>').join('') + '</div>' + (sin.length ? sin.map((r) => fi('Sin mesa', 'Elígela', null, bl(r))).join('') : '') +
+    ms.map((m) => fi(esc(m.nombre || 'Mesa ' + m.numero), m.asientos + ' lugares', m.id, vis.filter((x) => x.v.mesa_id === m.id).map((x) => '<span class="bl vis" style="left:' + Math.max(0, X(x.a)).toFixed(1) + 'px;width:' + (X(x.b) - Math.max(0, X(x.a)) - 3).toFixed(1) + 'px"><span>Ocupada</span></span>').join('') + l.filter((r) => r.mesas.indexOf(m.id) !== -1).map(bl).join(''))).join('') + '</div></div>';
 }
 function rvCentra() { const g = document.querySelector('.rv-g'); if (!g || !RV.d || !RV.d.lista) return; const p = RV.d.lista.filter(rvViva).map((r) => r.min)[0], m = RV.d.dia === RV.d.hoy ? rvAhora() - 45 : p != null ? p - 45 : +g.dataset.ini; g.scrollLeft = (m - g.dataset.ini) * RV_P; }
 function rvEn(e, id, ini) { const m = Math.round((ini + e.offsetX / RV_P - 10) / 30) * 30; rvForma(null, { min: m, mesas: [id], personas: Math.min(4, mesaDe(id).asientos) }); }
+
+// ---- Buscar en todas las que vienen: por mesa, nombre o celular
+const rvLim = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+function rvBuscar(q, pon) {
+  RV.q = q; const i = document.getElementById('rvQ'), x = document.getElementById('rvX'); if (pon && i) i.value = q; if (x) x.hidden = !q; const c = document.getElementById('rv'); if (c) c.classList.toggle('busca', Boolean(q.trim())); if (!q.trim()) { RV.todas = null; rvResultados(); if (pon) rvCentra(); return; }
+  if (pon) window.scrollTo(0, 0); rvResultados(); if (!RV.todas) rvTodasTrae();
+}
+async function rvTodasTrae() {
+  const n = RV.qn = (RV.qn || 0) + 1; let r; try { r = await sb.from('reservas').select('*').eq('negocio_id', S.yo.negocio_id).in('estado', ['pendiente', 'confirmada', 'sentada']).gte('inicia', inicioHoy()).order('inicia'); } catch (e) { r = { error: { message: 'network' } }; } if (n !== RV.qn) return;
+  RV.todas = r.error ? { error: sinRed(r.error) ? 'No hay conexión. Intenta otra vez.' : r.error.message } : r.data.map((x) => { const l = zPartes(new Date(x.inicia).getTime()), d = new Date(l - 5 * 36e5).toISOString().slice(0, 10); return Object.assign({}, x, { dia: d, min: Math.round((l - Date.parse(d + 'T00:00:00Z')) / 6e4) }); }); rvResultados();
+}
+function rvPega(r, q) {
+  const d = q.replace(/\D/g, ''), solo = /^\d+$/.test(q), ms = r.mesas.map((i) => mesaDe(i)).filter((m) => m.id);
+  if (ms.some((m) => { const n = rvLim(m.nombre || 'Mesa ' + m.numero); return solo ? rvLim(etiquetaMesa(m)) === q : n === q || rvLim(etiquetaMesa(m)) === q || (!/\d$/.test(q) && q !== 'mesa' && n.indexOf(q) === 0) || (q === 'mesa ' + m.numero && !m.nombre); })) return true;
+  return rvLim(r.nombre).indexOf(q) !== -1 || (d.length >= 4 && /^[\d\s+()-]+$/.test(q) && String(r.telefono || '').replace(/\D/g, '').indexOf(d) !== -1);
+}
+function rvResultados() {
+  const c = document.getElementById('rvR'), q = rvLim(RV.q); if (!c) return; if (!q) { c.innerHTML = ''; return; } if (!RV.todas) { c.innerHTML = '<p class="rp-vacio" role="status">Buscando...</p>'; return; }
+  if (RV.todas.error) { c.innerHTML = '<div class="rp-vacio"><b>' + esc(RV.todas.error) + '</b><button class="btn sec pb" onclick="RV.todas=null;rvResultados();rvTodasTrae()">Intentar de nuevo</button></div>'; return; }
+  const l = RV.todas.filter((r) => rvPega(r, q)), g = {}; l.slice(0, 80).forEach((r) => { (g[r.dia] = g[r.dia] || []).push(r); });
+  c.innerHTML = l.length ? Object.keys(g).map((d) => '<h3>' + esc(RV.d ? rvDia(d) : d) + '</h3><div class="rv-l">' + g[d].map((r) => '<div class="rv-f' + (r.estado === 'sentada' ? ' ya' : '') + '"><button class="pb" onclick="rvAbre(\'' + d + '\',\'' + r.id + '\')"><span class="rv-h">' + rvHora(r.min) + '<small>' + rvAp(r.min) + '</small></span><span class="rv-q"><b>' + esc(r.nombre) + '</b><span>' + [rvGente(r.personas), esc(rvMesas(r.mesas)) || 'sin mesa'].join(', ') + '</span>' + (r.estado === 'pendiente' ? '<span class="n"><em class="rv-n">Falta confirmarla</em></span>' : r.nota ? '<span class="n">' + esc(r.nota) + '</span>' : '') + '</span></button></div>').join('') + '</div>').join('')
+    : '<div class="rp-vacio"><b>Nada con «' + esc(RV.q.trim()) + '»</b>De hoy en adelante no hay reservaciones así. Prueba con «mesa 7», un nombre o los últimos números del celular.</div>';
+}
+async function rvAbre(d, id) { const a = document.activeElement; if (a) a.blur(); if (RV.d.dia !== d || !RV.d.lista) { RV.dia = d === RV.d.hoy ? null : d; await rvTraer(); rvPintar(); } if (rvBusca(id)) rvHoja(id); else avisar('Esa reservación ya cambió. Búscala otra vez.', true); }
+function rvDeEsta(id) { const m = mesaDe(id); cerrarHoja(); RV.q = m.nombre || 'Mesa ' + m.numero; RV.todas = null; irTab('reservas'); rvTodasTrae(); }
 
 // ---- Una reservacion
 function rvWa(r) {
@@ -3358,7 +3394,7 @@ async function rfGuarda() {
 
 // ---- Configuracion / Reservas
 const rvLink = () => new URL('reservar.html?r=' + S.negocio.slug, location.href).href;
-async function rvCopia(b) { try { await navigator.clipboard.writeText(rvLink()); if (b) { const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => { b.textContent = t; }, 1600); } } catch (e) { prompt('Copia tu link:', rvLink()); } }
+async function rvCopia(b) { try { await navigator.clipboard.writeText(rvLink()); if (b) { const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => { b.textContent = t; }, 1600); } } catch (e) { abrirHoja('<div class="mn-ficha pe-ficha"><h2>Copia tu link</h2><input readonly aria-label="Tu link" value="' + esc(rvLink()) + '" onfocus="this.select()"><p class="pl-nota" style="margin:0">Déjalo presionado y toca Copiar.</p><button class="btn pb" onclick="cerrarHoja()">Listo</button></div>'); } }
 const RV_AJ = [['dura', 'Tiempo que se aparta cada mesa', 'Para saber a qué hora se vuelve a ocupar.', 90, 45, 300, 15, fmtMin], ['tolera', 'Cuánto se le espera', 'Si no llega, te avisamos y tú decides si liberas la mesa.', 15, 5, 60, 5, (v) => v + ' min'], ['max', 'Hasta cuántas personas', 'Los grupos más grandes ven tu teléfono.', 8, 2, 30, 1, (v) => String(v)], ['cupo', 'Mesas que se apartan por internet', 'Las demás quedan para quien llega sin reservar.', 50, 10, 100, 10, (v) => v + '%'], ['antes', 'Con cuánta anticipación', 'Lo mínimo para apartar el mismo día.', 2, 0, 48, 1, (v) => v ? v + ' h' : 'Al momento'], ['dias', 'Qué tan lejos pueden reservar', '', 30, 5, 180, 5, (v) => v + ' días']];
 const RCG = { t: null, p: {}, va: false };
 function rcAbrir() {
