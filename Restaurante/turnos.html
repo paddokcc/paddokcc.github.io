@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0807">
+<meta name="robots" content="noindex">
+<title>Pedidos listos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Hanken+Grotesk:wght@400..800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--fondo:#0B0807;--texto:#F8EEE4;--tenue:#BDAD9F;--acento:#F97316;--tinta:#160B04;--ease:cubic-bezier(.23,1,.32,1);--t:Bevan,Rockwell,Georgia,serif;--c:'Hanken Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:600 clamp(16px,1.6vw,28px)/1.35 var(--c);overflow:hidden}
+h1,h2,p{margin:0}h2{font:400 clamp(28px,4.2vw,72px)/1 var(--t);letter-spacing:-.02em}
+#app{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.pre{padding:4vh 3vw;display:flex;flex-direction:column;min-height:0}.pre h2{font-size:clamp(23px,2.7vw,46px)}
+.pre ul{list-style:none;margin:3.4vh 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2.2vh 1.4vw;overflow:hidden;align-content:start;flex:1}
+.pre li{display:flex;align-items:baseline;gap:.5em;min-width:0}.pre li b{font:400 clamp(30px,3.8vw,66px)/1 var(--t)}.pre li span{color:var(--tenue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pre footer{color:var(--tenue);font-size:clamp(15px,1.25vw,22px);padding-top:2vh}
+.lis{background:var(--acento);color:var(--tinta);padding:4vh 3.4vw;display:flex;flex-direction:column;min-height:0}
+.lis ul{list-style:none;margin:2.6vh 0 0;padding:0;flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;gap:3vh 2.4vw;overflow:hidden;align-content:start}
+.lis li{min-width:0}.lis li b{display:block;font:400 clamp(64px,10vw,190px)/.92 var(--t);letter-spacing:-.04em}.lis li span{display:block;font-weight:800;font-size:clamp(20px,2.5vw,46px);line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:.8vh}
+.lis li:first-child{grid-column:1/-1}.lis li:first-child b{font-size:clamp(110px,min(22vw,44vh),440px)}.lis li:first-child span{font-size:clamp(30px,4.4vw,84px)}
+.lis li.nuevo{animation:llega 900ms var(--ease)}@keyframes llega{from{opacity:0;transform:translateY(5vh)}}
+.lis .nada{margin-top:3vh;font-size:clamp(20px,2.3vw,40px);max-width:22ch;line-height:1.3}
+#son{position:fixed;right:18px;bottom:18px;min-height:52px;padding:0 22px;border:0;border-radius:14px;background:var(--tinta);color:#fff;font:700 17px var(--c);cursor:pointer}#son:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.red{position:fixed;left:18px;bottom:18px;background:#7F1D1D;color:#fff;border-radius:12px;padding:10px 16px;font-size:17px}
+.mal{height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font:400 clamp(26px,4vw,54px)/1.15 var(--t)}
+@media (max-width:760px),(orientation:portrait){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.lis{order:-1;min-height:56dvh}.pre{padding:22px}.pre ul{margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.pre li{flex-direction:column;gap:2px}.lis{padding:24px 22px}#app{grid-template-rows:auto auto}body{overflow:auto}}
+@media (prefers-reduced-motion:reduce){.lis li.nuevo{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="voz" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+<script>
+const sb = window.supabase.createClient('https://ifqjxywiarokhsypqvoh.supabase.co', 'sb_publishable_P6rGQIrZ2V2yxqvnOk8sVQ_6sh9IZo-', { auth: { persistSession: false } });
+const C = new URLSearchParams(location.search).get('c') || '', $ = (i) => document.getElementById(i), esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let vistos = null, ultimo = '', AU = null, falla = 0;
+function color(hex) { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return; const l = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255).map((x) => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)).reduce((a, x, i) => a + x * [0.2126, 0.7152, 0.0722][i], 0); document.documentElement.style.setProperty('--acento', '#' + m[1]); document.documentElement.style.setProperty('--tinta', l > 0.2 ? '#160B04' : '#FFFFFF'); }
+function sonar() { if (!AU) return; const t = AU.currentTime; [[659, 0], [880, 0.2], [1319, 0.4]].forEach(([f, d]) => { const o = AU.createOscillator(), g = AU.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.7, t + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.9); o.connect(g).connect(AU.destination); o.start(t + d); o.stop(t + d + 1); }); }
+async function prende() { AU = new (window.AudioContext || window.webkitAudioContext)(); await AU.resume(); $('son').remove(); sonar(); try { await document.documentElement.requestFullscreen(); } catch (e) {} luz(); }
+async function luz() { try { await navigator.wakeLock.request('screen'); } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (AU) luz(); trae(); } });
+async function trae() {
+  let r; try { r = await sb.rpc('turnos', { p_codigo: C }); } catch (e) { r = { error: { message: 'network' } }; }
+  if (r.error) { if (/link/.test(r.error.message)) { $('app').innerHTML = '<div class="mal" style="grid-column:1/-1">Este link no es de ningún restaurante.</div>'; return; } if (++falla > 2 && !document.querySelector('.red')) document.body.insertAdjacentHTML('beforeend', '<div class="red">Sin internet</div>'); return; }
+  falla = 0; const q = document.querySelector('.red'); if (q) q.remove(); const d = r.data, l = d.lista.filter((x) => x.listo).reverse(), p = d.lista.filter((x) => !x.listo), nu = vistos ? l.filter((x) => !vistos.has(x.f)).map((x) => x.f) : []; vistos = new Set(l.map((x) => x.f));
+  const h = JSON.stringify(d); if (h === ultimo) return; ultimo = h; color(d.color); document.title = d.nombre;
+  $('app').innerHTML = '<section class="pre"><h2>Preparando</h2><ul>' + p.slice(0, 16).map((x) => '<li><b>' + x.f + '</b><span>' + esc(x.n) + '</span></li>').join('') + '</ul><footer>' + esc(d.nombre) + '</footer></section><section class="lis"><h2>Ya está listo</h2>' + (l.length ? '<ul>' + l.slice(0, 5).map((x) => '<li' + (nu.indexOf(x.f) !== -1 ? ' class="nuevo"' : '') + '><b>' + x.f + '</b><span>' + esc(x.n) + '</span></li>').join('') + '</ul>' : '<p class="nada">Aquí sale tu número cuando esté listo.</p>') + '</section>';
+  if (nu.length) { sonar(); $('voz').textContent = 'Listo el pedido ' + nu.join(', '); }
+}
+document.body.insertAdjacentHTML('beforeend', '<button id="son" onclick="prende()">Activar sonido y pantalla completa</button>');
+trae(); setInterval(() => { if (!document.hidden) trae(); }, 4000);
+</script>
+</body>
+</html>
