@@ -1055,11 +1055,42 @@ async function entrar() {
 async function salir() { if (S.tab === 'config' && cfgSucio()) { cfgPreguntar(salir); return; } if (S.canal) sb.removeChannel(S.canal); if (PU.hay && lsLee('pd_push', false)) await Promise.race([puApagar(true), new Promise((ok) => setTimeout(ok, 2500))]); await sb.auth.signOut(); location.reload(); }
 
 // ---------- Datos ----------
+// v32: una lectura que no contesta en 1.2 s se vuelve a pedir; gana la primera que llegue (solo para leer)
+function rapido(f) {
+  return new Promise((ok) => {
+    let fin = false, van = 0, vivas = 0; const cierra = (r) => { if (!fin) { fin = true; ok(r); } };
+    const lanza = () => {
+      if (fin || van >= 3) return; van++; vivas++; const mia = van;
+      Promise.resolve().then(f).then((r) => r, () => ({ error: { message: 'network' } })).then((r) => { vivas--; if (fin) return; if (!r.error || !sinRed(r.error)) { cierra(r); return; } if (!vivas) { if (van < 3) lanza(); else cierra(r); } });
+      setTimeout(() => { if (van === mia) lanza(); }, 1200 * mia);
+    };
+    lanza(); setTimeout(() => cierra({ error: { message: 'network' } }), 15000);
+  });
+}
+// v32: los botones responden al tocarlos y se guardan por detras. Mientras se guarda, una recarga no los regresa
+const OPT = new Map();
+function optPon(o) { const x = (o.t === 'p' ? S.pedidos : S.llamados).find((y) => y.id === o.id); if (!x) return; if (!o.antes) { o.antes = {}; Object.keys(o.campos).forEach((k) => { o.antes[k] = x[k]; }); } Object.assign(x, o.campos); }
+function optAplica(ini) { OPT.forEach((o, k) => { if (o.listo && o.listo < ini) OPT.delete(k); else optPon(o); }); }
+async function optGuarda(t, id, campos, guarda, mal) {
+  const k = t + id, o = { t, id, campos, listo: 0 }; OPT.set(k, o); optPon(o); avRevisar(); pintar(); if (S.hojaMesa) hojaMesa(S.hojaMesa);
+  let r; try { r = await guarda(); } catch (e) { r = { error: { message: 'network' } }; }
+  if (r && r.error) {
+    if (OPT.get(k) === o) OPT.delete(k); const x = (t === 'p' ? S.pedidos : S.llamados).find((y) => y.id === id); if (x && o.antes) Object.assign(x, o.antes); pintar(); if (S.hojaMesa) hojaMesa(S.hojaMesa);
+    avisar(sinRed(r.error) ? 'Sin internet: no se guardó ' + mal + '. Vuelve a tocarlo cuando regrese la señal.' : r.error.message, true); recargarPronto(); return false;
+  }
+  o.listo = Date.now(); await cargarTodo(); avRevisar(); pintar(); if (S.hojaMesa) hojaMesa(S.hojaMesa); return true;
+}
 async function cargarTodo() {
-  if (S.cargando || MN_ESPERA > 0) return;
-  S.cargando = true;
+  if (S.cargando || MN_ESPERA > 0) { S.otraVez = true; return; }  // v31: llego un cambio a media carga, se vuelve a traer al terminar
+  S.cargando = true; S.otraVez = false;
   const n = S.yo.negocio_id, hoy = inicioHoy();
   try {
+    const ini = Date.now(), t = S.sinTodo ? { error: { message: 'schema cache' } } : await rapido(() => sb.rpc('personal_todo', { p_desde: hoy }));
+    if (!t.error) {
+      const d = t.data; S.areas = d.areas; S.mesasTodas = d.mesas; S.mesas = d.mesas.filter((m) => m.activa !== false); S.personal = d.personal; S.menu = d.menu; S.cats = d.cats;
+      S.visitas = d.visitas; S.pedidos = d.pedidos; S.llamados = d.llamados; S.items = d.items; S.ordYa = d.ordenes; const h0 = new Date(hoy), dh = (x) => new Date(x.creado_at) >= h0; S.huella = vigHuella(d.pedidos.filter(dh), d.llamados.filter(dh));
+    } else if (/schema cache|personal_todo/i.test(t.error.message || '')) {
+    S.sinTodo = true;  // todavia no se corre el paso 26: como antes
     const [ar, me, pe, mn, ct, vi, pd, ll] = await Promise.all([
       sb.from('areas').select('*').eq('negocio_id', n).order('orden'),
       sb.from('mesas').select('*').eq('negocio_id', n).order('numero'),
@@ -1073,7 +1104,7 @@ async function cargarTodo() {
     const err = [ar, me, pe, mn, ct, vi, pd, ll].find((r) => r.error);
     if (err) throw err.error;
     S.areas = ar.data; S.mesasTodas = me.data; S.mesas = me.data.filter((m) => m.activa !== false); S.personal = pe.data; S.menu = mn.data; S.cats = ct.data;
-    S.visitas = vi.data; S.pedidos = pd.data; S.llamados = ll.data;
+    S.visitas = vi.data; S.pedidos = pd.data; S.llamados = ll.data; S.huella = vigHuella(pd.data, ll.data);
     // v12: tambien las visitas que siguen abiertas desde antes de hoy (el turno cruza la medianoche)
     const ab = await sb.from('visitas').select('*').eq('negocio_id', n).neq('estado', 'cerrada');
     if (ab.error) throw ab.error;
@@ -1090,25 +1121,44 @@ async function cargarTodo() {
       const it = await sb.from('pedido_items').select('*').in('pedido_id', ids);
       S.items = it.data || [];
     } else S.items = [];
-    S.conectado = true; await moTraer(); if (rvOn()) await rvTraer();
+    } else throw t.error;
+    optAplica(ini);
+    S.conectado = true; await moTraer(); if (rvOn()) { if (RV.d && S.tab !== 'reservas') rvTraer().then(rvGlobo).catch(() => {}); else await rvTraer(); }
   } catch (e) {
     S.conectado = false;
     avisar('Sin conexión. Reintentando...', true);
   } finally {
     S.cargando = false;
-    S.ultimaCarga = Date.now();
+    S.ultimaCarga = Date.now(); if (S.otraVez) { S.otraVez = false; recargarPronto(); }
   }
 }
 let tRecarga = null;
 function recargarPronto() { clearTimeout(tRecarga); tRecarga = setTimeout(async () => { await cargarTodo(); revisarNuevos(); avRevisar(); pintar(); mnLlega(); if (S.hojaMesa) hojaMesa(S.hojaMesa); }, 350); }
+const VIG = { n: 0, va: false, ult: '', vivo: 0, mal: 0 };
+const vigActivo = (e) => ['nuevo', 'capturado', 'preparando', 'listo'].indexOf(e) !== -1;
+const vigHuella = (ps, ls) => ps.filter((x) => vigActivo(x.estado)).map((x) => x.id + x.estado).sort().join() + '|' + ls.filter((x) => !x.atendido_at).map((x) => x.id).sort().join();
+async function vigila() {
+  if (!S.yo || document.hidden || VIG.va || S.cargando || MN_ESPERA > 0 || ++VIG.n % (S.tab === 'cocina' ? 1 : 3)) return;
+  VIG.va = true;
+  try {
+    const hoy = inicioHoy(), n = S.yo.negocio_id, [p, l] = await Promise.all([sb.from('pedidos').select('id,estado').eq('negocio_id', n).gte('creado_at', hoy).in('estado', ['nuevo', 'capturado', 'preparando', 'listo']), sb.from('llamados').select('id,atendido_at').eq('negocio_id', n).gte('creado_at', hoy)]);
+    if (p.error || l.error) throw p.error || l.error; if (!S.conectado && !S.canal) S.conectado = true;
+    if (S.cargando) return;
+    const srv = vigHuella(p.data, l.data), yo = S.huella;
+    if (srv === yo) { VIG.ult = ''; return; } if (srv === VIG.ult) return; VIG.ult = srv;
+    recargarPronto(); if (Date.now() - VIG.vivo > 8000) resuscribir();
+  } catch (e) {} finally { VIG.va = false; }
+}
+setInterval(vigila, 4000);
+function resuscribir() { if (Date.now() - VIG.mal < 30000) return; VIG.mal = Date.now(); const c = S.canal; S.canal = null; try { if (c) sb.removeChannel(c); } catch (e) {} suscribir(); }
 function suscribir() {
   const f = 'negocio_id=eq.' + S.yo.negocio_id;
   S.canal = sb.channel('neg-' + S.yo.negocio_id);
   ['visitas', 'pedidos', 'pedido_items', 'llamados', 'menu_items', 'mesas'].forEach((t) => {
-    S.canal.on('postgres_changes', { event: '*', schema: 'public', table: t, filter: f }, () => recargarPronto());
+    S.canal.on('postgres_changes', { event: '*', schema: 'public', table: t, filter: f }, () => { VIG.vivo = Date.now(); recargarPronto(); });
   });
   S.canal.on('broadcast', { event: 'menu' }, () => recargarPronto());  // v14
-  S.canal.subscribe((st) => { S.conectado = st === 'SUBSCRIBED'; pintarConexion(); });
+  const este = S.canal; S.canal.subscribe((st) => { if (S.canal !== este) return; S.conectado = st === 'SUBSCRIBED'; pintarConexion(); if (st === 'SUBSCRIBED') recargarPronto(); else setTimeout(() => { if (S.canal === este && !S.conectado) resuscribir(); }, 6000); });
 }
 
 // ---------- Logica del salon ----------
@@ -1180,20 +1230,14 @@ function estadoMesa(m) {
 const sinRed = (e) => /fetch|network|timeout|load failed|connection/i.test((e && e.message) || '');
 async function accion(tipo, id, btn) {
   if (btn) btn.disabled = true;
-  let r;
-  try {
-  if (tipo === 'capturar') r = await alRpc('personal_capturar', { p_pedido: id }, !!(S.pedidos.find((x) => x.id === id) || {}).alergia);
-  else if (tipo === 'llamado') r = await sb.rpc('personal_atender', { p_llamado: id });
-  else if (tipo === 'entregar') r = await sb.from('pedidos').update({ estado: 'entregado', entregado_at: new Date().toISOString() }).eq('id', id);
-  else if (tipo === 'empezar') r = await sb.from('pedidos').update({ estado: 'preparando' }).eq('id', id);
-  else if (tipo === 'listo') r = await sb.from('pedidos').update({ estado: 'listo', listo_at: new Date().toISOString() }).eq('id', id);
-  } catch (e) { r = { error: { message: 'network' } }; }
-  if (r && r.error) { avisar(sinRed(r.error) ? 'Sin internet: no se guardó. Vuelve a tocarlo cuando regrese la señal.' : r.error.message, true); if (btn) btn.disabled = false; return; }
-  await cargarTodo(); avRevisar(); pintar();
-  if (S.hojaMesa) hojaMesa(S.hojaMesa);
-  const deshacer = tipo === 'entregar' ? async () => { await sb.from('pedidos').update({ estado: 'listo', entregado_at: null }).eq('id', id); await cargarTodo(); pintar(); }
-    : tipo === 'listo' ? async () => { await sb.from('pedidos').update({ estado: 'preparando', listo_at: null }).eq('id', id); await cargarTodo(); pintar(); } : null;
-  avisar(tipo === 'listo' && S.tab === 'cocina' ? ((m) => 'Listo: ' + (m.nombre || 'Mesa ' + m.numero) + (moAvisoListo(S.pedidos.find((x) => x.id === id)) || '. Ya le avisamos al mesero.'))(lugarDe(S.pedidos.find((x) => x.id === id) || {})) : { capturar: comandero() ? 'Enviado a cocina.' : 'Capturado. La cocina ya lo tiene.', llamado: 'Atendido.', entregar: 'Entregado.', empezar: 'En preparación.', listo: 'Listo: ya le avisamos al mesero.' }[tipo] || 'Hecho.', false, deshacer);
+  const p = S.pedidos.find((x) => x.id === id) || {}, ya = new Date().toISOString(), al = !!p.alergia, tb = (c) => sb.from('pedidos').update(c).eq('id', id), donde = p.id ? ' lo de ' + ((m) => m.orden ? 'el pedido ' + m.numero : m.nombre || 'la mesa ' + m.numero)(lugarDe(p)) : '';
+  const C = { capturar: Object.assign({ estado: 'capturado', capturado_at: ya, capturado_por: S.yo.id }, al ? { alergia_ok_at: ya, alergia_ok_por: S.yo.nombre } : {}), llamado: { estado: 'atendido', atendido_at: ya, atendido_por: S.yo.id }, entregar: { estado: 'entregado', entregado_at: ya }, empezar: { estado: 'preparando' }, listo: { estado: 'listo', listo_at: ya } }[tipo];
+  if (!C) return;
+  const deshacer = tipo === 'entregar' ? () => optGuarda('p', id, { estado: 'listo', entregado_at: null }, () => tb({ estado: 'listo', entregado_at: null }), donde)
+    : tipo === 'listo' ? () => optGuarda('p', id, { estado: 'preparando', listo_at: null }, () => tb({ estado: 'preparando', listo_at: null }), donde) : null;
+  const g = optGuarda(tipo === 'llamado' ? 'l' : 'p', id, C, tipo === 'capturar' ? () => alRpc('personal_capturar', { p_pedido: id }, al) : tipo === 'llamado' ? () => sb.rpc('personal_atender', { p_llamado: id }) : () => tb(C), donde);
+  avisar(tipo === 'listo' && S.tab === 'cocina' ? ((m) => 'Listo: ' + (m.nombre || 'Mesa ' + m.numero) + (moAvisoListo(S.pedidos.find((x) => x.id === id)) || '. Ya le avisamos al mesero.'))(lugarDe(S.pedidos.find((x) => x.id === id) || {})) : { capturar: comandero() ? 'Enviado a cocina.' : 'Capturado. La cocina ya lo tiene.', llamado: 'Atendido.', entregar: 'Entregado.', empezar: 'En preparación.', listo: 'Listo: ya le avisamos al mesero.' }[tipo] || 'Hecho.', false, deshacer && (async () => { await g; return deshacer(); }));
+  return g;
 }
 // v24: letrero propio. Ensena la cuenta y avisa si algo quedo a medias
 function cerrarMesa(mesaId) {
@@ -3612,7 +3656,7 @@ async function moLlama(f, a, ok) { let r; try { r = await alRpc(f, a, ok); } cat
 // Los pedidos sin mesa van aparte: S.visitas se queda solo con mesas
 async function moTraer() {
   const v = S.visitas.filter((x) => x.tipo && x.tipo !== 'mesa'); S.visitas = S.visitas.filter((x) => !x.tipo || x.tipo === 'mesa'); S.ordenes = S.ordenes || [];
-  if (!v.length) { S.ordenes = []; } else { const r = await sb.from('ordenes').select('*').eq('negocio_id', S.yo.negocio_id).in('id', v.map((x) => x.id)); if (!r.error) S.ordenes = r.data; }
+  if (!v.length) { S.ordenes = []; } else { const r = S.ordYa ? { data: S.ordYa } : await sb.from('ordenes').select('*').eq('negocio_id', S.yo.negocio_id).in('id', v.map((x) => x.id)); if (!r.error) S.ordenes = r.data; } S.ordYa = null;
   lnRevisar();
   if (moOn() || S.ordenes.length) { if (!MO.canal) { MO.canal = sb.channel('mos-' + S.yo.negocio_id); MO.canal.on('postgres_changes', { event: '*', schema: 'public', table: 'ordenes', filter: 'negocio_id=eq.' + S.yo.negocio_id }, () => recargarPronto()); MO.canal.subscribe(() => {}); } }
   const li = new Set(S.ordenes.filter((o) => moEst(o) === 'listo').map((o) => o.id)); if (MO.vistos && moOn() && S.tab === 'mostrador') { const n = [...li].filter((x) => !MO.vistos.has(x)); if (n.length) { avSonar(false); const o = moDe(n[0]); if (MO.v !== 'curso') avisar('Listo el pedido ' + o.folio + (o.nombre ? ', ' + o.nombre : '') + '.'); } } MO.vistos = li;
