@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Hanken+Grotesk:wght@400..800&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="idiomas.js"></script>
 <style>
 :root{
   --fondo:#0B0807; --capa:#15100D; --alto:#211915; --linea:rgba(255,236,220,.13);
@@ -95,6 +96,10 @@ footer{margin-top:44px;font-size:14.5px;color:var(--tenue)}
   .frase{margin-top:9vh;font-size:56px}.boleto h1{margin-top:12vh}
 }
 @media (prefers-reduced-motion:reduce){.paso{animation:none}.pb{transition:none}.pb:active{transform:none}}
+.idi-s{position:relative;display:flex;align-items:center;gap:8px;border-radius:999px;background:rgba(11,8,7,.72);padding:0 14px;min-height:44px;font-weight:700;font-size:15px}.idi-s svg{width:19px;height:19px;flex:none}.idi-s select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;color:#17100B}.idi-s:focus-within{outline:2px solid var(--acento-txt);outline-offset:3px}
+/* Coreano, japones y chino: titulos en la letra gruesa del celular */
+html:is([lang="ko"],[lang="ja"],[lang="zh"]){--t:Bevan,"Hiragino Sans","PingFang SC","Apple SD Gothic Neo","Noto Sans CJK SC","Noto Sans JP","Noto Sans KR",system-ui,sans-serif;font-synthesis:none}
+html:is([lang="ko"],[lang="ja"],[lang="zh"]) :is(h1,h2,h3,.gran,.frase,.cerrado b){font-weight:800;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -112,11 +117,13 @@ const T = {
   es: { mesa: 'Mesa para', g: '¿cuántos?', el: 'el', d: '¿qué día?', alas: 'a las', ala: 'a la', h: '¿qué hora?', mas: 'Somos más', lleno: 'Ese día ya no hay mesa para', otro: 'Ver el', comida: 'Comida', manana: 'Desayuno', cena: 'Cena', buscando: 'Buscando mesas...', nom: 'Tu nombre', tel: 'Tu celular', telp: '10 números', nota: '¿Algo que debamos saber?', notap: 'Opcional', chips: ['Cumpleaños', 'Aniversario', 'Silla para bebé', 'Silla de ruedas'], hacer: 'Reservar mesa', haciendo: 'Reservando...', pie: 'Tu teléfono solo se usa para esta reservación.', fn: 'Escribe tu nombre.', ft: 'Revisa tu celular: son 10 números.', listo: 'Te esperamos', pend: 'Ya la recibimos', subl: 'Tu mesa está apartada. Te la guardamos', subl2: 'minutos.', subp: 'El restaurante la revisa y te confirma. Guarda este link para ver cómo va.', per: ['persona', 'personas'], cal: 'Agregar a mi calendario', can: 'Cancelar reservación', can2: 'Sí, cancelar', noc: 'No, la conservo', canp: '¿Cancelamos tu mesa?', cdo: 'Reservación cancelada', cdos: 'Gracias por avisar. Esa mesa ya queda libre para alguien más.', otra: 'Hacer otra reservación', ire: 'Sí voy', irep: '¿Todo sigue en pie?', ya: 'Ya sabemos que vienes', gracias: 'Gracias por venir', graciass: 'Ojalá regreses pronto.', perd: 'No nos vimos', perds: 'Tu mesa ya se liberó.', cerr: 'Por ahora no hay reservaciones en línea', cerrs: 'Vuelve a intentar más tarde.', cerrt: 'Llámanos y te apartamos tu mesa:', red: 'No hay internet. Intenta otra vez.', reint: 'Intentar otra vez', grupo: 'Para más de', grupo2: 'personas acomodamos el lugar contigo.', llama: 'Llamar al', sint: 'Llama al restaurante, por favor.', regresa: 'Cambiar' },
   en: { mesa: 'A table for', g: 'how many?', el: 'on', d: 'which day?', alas: 'at', ala: 'at', h: 'what time?', mas: 'More of us', lleno: 'That day is full for', otro: 'See', comida: 'Lunch', manana: 'Breakfast', cena: 'Dinner', buscando: 'Looking for tables...', nom: 'Your name', tel: 'Your phone', telp: 'With country code, like +1 512...', nota: 'Anything we should know?', notap: 'Optional', chips: ['Birthday', 'Anniversary', 'High chair', 'Wheelchair'], hacer: 'Book table', haciendo: 'Booking...', pie: 'Your phone is only used for this booking.', fn: 'Enter your name.', ft: 'Check your phone number. Add your country code, like +1.', listo: 'See you soon', pend: 'We got your request', subl: 'Your table is booked. We hold it for', subl2: 'minutes.', subp: 'The restaurant will review and confirm it. Keep this link to check on it.', per: ['person', 'people'], cal: 'Add to my calendar', can: 'Cancel booking', can2: 'Yes, cancel', noc: 'No, keep it', canp: 'Cancel your table?', cdo: 'Booking cancelled', cdos: 'Thanks for telling us. Someone else can use that table now.', otra: 'Make another booking', ire: 'I will be there', irep: 'Still coming?', ya: 'We know you are coming', gracias: 'Thanks for coming', graciass: 'We hope to see you again.', perd: 'We missed you', perds: 'Your table was released.', cerr: 'Online booking is closed for now', cerrs: 'Please try again later.', cerrt: 'Call us and we will save you a table:', red: 'No internet. Please try again.', reint: 'Try again', grupo: 'For more than', grupo2: 'people we will arrange it with you.', llama: 'Call', sint: 'Please call the restaurant.', regresa: 'Change' }
 };
-const t = (k) => T[S.idi][k], loc = () => S.idi === 'en' ? 'en-US' : 'es-MX';
+if (window.PDI) Object.keys(PDI.D.reservar).forEach((i) => { T[i] = PDI.D.reservar[i]; });
+let LI = ['es'];   // idiomas que ofrece este restaurante
+const t = (k) => T[S.idi][k], loc = () => S.idi === 'es' ? 'es-MX' : window.PDI ? PDI.LOC[S.idi] : 'en-US';
 const fecha = (d) => new Date(d + 'T12:00:00Z'), mas = (d, n) => new Date(fecha(d).getTime() + n * 864e5).toISOString().slice(0, 10);
 const fmt = (d, o) => fecha(d).toLocaleDateString(loc(), Object.assign({ timeZone: 'UTC' }, o));
-const diaTxt = (d) => S.idi === 'en' ? fmt(d, { weekday: 'long', month: 'short', day: 'numeric' }) : fmt(d, { weekday: 'long', day: 'numeric' }) + ' de ' + fmt(d, { month: 'long' });
-const diaCorto = (d) => S.idi === 'en' ? fmt(d, { weekday: 'short', month: 'short', day: 'numeric' }) : fmt(d, { weekday: 'long', day: 'numeric' }).replace(',', '');
+const diaTxt = (d) => S.idi !== 'es' ? fmt(d, { weekday: 'long', month: 'short', day: 'numeric' }) : fmt(d, { weekday: 'long', day: 'numeric' }) + ' de ' + fmt(d, { month: 'long' });
+const diaCorto = (d) => S.idi !== 'es' ? fmt(d, { weekday: 'short', month: 'short', day: 'numeric' }) : fmt(d, { weekday: 'long', day: 'numeric' }).replace(',', '');
 const horaTxt = (m) => { const h = Math.floor(m / 60) % 24; return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
 const abre = (d) => { const s = S.i.semana[fecha(d).getUTCDay()]; return Array.isArray(s) && S.i.cerrados.indexOf(d) === -1 && d >= S.i.hoy && d <= mas(S.i.hoy, S.i.dias); };
 const telBonito = (x) => { const m = /^\+52(\d{2,3})(\d{3,4})(\d{4})$/.exec(x || ''); return m ? (/^(33|55|56|81)/.test(x.slice(3)) ? x.slice(3, 5) + ' ' + x.slice(5, 9) + ' ' + x.slice(9) : x.slice(3, 6) + ' ' + x.slice(6, 9) + ' ' + x.slice(9)) : x || ''; };
@@ -134,15 +141,15 @@ async function empezar() {
   if (tk) { const v = await rpc('reservar_ver', { p_token: tk }); if (v.error) return mal(v.error); S.r = v.data; slug = v.data.slug; }
   if (!slug) return mal('Falta el nombre del restaurante en el link.');
   const r = await rpc('reservar_info', { p_slug: slug }); if (r.error) return mal(r.error); S.i = r.data; S.slug = slug;
-  let g = null; try { g = localStorage.getItem('pd_idioma'); } catch (e) {} const hayEn = S.i.idiomas.indexOf('en') !== -1;
-  S.idi = hayEn && (g === 'en' || (!g && !/^es/i.test(navigator.language || 'es'))) ? 'en' : 'es';
+  let g = null; try { g = localStorage.getItem('pd_idioma'); } catch (e) {} LI = S.i.idiomas.filter((x) => T[x]); const hayEn = LI.indexOf('en') !== -1;
+  S.idi = window.PDI ? PDI.elige(LI, g) : hayEn && (g === 'en' || (!g && !/^es/i.test(navigator.language || 'es'))) ? 'en' : 'es';
   ponerColor(S.i.color); document.title = S.i.nombre;
   { const f = document.getElementById('foto'); f.className = 'sin'; f.innerHTML = '<b>' + esc(S.i.nombre) + '</b>'; }
   if (S.i.foto) { const im = new Image(); im.alt = ''; im.onload = () => { const f = document.getElementById('foto'); f.className = ''; f.replaceChildren(im); }; im.src = S.i.foto; }
   pintar();
 }
 function mal(x) { $app.innerHTML = '<div class="boleto"><h1>' + esc(x) + '</h1><button class="btn linea pb" onclick="location.reload()">' + t('reint') + '</button></div>'; }
-const cab = () => '<div class="cab"><span>' + esc(S.i.nombre) + '</span>' + (S.i.idiomas.indexOf('en') !== -1 ? '<div class="idi" role="group" aria-label="Idioma">' + ['es', 'en'].map((x) => '<button class="pb" aria-pressed="' + (S.idi === x) + '" onclick="idioma(\'' + x + '\')">' + x.toUpperCase() + '</button>').join('') + '</div>' : '') + '</div>';
+const cab = () => '<div class="cab"><span>' + esc(S.i.nombre) + '</span>' + (LI.length > 3 ? '<label class="idi-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">' + '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>' + '</svg><span aria-hidden="true">' + PDI.N[S.idi] + '</span><select aria-label="' + PDI.X.idi[S.idi] + '" onchange="idioma(this.value)">' + LI.map((x) => '<option value="' + x + '"' + (x === S.idi ? ' selected' : '') + '>' + PDI.N[x] + '</option>').join('') + '</select></label>' : LI.length > 1 ? '<div class="idi" role="group" aria-label="Idioma">' + LI.map((x) => '<button class="pb" aria-pressed="' + (S.idi === x) + '" onclick="idioma(\'' + x + '\')">' + x.toUpperCase() + '</button>').join('') + '</div>' : '') + '</div>';
 function idioma(x) { S.idi = x; S.err = ''; try { localStorage.setItem('pd_idioma', x); } catch (e) {} pintar(); }
 const llamar = () => S.i.tel ? '<a class="btn pb" href="tel:' + esc(S.i.tel) + '">' + t('llama') + ' ' + esc(telBonito(S.i.tel)) + '</a>' : '<p class="nota">' + t('sint') + '</p>';
 
@@ -190,7 +197,7 @@ async function hacer() {
   if (S.va) return; const di = S.tel.replace(/\D/g, ''), ex = /^\s*(\+|00)/.test(S.tel), f = (k, m) => { S.malo = k; S.err = m; pintarPaso(); document.getElementById(k).focus(); };
   if (S.nombre.trim().length < 2) return f('nom', t('fn')); if (!(ex ? di.length >= 10 : di.length === 10 || (di.length === 12 && di.startsWith('52')))) return f('tel', t('ft'));
   if (document.getElementById('web').value) return; S.va = true; const b = document.getElementById('ok'); b.disabled = true; b.textContent = t('haciendo');
-  const nota = S.chips.map((k) => T.es.chips[k]).concat(S.nota.trim() || []).join('. ');
+  const nota = S.chips.map((k) => T.es.chips[k]).concat((window.PDI ? PDI.nota([], S.nota, S.idi) : S.nota.trim()) || []).join('. ');
   const r = await rpc('reservar_hacer', { p_slug: S.slug, p: { dia: S.dia, min: S.min, personas: S.n, nombre: S.nombre, telefono: S.tel, nota, idioma: S.idi } }); S.va = false;
   if (r.error) { if (/Elige otra/.test(r.error)) { S.min = null; S.paso = 'hora'; pintar(); await buscar(); const c = document.getElementById('paso'); if (c) c.insertAdjacentHTML('afterbegin', '<p class="error" role="alert">' + esc(r.error) + '</p>'); return; } S.err = r.error; pintarPaso(); return; }
   S.r = r.data; history.replaceState(null, '', '?t=' + S.r.token); pintar(); scrollTo(0, 0);

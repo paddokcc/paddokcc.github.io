@@ -855,6 +855,11 @@ button.m.rv-ap{opacity:1!important}button.m.rv-ap .e{color:var(--texto);font-wei
 @media (max-width:760px){.cfg-fija{top:calc(64px + env(safe-area-inset-top))}main:has(.mn.editando) .cfg-fija{display:none}}
 @media (min-width:1121px) and (max-width:1570px){.tabs.t7 .ti{display:none}}
 
+/* v28: alergias, idiomas y notas rapidas */
+.al-a{display:block;margin:4px 0;padding:9px 12px;border-radius:11px;background:#B91C1C;color:#fff;font-weight:800;font-size:15.5px;line-height:1.35;grid-column:1/-1}
+.tk .al-a{margin:0 14px 12px;font-size:21px;border-radius:8px;text-transform:none}.k-fila .al-a{font-size:18px;display:inline-block;grid-column:auto;margin:0 0 5px;padding:5px 10px}
+.id-c{display:flex;flex-wrap:wrap;gap:9px;padding:4px 0 18px}.id-c button{min-height:48px;padding:0 17px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:var(--tarjeta);color:#D5D9DF;font-weight:650;font-size:16px}.id-c [aria-pressed="true"]{background:var(--texto);color:var(--fondo);border-color:var(--texto)}.id-c button:disabled{opacity:1;cursor:default}
+.mn-ficha .id-c{padding:2px 0 8px}.mn-ficha .id-c button{font-size:15px;min-height:46px;padding:0 14px}
 /* Pantalla de cocina: comandas colgadas del riel (se lee a 3 metros, se toca con nudillos) */
 .k{--acero:#1B1F23;--acero2:#252A30;--acero3:#323840;--riel:#8E98A3;--papel:#F6F7F3;--tinta:#16130F;--tinta2:#5B554E;--marca:#FFE266;
   --ok:#22C55E;--ok-t:#052E16;--med:#F59E0B;--med-t:#3B2300;--mal:#EF4444;--mal-t:#FFFFFF;
@@ -1141,7 +1146,7 @@ function pendientes(filtroMesa) {
     S.pedidos.filter((p) => p.visita_id === v.id).forEach((p) => {
       if (p.estado === 'nuevo') {
         const ed = minDesde(p.creado_at);
-        out.push({ clase: ed >= minPed ? 'rojo' : 'naranja', prio: 1, mesa: m, edad: ed, que: comandero() ? 'Pidieron desde la mesa: revísalo' : 'Pedido nuevo: pásalo a caja', det: textoItems(p.id) + (p.nota ? ' · Nota: ' + p.nota : ''), desde: p.creado_at, tipo: 'capturar', id: p.id, accion: comandero() ? 'Enviar a cocina' : 'Ya lo capturé' });
+        out.push({ clase: ed >= minPed ? 'rojo' : 'naranja', prio: 1, mesa: m, edad: ed, que: comandero() ? 'Pidieron desde la mesa: revísalo' : 'Pedido nuevo: pásalo a caja', det: (p.alergia ? alTxt(p) + '. Confírmalo con la mesa. ' : '') + textoItems(p.id) + (p.nota ? ' · Nota: ' + p.nota : ''), desde: p.creado_at, tipo: 'capturar', id: p.id, accion: comandero() ? 'Enviar a cocina' : 'Ya lo capturé' });
       } else if (p.estado === 'capturado' || p.estado === 'preparando') {
         const ed = minDesde(p.capturado_at || p.creado_at), lim = cfg('min_cocina', 20);
         if (ed >= lim) out.push({ clase: ed >= lim + 10 ? 'rojo' : 'naranja', prio: 4, mesa: m, edad: ed, que: 'Lleva mucho ' + LUGAR[destinoDe(p)] + ': revisa', det: textoItems(p.id), desde: p.capturado_at || p.creado_at, tipo: 'cocina', id: p.id, accion: null });
@@ -1481,7 +1486,7 @@ function vistaCocina() {
       '<span class="tk-pinza" aria-hidden="true"></span>' +
       '<header class="tk-cab"><div class="tk-mesa"><small>' + esc(parteMesa(m).pre) + '</small>' + esc(parteMesa(m).num) + '</div><div class="tk-tiempo">' + e + '<small>min</small></div></header>' +
       '<div class="tk-meta">' + esc(m.meta || nombreDe(m.mesero_id) || 'Sin mesero') + ' · ' + hora(p.capturado_at || p.creado_at) + '</div>' +
-      '<ul class="tk-items">' + susItems(p).map((i) => '<li class="' + (S.tachados.has(i.id) ? 'tachado' : '') + '" onclick="tachar(' + i.id + ')"><span class="tk-cant">' + i.cantidad + '</span><span>' + esc(i.nombre) +
+      alHtml(p) + '<ul class="tk-items">' + susItems(p).map((i) => '<li class="' + (S.tachados.has(i.id) ? 'tachado' : '') + '" onclick="tachar(' + i.id + ')"><span class="tk-cant">' + i.cantidad + '</span><span>' + esc(i.nombre) +
         (detalle(i) ? '<span class="tk-sub"><span class="tk-marca">' + esc(detalle(i)) + '</span></span>' : '') + '</span></li>').join('') + '</ul>' +
       (p.nota ? '<p class="tk-nota"><span class="tk-marca">' + esc(p.nota) + '</span></p>' : '') +
       '<button class="tk-listo pb" onclick="accion(\'listo\',' + p.id + ',this)">' + ICO.check + 'LISTO</button></article>';
@@ -1491,7 +1496,7 @@ function vistaCocina() {
       : '<div class="k-vacio"><b>Sin comandas</b>' + (destino === 'barra' ? 'Cuando el mesero mande bebidas, aparecen aquí con un pitido.' : 'Cuando el mesero mande un pedido, aparece aquí con un pitido.') + '</div>') + '</section>';
   const sigueHtml = sigue.length ? '<section class="k-sigue" aria-label="Lo que sigue"><div class="k-sec">Lo que sigue <span>' + sigue.length + (sigue.length === 1 ? ' comanda' : ' comandas') + ' · suben solas al marcar LISTO</span></div>' +
     sigue.map((p) => { const m = lugarDe(p), e = edad(p); return '<div class="k-fila"><div class="k-fila-mesa"><small>' + esc(parteMesa(m).pre) + '</small>' + esc(parteMesa(m).num) + '</div>' +
-      '<div class="k-fila-items">' + susItems(p).map((i) => i.cantidad + ' ' + esc(i.nombre) + (detalle(i) ? ' <i>(' + esc(detalle(i)) + ')</i>' : '')).join(', ') + '</div>' +
+      '<div class="k-fila-items">' + (p.alergia ? alHtml(p) + '<br>' : '') + susItems(p).map((i) => i.cantidad + ' ' + esc(i.nombre) + (detalle(i) ? ' <i>(' + esc(detalle(i)) + ')</i>' : '')).join(', ') + '</div>' +
       '<div class="k-fila-t ' + est(e) + '">' + e + ' min</div></div>'; }).join('') + '</section>' : '';
   const ventana = listos.length ? '<section class="k-ventana" aria-label="En la ventana"><h2>' + (destino === 'barra' ? 'En la barra' : 'En la ventana') + '</h2><p>' + (destino === 'barra' ? 'Bebidas por entregar' : 'Platos por entregar') + '</p>' + listos.map((p) => {
       const e = minDesde(p.listo_at || p.creado_at), m = lugarDe(p);
@@ -1785,7 +1790,7 @@ function crPanel() {
         (S.cats || []).map((cat) => '<div class="cr-dest-fila"><span>' + esc(cat.nombre) + '</span><div class="cr-seg3" role="group" aria-label="Destino de ' + esc(cat.nombre) + '">' +
           [['cocina', 'Cocina'], ['barra', 'Barra'], ['mesero', 'Mesero']].map((d) => '<button type="button" class="pb" aria-pressed="' + ((CR.form.destinos[cat.id] || 'cocina') === d[0]) + '" onclick="CR.form.destinos[\'' + cat.id + '\']=\'' + d[0] + '\';crPanel()">' + d[1] + '</button>').join('') + '</div></div>').join('') + '</div></section>' +
       '<section class="cr-sec"><h3>Idiomas del menú</h3><p class="ayuda">Español siempre va.</p><div class="cr-checks">' +
-        [['es', 'Español'], ['en', 'Inglés'], ['ko', 'Coreano']].map((x) => '<label><input type="checkbox" ' + (idi.indexOf(x[0]) !== -1 ? 'checked ' : '') + (x[0] === 'es' ? 'disabled ' : '') + 'onchange="crIdioma(\'' + x[0] + '\',this.checked)">' + x[1] + '</label>').join('') + '</div></section>' +
+        Object.entries(IDI_E).map((x) => '<label><input type="checkbox" ' + (idi.indexOf(x[0]) !== -1 ? 'checked ' : '') + (x[0] === 'es' ? 'disabled ' : '') + 'onchange="crIdioma(\'' + x[0] + '\',this.checked)">' + x[1] + '</label>').join('') + '</div></section>' +
       (S.negocio.config && S.negocio.config.demo ? '<section class="cr-sec"><h3>Demo</h3><p class="ayuda">Borra las visitas y pedidos de hoy y siembra un turno nuevo con casos reales.</p>' +
         '<button type="button" class="cr-hold" id="crHold"><span class="cr-hold-fill" aria-hidden="true"></span><span class="cr-hold-txt">Mantén presionado para reiniciar la demo</span></button></section>' : '') +
     '</div>' +
@@ -2234,7 +2239,22 @@ async function plSalir(guardar) { cerrarHoja(); if (guardar) { if (!(await plGua
 
 // ---------- v13: Configuracion / Menu ----------
 let CFG = 'menu';
-const IDI_N = { en: 'English', ko: '한국어', fr: 'Français', de: 'Deutsch', it: 'Italiano', pt: 'Português', ja: '日本語', zh: '中文' };
+const IDI_N = { en: 'English', fr: 'Français', de: 'Deutsch', pt: 'Português', it: 'Italiano', ko: '한국어', ja: '日本語', zh: '中文' };
+const IDI_E = { es: 'Español', en: 'Inglés', fr: 'Francés', de: 'Alemán', pt: 'Portugués', it: 'Italiano', ko: 'Coreano', ja: 'Japonés', zh: 'Chino' };
+// Notas rapidas: las mismas claves que idiomas.js, que tiene su traduccion
+const NT = { sin_cebolla: 'Sin cebolla', sin_cilantro: 'Sin cilantro', sin_picante: 'Sin picante', salsa_aparte: 'Salsa aparte', sin_queso: 'Sin queso', sin_crema: 'Sin crema', sin_aguacate: 'Sin aguacate', sin_tomate: 'Sin tomate', poca_sal: 'Poca sal', sin_sal: 'Sin sal', sin_hielo: 'Sin hielo', poco_hielo: 'Poco hielo', sin_azucar: 'Sin azúcar', poca_azucar: 'Poca azúcar', al_tiempo: 'Al tiempo' };
+const ntDe = (c) => Array.isArray(c.notas) ? c.notas : c.destino === 'barra' ? ['sin_hielo', 'poco_hielo', 'sin_azucar'] : /postre|dulce|helado|pastel|pan\b/i.test(c.nombre || '') ? [] : ['sin_cebolla', 'sin_cilantro', 'sin_picante', 'salsa_aparte'];
+function ntToca(k) { const l = ntDe(MN.d).slice(), i = l.indexOf(k); if (i < 0) l.push(k); else l.splice(i, 1); if (l.length > 8) { avisar('Son hasta 8 por categoría.', true); return; } MN.d.notas = Object.keys(NT).filter((x) => l.indexOf(x) !== -1); mnFicha(); mnCambio(); }
+const alTxt = (p) => p && p.alergia ? 'ALERGIA: ' + p.alergia : '', alHtml = (p) => p && p.alergia ? '<span class="al-a">' + esc(alTxt(p)) + '</span>' : '';
+// Ajustes: idiomas del menu
+let IDG = null;
+function idToca(k) { const l = cfg('idiomas', ['es']).slice(), i = l.indexOf(k); if (i < 0) l.push(k); else l.splice(i, 1); S.negocio.config = Object.assign({}, S.negocio.config, { idiomas: Object.keys(IDI_E).filter((x) => x === 'es' || l.indexOf(x) !== -1) }); idPinta(); ajEstado('Guardando...'); clearTimeout(IDG); IDG = setTimeout(idGuarda, 500); }
+async function idGuarda() {
+  let r; try { r = await sb.rpc('config_idiomas', { p: cfg('idiomas', ['es']) }); } catch (e) { r = { error: { message: 'network' } }; } IDG = null;
+  if (r.error) { avisar(sinRed(r.error) ? 'Sin internet: no se guardó.' : /schema cache|config_idiomas/i.test(r.error.message) ? 'Falta correr el último paso de SQL en Supabase.' : r.error.message, true); await ajFresco(); idPinta(); ajEstado('No se guardó', 'mal'); return; }
+  S.negocio.config = r.data; MN = null; ajEstado('Guardado', 'ok');
+}
+function idPinta() { const n = document.getElementById('idC'); if (n) n.innerHTML = Object.keys(IDI_E).map((k) => '<button class="pb" aria-pressed="' + (cfg('idiomas', ['es']).indexOf(k) !== -1) + '"' + (k === 'es' ? ' disabled' : ' onclick="idToca(\'' + k + '\')"') + '>' + IDI_E[k] + '</button>').join(''); }
 Object.assign(ICO_PL, {
   cal: trazo('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/>'), campana: trazo('<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.500 2.500 7.500h-17S6 15 6 9"/><path d="M10 20.500a2.300 2.300 0 0 0 4 0"/>'), muda: trazo('<path d="M8.500 4.200A6 6 0 0 1 18 9c0 2.400.4 4 .9 5.200M16 16.500H3.500S6 15 6 9M10 20.500a2.300 2.300 0 0 0 4 0M3 3l18 18"/>'),
   foto: trazo('<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6l1.5-2.5h5L16 6"/><circle cx="12" cy="13" r="3.6"/>'),
@@ -2365,7 +2385,7 @@ function mnLlega() {
 // ---- Ficha
 const mnTrad = (t) => { const o = {}; mnIdiomas().forEach((i) => { const x = (t || {})[i] || {}; o[i] = { nombre: x.nombre || '', descripcion: x.descripcion || '', variantes: (x.variantes || []).slice() }; }); return o; };
 const mnCopia = (i) => ({ id: i.id, categoria_id: i.categoria_id, nombre: i.nombre, descripcion: i.descripcion || '', precio: i.precio == null ? '' : String(Number(i.precio)), foto_url: i.foto_url || '', variantes: (i.variantes || []).slice(), recomendado: Boolean(i.recomendado), traducciones: mnTrad(i.traducciones) });
-const mnCopiaCat = (c) => ({ id: c.id, nombre: c.nombre, destino: c.destino || 'cocina', traducciones: mnTrad(c.traducciones) });
+const mnCopiaCat = (c) => ({ id: c.id, nombre: c.nombre, destino: c.destino || 'cocina', traducciones: mnTrad(c.traducciones), notas: Array.isArray(c.notas) ? c.notas.slice() : null });
 function mnPoner(d, tipo, nuevo, foco) {
   mnTirarFotos(); MN.d = d; MN.tipo = tipo; MN.nuevo = nuevo; MN.orig = JSON.stringify(d); MN.toco = false; MN.pidi = 'es';
   const ids = mnIdiomas(); if (ids.indexOf(MN.idi) === -1) MN.idi = ids[0] || null;
@@ -2423,7 +2443,7 @@ function mnFicha() {
     idiomas + (MN.nuevo ? '' : '<button class="btn chico linea pb pl-quitar" style="min-height:46px" onclick="mnQuitar()">Quitar del menú</button>') + '</div>' + pie;
   else { const k = cats.findIndex((c) => c.id === d.id), n = mnItems(d.id).length;
     caja.innerHTML = '<div class="mn-cuerpo">' + cab + mnCampo('mnNombre', 'Nombre de la categoría', d.nombre, 'maxlength="40" oninput="mnD(\'nombre\',this.value)"', '<p class="pl-error" id="mnEr" role="alert" hidden></p>') +
-    '<div><span class="et">Quién lo prepara</span><div class="mn-dest" role="group" aria-label="Quién lo prepara">' + [['cocina', 'Cocina'], ['barra', 'Barra'], ['mesero', 'Mesero']].map((x) => '<button class="pb" aria-pressed="' + (d.destino === x[0]) + '" onclick="mnD(\'destino\',\'' + x[0] + '\');mnFicha()">' + x[1] + '</button>').join('') + '</div><p class="pl-nota">Los pedidos de esta categoría llegan a esa pantalla.</p></div>' +
+    '<div><span class="et">Quién lo prepara</span><div class="mn-dest" role="group" aria-label="Quién lo prepara">' + [['cocina', 'Cocina'], ['barra', 'Barra'], ['mesero', 'Mesero']].map((x) => '<button class="pb" aria-pressed="' + (d.destino === x[0]) + '" onclick="mnD(\'destino\',\'' + x[0] + '\');mnFicha()">' + x[1] + '</button>').join('') + '</div><p class="pl-nota">Los pedidos de esta categoría llegan a esa pantalla.</p></div><div><span class="et">Notas rápidas</span><div class="id-c" role="group" aria-label="Notas rápidas">' + Object.keys(NT).map((k) => '<button class="pb" aria-pressed="' + (ntDe(d).indexOf(k) !== -1) + '" onclick="ntToca(\'' + k + '\')">' + NT[k] + '</button>').join('') + '</div><p class="pl-nota">El cliente las toca en su idioma y a cocina le llegan en español.</p></div>' +
     (MN.nuevo ? '' : '<div class="mn-fila"><b>Lugar en el menú</b><span style="display:flex;gap:8px"><button class="btn chico sec pb" style="min-height:44px" aria-label="Subir" onclick="mnMoverCat(-1)"' + (k < 1 ? ' disabled' : '') + '>' + ICO_PL.arriba + '</button><button class="btn chico sec pb" style="min-height:44px" aria-label="Bajar" onclick="mnMoverCat(1)"' + (k >= cats.length - 1 ? ' disabled' : '') + '>' + ICO_PL.abajo + '</button></span></div>') +
     idiomas + (MN.nuevo ? '' : '<div><button class="btn chico linea pb pl-quitar" style="min-height:46px;width:100%" onclick="mnQuitarCat()"' + (n ? ' disabled' : '') + '>Quitar categoría</button>' + (n ? '<p class="pl-nota">Tiene ' + n + (n === 1 ? ' platillo' : ' platillos') + '. Para quitarla, primero muévelos o quítalos.</p>' : '') + '</div>') + '</div>' + pie; }
   caja.querySelectorAll('textarea').forEach(mnCrece);
@@ -2590,9 +2610,9 @@ function hojaMesa(mesaId) {
     const lls = S.llamados.filter((l) => l.visita_id === v.id).sort((a, b) => new Date(a.creado_at) - new Date(b.creado_at));
     const est = { nuevo: comandero() ? 'Sin enviar a cocina' : 'Sin pasar a caja', capturado: comandero() ? 'En cocina' : 'En caja / cocina', preparando: 'Preparando', listo: 'Listo para llevar', entregado: 'Entregado', cancelado: 'Cancelado' };
     cuerpo = '<div class="renglon"><span class="tenue">Sentados desde</span><span>' + hora(v.abierta_at) + ' · ' + fmtMin(minDesde(v.abierta_at)) + '</span></div>' +
-      '<div class="renglon"><span class="tenue">Idioma del cliente</span><span>' + esc(v.idioma.toUpperCase()) + '</span></div>' +
+      '<div class="renglon"><span class="tenue">Idioma del cliente</span><span>' + esc(IDI_E[(v.idioma || 'es').slice(0, 2)] || v.idioma) + '</span></div>' +
       (pendientes((x) => x.id === m.id).length ? '<div class="sec-titulo">Por atender</div><ol class="torre">' + pendientes((x) => x.id === m.id).map((p, i) => tarjetaPendiente(p, true, i + 1, false)).join('') + '</ol>' : '') +
-      '<div class="sec-titulo">Pedidos</div>' + (peds.length ? peds.map((p) => '<div class="renglon"><span>' + esc(textoItems(p.id)) + '</span><span class="tenue" style="white-space:nowrap">' + esc(destinoDe(p) === 'mesero' && p.estado === 'listo' ? 'Te toca servirlo' : destinoDe(p) === 'barra' && (p.estado === 'capturado' || p.estado === 'preparando') ? 'En barra' : est[p.estado]) + ' · ' + hora(p.creado_at) + '</span></div>').join('') : '<p class="tenue chico">Todavía no piden.</p>') +
+      '<div class="sec-titulo">Pedidos</div>' + (peds.length ? peds.map((p) => '<div class="renglon"><span>' + alHtml(p) + esc(textoItems(p.id)) + '</span><span class="tenue" style="white-space:nowrap">' + esc(destinoDe(p) === 'mesero' && p.estado === 'listo' ? 'Te toca servirlo' : destinoDe(p) === 'barra' && (p.estado === 'capturado' || p.estado === 'preparando') ? 'En barra' : est[p.estado]) + ' · ' + hora(p.creado_at) + '</span></div>').join('') : '<p class="tenue chico">Todavía no piden.</p>') +
       (lls.length ? '<div class="sec-titulo">Llamados</div>' + lls.map((l) => '<div class="renglon"><span>' + esc({ mesero: 'Llamó al mesero', cuenta: 'Pidió la cuenta', todo_bien: 'Dijo «todo bien»', algo_falla: 'Algo no está bien' }[l.tipo]) + (l.detalle ? ' · ' + esc(l.detalle) : '') + '</span><span class="tenue" style="white-space:nowrap">' + hora(l.creado_at) + (l.atendido_at && l.tipo !== 'todo_bien' ? ' → ' + hora(l.atendido_at) : '') + '</span></div>').join('') : '') +
       (comandero() ? cuentaHtml(peds) : '') +
       '<button class="btn sec pb" style="width:100%;margin-top:16px" onclick="cerrarMesa(\'' + m.id + '\',this)">Cerrar mesa (ya pagaron y se fueron)</button>';
@@ -3111,9 +3131,9 @@ function diaIso() { return new Date(zPartes(Date.now()) - aj('corte') * 36e5).to
 function inicioHoy() { const d = diaIso().split('-'), l = Date.UTC(+d[0], d[1] - 1, +d[2], aj('corte')); let t = l; for (let i = 0; i < 2; i++) t = l - (zPartes(t) - t); return new Date(t).toISOString(); }
 function ajAbrir() {
   const c = document.getElementById('cfg'), z = cfg('zona', 'America/Monterrey');
-  c.innerHTML = '<div class="aj"><div class="mn-cab"><h1>Ajustes</h1><span class="aj-e" id="ajE" role="status">Se guarda solo</span></div>' + AJ.map((g) => '<section class="aj-g"><h2>' + g[0] + '</h2><p>' + g[1] + '</p>' + g[2].map((f) => '<div class="aj-f" data-k="' + f[0] + '"></div>').join('') +
+  c.innerHTML = '<div class="aj"><div class="mn-cab"><h1>Ajustes</h1><span class="aj-e" id="ajE" role="status">Se guarda solo</span></div><section class="aj-g"><h2>Idiomas para tus clientes</h2><p>La página abre sola en el idioma de su celular. Si no lo tienes prendido, abre en inglés. A ti todo te llega en español.</p><div class="id-c" id="idC" role="group" aria-label="Idiomas"></div><p style="padding-bottom:16px">Los botones y avisos ya vienen traducidos. Tus platillos los traduces en Menú; lo que falte se ve en inglés o en español.</p></section>' + AJ.map((g) => '<section class="aj-g"><h2>' + g[0] + '</h2><p>' + g[1] + '</p>' + g[2].map((f) => '<div class="aj-f" data-k="' + f[0] + '"></div>').join('') +
     (g[0] === 'Tu día' ? '<div class="aj-f z"><div><label for="ajZ">Zona horaria</label><p>Para que las horas de los reportes salgan bien.</p></div><select id="ajZ" onchange="ajCambia(\'zona\',this.value)">' + AJ_Z.concat(AJ_Z.some((x) => x[0] === z) ? [] : [[z, z]]).map((x) => '<option value="' + esc(x[0]) + '"' + (x[0] === z ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('') + '</select></div>' : '') + '</section>').join('') + '</div>';
-  Object.keys(AJ_D).forEach(ajFila);
+  Object.keys(AJ_D).forEach(ajFila); idPinta();
 }
 const ajLim = (k) => { const f = AJ_D[k]; return [k === 'cocina_rojo' ? Math.max(f[4], aj('cocina_naranja') + 1) : f[4], k === 'cocina_naranja' ? Math.min(f[5], aj('cocina_rojo') - 1) : f[5]]; };
 function ajFila(k) {
@@ -3138,7 +3158,7 @@ async function ajGuardar() {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) ajGuardar(); });
 // Los demas aparatos toman los ajustes nuevos sin volver a entrar
-async function ajFresco() { if (!S.yo || document.hidden || AJ_G.va || AJ_G.antes || RCG.antes || PTS.antes || MOG.antes || CR.el) return; try { const r = await sb.from('negocios').select('*').eq('id', S.yo.negocio_id).maybeSingle(); if (r.data && !AJ_G.antes && JSON.stringify(r.data.config) !== JSON.stringify(S.negocio.config)) { S.negocio = r.data; if (document.getElementById('ajE')) ajAbrir(); else if (document.getElementById('rcE')) rcAbrir(); else if (document.getElementById('mcE')) { if (!document.activeElement || ['INPUT', 'TEXTAREA', 'SELECT'].indexOf(document.activeElement.tagName) === -1) mcAbrir(); } else if (document.getElementById('ptS')) { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') ptPagina(); } else { if (rvOn() && !RV.d) await rvTraer(); pintar(); } } } catch (e) {} }
+async function ajFresco() { if (!S.yo || document.hidden || AJ_G.va || AJ_G.antes || RCG.antes || PTS.antes || MOG.antes || CR.el || IDG) return; try { const r = await sb.from('negocios').select('*').eq('id', S.yo.negocio_id).maybeSingle(); if (r.data && !AJ_G.antes && JSON.stringify(r.data.config) !== JSON.stringify(S.negocio.config)) { S.negocio = r.data; if (document.getElementById('ajE')) ajAbrir(); else if (document.getElementById('rcE')) rcAbrir(); else if (document.getElementById('mcE')) { if (!document.activeElement || ['INPUT', 'TEXTAREA', 'SELECT'].indexOf(document.activeElement.tagName) === -1) mcAbrir(); } else if (document.getElementById('ptS')) { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') ptPagina(); } else { if (rvOn() && !RV.d) await rvTraer(); pintar(); } } } catch (e) {} }
 setInterval(ajFresco, 60000);
 
 // ---------- v21: inventario y recetas ----------
@@ -3677,7 +3697,7 @@ function moCurso() {
 const moItems = (o) => moPeds(o).map((p) => textoItems(p.id)).filter(Boolean).join(', ') || (S.pedidos.filter((p) => p.visita_id === o.id).map((p) => textoItems(p.id)).join(', '));
 function moTarjeta(o) {
   const e = moEst(o), viva = e !== 'fin' && e !== 'cancel', falta = !o.pago && viva, b = e === 'listo' || e === 'camino' ? (o.tipo === 'envio' && e === 'listo' ? ['Ya salió', 'moAvanza(\'' + o.id + '\',\'salio\',this)'] : falta ? ['Cobrar ' + dinero(o.total), 'moCobra(\'' + o.id + '\',true)'] : ['Entregado', 'moAvanza(\'' + o.id + '\',\'entregado\',this)']) : falta && o.tipo !== 'envio' ? ['Cobrar ' + dinero(o.total), 'moCobra(\'' + o.id + '\')'] : null, md = e === 'cocina' ? moMedio(o) : null;
-  return '<article class="mo-o ' + e + '"><span class="nu">' + o.folio + '</span><div class="q"><b>' + esc(o.nombre || MO_T[o.tipo]) + '</b><span>' + (o.nombre ? MO_T[o.tipo] + (o.origen === 'web' ? ', por el link' : '') : 'Sin nombre') + '</span></div><span class="mo-tm"' + (viva ? ' data-desde="' + esc(o.salio_at || o.creado_at) + '">' + reloj(o.salio_at || o.creado_at) : '>' + hora(o.entregado_at || o.cancelado_at)) + '</span><p class="it" style="margin:0">' + esc(moItems(o)) + '</p>' + (md ? '<p class="mo-md"><b>' + (md.hecha === 'barra' ? 'Barra lista' : 'Cocina lista') + '.</b> Falta la ' + md.area + ': ' + esc(md.que) + '</p>' : '') +
+  return '<article class="mo-o ' + e + '"><span class="nu">' + o.folio + '</span><div class="q"><b>' + esc(o.nombre || MO_T[o.tipo]) + '</b><span>' + (o.nombre ? MO_T[o.tipo] + (o.origen === 'web' ? ', por el link' : '') : 'Sin nombre') + '</span></div><span class="mo-tm"' + (viva ? ' data-desde="' + esc(o.salio_at || o.creado_at) + '">' + reloj(o.salio_at || o.creado_at) : '>' + hora(o.entregado_at || o.cancelado_at)) + '</span>' + alHtml(S.pedidos.find((p) => p.visita_id === o.id && p.alergia)) + '<p class="it" style="margin:0">' + esc(moItems(o)) + '</p>' + (md ? '<p class="mo-md"><b>' + (md.hecha === 'barra' ? 'Barra lista' : 'Cocina lista') + '.</b> Falta la ' + md.area + ': ' + esc(md.que) + '</p>' : '') +
     '<p class="no">' + (e === 'cancel' ? '<em>' + (o.origen === 'web' && !o.aceptado_at ? o.rechazo === 'cliente' ? 'Lo canceló el cliente' : o.rechazo === 'nadie' ? 'Nadie lo aceptó a tiempo' : 'No se aceptó' : 'Cancelado') + '.</em> ' : '') + (e === 'cancel' && !o.pago ? dinero(o.total) : o.pago ? dinero(o.total) + ', pagado en ' + MO_P[o.pago].toLowerCase() : '<em>Falta cobrar ' + dinero(o.total) + '</em>' + (o.sera ? ' en ' + MO_P[o.sera].toLowerCase() + (o.con && o.con > o.total ? '. Paga con ' + dinero(o.con) + (o.tipo === 'envio' ? ': llevar ' : ': son ') + dinero(o.con - o.total) + ' de cambio' : '') : '')) + '.' + (o.direccion ? '<br>' + esc(o.direccion) + (o.telefono ? ', ' + esc(rvTel(o.telefono)) : '') : '') + '</p><div class="ac">' + (b ? '<button class="btn pb' + (e === 'cocina' ? ' sec' : '') + '" onclick="' + b[1] + '">' + b[0] + '</button>' : '') + (md ? '<button class="btn sec pb" onclick="moListo(\'' + o.id + '\',this)">' + (md.area === 'barra' ? 'Barra lista' : 'Cocina lista') + '</button>' : '') + '<button class="btn sec pb mm" aria-label="Más opciones del pedido ' + o.folio + '" onclick="moMas(\'' + o.id + '\')">⋯</button></div></article>';
 }
 async function moHaz(f, a, b) { if (b) b.disabled = true; const r = await moLlama(f, a); if (r.error) { if (b) b.disabled = false; avisar(r.error, true); return false; } await cargarTodo(); pintar(); return true; }
@@ -3720,7 +3740,7 @@ setInterval(() => { if (S.yo && S.negocio && moOn() && lnEsperas().some((o) => o
 function lnVer() { MO.v = 'curso'; if (S.tab !== 'mostrador') irTab('mostrador'); else moPintar(); window.scrollTo(0, 0); }
 function lnTarjeta(o) {
   const tr = o.sera === 'transferencia', c = o.con && o.con > o.total;
-  return '<article class="mo-o ln-n"><span class="nu">' + o.folio + '</span><div class="q"><b>' + esc(o.nombre) + '</b><span>' + MO_T[o.tipo] + ', por el link</span></div><span class="mo-tm" data-desde="' + esc(o.creado_at) + '">' + reloj(o.creado_at) + '</span><p class="it" style="margin:0">' + esc(moItems(o)) + '</p>' +
+  return '<article class="mo-o ln-n"><span class="nu">' + o.folio + '</span><div class="q"><b>' + esc(o.nombre) + '</b><span>' + MO_T[o.tipo] + ', por el link</span></div><span class="mo-tm" data-desde="' + esc(o.creado_at) + '">' + reloj(o.creado_at) + '</span>' + alHtml(S.pedidos.find((p) => p.visita_id === o.id && p.alergia)) + '<p class="it" style="margin:0">' + esc(moItems(o)) + '</p>' +
     '<p class="no"><em>' + dinero(o.total) + '</em>' + (tr ? ' por transferencia' : ' en ' + MO_P[o.sera].toLowerCase() + (o.tipo === 'envio' ? ' al recibir' : ' al recoger') + (c ? '. Paga con ' + dinero(o.con) + ': son ' + dinero(o.con - o.total) + ' de cambio' : '')) + '.<br>' + (o.direccion ? esc(o.direccion) + ', ' : '') + '<a href="tel:' + esc(o.telefono) + '">' + esc(rvTel(o.telefono)) + '</a></p>' +
     (tr ? '<p class="ln-tr' + (o.aviso_pago_at ? ' si' : '') + '">' + (o.aviso_pago_at ? 'Dice que ya transfirió. Busca ' + dinero(o.total) + ' en tu banco antes de aceptar.' : 'Todavía no avisa que transfirió.') + '</p>' : '') +
     '<div class="ac"><button class="btn pb" onclick="lnAcepta(\'' + o.id + '\')">' + (tr ? 'Ya llegó, aceptar' : 'Aceptar') + '</button><button class="btn sec pb no-p" onclick="lnNo(\'' + o.id + '\')">No puedo</button></div></article>';

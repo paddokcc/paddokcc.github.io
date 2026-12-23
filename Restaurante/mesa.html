@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Hanken+Grotesk:wght@400..800&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="idiomas.js"></script>
 <style>
 :root{
   --fondo:#0B0807; --capa:#15100D; --alto:#211915; --linea:rgba(255,236,220,.11);
@@ -152,9 +153,9 @@ img{display:block}
 .no img{filter:grayscale(1) brightness(.5)}
 .no h3,.no .precio,.no p{color:#9b8d81}
 .no .fin{display:block;font-weight:700;font-size:14px;color:var(--aviso);margin-top:8px}
-.barra{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:20px;background:linear-gradient(#000,#000 62%,#0B0807)}
-.barra::-webkit-scrollbar{display:none}
-.vaso{position:relative;flex:none;width:42.5%;min-width:158px;scroll-snap-align:start}
+.barra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0;background:linear-gradient(#000 88%,#0B0807)}
+.vaso{position:relative;min-width:0;align-self:start}
+.vaso:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
 .vaso .foto{height:262px;overflow:hidden;position:relative}
 .vaso .foto img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent)}
 .vaso .mas{position:absolute;right:12px;bottom:10px;box-shadow:0 4px 16px rgba(0,0,0,.55)}
@@ -163,6 +164,15 @@ img{display:block}
 .vaso .precio{display:block;margin-top:5px;font-size:16px}
 .firma{display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;margin-top:16px;color:#94867a;font-size:13.5px;text-decoration:none}
 .firma img{width:20px;height:20px;border-radius:4px}
+
+/* Notas rapidas, alergias e idioma */
+.toq{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.toq button{min-height:46px;padding:0 15px;border-radius:999px;background:var(--alto);font-size:16px;font-weight:600}.toq [aria-pressed="true"]{background:var(--texto);color:#17100B}
+.aler{margin-top:22px;border-radius:16px;box-shadow:inset 0 0 0 1.5px rgba(255,236,220,.2)}.aler>button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0 16px;font-weight:700;font-size:16.5px}.aler>button span{width:20px;display:flex;color:var(--tenue)}.aler>div{padding:0 16px 16px}.aler.si{box-shadow:inset 0 0 0 2px #FF6B5E}.aler .toq [aria-pressed="true"]{background:#FF6B5E;color:#1C0603}.aler p{font-size:15px;line-height:1.4;color:#FFC9C3;margin-top:10px}.aler input{display:block;width:100%;min-height:50px;border-radius:12px;border:1.5px solid rgba(255,236,220,.2);background:var(--alto);color:var(--texto);padding:10px 14px;font:500 17px var(--c)}
+.idi-s{position:relative;display:flex;align-items:center;gap:8px;border-radius:999px;background:rgba(11,8,7,.72);padding:0 14px;min-height:44px;font-weight:700;font-size:15px}.idi-s svg{width:19px;height:19px;flex:none}.idi-s select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.idi-s:focus-within{outline:2px solid var(--acento-txt);outline-offset:3px}
+.vaso h3,.plato h3,.estrella h3{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
+/* Coreano, japones y chino: titulos en la letra gruesa del celular */
+html:is([lang="ko"],[lang="ja"],[lang="zh"]){--t:Bevan,"Hiragino Sans","PingFang SC","Apple SD Gothic Neo","Noto Sans CJK SC","Noto Sans JP","Noto Sans KR",system-ui,sans-serif;font-synthesis:none}
+html:is([lang="ko"],[lang="ja"],[lang="zh"]) :is(h1,h2,h3,.gran,.frase,.cerrado b){font-weight:800;letter-spacing:0}
 
 /* Pie */
 #hueco{height:calc(var(--pie) + 10px)}
@@ -280,7 +290,7 @@ html.previa{scrollbar-width:none}
 <div id="app"><div class="carga">Abriendo tu mesa...</div></div>
 <div id="avisos" aria-live="polite" class="sr"></div>
 <script>
-// Paddok Restaurante - mesa del cliente (v9: dividir la cuenta y propina, pedidos que aguantan cortes de internet; vista previa para Configuracion, opciones y categorias traducidas, el menu se actualiza solo)
+// Paddok Restaurante - mesa del cliente (v11: nueve idiomas, notas rapidas y alergias; v9: dividir la cuenta y propina, pedidos que aguantan cortes de internet; vista previa para Configuracion, opciones y categorias traducidas, el menu se actualiza solo)
 const SUPABASE_URL = 'https://ifqjxywiarokhsypqvoh.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_P6rGQIrZ2V2yxqvnOk8sVQ_6sh9IZo-';
 const MONO_SRC = 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNzUwIiBoZWlnaHQ9Ijc1MCIgdmlld0JveD0iMCAwIDc1MCA3NTAiPgo8ZGVmcz4KPGc+CjxnIGlkPSJnbHlwaC0wLTAiPgo8cGF0aCBkPSJNIDI3LjUxNTYyNSAwIEwgMjcuNTE1NjI1IC0yMTUuNjI1IEwgMTcxLjgyODEyNSAtMjE1LjYyNSBDIDE5Mi44Nzg5MDYgLTIxNS42MjUgMjA5LjgzNTkzOCAtMjE0LjU5Mzc1IDIyMi43MDMxMjUgLTIxMi41MzEyNSBDIDIzNS41NzgxMjUgLTIxMC40NzY1NjIgMjQ1LjMzNTkzOCAtMjA3LjAzOTA2MiAyNTEuOTg0Mzc1IC0yMDIuMjE4NzUgQyAyNTguNjI4OTA2IC0xOTcuMzk0NTMxIDI2My4xMTcxODggLTE5MC44OTA2MjUgMjY1LjQ1MzEyNSAtMTgyLjcwMzEyNSBDIDI2Ny43OTY4NzUgLTE3NC41MTU2MjUgMjY4Ljk2ODc1IC0xNjQuMzM1OTM4IDI2OC45Njg3NSAtMTUyLjE3MTg3NSBMIDI2OC45Njg3NSAtMTQ2LjU2MjUgQyAyNjguOTY4NzUgLTEzNC45NTcwMzEgMjY3Ljc3MzQzOCAtMTI1LjEwMTU2MiAyNjUuMzkwNjI1IC0xMTcgQyAyNjMuMDAzOTA2IC0xMDguOTA2MjUgMjU4LjM5NDUzMSAtMTAyLjM3ODkwNiAyNTEuNTYyNSAtOTcuNDIxODc1IEMgMjQ0LjcyNjU2MiAtOTIuNDYwOTM4IDIzNC44NTE1NjIgLTg4LjgzNTkzOCAyMjEuOTM3NSAtODYuNTQ2ODc1IEMgMjA5LjAxOTUzMSAtODQuMjUzOTA2IDE5Mi4wMzUxNTYgLTgzLjEwOTM3NSAxNzAuOTg0Mzc1IC04My4xMDkzNzUgTCA1NC40Njg3NSAtODMuMTA5Mzc1IEwgNTQuNDY4NzUgMCBaIE0gMjQyLjAxNTYyNSAtMTUyLjE3MTg3NSBDIDI0Mi4wMTU2MjUgLTE2MS4wNjY0MDYgMjQxLjE3MTg3NSAtMTY4LjE3OTY4OCAyMzkuNDg0Mzc1IC0xNzMuNTE1NjI1IEMgMjM3LjgwNDY4OCAtMTc4Ljg0NzY1NiAyMzQuNDM3NSAtMTgyLjg2NzE4OCAyMjkuMzc1IC0xODUuNTc4MTI1IEMgMjI0LjMyMDMxMiAtMTg4LjI5Njg3NSAyMTYuNzg5MDYyIC0xOTAuMDk3NjU2IDIwNi43ODEyNSAtMTkwLjk4NDM3NSBDIDE5Ni43Njk1MzEgLTE5MS44Nzg5MDYgMTgzLjM4MjgxMiAtMTkyLjMyODEyNSAxNjYuNjI1IC0xOTIuMzI4MTI1IEwgNTQuNDY4NzUgLTE5Mi4zMjgxMjUgTCA1NC40Njg3NSAtMTA2LjQwNjI1IEwgMTY2LjYyNSAtMTA2LjQwNjI1IEMgMTgzLjM4MjgxMiAtMTA2LjQwNjI1IDE5Ni43Njk1MzEgLTEwNi45NDE0MDYgMjA2Ljc4MTI1IC0xMDguMDE1NjI1IEMgMjE2Ljc4OTA2MiAtMTA5LjA5NzY1NiAyMjQuMzIwMzEyIC0xMTEuMDY2NDA2IDIyOS4zNzUgLTExMy45MjE4NzUgQyAyMzQuNDM3NSAtMTE2Ljc3MzQzOCAyMzcuODA0Njg4IC0xMjAuODQzNzUgMjM5LjQ4NDM3NSAtMTI2LjEyNSBDIDI0MS4xNzE4NzUgLTEzMS40MTQwNjIgMjQyLjAxNTYyNSAtMTM4LjIyNjU2MiAyNDIuMDE1NjI1IC0xNDYuNTYyNSBaIE0gMjQyLjAxNTYyNSAtMTUyLjE3MTg3NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0wIj4KPHBhdGggZD0iTSA0LjI5Njg3NSAtMjUuMTA5Mzc1IEwgNC4yOTY4NzUgLTI2LjQ1MzEyNSBDIDQuMjk2ODc1IC0zMS4wMTU2MjUgNC41MTk1MzEgLTM0Ljg0Mzc1IDQuOTY4NzUgLTM3LjkzNzUgQyA1LjQxNDA2MiAtNDEuMDM5MDYyIDYuMTg3NSAtNDMuNTY2NDA2IDcuMjgxMjUgLTQ1LjUxNTYyNSBDIDguMzc1IC00Ny40NjA5MzggOS44NjcxODggLTQ4Ljk1MzEyNSAxMS43NjU2MjUgLTQ5Ljk4NDM3NSBDIDEzLjY2MDE1NiAtNTEuMDE1NjI1IDE2LjAzOTA2MiAtNTEuNzEwOTM4IDE4LjkwNjI1IC01Mi4wNzgxMjUgQyAyMS43Njk1MzEgLTUyLjQ1MzEyNSAyNS4yMTA5MzggLTUyLjY0MDYyNSAyOS4yMzQzNzUgLTUyLjY0MDYyNSBMIDQyLjc2NTYyNSAtNTIuNjQwNjI1IEMgNDcuMzc4OTA2IC01Mi42NDA2MjUgNTEuMjY5NTMxIC01Mi40MjE4NzUgNTQuNDM3NSAtNTEuOTg0Mzc1IEMgNTcuNjAxNTYyIC01MS41NDY4NzUgNjAuMTQ4NDM4IC01MC42Nzk2ODggNjIuMDc4MTI1IC00OS4zOTA2MjUgQyA2NC4wMTU2MjUgLTQ4LjEwOTM3NSA2NS40MjE4NzUgLTQ2LjIxODc1IDY2LjI5Njg3NSAtNDMuNzE4NzUgQyA2Ny4xNzE4NzUgLTQxLjIyNjU2MiA2Ny42MDkzNzUgLTM3LjkyMTg3NSA2Ny42MDkzNzUgLTMzLjc5Njg3NSBMIDYxLjE1NjI1IC0zMy43OTY4NzUgQyA2MS4xNTYyNSAtMzcuMDQ2ODc1IDYwLjg2MzI4MSAtMzkuNTcwMzEyIDYwLjI4MTI1IC00MS4zNzUgQyA1OS43MDcwMzEgLTQzLjE3NTc4MSA1OC43MjY1NjIgLTQ0LjQ3NjU2MiA1Ny4zNDM3NSAtNDUuMjgxMjUgQyA1NS45Njg3NSAtNDYuMDkzNzUgNTQuMDkzNzUgLTQ2LjU5Mzc1IDUxLjcxODc1IC00Ni43ODEyNSBDIDQ5LjM1MTU2MiAtNDYuOTY4NzUgNDYuMzY3MTg4IC00Ny4wNjI1IDQyLjc2NTYyNSAtNDcuMDYyNSBMIDI5LjIzNDM3NSAtNDcuMDYyNSBDIDI2LjAzNTE1NiAtNDcuMDYyNSAyMy4zMzU5MzggLTQ2Ljk2ODc1IDIxLjE0MDYyNSAtNDYuNzgxMjUgQyAxOC45NTMxMjUgLTQ2LjU5Mzc1IDE3LjE3MTg3NSAtNDYuMTU2MjUgMTUuNzk2ODc1IC00NS40Njg3NSBDIDE0LjQyMTg3NSAtNDQuNzg5MDYyIDEzLjM2NzE4OCAtNDMuNzEwOTM4IDEyLjY0MDYyNSAtNDIuMjM0Mzc1IEMgMTEuOTEwMTU2IC00MC43NTM5MDYgMTEuNDEwMTU2IC0zOC43MzgyODEgMTEuMTQwNjI1IC0zNi4xODc1IEMgMTAuODc4OTA2IC0zMy42MzI4MTIgMTAuNzUgLTMwLjM5MDYyNSAxMC43NSAtMjYuNDUzMTI1IEwgMTAuNzUgLTI1LjEwOTM3NSBDIDEwLjc1IC0yMS4zMDQ2ODggMTAuODc4OTA2IC0xOC4xNDg0MzggMTEuMTQwNjI1IC0xNS42NDA2MjUgQyAxMS40MTAxNTYgLTEzLjE0MDYyNSAxMS45MTAxNTYgLTExLjE0MDYyNSAxMi42NDA2MjUgLTkuNjQwNjI1IEMgMTMuMzY3MTg4IC04LjE0MDYyNSAxNC40MjE4NzUgLTcuMDE5NTMxIDE1Ljc5Njg3NSAtNi4yODEyNSBDIDE3LjE3MTg3NSAtNS41MzkwNjIgMTguOTUzMTI1IC01LjA1NDY4OCAyMS4xNDA2MjUgLTQuODI4MTI1IEMgMjMuMzM1OTM4IC00LjYwOTM3NSAyNi4wMzUxNTYgLTQuNSAyOS4yMzQzNzUgLTQuNSBMIDQyLjc2NTYyNSAtNC41IEMgNDYuMzY3MTg4IC00LjUgNDkuMzUxNTYyIC00LjU3ODEyNSA1MS43MTg3NSAtNC43MzQzNzUgQyA1NC4wOTM3NSAtNC44OTA2MjUgNTUuOTY4NzUgLTUuMzQ3NjU2IDU3LjM0Mzc1IC02LjEwOTM3NSBDIDU4LjcyNjU2MiAtNi44NjcxODggNTkuNzA3MDMxIC04LjE0MDYyNSA2MC4yODEyNSAtOS45MjE4NzUgQyA2MC44NjMyODEgLTExLjcwMzEyNSA2MS4xNTYyNSAtMTQuMjAzMTI1IDYxLjE1NjI1IC0xNy40MjE4NzUgTCA2Ny42MDkzNzUgLTE3LjQyMTg3NSBDIDY3LjYwOTM3NSAtMTMuMzA0Njg4IDY3LjE3MTg3NSAtMTAuMDE1NjI1IDY2LjI5Njg3NSAtNy41NDY4NzUgQyA2NS40MjE4NzUgLTUuMDg1OTM4IDY0LjAxNTYyNSAtMy4yMzgyODEgNjIuMDc4MTI1IC0yIEMgNjAuMTQ4NDM4IC0wLjc1NzgxMiA1Ny42MDE1NjIgMC4wNjI1IDU0LjQzNzUgMC40Njg3NSBDIDUxLjI2OTUzMSAwLjg3NSA0Ny4zNzg5MDYgMS4wNzgxMjUgNDIuNzY1NjI1IDEuMDc4MTI1IEwgMjkuMjM0Mzc1IDEuMDc4MTI1IEMgMjQuMjAzMTI1IDEuMDc4MTI1IDIwLjA2MjUgMC43MzQzNzUgMTYuODEyNSAwLjA0Njg3NSBDIDEzLjU3MDMxMiAtMC42Mjg5MDYgMTEuMDM5MDYyIC0xLjg4MjgxMiA5LjIxODc1IC0zLjcxODc1IEMgNy4zOTQ1MzEgLTUuNTYyNSA2LjExNzE4OCAtOC4yMDMxMjUgNS4zOTA2MjUgLTExLjY0MDYyNSBDIDQuNjYwMTU2IC0xNS4wODU5MzggNC4yOTY4NzUgLTE5LjU3ODEyNSA0LjI5Njg3NSAtMjUuMTA5Mzc1IFogTSA0LjI5Njg3NSAtMjUuMTA5Mzc1ICIvPgo8L2c+CjwvZz4KPC9kZWZzPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYig0LjMwOTA4MiUsIDQuNzA4ODYyJSwgNS40ODg1ODYlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDUwIDEyLjUgTCA3MDAgMTIuNSBDIDcwMS4yMjY1NjIgMTIuNSA3MDIuNDUzMTI1IDEyLjU1ODU5NCA3MDMuNjc1NzgxIDEyLjY3OTY4OCBDIDcwNC44OTg0MzggMTIuODAwNzgxIDcwNi4xMDkzNzUgMTIuOTgwNDY5IDcwNy4zMTY0MDYgMTMuMjE4NzUgQyA3MDguNTE5NTMxIDEzLjQ2MDkzOCA3MDkuNzEwOTM4IDEzLjc1NzgxMiA3MTAuODg2NzE5IDE0LjExMzI4MSBDIDcxMi4wNjI1IDE0LjQ3MjY1NiA3MTMuMjE0ODQ0IDE0Ljg4MjgxMiA3MTQuMzUxNTYyIDE1LjM1NTQ2OSBDIDcxNS40ODQzNzUgMTUuODI0MjE5IDcxNi41OTM3NSAxNi4zNDc2NTYgNzE3LjY3NTc4MSAxNi45Mjk2ODggQyA3MTguNzYxNzE5IDE3LjUwNzgxMiA3MTkuODEyNSAxOC4xMzY3MTkgNzIwLjgzMjAzMSAxOC44MjAzMTIgQyA3MjEuODU1NDY5IDE5LjUwMzkwNiA3MjIuODM5ODQ0IDIwLjIzNDM3NSA3MjMuNzg5MDYyIDIxLjAxMTcxOSBDIDcyNC43MzgyODEgMjEuNzkyOTY5IDcyNS42NDg0MzggMjIuNjEzMjgxIDcyNi41MTU2MjUgMjMuNDg0Mzc1IEMgNzI3LjM4NjcxOSAyNC4zNTE1NjIgNzI4LjIwNzAzMSAyNS4yNjE3MTkgNzI4Ljk4ODI4MSAyNi4yMTA5MzggQyA3MjkuNzY1NjI1IDI3LjE2MDE1NiA3MzAuNDk2MDk0IDI4LjE0NDUzMSA3MzEuMTc5Njg4IDI5LjE2Nzk2OSBDIDczMS44NjMyODEgMzAuMTg3NSA3MzIuNDkyMTg4IDMxLjIzODI4MSA3MzMuMDcwMzEyIDMyLjMyNDIxOSBDIDczMy42NTIzNDQgMzMuNDA2MjUgNzM0LjE3NTc4MSAzNC41MTU2MjUgNzM0LjY0NDUzMSAzNS42NDg0MzggQyA3MzUuMTE3MTg4IDM2Ljc4NTE1NiA3MzUuNTI3MzQ0IDM3LjkzNzUgNzM1Ljg4NjcxOSAzOS4xMTMyODEgQyA3MzYuMjQyMTg4IDQwLjI4OTA2MiA3MzYuNTM5MDYyIDQxLjQ4MDQ2OSA3MzYuNzgxMjUgNDIuNjgzNTk0IEMgNzM3LjAxOTUzMSA0My44OTA2MjUgNzM3LjE5OTIxOSA0NS4xMDE1NjIgNzM3LjMyMDMxMiA0Ni4zMjQyMTkgQyA3MzcuNDQxNDA2IDQ3LjU0Njg3NSA3MzcuNSA0OC43NzM0MzggNzM3LjUgNTAgTCA3MzcuNSA3MDAgQyA3MzcuNSA3MDEuMjI2NTYyIDczNy40NDE0MDYgNzAyLjQ1MzEyNSA3MzcuMzIwMzEyIDcwMy42NzU3ODEgQyA3MzcuMTk5MjE5IDcwNC44OTg0MzggNzM3LjAxOTUzMSA3MDYuMTA5Mzc1IDczNi43ODEyNSA3MDcuMzE2NDA2IEMgNzM2LjUzOTA2MiA3MDguNTE5NTMxIDczNi4yNDIxODggNzA5LjcxMDkzOCA3MzUuODg2NzE5IDcxMC44ODY3MTkgQyA3MzUuNTI3MzQ0IDcxMi4wNjI1IDczNS4xMTcxODggNzEzLjIxNDg0NCA3MzQuNjQ0NTMxIDcxNC4zNTE1NjIgQyA3MzQuMTc1NzgxIDcxNS40ODQzNzUgNzMzLjY1MjM0NCA3MTYuNTkzNzUgNzMzLjA3MDMxMiA3MTcuNjc1NzgxIEMgNzMyLjQ5MjE4OCA3MTguNzYxNzE5IDczMS44NjMyODEgNzE5LjgxMjUgNzMxLjE3OTY4OCA3MjAuODMyMDMxIEMgNzMwLjQ5NjA5NCA3MjEuODU1NDY5IDcyOS43NjU2MjUgNzIyLjgzOTg0NCA3MjguOTg4MjgxIDcyMy43ODkwNjIgQyA3MjguMjA3MDMxIDcyNC43MzgyODEgNzI3LjM4NjcxOSA3MjUuNjQ4NDM4IDcyNi41MTU2MjUgNzI2LjUxNTYyNSBDIDcyNS42NDg0MzggNzI3LjM4NjcxOSA3MjQuNzM4MjgxIDcyOC4yMDcwMzEgNzIzLjc4OTA2MiA3MjguOTg4MjgxIEMgNzIyLjgzOTg0NCA3MjkuNzY1NjI1IDcyMS44NTU0NjkgNzMwLjQ5NjA5NCA3MjAuODMyMDMxIDczMS4xNzk2ODggQyA3MTkuODEyNSA3MzEuODYzMjgxIDcxOC43NjE3MTkgNzMyLjQ5MjE4OCA3MTcuNjc1NzgxIDczMy4wNzAzMTIgQyA3MTYuNTkzNzUgNzMzLjY1MjM0NCA3MTUuNDg0Mzc1IDczNC4xNzU3ODEgNzE0LjM1MTU2MiA3MzQuNjQ0NTMxIEMgNzEzLjIxNDg0NCA3MzUuMTE3MTg4IDcxMi4wNjI1IDczNS41MjczNDQgNzEwLjg4NjcxOSA3MzUuODg2NzE5IEMgNzA5LjcxMDkzOCA3MzYuMjQyMTg4IDcwOC41MTk1MzEgNzM2LjUzOTA2MiA3MDcuMzE2NDA2IDczNi43ODEyNSBDIDcwNi4xMDkzNzUgNzM3LjAxOTUzMSA3MDQuODk4NDM4IDczNy4xOTkyMTkgNzAzLjY3NTc4MSA3MzcuMzIwMzEyIEMgNzAyLjQ1MzEyNSA3MzcuNDQxNDA2IDcwMS4yMjY1NjIgNzM3LjUgNzAwIDczNy41IEwgNTAgNzM3LjUgQyA0OC43NzM0MzggNzM3LjUgNDcuNTQ2ODc1IDczNy40NDE0MDYgNDYuMzI0MjE5IDczNy4zMjAzMTIgQyA0NS4xMDE1NjIgNzM3LjE5OTIxOSA0My44OTA2MjUgNzM3LjAxOTUzMSA0Mi42ODM1OTQgNzM2Ljc4MTI1IEMgNDEuNDgwNDY5IDczNi41MzkwNjIgNDAuMjg5MDYyIDczNi4yNDIxODggMzkuMTEzMjgxIDczNS44ODY3MTkgQyAzNy45Mzc1IDczNS41MjczNDQgMzYuNzg1MTU2IDczNS4xMTcxODggMzUuNjQ4NDM4IDczNC42NDQ1MzEgQyAzNC41MTU2MjUgNzM0LjE3NTc4MSAzMy40MDYyNSA3MzMuNjUyMzQ0IDMyLjMyNDIxOSA3MzMuMDcwMzEyIEMgMzEuMjM4MjgxIDczMi40OTIxODggMzAuMTg3NSA3MzEuODYzMjgxIDI5LjE2Nzk2OSA3MzEuMTc5Njg4IEMgMjguMTQ0NTMxIDczMC40OTYwOTQgMjcuMTYwMTU2IDcyOS43NjU2MjUgMjYuMjEwOTM4IDcyOC45ODgyODEgQyAyNS4yNjE3MTkgNzI4LjIwNzAzMSAyNC4zNTE1NjIgNzI3LjM4NjcxOSAyMy40ODQzNzUgNzI2LjUxNTYyNSBDIDIyLjYxMzI4MSA3MjUuNjQ4NDM4IDIxLjc5Mjk2OSA3MjQuNzM4MjgxIDIxLjAxMTcxOSA3MjMuNzg5MDYyIEMgMjAuMjM0Mzc1IDcyMi44Mzk4NDQgMTkuNTAzOTA2IDcyMS44NTU0NjkgMTguODIwMzEyIDcyMC44MzIwMzEgQyAxOC4xMzY3MTkgNzE5LjgxMjUgMTcuNTA3ODEyIDcxOC43NjE3MTkgMTYuOTI5Njg4IDcxNy42NzU3ODEgQyAxNi4zNDc2NTYgNzE2LjU5Mzc1IDE1LjgyNDIxOSA3MTUuNDg0Mzc1IDE1LjM1NTQ2OSA3MTQuMzUxNTYyIEMgMTQuODgyODEyIDcxMy4yMTQ4NDQgMTQuNDcyNjU2IDcxMi4wNjI1IDE0LjExMzI4MSA3MTAuODg2NzE5IEMgMTMuNzU3ODEyIDcwOS43MTA5MzggMTMuNDYwOTM4IDcwOC41MTk1MzEgMTMuMjE4NzUgNzA3LjMxNjQwNiBDIDEyLjk4MDQ2OSA3MDYuMTA5Mzc1IDEyLjgwMDc4MSA3MDQuODk4NDM4IDEyLjY3OTY4OCA3MDMuNjc1NzgxIEMgMTIuNTU4NTk0IDcwMi40NTMxMjUgMTIuNSA3MDEuMjI2NTYyIDEyLjUgNzAwIEwgMTIuNSA1MCBDIDEyLjUgNDguNzczNDM4IDEyLjU1ODU5NCA0Ny41NDY4NzUgMTIuNjc5Njg4IDQ2LjMyNDIxOSBDIDEyLjgwMDc4MSA0NS4xMDE1NjIgMTIuOTgwNDY5IDQzLjg5MDYyNSAxMy4yMTg3NSA0Mi42ODM1OTQgQyAxMy40NjA5MzggNDEuNDgwNDY5IDEzLjc1NzgxMiA0MC4yODkwNjIgMTQuMTEzMjgxIDM5LjExMzI4MSBDIDE0LjQ3MjY1NiAzNy45Mzc1IDE0Ljg4MjgxMiAzNi43ODUxNTYgMTUuMzU1NDY5IDM1LjY0ODQzOCBDIDE1LjgyNDIxOSAzNC41MTU2MjUgMTYuMzQ3NjU2IDMzLjQwNjI1IDE2LjkyOTY4OCAzMi4zMjQyMTkgQyAxNy41MDc4MTIgMzEuMjM4MjgxIDE4LjEzNjcxOSAzMC4xODc1IDE4LjgyMDMxMiAyOS4xNjc5NjkgQyAxOS41MDM5MDYgMjguMTQ0NTMxIDIwLjIzNDM3NSAyNy4xNjAxNTYgMjEuMDExNzE5IDI2LjIxMDkzOCBDIDIxLjc5Mjk2OSAyNS4yNjE3MTkgMjIuNjEzMjgxIDI0LjM1MTU2MiAyMy40ODQzNzUgMjMuNDg0Mzc1IEMgMjQuMzUxNTYyIDIyLjYxMzI4MSAyNS4yNjE3MTkgMjEuNzkyOTY5IDI2LjIxMDkzOCAyMS4wMTE3MTkgQyAyNy4xNjAxNTYgMjAuMjM0Mzc1IDI4LjE0NDUzMSAxOS41MDM5MDYgMjkuMTY3OTY5IDE4LjgyMDMxMiBDIDMwLjE4NzUgMTguMTM2NzE5IDMxLjIzODI4MSAxNy41MDc4MTIgMzIuMzI0MjE5IDE2LjkyOTY4OCBDIDMzLjQwNjI1IDE2LjM0NzY1NiAzNC41MTU2MjUgMTUuODI0MjE5IDM1LjY0ODQzOCAxNS4zNTU0NjkgQyAzNi43ODUxNTYgMTQuODgyODEyIDM3LjkzNzUgMTQuNDcyNjU2IDM5LjExMzI4MSAxNC4xMTMyODEgQyA0MC4yODkwNjIgMTMuNzU3ODEyIDQxLjQ4MDQ2OSAxMy40NjA5MzggNDIuNjgzNTk0IDEzLjIxODc1IEMgNDMuODkwNjI1IDEyLjk4MDQ2OSA0NS4xMDE1NjIgMTIuODAwNzgxIDQ2LjMyNDIxOSAxMi42Nzk2ODggQyA0Ny41NDY4NzUgMTIuNTU4NTk0IDQ4Ljc3MzQzOCAxMi41IDUwIDEyLjUgWiBNIDUwIDEyLjUgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlPSJyZ2IoOTcuNjQ4NjIxJSwgNDUuMDk4ODc3JSwgOC42Mjg4NDUlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSI0IiBkPSJNIDE0LjAwMDAwMSAxMi4wMDAwMDEgTCAxMDYuMDAwMDA3IDEyLjAwMDAwMSBDIDEwNi4xMzEyNTcgMTIuMDAwMDAxIDEwNi4yNjEyNTcgMTIuMDEyNTAxIDEwNi4zOTAwMDcgMTIuMDM4MTI2IEMgMTA2LjUxODc1NyAxMi4wNjM3NTEgMTA2LjY0Mzc1NyAxMi4xMDE4NzYgMTA2Ljc2NTYzMiAxMi4xNTI1MDEgQyAxMDYuODg2ODgyIDEyLjIwMjUwMSAxMDcuMDAxODgyIDEyLjI2NDM3NiAxMDcuMTExMjU3IDEyLjMzNjg3NiBDIDEwNy4yMjAwMDcgMTIuNDEwMDAxIDEwNy4zMjEyNTcgMTIuNDkzMTI2IDEwNy40MTQzODIgMTIuNTg1NjI2IEMgMTA3LjUwNjg4MiAxMi42Nzg3NTEgMTA3LjU5MDAwNyAxMi43NzkzNzYgMTA3LjY2MzEzMiAxMi44ODg3NTEgQyAxMDcuNzM1NjMyIDEyLjk5ODEyNiAxMDcuNzk3NTA3IDEzLjExMzEyNiAxMDcuODQ3NTA3IDEzLjIzNDM3NiBDIDEwNy44OTgxMzIgMTMuMzU2MjUxIDEwNy45MzU2MzIgMTMuNDgxMjUxIDEwNy45NjEyNTcgMTMuNjEwMDAxIEMgMTA3Ljk4Njg4MiAxMy43Mzg3NTEgMTA4LjAwMDAwNyAxMy44Njg3NTEgMTA4LjAwMDAwNyAxNC4wMDAwMDEgTCAxMDguMDAwMDA3IDEwNi4wMDAwMDcgQyAxMDguMDAwMDA3IDEwNi4xMzEyNTcgMTA3Ljk4Njg4MiAxMDYuMjYxMjU3IDEwNy45NjEyNTcgMTA2LjM5MDAwNyBDIDEwNy45MzU2MzIgMTA2LjUxODc1NyAxMDcuODk4MTMyIDEwNi42NDM3NTcgMTA3Ljg0NzUwNyAxMDYuNzY1NjMyIEMgMTA3Ljc5NzUwNyAxMDYuODg2ODgyIDEwNy43MzU2MzIgMTA3LjAwMTg4MiAxMDcuNjYzMTMyIDEwNy4xMTEyNTcgQyAxMDcuNTkwMDA3IDEwNy4yMjAwMDcgMTA3LjUwNjg4MiAxMDcuMzIxMjU3IDEwNy40MTQzODIgMTA3LjQxNDM4MiBDIDEwNy4zMjEyNTcgMTA3LjUwNjg4MiAxMDcuMjIwMDA3IDEwNy41OTAwMDcgMTA3LjExMTI1NyAxMDcuNjYzMTMyIEMgMTA3LjAwMTg4MiAxMDcuNzM1NjMyIDEwNi44ODY4ODIgMTA3Ljc5NzUwNyAxMDYuNzY1NjMyIDEwNy44NDc1MDcgQyAxMDYuNjQzNzU3IDEwNy44OTgxMzIgMTA2LjUxODc1NyAxMDcuOTM1NjMyIDEwNi4zOTAwMDcgMTA3Ljk2MTI1NyBDIDEwNi4yNjEyNTcgMTA3Ljk4Njg4MiAxMDYuMTMxMjU3IDEwOC4wMDAwMDcgMTA2LjAwMDAwNyAxMDguMDAwMDA3IEwgMTQuMDAwMDAxIDEwOC4wMDAwMDcgQyAxMy44Njg3NTEgMTA4LjAwMDAwNyAxMy43Mzg3NTEgMTA3Ljk4Njg4MiAxMy42MTAwMDEgMTA3Ljk2MTI1NyBDIDEzLjQ4MTI1MSAxMDcuOTM1NjMyIDEzLjM1NjI1MSAxMDcuODk4MTMyIDEzLjIzNDM3NiAxMDcuODQ3NTA3IEMgMTMuMTEzMTI2IDEwNy43OTc1MDcgMTIuOTk4MTI2IDEwNy43MzU2MzIgMTIuODg4NzUxIDEwNy42NjMxMzIgQyAxMi43NzkzNzYgMTA3LjU5MDAwNyAxMi42Nzg3NTEgMTA3LjUwNjg4MiAxMi41ODU2MjYgMTA3LjQxNDM4MiBDIDEyLjQ5MzEyNiAxMDcuMzIxMjU3IDEyLjQxMDAwMSAxMDcuMjIwMDA3IDEyLjMzNjg3NiAxMDcuMTExMjU3IEMgMTIuMjY0Mzc2IDEwNy4wMDE4ODIgMTIuMjAyNTAxIDEwNi44ODY4ODIgMTIuMTUyNTAxIDEwNi43NjU2MzIgQyAxMi4xMDE4NzYgMTA2LjY0Mzc1NyAxMi4wNjM3NTEgMTA2LjUxODc1NyAxMi4wMzgxMjYgMTA2LjM5MDAwNyBDIDEyLjAxMjUwMSAxMDYuMjYxMjU3IDEyLjAwMDAwMSAxMDYuMTMxMjU3IDEyLjAwMDAwMSAxMDYuMDAwMDA3IEwgMTIuMDAwMDAxIDE0LjAwMDAwMSBDIDEyLjAwMDAwMSAxMy44Njg3NTEgMTIuMDEyNTAxIDEzLjczODc1MSAxMi4wMzgxMjYgMTMuNjEwMDAxIEMgMTIuMDYzNzUxIDEzLjQ4MTI1MSAxMi4xMDE4NzYgMTMuMzU2MjUxIDEyLjE1MjUwMSAxMy4yMzQzNzYgQyAxMi4yMDI1MDEgMTMuMTEzMTI2IDEyLjI2NDM3NiAxMi45OTgxMjYgMTIuMzM2ODc2IDEyLjg4ODc1MSBDIDEyLjQxMDAwMSAxMi43NzkzNzYgMTIuNDkzMTI2IDEyLjY3ODc1MSAxMi41ODU2MjYgMTIuNTg1NjI2IEMgMTIuNjc4NzUxIDEyLjQ5MzEyNiAxMi43NzkzNzYgMTIuNDEwMDAxIDEyLjg4ODc1MSAxMi4zMzY4NzYgQyAxMi45OTgxMjYgMTIuMjY0Mzc2IDEzLjExMzEyNiAxMi4yMDI1MDEgMTMuMjM0Mzc2IDEyLjE1MjUwMSBDIDEzLjM1NjI1MSAxMi4xMDE4NzYgMTMuNDgxMjUxIDEyLjA2Mzc1MSAxMy42MTAwMDEgMTIuMDM4MTI2IEMgMTMuNzM4NzUxIDEyLjAxMjUwMSAxMy44Njg3NTEgMTIuMDAwMDAxIDE0LjAwMDAwMSAxMi4wMDAwMDEgWiBNIDE0LjAwMDAwMSAxMi4wMDAwMDEgIiB0cmFuc2Zvcm09Im1hdHJpeCg2LjI1LCAwLCAwLCA2LjI1LCAwLCAwKSIvPgo8ZyBmaWxsPSJyZ2IoOTIuOTM5NzU4JSwgOTIuOTM5NzU4JSwgOTIuOTM5NzU4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMCIgeD0iMjM1LjI0MjE3OCIgeT0iNDYyLjQ5MjE2OCIvPgo8L2c+CjxnIGZpbGw9InJnYig5Ny42NDg2MjElLCA0NS4wOTg4NzclLCA4LjYyODg0NSUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTAiIHg9IjI4NC4yMzgyNzMiIHk9IjU5OS45OTk5NzUiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoOTcuNjQ4NjIxJSwgNDUuMDk4ODc3JSwgOC42Mjg4NDUlKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0wIiB4PSIzNzQuOTg2MzEzIiB5PSI1OTkuOTk5OTc1Ii8+CjwvZz4KPC9zdmc+Cg==';
@@ -379,12 +389,14 @@ const T = {
   }
 };
 const NOMBRES_IDIOMA = { es: 'ES', en: 'EN', ko: '한국어' };
+if (window.PDI) Object.keys(PDI.D.mesa).forEach((i) => { T[i] = T[i] || PDI.D.mesa[i]; });
+const GUSTA = () => { try { return localStorage.getItem('pd_idioma'); } catch (e) { return null; } };
 
 const params = new URLSearchParams(location.search);
 const CODIGO = (params.get('m') || '').trim();
 const PREVIA = params.has('previa') && window.parent !== window;
 const S = {
-  idioma: (localStorage.getItem('pd_idioma') || (navigator.language || 'es').slice(0, 2)),
+  idioma: window.PDI ? PDI.elige(Object.keys(T), GUSTA()) : (GUSTA() || (navigator.language || 'es').slice(0, 2)),
   datos: null,       // respuesta de cliente_abrir
   estado: null,      // respuesta de cliente_estado
   vista: 'inicio',   // inicio | menu
@@ -395,7 +407,9 @@ const S = {
   calificado: false
 };
 if (!T[S.idioma]) S.idioma = 'es';
-const t = (k) => (T[S.idioma] && T[S.idioma][k] !== undefined ? T[S.idioma][k] : T.es[k]);
+const t = (k) => (T[S.idioma] && T[S.idioma][k] !== undefined ? T[S.idioma][k] : S.idioma !== 'es' && T.en[k] !== undefined ? T.en[k] : T.es[k]);
+// Traduccion de un platillo o categoria: su idioma; si falta, ingles; si no, espanol
+const trd = (o, k) => { const a = (o && o.traducciones) || {}; return S.idioma === 'es' ? '' : (a[S.idioma] || {})[k] || (a.en || {})[k] || ''; };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function avisar(texto, mal) {
@@ -407,8 +421,8 @@ function avisar(texto, mal) {
   document.getElementById('avisos').textContent = texto;
   setTimeout(() => n.remove(), 3200);
 }
-function nombreItem(it) { const tr = (it.traducciones || {})[S.idioma]; return (tr && tr.nombre) || it.nombre; }
-function descItem(it) { const tr = (it.traducciones || {})[S.idioma]; return (tr && tr.descripcion) || it.descripcion || ''; }
+function nombreItem(it) { return trd(it, 'nombre') || it.nombre; }
+function descItem(it) { return trd(it, 'descripcion') || it.descripcion || ''; }
 function precio(n) { return n == null ? '' : '$' + Number(n).toLocaleString('es-MX', { minimumFractionDigits: Number(n || 0) % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
 function itemsTodos() { return (S.datos ? S.datos.menu : []).flatMap((c) => c.items); }
 function mensajeError(e) { const m = (e && (e.message || e.details)) || ''; return m && !/fetch|network/i.test(m) ? m.replace(/ se acabo /, ' se acabó ').replace(/ya se cerro/, 'ya se cerró') : t('error'); }
@@ -424,7 +438,7 @@ async function abrir() {
   }
   S.datos = data;
   const idiomas = (data.negocio.config && data.negocio.config.idiomas) || ['es'];
-  if (idiomas.indexOf(S.idioma) === -1) S.idioma = idiomas[0];
+  if (window.PDI) S.idioma = PDI.elige(idiomas.filter((x) => T[x]), GUSTA()); else if (idiomas.indexOf(S.idioma) === -1) S.idioma = idiomas[0];
   document.title = data.negocio.nombre + ' · ' + data.mesa.nombre;
   recuperar();
   document.documentElement.lang = S.idioma;
@@ -468,9 +482,9 @@ document.addEventListener('error', (e) => {
 const img = (src, alt, extra) => '<img src="' + esc(src) + '" data-f="' + esc(src) + '" alt="' + esc(alt || '') + '" decoding="async" ' + (extra || '') + '>';
 function itemDe(nombreEs) { return itemsTodos().find((x) => x.nombre === nombreEs); }
 function nombreDe(nombreEs) { const it = itemDe(nombreEs); return it ? nombreItem(it) : nombreEs; }
-const nombreCat = (c) => ((c.traducciones || {})[S.idioma] || {}).nombre || c.nombre;
+const nombreCat = (c) => trd(c, 'nombre') || c.nombre;
 // La cocina siempre recibe la opcion en espanol; aqui solo se muestra traducida
-function opcion(it, v) { if (!v || !it) return v; const k = (it.variantes || []).indexOf(v), tr = ((it.traducciones || {})[S.idioma] || {}).variantes; return (k >= 0 && tr && tr[k]) || v; }
+function opcion(it, v) { if (!v || !it) return v; const k = (it.variantes || []).indexOf(v), a = it.traducciones || {}, x = (i) => k >= 0 && ((a[i] || {}).variantes || [])[k]; return (S.idioma !== 'es' && (x(S.idioma) || x('en'))) || v; }
 function mesaTexto() { const m = S.datos.mesa; return /^Mesa \d+$/.test(m.nombre || '') || !m.nombre ? t('mesaN') + ' ' + m.numero : m.nombre; }
 
 // Color del restaurante: letra legible encima y version clara para textos
@@ -534,7 +548,7 @@ function pintarPortada() {
   const grande = !peds.length && !S.cola.length;
   if (poner('portada', '<header class="portada ' + (grande ? 'grande' : 'chica') + (f ? '' : ' sin') + '">' + (f ? img(f, '', 'fetchpriority="high"') : '<div class="sinfoto"></div>') +
     '<div class="arriba"><span class="mesa-n num">' + esc(mesaTexto()) + '</span>' +
-      (idi.length > 1 ? '<div class="idiomas" role="group" aria-label="Idioma">' + idi.map((x) => '<button class="pb" lang="' + x + '" aria-pressed="' + (x === S.idioma) + '" onclick="cambiarIdioma(\'' + x + '\')">' + esc(NOMBRES_IDIOMA[x] || x) + '</button>').join('') + '</div>' : '') + '</div>' +
+      (idi.length > 3 && window.PDI ? '<label class="idi-s">' + trazo('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>') + '<span aria-hidden="true">' + PDI.N[S.idioma] + '</span><select aria-label="' + esc(PDI.X.idi[S.idioma]) + '" onchange="cambiarIdioma(this.value)">' + idi.filter((x) => T[x]).map((x) => '<option value="' + x + '"' + (x === S.idioma ? ' selected' : '') + '>' + PDI.N[x] + '</option>').join('') + '</select></label>' : idi.length > 1 ? '<div class="idiomas" role="group" aria-label="Idioma">' + idi.map((x) => '<button class="pb" lang="' + x + '" aria-pressed="' + (x === S.idioma) + '" onclick="cambiarIdioma(\'' + x + '\')">' + esc(NOMBRES_IDIOMA[x] || x) + '</button>').join('') + '</div>' : '') + '</div>' +
     '<div><h1>' + esc(d.negocio.nombre) + '</h1>' + (grande && c.eslogan && S.idioma === 'es' ? '<p class="lema">' + esc(c.eslogan) + '</p>' : '') +
       (d.mesero ? '<p class="atiende">' + esc(t('teAtiende')) + ' <b>' + esc(d.mesero) + '</b></p>' : '') +
       (grande ? '<button class="btn pb" onclick="irMenu()">' + esc(t('verMenu')) + '</button>' : '') + '</div></header>')) encender(document.querySelector('.portada'), grande ? 46 : 16);
@@ -720,11 +734,11 @@ let SEL = null;
 function hojaPlato(id, desde) {
   if (PREVIA) { parent.postMessage({ paddok: 'elegir', id }, location.origin); return; }
   const it = itemsTodos().find((x) => x.id === id); if (!it || !it.disponible) return;
-  SEL = { item: it, variante: (it.variantes || [])[0] || null, cantidad: 1, nota: '' };
+  SEL = { item: it, variante: (it.variantes || [])[0] || null, cantidad: 1, nota: '', ks: [] }; const nt = window.PDI ? PDI.deCat(S.datos.menu.find((c) => c.items.some((x) => x.id === id)) || {}) : [];
   const html = (it.foto ? '<div class="gran" data-asa>' + img(it.foto, nombreItem(it)) + '</div>' : '') +
     '<div class="cab"><h2>' + esc(nombreItem(it)) + '</h2>' + (descItem(it) ? '<p class="sub">' + esc(descItem(it)) + '</p>' : '') + '</div>' +
     ((it.variantes || []).length ? '<span class="et">' + esc(t('variante')) + '</span><div class="ops" role="group" aria-label="' + esc(t('variante')) + '">' + it.variantes.map((v, k) => '<button class="op pb" aria-pressed="' + (k === 0) + '" onclick="elegirVariante(' + k + ')">' + esc(opcion(it, v)) + '</button>').join('') + '</div>' : '') +
-    '<label class="et" for="notaPlato">' + esc(t('nota')) + '</label><textarea id="notaPlato" rows="1" maxlength="200" placeholder="' + esc(t('notaEj')) + '"></textarea>';
+    '<label class="et" for="notaPlato">' + esc(t('nota')) + '</label>' + (nt.length ? '<div class="toq" role="group" aria-label="' + esc(t('nota')) + '">' + nt.map((k) => '<button class="pb" aria-pressed="false" onclick="notaToca(\'' + k + '\',this)">' + esc(PDI.NOTAS[k][S.idioma]) + '</button>').join('') + '</div>' : '') + '<textarea id="notaPlato" rows="1" maxlength="200" placeholder="' + esc(t('notaEj')) + '"></textarea>';
   const acc = '<div class="paso" role="group" aria-label="' + esc(t('cantidad')) + '"><button class="pb" id="cMenos" aria-label="−1" disabled onclick="cambiarCant(-1)">' + ICO.menos + '</button><b class="num" id="cNum" aria-live="polite">1</b><button class="pb" id="cMas" aria-label="+1" onclick="cambiarCant(1)">' + ICO.mas + '</button></div><button class="btn pb" onclick="agregarPlato()"><span>' + esc(t('agregar')) + '</span><span class="num" id="cTot">' + esc(precio(it.precio)) + '</span></button>';
   const o = { cl: 'detalle' + (it.foto ? '' : ' lisa'), nombre: nombreItem(it) };
   const org = desde && desde.querySelector('img');
@@ -734,15 +748,16 @@ function hojaPlato(id, desde) {
     vt.finished.finally(() => { const g = document.querySelector('.gran img'); if (g) g.style.viewTransitionName = ''; });
   } else abrirHoja(html, acc, o);
 }
+function notaToca(k, b) { const i = SEL.ks.indexOf(k); if (i < 0) SEL.ks.push(k); else SEL.ks.splice(i, 1); b.setAttribute('aria-pressed', String(i < 0)); }
 function elegirVariante(k) { SEL.variante = SEL.item.variantes[k]; document.querySelectorAll('.ops .op').forEach((b, i) => b.setAttribute('aria-pressed', i === k)); }
 function cambiarCant(d) {
   SEL.cantidad = Math.max(1, Math.min(20, SEL.cantidad + d)); $('cNum').textContent = SEL.cantidad; $('cMenos').disabled = SEL.cantidad === 1; $('cMas').disabled = SEL.cantidad === 20;
   $('cTot').textContent = precio(SEL.item.precio == null ? null : SEL.item.precio * SEL.cantidad);
 }
 function agregarPlato() {
-  const nota = ($('notaPlato').value || '').trim(), g = document.querySelector('.gran img'), de = g && g.getBoundingClientRect(), src = SEL.item.foto;
+  const tx = ($('notaPlato').value || '').trim(), nota = window.PDI ? PDI.nota(SEL.ks, tx, S.idioma) : tx, notaV = window.PDI ? PDI.vista(SEL.ks, tx, S.idioma) : tx, g = document.querySelector('.gran img'), de = g && g.getBoundingClientRect(), src = SEL.item.foto;
   const igual = S.carrito.find((x) => x.item.id === SEL.item.id && x.variante === SEL.variante && x.nota === nota);
-  if (igual) igual.cantidad = Math.min(20, igual.cantidad + SEL.cantidad); else S.carrito.push({ item: SEL.item, variante: SEL.variante, cantidad: SEL.cantidad, nota });
+  if (igual) igual.cantidad = Math.min(20, igual.cantidad + SEL.cantidad); else S.carrito.push({ item: SEL.item, variante: SEL.variante, cantidad: SEL.cantidad, nota, notaV });
   if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
   cerrarHoja(); volar(src, de);
 }
@@ -759,15 +774,24 @@ function volar(src, de) {
 
 // ---------- Pedido ----------
 function renglonesCarrito() {
-  return S.carrito.map((x, k) => '<div class="ren' + (x.item.foto ? '' : ' sf') + '">' + (x.item.foto ? img(x.item.foto, '') : '') + '<div><b>' + esc(nombreItem(x.item)) + '</b>' + (x.variante || x.nota ? '<small>' + esc([opcion(x.item, x.variante), x.nota].filter(Boolean).join(', ')) + '</small>' : '') + '<small class="num" style="color:var(--texto)">' + esc(precio(x.item.precio == null ? null : x.item.precio * x.cantidad)) + '</small></div>' +
+  return S.carrito.map((x, k) => '<div class="ren' + (x.item.foto ? '' : ' sf') + '">' + (x.item.foto ? img(x.item.foto, '') : '') + '<div><b>' + esc(nombreItem(x.item)) + '</b>' + (x.variante || x.nota ? '<small>' + esc([opcion(x.item, x.variante), x.notaV || x.nota].filter(Boolean).join(', ')) + '</small>' : '') + '<small class="num" style="color:var(--texto)">' + esc(precio(x.item.precio == null ? null : x.item.precio * x.cantidad)) + '</small></div>' +
     '<div class="paso ch" role="group" aria-label="' + esc(nombreItem(x.item)) + '"><button class="pb" aria-label="' + esc(x.cantidad === 1 ? t('quitar') : '−1') + '" onclick="ajustar(' + k + ',-1)">' + ICO.menos + '</button><b class="num">' + x.cantidad + '</b><button class="pb" aria-label="+1"' + (x.cantidad >= 20 ? ' disabled' : '') + ' onclick="ajustar(' + k + ',1)">' + ICO.mas + '</button></div></div>').join('') +
     '<div class="suma"><span>' + esc(t('total')) + '</span><b class="num">' + esc(precio(totalCarrito())) + '</b></div>';
 }
 function hojaCarrito() {
   if (!S.carrito.length) { cerrarHoja(); return; }
-  abrirHoja('<h2>' + esc(t('tuPedido')) + '</h2><div id="renglones" style="margin-top:12px">' + renglonesCarrito() + '</div><label class="et" for="notaGeneral">' + esc(t('notaGeneral')) + '</label><textarea id="notaGeneral" rows="1" maxlength="300"></textarea><p class="sub" style="font-size:14px;margin-top:12px">' + esc(t('cuentaAviso')) + '</p>',
+  abrirHoja('<h2>' + esc(t('tuPedido')) + '</h2><div id="renglones" style="margin-top:12px">' + renglonesCarrito() + '</div><label class="et" for="notaGeneral">' + esc(t('notaGeneral')) + '</label><textarea id="notaGeneral" rows="1" maxlength="300"></textarea><div id="aler">' + alerHtml() + '</div><p class="sub" style="font-size:14px;margin-top:12px">' + esc(t('cuentaAviso')) + '</p>',
     '<button id="btnEnviar" class="btn pb" onclick="enviarPedido()">' + esc(t('enviar')) + '</button>', { nombre: t('tuPedido') });
 }
+// La alergia viaja aparte y en espanol; se recuerda mientras dure la visita
+S.aler = { ks: [], tx: '', ab: false };
+const alerTxt = () => window.PDI ? S.aler.ks.map((k) => PDI.ALERGIAS[k].es.toLowerCase()).concat(S.aler.tx.trim() ? PDI.nota([], S.aler.tx, S.idioma) : []).join(', ') || null : null;
+function alerHtml() {
+  if (!window.PDI) return ''; const a = S.aler, si = a.ks.length || a.tx.trim(), i = S.idioma;
+  return '<div class="aler' + (si ? ' si' : '') + '"><button class="pb" aria-expanded="' + a.ab + '" onclick="S.aler.ab=!S.aler.ab;alerPinta()">' + esc(PDI.X.al[i]) + '<span>' + (a.ab ? ICO.menos : ICO.mas) + '</span></button>' + (a.ab ? '<div><div class="toq">' + Object.keys(PDI.ALERGIAS).map((k) => '<button class="pb" aria-pressed="' + (a.ks.indexOf(k) !== -1) + '" onclick="alerToca(\'' + k + '\')">' + esc(PDI.ALERGIAS[k][i]) + '</button>').join('') + '</div><input maxlength="80" autocomplete="off" aria-label="' + esc(PDI.X.alo[i]) + '" placeholder="' + esc(PDI.X.alo[i]) + '" value="' + esc(a.tx) + '" oninput="S.aler.tx=this.value;this.closest(\'.aler\').classList.toggle(\'si\',Boolean(S.aler.ks.length||this.value.trim()))"><p>' + esc(PDI.X.alm[i]) + '</p></div>' : '') + '</div>';
+}
+function alerPinta() { $('aler').innerHTML = alerHtml(); }
+function alerToca(k) { const a = S.aler.ks, i = a.indexOf(k); if (i < 0) a.push(k); else a.splice(i, 1); alerPinta(); }
 function ajustar(k, d) {
   if (S.enviando || !S.carrito[k]) return; S.carrito[k].cantidad += d; if (S.carrito[k].cantidad < 1) S.carrito.splice(k, 1);
   if (!S.carrito.length) { cerrarHoja(); return; }
@@ -778,10 +802,10 @@ const esRed = (e) => /fetch|network|timeout|load failed|connection/i.test((e && 
 const nuevoRef = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 const guarda = (k, v) => { if (PREVIA || !S.datos) return; try { k = 'pd_' + k + '_' + S.datos.token; if (v && v.length) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (e) {} };
 const lee = (k) => { try { return JSON.parse(localStorage.getItem('pd_' + k + '_' + S.datos.token)) || []; } catch (e) { return []; } };
-const aLista = (items) => items.map((x) => ({ item: itemsTodos().find((i) => i.id === x.item_id), variante: x.variante, cantidad: x.cantidad, nota: x.nota || '' })).filter((x) => x.item && x.item.disponible);
-const deLista = (c) => c.map((x) => ({ item_id: x.item.id, cantidad: x.cantidad, variante: x.variante, nota: x.nota || null }));
+const aLista = (items) => items.map((x) => ({ item: itemsTodos().find((i) => i.id === x.item_id), variante: x.variante, cantidad: x.cantidad, nota: x.nota || '', notaV: x.v || '' })).filter((x) => x.item && x.item.disponible);
+const deLista = (c) => c.map((x) => ({ item_id: x.item.id, cantidad: x.cantidad, variante: x.variante, nota: x.nota || null, v: x.notaV || undefined }));
 async function mandar(p) {
-  try { return await Promise.race([sb.rpc('cliente_pedir', { p_token: S.datos.token, p_items: p.items, p_nota: p.nota, p_ref: p.ref }), new Promise((ok) => setTimeout(() => ok({ error: { message: 'timeout' } }), 12000))]); }
+  try { return await Promise.race([sb.rpc('cliente_pedir', { p_token: S.datos.token, p_items: p.items, p_nota: p.nota, p_ref: p.ref, ...(p.alergia ? { p_alergia: p.alergia } : {}) }), new Promise((ok) => setTimeout(() => ok({ error: { message: 'timeout' } }), 12000))]); }
   catch (e) { return { error: { message: 'network' } }; }
 }
 function recuperar() { if (PREVIA) return; S.cola = lee('cola'); if (!S.carrito.length) S.carrito = aLista(lee('carrito')); }
@@ -801,7 +825,7 @@ function sacarCola() { S.cola.shift(); guarda('cola', S.cola); }
 async function enviarPedido() {
   if (S.enviando || !S.carrito.length) return;
   S.enviando = true; const b = $('btnEnviar'); if (b) { b.disabled = true; b.textContent = t('enviando'); }
-  const p = { ref: nuevoRef(), items: deLista(S.carrito), nota: ((($('notaGeneral') || {}).value) || '').trim() || null, at: Date.now(), lista: S.carrito.map((x) => (x.cantidad > 1 ? x.cantidad + '× ' : '') + x.item.nombre).join(', ') };
+  const ng = ((($('notaGeneral') || {}).value) || '').trim(), p = { ref: nuevoRef(), items: deLista(S.carrito), nota: (window.PDI ? PDI.nota([], ng, S.idioma) : ng) || null, alergia: alerTxt(), at: Date.now(), lista: S.carrito.map((x) => (x.cantidad > 1 ? x.cantidad + '× ' : '') + x.item.nombre).join(', ') };
   const { error } = S.cola.length ? { error: { message: 'network' } } : await mandar(p);
   S.enviando = false;
   if (error && esRed(error)) { S.cola.push(p); guarda('cola', S.cola); S.carrito = []; cerrarHoja(); pintar(); scrollTo({ top: 0, behavior: conMovimiento() ? 'smooth' : 'auto' }); return; }
@@ -903,6 +927,7 @@ async function calificar(n) {
   }, conMovimiento() ? 620 : 0);
 }
 
+addEventListener('wheel', (e) => { const n = e.target.closest && e.target.closest('#tabs nav'); if (n && n.scrollWidth > n.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); n.scrollLeft += e.deltaY; } }, { passive: false });
 // ---------- Vista previa (la usa Configuracion > Menu; no abre mesa ni manda pedidos) ----------
 function vistaPrevia() {
   document.documentElement.classList.add('previa');
@@ -913,7 +938,6 @@ function vistaPrevia() {
     ponerColor((m.datos.negocio.config || {}).color); pintar(); if (!primera) scrollTo(0, y);
     if (m.ir) setTimeout(() => {
       const n = document.querySelector('[data-it="' + m.ir + '"]'); if (!n) return;
-      if (n.classList.contains('vaso')) n.parentNode.scrollTo({ left: n.offsetLeft - 20 });
       const b = n.getBoundingClientRect(); if (b.top < 60 || b.bottom > innerHeight) scrollTo({ top: scrollY + b.top - Math.max(70, (innerHeight - b.height) / 2), behavior: primera || !conMovimiento() ? 'auto' : 'smooth' });
     }, primera ? 300 : 30);
   });
