@@ -680,6 +680,7 @@ body:has(.hoja-fondo) #avs .av:not(:first-child){display:none}
 @media (prefers-reduced-motion:reduce){.rp-c u,.rp.va{transition:none}}
 
 /* v20: ajustes */
+[hidden].cr-seg{display:none}.av-op{padding-bottom:16px}.av-op .cr-seg button{min-height:84px}.av-op .cr-seg small{line-height:1.4}
 .aj{max-width:760px}.aj-g{background:var(--capa);border:1px solid var(--linea);border-radius:18px;padding:18px 18px 4px;margin:0 0 16px}.aj-g h2{margin:0;font-size:17.5px}.aj-g>p{margin:4px 0 12px;font-size:14.5px;color:#A9AEB6;line-height:1.45}
 .aj-f{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--linea)}.aj-f>div:first-child{flex:1;min-width:0}.aj-f b,.aj-f label{font-size:16px;font-weight:650;display:block;line-height:1.35}.aj-f p{margin:3px 0 0;font-size:14px;color:#A9AEB6;line-height:1.45}
 .aj-p{flex:none;display:grid;grid-template-columns:46px 92px 46px;align-items:center;border-radius:13px;background:var(--hundido)}.aj-p button{width:46px;height:48px;border:0;background:transparent;color:var(--texto);border-radius:13px;display:flex;align-items:center;justify-content:center;touch-action:manipulation}.aj-p button svg{width:19px;height:19px}.aj-p button:disabled{opacity:.3}
@@ -1163,6 +1164,21 @@ function suscribir() {
 
 // ---------- Logica del salon ----------
 const comandero = () => cfg('modo', 'puente') === 'comandero';
+// v33: solo avisos. El cliente ve el menu, llama, pide la cuenta y opina; el pedido se toma como siempre
+const soloAv = () => cfg('solo_avisos', 0) === 1;
+const yaPaso = (v) => Boolean(v.visto_at || v.estado === 'cuenta' || S.llamados.some((l) => l.visita_id === v.id));
+const AV_IDO = 10;  // minutos despues de llevar la cuenta para preguntar si ya se fueron
+function avCuentaLlevada(v) { const l = S.llamados.filter((x) => x.visita_id === v.id); return v.estado !== 'cuenta' || l.some((x) => x.estado === 'abierto') ? null : l.filter((x) => x.tipo === 'cuenta' && x.atendido_at).map((x) => x.atendido_at).sort().pop() || null; }
+// Cocina e inventario viven de los pedidos: se guardan mientras no haya
+const avSinCocina = () => soloAv() && !moOn() && !S.pedidos.some((p) => ['nuevo', 'capturado', 'preparando', 'listo'].indexOf(p.estado) !== -1);
+async function avAccion(tipo, id, btn) {
+  if (btn) btn.disabled = true; const v = S.visitas.find((x) => x.id === id); if (!v) { pintar(); return; }
+  let r; try { r = await sb.rpc(tipo === 'pase' ? 'personal_pase' : 'personal_cerrar_mesa', tipo === 'pase' ? { p_visita: id } : { p_mesa: v.mesa_id }); } catch (e) { r = { error: { message: 'network' } }; }
+  if (r.error) { if (btn) btn.disabled = false; avisar(sinRed(r.error) ? 'No hay internet. No se guardó.' : /personal_pase|schema cache/i.test(r.error.message) ? 'Falta correr paso-27-solo-avisos.sql en Supabase.' : r.error.message, true); return; }
+  const x = S.visitas.find((y) => y.id === id), ya = new Date().toISOString(), m = mesaDe(v.mesa_id); if (x) { if (tipo === 'pase') x.visto_at = ya; else { x.estado = 'cerrada'; x.cerrada_at = ya; } }
+  if (S.hojaMesa === v.mesa_id && document.querySelector('.hoja')) { if (tipo === 'pase') hojaMesa(v.mesa_id); else cerrarHoja(); }
+  pintar(); avisar(tipo === 'pase' ? 'Anotado.' : (m.nombre || 'Mesa ' + m.numero) + ' quedó libre.'); recargarPronto();
+}
 // «Barra 1» -> B1 y «Barra» + 1; «Privado» -> PRI. Sin nombre: el numero.
 function parteMesa(m) {
   if (!m.nombre) return { pre: 'Mesa', num: String(m.numero), corta: String(m.numero) };
@@ -1210,7 +1226,10 @@ function pendientes(filtroMesa) {
     });
     const peds = S.pedidos.filter((p) => p.visita_id === v.id && p.estado !== 'cancelado');
     const ed = minDesde(v.abierta_at);
-    if (!peds.length && ed >= Math.min(10, minOlv / 2)) out.push({ clase: ed >= minOlv ? 'rojo' : 'naranja', prio: 3, mesa: m, edad: ed, que: 'Sentados sin ordenar', det: 'Pasa a tomarles la orden o a recomendarles algo.', desde: v.abierta_at, tipo: 'visita', id: v.id, accion: null });
+    const lle = soloAv() && !peds.length ? avCuentaLlevada(v) : null;
+    if (lle && minDesde(lle) >= AV_IDO) out.push({ clase: 'naranja', prio: 5, mesa: m, edad: minDesde(lle), que: '¿Ya se fueron?', det: 'Ya les llevaste la cuenta. Libera la mesa para los que siguen.', desde: lle, tipo: 'libre', id: v.id, accion: 'Sí, dejarla libre' });
+    if (soloAv()) { if (!peds.length && !yaPaso(v) && ed >= Math.min(10, minOlv / 2)) out.push({ clase: ed >= minOlv ? 'rojo' : 'naranja', prio: 3, mesa: m, edad: ed, que: 'Nadie ha pasado a la mesa', det: 'Ya están viendo el menú.', desde: v.abierta_at, tipo: 'pase', id: v.id, accion: 'Ya pasé' }); }
+    else if (!peds.length && ed >= Math.min(10, minOlv / 2)) out.push({ clase: ed >= minOlv ? 'rojo' : 'naranja', prio: 3, mesa: m, edad: ed, que: 'Sentados sin ordenar', det: 'Pasa a tomarles la orden o a recomendarles algo.', desde: v.abierta_at, tipo: 'visita', id: v.id, accion: null });
   });
   return out.sort((a, b) => (a.clase === b.clase ? 0 : a.clase === 'rojo' ? -1 : 1) || a.prio - b.prio || b.edad - a.edad);
 }
@@ -1223,12 +1242,13 @@ function estadoMesa(m) {
   const peds = S.pedidos.filter((x) => x.visita_id === v.id && x.estado !== 'cancelado');
   const prep = peds.filter((x) => x.estado === 'capturado' || x.estado === 'preparando');
   const enCocina = prep.some((x) => destinoDe(x) === 'cocina'), enBarra = prep.some((x) => destinoDe(x) === 'barra');
-  return { clase: 'verde', texto: v.estado === 'cuenta' ? 'Cuenta' : (enCocina && enBarra ? 'En cocina y barra' : enCocina ? 'En cocina' : enBarra ? 'En barra' : 'Comiendo'), v, edad: ed, pend: [] };
+  return { clase: 'verde', texto: v.estado === 'cuenta' ? 'Cuenta' : (enCocina && enBarra ? 'En cocina y barra' : enCocina ? 'En cocina' : enBarra ? 'En barra' : soloAv() && !peds.length ? (yaPaso(v) ? 'Atendida' : 'Viendo el menú') : 'Comiendo'), v, edad: ed, pend: [] };
 }
 
 // ---------- Acciones ----------
 const sinRed = (e) => /fetch|network|timeout|load failed|connection/i.test((e && e.message) || '');
 async function accion(tipo, id, btn) {
+  if (tipo === 'pase' || tipo === 'libre') return avAccion(tipo, id, btn);
   if (btn) btn.disabled = true;
   const p = S.pedidos.find((x) => x.id === id) || {}, ya = new Date().toISOString(), al = !!p.alergia, tb = (c) => sb.from('pedidos').update(c).eq('id', id), donde = p.id ? ' lo de ' + ((m) => m.orden ? 'el pedido ' + m.numero : m.nombre || 'la mesa ' + m.numero)(lugarDe(p)) : '';
   const C = { capturar: Object.assign({ estado: 'capturado', capturado_at: ya, capturado_por: S.yo.id }, al ? { alergia_ok_at: ya, alergia_ok_por: S.yo.nombre } : {}), llamado: { estado: 'atendido', atendido_at: ya, atendido_por: S.yo.id }, entregar: { estado: 'entregado', entregado_at: ya }, empezar: { estado: 'preparando' }, listo: { estado: 'listo', listo_at: ya } }[tipo];
@@ -1244,7 +1264,7 @@ function cerrarMesa(mesaId) {
   const m = mesaDe(mesaId), v = visitaAbierta(mesaId); if (!v) { cerrarHoja(); return; }
   const ps = S.pedidos.filter((p) => p.visita_id === v.id && p.estado !== 'cancelado'), total = ps.reduce((a, p) => a + itemsDe(p.id).reduce((t, i) => t + i.cantidad * Number(i.precio || 0), 0), 0);
   const nom = m.nombre || 'Mesa ' + m.numero, falta = ps.filter((p) => p.estado !== 'entregado'), que = { nuevo: comandero() ? 'sin enviar a cocina' : 'sin pasar a caja', capturado: 'en preparación', preparando: 'en preparación', listo: 'listo y sin entregar' };
-  abrirHoja('<div class="ce"><h2>' + (ps.length ? '¿Ya pagaron en ' : '¿Dejar libre ') + esc(/^Mesa /.test(nom) ? nom.replace('Mesa', 'la mesa') : nom) + '?</h2>' + (comandero() && total ? '<div class="ce-t">' + dinero(total) + '</div>' : '<div style="height:10px"></div>') + '<p>' + (ps.length ? 'Llevan ' + fmtMin(minDesde(v.abierta_at)) + ' sentados. ' : 'No pidieron nada. ') + 'Al cerrarla queda libre para los que siguen.' + (ptOn() && PTS.m[mesaId] && PTS.m[mesaId].visita === v.id && PTS.m[mesaId].mio && PTS.m[mesaId].gana ? ' ' + esc(PTS.m[mesaId].mio.nombre || 'El cliente') + ' gana ' + ptTxt(PTS.m[mesaId].gana) + '.' : '') + '</p>' +
+  abrirHoja('<div class="ce"><h2>' + (ps.length || (soloAv() && v.estado === 'cuenta') ? '¿Ya pagaron en ' : '¿Dejar libre ') + esc(/^Mesa /.test(nom) ? nom.replace('Mesa', 'la mesa') : nom) + '?</h2>' + (comandero() && total ? '<div class="ce-t">' + dinero(total) + '</div>' : '<div style="height:10px"></div>') + '<p>' + (ps.length || soloAv() ? 'Llevan ' + fmtMin(minDesde(v.abierta_at)) + ' sentados. ' : 'No pidieron nada. ') + 'Al cerrarla queda libre para los que siguen.' + (ptOn() && PTS.m[mesaId] && PTS.m[mesaId].visita === v.id && PTS.m[mesaId].mio && PTS.m[mesaId].gana ? ' ' + esc(PTS.m[mesaId].mio.nombre || 'El cliente') + ' gana ' + ptTxt(PTS.m[mesaId].gana) + '.' : '') + '</p>' +
     (falta.length ? '<div class="ce-f"><b>' + (falta.length === 1 ? 'Hay un pedido a medias' : 'Hay ' + falta.length + ' pedidos a medias') + '</b>' + falta.slice(0, 3).map((p) => '<span>' + esc(textoItems(p.id)) + ': ' + que[p.estado] + '</span>').join('') + (falta.length > 3 ? '<span>y ' + (falta.length - 3) + ' más</span>' : '') + '</div>' : '') +
     '<p class="pl-error" id="ceE" role="alert" style="margin:14px 0 0" hidden></p><div class="ce-b"><button class="btn pb" id="ceS" onclick="cerrarMesaYa(\'' + mesaId + '\',this)">' + (ps.length ? 'Sí, cerrar mesa' : 'Dejarla libre') + '</button><button class="btn sec pb" onclick="hojaMesa(\'' + mesaId + '\')">Todavía no</button></div></div>'); S.hojaMesa = null;
 }
@@ -1279,6 +1299,7 @@ function pintar() {
   // [clave, etiqueta, etiqueta corta (celular), icono, globito, globito en rojo]
   let tabs = esJefe ? [['salon', 'Salón en vivo', 'Salón', 'salon', nRojo, true], ['mesero', 'Mesas', 'Mesas', 'mesas', nPend, false], ...(rvOn() ? [['reservas', 'Reservas', 'Reservas', 'reservas', rvUrge(), false]] : []), ...(moOn() ? [['mostrador', 'Mostrador', 'Mostrador', 'mostrador', moListos(), lnEsperas().length > 0]] : []), ['cocina', hayBarra() ? 'Cocina y barra' : 'Cocina', hayBarra() ? 'Cocina/Barra' : 'Cocina', 'cocina', nCoc, false], ['inventario', 'Inventario', 'Inventario', 'inventario', IV.bajos, false], ['resumen', 'Reportes', 'Reportes', 'resumen', 0, false]]
     : S.yo.rol === 'mesero' ? [['mesero', 'Mis mesas', 'Mis mesas', 'mesas', 0, false], ...(rvOn() ? [['reservas', 'Reservas', 'Reservas', 'reservas', 0, false]] : []), ...(moOn() ? [['mostrador', 'Mostrador', 'Mostrador', 'mostrador', moListos(), lnEsperas().length > 0]] : [])] : [['cocina', S.yo.rol === 'barra' ? 'Barra' : 'Cocina', '', 'cocina', 0, false]];
+  if (esJefe && avSinCocina()) { tabs = tabs.filter((t) => t[0] !== 'cocina' && t[0] !== 'inventario'); if (S.tab === 'cocina' || S.tab === 'inventario') S.tab = 'salon'; }
   if (moSolo()) { tabs = tabs.filter((t) => ['salon', 'mesero', 'reservas'].indexOf(t[0]) === -1); if (['salon', 'mesero', 'reservas'].indexOf(S.tab) !== -1) S.tab = 'mostrador'; }
   if (S.tab === 'reservas' && !rvOn()) S.tab = esJefe ? 'salon' : 'mesero'; if (S.tab === 'mostrador' && !moOn()) S.tab = esJefe ? 'salon' : 'mesero'; const muchas = tabs.length > 6;
   const cuerpo = { salon: vistaSalon, mesero: vistaMesero, cocina: vistaCocina, resumen: vistaReporte, inventario: vistaInventario, reservas: vistaReservas, mostrador: vistaMostrador, config: vistaConfig }[S.tab]();
@@ -1359,7 +1380,7 @@ function vistaMesero() {
     tira + '<div class="sec-titulo">Por atender <span class="cuenta-badge">' + lista.length + '</span>' + (fm ? '<button class="filtro-chip pb" onclick="filtrar(\'' + fm + '\')">' + esc({ 'm-ocupadas': 'Ocupadas', 'm-rojo': 'Ya se pasó del tiempo', 'm-naranja': 'Esperando', 'm-libres': 'Libres' }[fm]) + ' <span aria-hidden="true">×</span><span class="sr">Quitar filtro</span></button>' : '') + '</div>' +
     (lista.length ? '<ol class="torre">' + lista.map((p, i) => tarjetaPendiente(p, false, i + 1, false)).join('') + '</ol>' : '<div class="vacio">Todo al día. Ninguna mesa está esperando.</div>') +
     '<div class="sec-titulo">Mesas</div><div class="mesas">' + mesas.map(tarjetaMesa).join('') + '</div>' +
-    (comandero() ? '<div style="height:80px"></div><button class="btn-flotante pb" onclick="tomarPedido()">+ Tomar pedido</button>' : '');
+    (comandero() && !soloAv() ? '<div style="height:80px"></div><button class="btn-flotante pb" onclick="tomarPedido()">+ Tomar pedido</button>' : '');
 }
 
 function vistaSalon() {
@@ -1396,7 +1417,7 @@ function vistaSalon() {
     primerosPasos() + '<div class="telemetria">' +
       kpi(ocupadas + '/' + S.mesas.length, 'Mesas ocupadas', '', 'ocupadas') +
       kpi(rojas, 'Mesas en rojo', rojas ? 'rojo' : 'verde', 'rojo') +
-      kpi(sinCapturar, comandero() ? 'Pedidos sin enviar a cocina' : 'Pedidos sin pasar a caja', sinCapturar ? 'naranja' : 'verde', 'caja') +
+      (soloAv() && !sinCapturar ? ((n) => kpi(n, 'Nadie ha pasado', n ? 'naranja' : 'verde', 'sinpasar'))(todasSin.filter((p) => p.tipo === 'pase').length) : kpi(sinCapturar, comandero() ? 'Pedidos sin enviar a cocina' : 'Pedidos sin pasar a caja', sinCapturar ? 'naranja' : 'verde', 'caja')) +
       kpi(llamadosAb, 'Mesas llamando', llamadosAb ? 'naranja' : 'verde', 'llamando') +
     '</div>' +
     '<div class="salon"><div><div class="plano">' + etiquetas + plano + '</div><div class="plano-areas">' + porArea + '</div>' +
@@ -1417,13 +1438,14 @@ function filtrar(k) {
   else { S.drillRes = S.drillRes === k ? null : k; if (S.drillRes) setTimeout(() => { const d = document.getElementById('detalleRes'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
   pintar();
 }
-const FILTROS_SALON = { ocupadas: 'Mesas ocupadas', rojo: 'Mesas en rojo', caja: 'Pedidos sin enviar', llamando: 'Mesas llamando', 'c-libre': 'Libres', 'c-verde': 'Todo bien', 'c-naranja': 'Esperando', 'c-rojo': 'Ya se pasó del tiempo' };
+const FILTROS_SALON = { ocupadas: 'Mesas ocupadas', rojo: 'Mesas en rojo', caja: 'Pedidos sin enviar', sinpasar: 'Nadie ha pasado', llamando: 'Mesas llamando', 'c-libre': 'Libres', 'c-verde': 'Todo bien', 'c-naranja': 'Esperando', 'c-rojo': 'Ya se pasó del tiempo' };
 function pasaFiltroMesa(m) {
   const f = S.filtroSalon; if (!f) return true;
   if (f.indexOf('c-') === 0) return estadoMesa(m).clase === f.slice(2);
   const v = visitaAbierta(m.id); if (!v) return false;
   if (f === 'ocupadas') return true;
   if (f === 'rojo') return estadoMesa(m).clase === 'rojo';
+  if (f === 'sinpasar') return pendientes((x) => x.id === m.id).some((p) => p.tipo === 'pase');
   if (f === 'caja') return S.pedidos.some((p) => p.visita_id === v.id && p.estado === 'nuevo');
   if (f === 'llamando') return S.llamados.some((l) => l.visita_id === v.id && l.estado === 'abierto');
   return true;
@@ -1433,6 +1455,7 @@ function pasaFiltroPendiente(p) {
   if (f.indexOf('c-') === 0) return p.clase === f.slice(2);
   if (f === 'rojo') return p.clase === 'rojo';
   if (f === 'caja') return p.tipo === 'capturar';
+  if (f === 'sinpasar') return p.tipo === 'pase';
   if (f === 'llamando') return p.tipo === 'llamado';
   return true;
 }
@@ -1454,6 +1477,8 @@ function detalleResumen(k) {
       S.pedidos.filter((p) => p.capturado_at && !p.origen_id).sort((a, b) => (new Date(b.capturado_at) - new Date(b.creado_at)) - (new Date(a.capturado_at) - new Date(a.creado_at))).map((p) => [mesaTxt(p.mesa_id), meseroTxt(p.mesa_id), hora(p.creado_at), mins(p.creado_at, p.capturado_at)])],
     respuesta: ['Respuesta a llamados (los más lentos primero)', [{ t: 'Mesa' }, { t: 'Qué pidieron' }, { t: 'Hora' }, { t: 'Atendió' }, { t: 'Tardó', n: 1 }],
       S.llamados.filter((l) => l.atendido_at && l.tipo !== 'todo_bien').sort((a, b) => (new Date(b.atendido_at) - new Date(b.creado_at)) - (new Date(a.atendido_at) - new Date(a.creado_at))).map((l) => [mesaTxt(l.mesa_id), esc({ mesero: 'Llamaron al mesero', cuenta: 'La cuenta', algo_falla: 'Algo no está bien' }[l.tipo]), hora(l.creado_at), esc(nombreDe(l.atendido_por) || '—'), mins(l.creado_at, l.atendido_at)])],
+    llamaron: ['Quién llamó hoy (lo más reciente primero)', [{ t: 'Mesa' }, { t: 'Mesero' }, { t: 'Qué pidieron' }, { t: 'Hora' }, { t: 'Tardó', n: 1 }],
+      S.llamados.filter((l) => l.tipo === 'mesero' || l.tipo === 'cuenta').sort((a, b) => new Date(b.creado_at) - new Date(a.creado_at)).map((l) => [mesaTxt(l.mesa_id), meseroTxt(l.mesa_id), l.tipo === 'cuenta' ? 'La cuenta' : 'Llamaron al mesero', hora(l.creado_at), l.atendido_at ? mins(l.creado_at, l.atendido_at) : 'Esperando'])],
     cinco: ['Mesas que calificaron con 5 estrellas', [{ t: 'Mesa' }, { t: 'Mesero' }, { t: 'Hora' }, { t: 'Comentario' }],
       hoy.filter((v) => v.calificacion === 5).map((v) => [mesaTxt(v.mesa_id), meseroTxt(v.mesa_id), hora(v.abierta_at), esc(v.comentario || '')])],
     fallas: ['«Algo no está bien»', [{ t: 'Mesa' }, { t: 'Hora' }, { t: 'Qué pasó' }, { t: 'Atendió' }, { t: 'Estado', n: 1 }],
@@ -1649,7 +1674,7 @@ function vistaResumen() {
     '<div class="telemetria">' +
       kpi(hoy.length, 'Mesas atendidas hoy', '', 'atendidas') +
       kpi(prom ? prom.toFixed(1) + '★' : '—', 'Calificación promedio (' + calif.length + ')', prom >= aj('meta_calif') - 0.05 ? 'verde' : prom >= aj('meta_calif') - 0.5 ? 'naranja' : prom ? 'rojo' : '', 'calif') +
-      kpi(tCapt ? Math.round(tCapt) + ' min' : '—', comandero() ? 'De que piden a que se envía a cocina' : 'De que piden a que se pasa a caja', !tCapt ? '' : tCapt < aj('meta_envio') + 0.5 ? 'verde' : tCapt < aj('meta_envio') + 2.5 ? 'naranja' : 'rojo', 'captura') +
+      (soloAv() && !tCapt ? kpi(S.llamados.filter((l) => l.tipo === 'mesero' || l.tipo === 'cuenta').length, 'Veces que llamaron', '', 'llamaron') : kpi(tCapt ? Math.round(tCapt) + ' min' : '—', comandero() ? 'De que piden a que se envía a cocina' : 'De que piden a que se pasa a caja', !tCapt ? '' : tCapt < aj('meta_envio') + 0.5 ? 'verde' : tCapt < aj('meta_envio') + 2.5 ? 'naranja' : 'rojo', 'captura')) +
       kpi(tResp ? Math.round(tResp) + ' min' : '—', 'Respuesta a un llamado', !tResp ? '' : tResp < aj('meta_respuesta') + 0.5 ? 'verde' : tResp < aj('meta_respuesta') + 2.5 ? 'naranja' : 'rojo', 'respuesta') +
     '</div>' +
     '<div class="telemetria">' +
@@ -1658,11 +1683,11 @@ function vistaResumen() {
       kpi(fallas.filter((l) => l.atendido_at).length + '/' + fallas.length, 'Clientes rescatados', '', 'rescatados') +
       kpi(todoBien, '«Todo bien» sin interrumpir', 'verde', 'todobien') +
     '</div>' + (S.drillRes ? detalleResumen(S.drillRes) : '') +
-    '<div class="res-grid">' +
+    '<div class="res-grid"' + (soloAv() && !top.length ? ' style="grid-template-columns:1fr"' : '') + '>' +
       '<div class="tarjeta"><div class="sec-titulo" style="margin-top:0">Por mesero</div><table><thead><tr><th>Mesero</th><th style="text-align:right">Mesas</th><th style="text-align:right">Calif.</th><th style="text-align:right">Respuesta</th></tr></thead><tbody>' +
         (filasMeseros || '<tr><td colspan="4" class="tenue">Sin meseros dados de alta</td></tr>') + '</tbody></table></div>' +
-      '<div class="tarjeta"><div class="sec-titulo" style="margin-top:0">Lo más pedido</div>' +
-        (top.length ? top.map((x) => '<button class="plato-btn pb' + (S.drillRes === 'plato:' + x[0] ? ' activa' : '') + '" onclick="filtrar(\'plato:' + esc(x[0]).replace(/&#39;/g, '') + '\')"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px"><span>' + esc(x[0]) + '</span><span class="mono">' + x[1] + '</span></div><div class="barrita"><i style="width:' + Math.round(x[1] * 100 / maxTop) + '%"></i></div></button>').join('') : '<div class="tenue chico">Sin pedidos todavía</div>') + '</div>' +
+      (soloAv() && !top.length ? '' : '<div class="tarjeta"><div class="sec-titulo" style="margin-top:0">Lo más pedido</div>' +
+        (top.length ? top.map((x) => '<button class="plato-btn pb' + (S.drillRes === 'plato:' + x[0] ? ' activa' : '') + '" onclick="filtrar(\'plato:' + esc(x[0]).replace(/&#39;/g, '') + '\')"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px"><span>' + esc(x[0]) + '</span><span class="mono">' + x[1] + '</span></div><div class="barrita"><i style="width:' + Math.round(x[1] * 100 / maxTop) + '%"></i></div></button>').join('') : '<div class="tenue chico">Sin pedidos todavía</div>') + '</div>') +
       '<div class="tarjeta" style="grid-column:1/-1"><div class="sec-titulo" style="margin-top:0">Lo que dijeron los clientes</div>' +
         (bajas.length ? bajas.map((v) => '<button class="coment coment-btn pb" onclick="S.drillRes=\'visita:' + v.id + '\';pintar();setTimeout(()=>{const d=document.getElementById(\'detalleRes\');if(d)d.scrollIntoView({behavior:\'smooth\'})},30)"><span class="mono" style="color:' + (v.calificacion <= 3 ? 'var(--rojo)' : 'var(--verde)') + '">' + (v.calificacion ? v.calificacion + '★' : '') + '</span> ' +
           '<b>Mesa ' + esc(mesaDe(v.mesa_id).numero) + '</b> · ' + esc(nombreDe(mesaDe(v.mesa_id).mesero_id) || '') + ' · ' + hora(v.abierta_at) + (v.comentario ? '<div class="tenue" style="margin-top:4px">«' + esc(v.comentario) + '»</div>' : '') + '</button>').join('')
@@ -2662,12 +2687,12 @@ function hojaMesa(mesaId) {
     cuerpo = '<div class="renglon"><span class="tenue">Sentados desde</span><span>' + hora(v.abierta_at) + ' · ' + fmtMin(minDesde(v.abierta_at)) + '</span></div>' +
       '<div class="renglon"><span class="tenue">Idioma del cliente</span><span>' + esc(IDI_E[(v.idioma || 'es').slice(0, 2)] || v.idioma) + '</span></div>' +
       (pendientes((x) => x.id === m.id).length ? '<div class="sec-titulo">Por atender</div><ol class="torre">' + pendientes((x) => x.id === m.id).map((p, i) => tarjetaPendiente(p, true, i + 1, false)).join('') + '</ol>' : '') +
-      '<div class="sec-titulo">Pedidos</div>' + (peds.length ? peds.map((p) => '<div class="renglon"><span>' + alHtml(p) + esc(textoItems(p.id)) + '</span><span class="tenue" style="white-space:nowrap">' + esc(destinoDe(p) === 'mesero' && p.estado === 'listo' ? 'Te toca servirlo' : destinoDe(p) === 'barra' && (p.estado === 'capturado' || p.estado === 'preparando') ? 'En barra' : est[p.estado]) + ' · ' + hora(p.creado_at) + '</span></div>').join('') : '<p class="tenue chico">Todavía no piden.</p>') +
+      (soloAv() && !peds.length ? '' : '<div class="sec-titulo">Pedidos</div>') + (peds.length ? peds.map((p) => '<div class="renglon"><span>' + alHtml(p) + esc(textoItems(p.id)) + '</span><span class="tenue" style="white-space:nowrap">' + esc(destinoDe(p) === 'mesero' && p.estado === 'listo' ? 'Te toca servirlo' : destinoDe(p) === 'barra' && (p.estado === 'capturado' || p.estado === 'preparando') ? 'En barra' : est[p.estado]) + ' · ' + hora(p.creado_at) + '</span></div>').join('') : soloAv() ? '' : '<p class="tenue chico">Todavía no piden.</p>') +
       (lls.length ? '<div class="sec-titulo">Llamados</div>' + lls.map((l) => '<div class="renglon"><span>' + esc({ mesero: 'Llamó al mesero', cuenta: 'Pidió la cuenta', todo_bien: 'Dijo «todo bien»', algo_falla: 'Algo no está bien' }[l.tipo]) + (l.detalle ? ' · ' + esc(l.detalle) : '') + '</span><span class="tenue" style="white-space:nowrap">' + hora(l.creado_at) + (l.atendido_at && l.tipo !== 'todo_bien' ? ' → ' + hora(l.atendido_at) : '') + '</span></div>').join('') : '') +
-      (comandero() ? cuentaHtml(peds) : '') +
+      (comandero() && (peds.length || !soloAv()) ? cuentaHtml(peds) : '') +
       '<button class="btn sec pb" style="width:100%;margin-top:16px" onclick="cerrarMesa(\'' + m.id + '\',this)">Cerrar mesa (ya pagaron y se fueron)</button>';
   }
-  if (comandero()) cuerpo = '<button class="btn pb" style="width:100%;margin:4px 0 6px" onclick="tomarPedido(\'' + m.id + '\')">+ Tomar pedido</button>' + cuerpo;
+  if (comandero() && !soloAv()) cuerpo = '<button class="btn pb" style="width:100%;margin:4px 0 6px" onclick="tomarPedido(\'' + m.id + '\')">+ Tomar pedido</button>' + cuerpo;
   abrirHoja('<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="marca" style="font-size:24px">' + esc(m.nombre || 'Mesa ' + m.numero) + '</div><span class="tenue chico">' + esc(nombreDe(m.mesero_id) || 'Sin mesero') + '</span></div>' +
     '<div class="chico" style="margin:4px 0 8px;color:' + ({ libre: 'var(--tenue)', verde: 'var(--verde)', naranja: 'var(--naranja)', rojo: 'var(--rojo)' }[e.clase]) + '">' + esc(e.texto) + '</div>' + rvEnHoja(m, v) + ptHueco(m, v) + cuerpo);
   if (rvOn()) document.querySelector('.hoja').insertAdjacentHTML('beforeend', '<button class="btn linea pb" style="width:100%;margin-top:10px" onclick="rvDeEsta(\'' + m.id + '\')">Reservaciones de esta mesa</button>');
@@ -3037,7 +3062,7 @@ function primerosPasos() {
   const mes = S.personal.filter((p) => p.activo && p.rol === 'mesero').length, tag = S.mesas.filter((m) => m.tag_at).length;
   const l = [['Sube tu menú', S.menu.length ? crPlural(S.menu.length, 'platillo', 'platillos') : 'Es lo que van a ver tus clientes', S.menu.length > 0, 'CFG=\'menu\';irTab(\'config\')'], ['Agrega a tus meseros', mes ? crPlural(mes, 'mesero', 'meseros') : 'Cada uno entra con su PIN', mes > 0, 'CFG=\'personal\';irTab(\'config\')'], ['Graba los tags de las mesas', tag + ' de ' + S.mesas.length + (tag === 1 ? ' grabado' : ' grabados'), S.mesas.length > 0 && tag === S.mesas.length, 'tagsAbrir()']];
   if (l.every((x) => x[2])) return '';
-  return '<section class="pp"><h2>Primeros pasos</h2><p>Con esto tu restaurante ya puede recibir pedidos.</p>' + l.map((x) => '<button class="pp-f pb' + (x[2] ? ' ya' : '') + '" onclick="' + x[3] + '"><i>' + ICO_OK + '</i><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>' + (x[2] ? '' : '<em>Hacerlo</em>') + '</button>').join('') + '</section>';
+  return '<section class="pp"><h2>Primeros pasos</h2><p>' + (soloAv() ? 'Con esto tus mesas ya te pueden llamar.' : 'Con esto tu restaurante ya puede recibir pedidos.') + '</p>' + l.map((x) => '<button class="pp-f pb' + (x[2] ? ' ya' : '') + '" onclick="' + x[3] + '"><i>' + ICO_OK + '</i><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>' + (x[2] ? '' : '<em>Hacerlo</em>') + '</button>').join('') + '</section>';
 }
 
 // ---------- v19: reportes ----------
@@ -3075,6 +3100,7 @@ function rpCambio(a, b, menosEsMejor, decimales) {
   if (decimales ? d < 0.05 : Math.abs(p) < 1) return '<span class="rp-d rp-ig">Igual</span>'; const sube = a > b;
   return '<span class="rp-d ' + (sube !== Boolean(menosEsMejor) ? 'rp-si' : 'rp-no') + '">' + (sube ? '▲ ' : '▼ ') + (decimales ? d.toFixed(1) : Math.round(Math.abs(p)) + '%') + '</span>';
 }
+const rpAv = () => Boolean(soloAv() && RP.d && !Number(RP.d.total.venta));  // sin pedidos no hay venta que ensenar
 function rpPintar() {
   const c = document.getElementById('rp'); if (!c) return; const h = rpHoy(), d = RP.d;
   const fechas = RP.k === 'x' ? '<div class="rp-fechas"><label>Desde<input type="date" value="' + RP.desde + '" max="' + h + '" onchange="rpFecha(\'desde\',this.value)"></label><label>Hasta<input type="date" value="' + RP.hasta + '" max="' + h + '" onchange="rpFecha(\'hasta\',this.value)"></label></div>' : '';
@@ -3084,11 +3110,11 @@ function rpPintar() {
   const t = d.total, a = d.antes, hay = a.mesas > 0, n = rpDias(), pm = (x) => x.con_pedido ? (x.venta - (x.venta_ordenes || 0)) / x.con_pedido : null, k = (et, v, cam, nota) => '<div><dt>' + et + '</dt><dd>' + v + '</dd>' + (cam || nota ? '<p>' + (cam || '') + (nota ? (cam ? ' ' : '') + nota : '') + '</p>' : '') + '</div>';
   const contra = !hay ? 'Todavía no hay un periodo anterior para comparar.' : 'Comparado con ' + (n === 1 ? 'el ' + rpF(d.antes_desde, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '') : 'los días ' + rpRango(d.antes_desde, d.antes_hasta).replace(/^Del /, 'del '));
   c.innerHTML = fechas + '<div class="rp' + (RP.va ? ' va' : '') + '"><div class="rp-cab"><div><h1>' + rpRango(d.desde, d.hasta) + '</h1><p>' + contra + (d.hasta >= h ? ' El día de hoy todavía no termina.' : '') + '</p></div><button class="btn sec pb" aria-label="Descargar para Excel" onclick="rpBajar()">' + trazo('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>') + '<span>Descargar</span></button></div>' +
-    '<dl class="rp-k">' + k('Venta en pedidos', rpPesos(t.venta), hay && rpCambio(t.venta, a.venta)) + k('Mesas atendidas', rpN(t.mesas), hay && rpCambio(t.mesas, a.mesas)) + k('Promedio por mesa', t.con_pedido ? rpPesos(pm(t)) : 'Sin datos', hay && rpCambio(pm(t), pm(a))) + k('Calificación', t.calif ? Number(t.calif).toFixed(1) + '★' : 'Sin datos', hay && rpCambio(t.calif, a.calif, false, true), t.ncalif ? (t.ncalif === 1 ? '1 opinión' : rpN(t.ncalif) + ' opiniones') : '') + '</dl>' +
-    (t.ordenes ? '<dl class="rp-k">' + k('Mostrador', rpPesos(t.venta_ordenes), a.ordenes ? rpCambio(t.venta_ordenes, a.venta_ordenes) : '') + k('Pedidos de mostrador', rpN(t.ordenes), a.ordenes ? rpCambio(t.ordenes, a.ordenes) : '') + k('Promedio por pedido', rpPesos(t.venta_ordenes / t.ordenes)) + '</dl>' : '') + '<dl class="rp-k ch">' + k('Responder a un llamado', rpMin(t.respuesta), hay && rpCambio(t.respuesta, a.respuesta, true)) + k('Preparar un pedido', rpMin(t.preparar), hay && rpCambio(t.preparar, a.preparar, true)) + k('Tiempo en la mesa', rpMin(t.estancia)) + k('«Algo no está bien»', rpN(t.fallas), '', t.fallas ? (t.fallas_ok === t.fallas ? 'Todos atendidos' : t.fallas_ok + ' atendidos') : 'Ningún problema') + '</dl>' +
-    '<div class="rp-g">' + rpIdeas() + (n > 1 ? '<section class="rp-s an" id="rpDias"></section>' : '') + '<section class="rp-s an" id="rpHoras"></section><section class="rp-s" id="rpMes"></section><section class="rp-s" id="rpPla"></section>' + rpOpiniones() + '</div>' +
-    '<p class="rp-n">La venta es la suma de lo que se pidió en Paddok, al precio que tenía ese día. No incluye descuentos ni propinas; tu corte de caja es el que manda. Cada día va de ' + ajV(AJ_D.corte, aj('corte')) + ' a ' + ajV(AJ_D.corte, aj('corte')) + '.</p></div>';
-  if (n > 1) rpPintaDias(); rpPintaHoras(); rpPintaMes(); rpPintaPla();
+    '<dl class="rp-k">' + (rpAv() ? k('Mesas atendidas', rpN(t.mesas), hay && rpCambio(t.mesas, a.mesas)) + k('Responder a un llamado', rpMin(t.respuesta), hay && rpCambio(t.respuesta, a.respuesta, true)) : k('Venta en pedidos', rpPesos(t.venta), hay && rpCambio(t.venta, a.venta)) + k('Mesas atendidas', rpN(t.mesas), hay && rpCambio(t.mesas, a.mesas)) + k('Promedio por mesa', t.con_pedido ? rpPesos(pm(t)) : 'Sin datos', hay && rpCambio(pm(t), pm(a)))) + (rpAv() ? k('Tiempo en la mesa', rpMin(t.estancia)) : '') + k('Calificación', t.calif ? Number(t.calif).toFixed(1) + '★' : 'Sin datos', hay && rpCambio(t.calif, a.calif, false, true), t.ncalif ? (t.ncalif === 1 ? '1 opinión' : rpN(t.ncalif) + ' opiniones') : '') + '</dl>' +
+    (t.ordenes ? '<dl class="rp-k">' + k('Mostrador', rpPesos(t.venta_ordenes), a.ordenes ? rpCambio(t.venta_ordenes, a.venta_ordenes) : '') + k('Pedidos de mostrador', rpN(t.ordenes), a.ordenes ? rpCambio(t.ordenes, a.ordenes) : '') + k('Promedio por pedido', rpPesos(t.venta_ordenes / t.ordenes)) + '</dl>' : '') + '<dl class="rp-k ch"' + (rpAv() ? ' style="grid-template-columns:1fr"' : '') + '>' + (rpAv() ? '' : k('Responder a un llamado', rpMin(t.respuesta), hay && rpCambio(t.respuesta, a.respuesta, true)) + k('Preparar un pedido', rpMin(t.preparar), hay && rpCambio(t.preparar, a.preparar, true)) + k('Tiempo en la mesa', rpMin(t.estancia))) + k('«Algo no está bien»', rpN(t.fallas), '', t.fallas ? (t.fallas_ok === t.fallas ? 'Todos atendidos' : t.fallas_ok + ' atendidos') : 'Ningún problema') + '</dl>' +
+    '<div class="rp-g">' + rpIdeas() + (n > 1 ? '<section class="rp-s an" id="rpDias"></section>' : '') + '<section class="rp-s an" id="rpHoras"></section><section class="rp-s' + (rpAv() ? ' an' : '') + '" id="rpMes"></section>' + (rpAv() ? '' : '<section class="rp-s" id="rpPla"></section>') + rpOpiniones() + '</div>' +
+    '<p class="rp-n">' + (rpAv() ? '' : 'La venta es la suma de lo que se pidió en Paddok, al precio que tenía ese día. No incluye descuentos ni propinas; tu corte de caja es el que manda. ') + 'Cada día va de ' + ajV(AJ_D.corte, aj('corte')) + ' a ' + ajV(AJ_D.corte, aj('corte')) + '.</p></div>';
+  if (n > 1) rpPintaDias(); rpPintaHoras(); rpPintaMes(); if (!rpAv()) rpPintaPla();
 }
 // Frases con lo que conviene ver primero (solo cuando hay datos suficientes)
 function rpIdeas() {
@@ -3117,10 +3143,10 @@ document.addEventListener('pointerover', (e) => { const b = e.target.closest && 
 document.addEventListener('focusin', (e) => { if (e.target.classList && e.target.classList.contains('rp-c')) rpNube(e.target); });
 document.addEventListener('pointerdown', (e) => { if (document.querySelector('.rp-t') && !(e.target.closest && e.target.closest('.rp-c'))) rpNube(); });
 function rpPintaDias(v) {
-  if (v) RP.dia = v; const d = RP.d, n = d.dias.length, dine = RP.dia === 'venta', det = (x) => dine ? rpPesos(x.venta) + ' en ' + crPlural(x.mesas, 'mesa', 'mesas') : crPlural(x.mesas, 'mesa', 'mesas'); let l;
-  if (n > 62) { const w = {}; d.dias.forEach((x) => { const f = rpDia(x.dia), k = rpSuma(x.dia, -((f.getDay() + 6) % 7)); (w[k] = w[k] || { dia: k, venta: 0, mesas: 0 }).venta += Number(x.venta); w[k].mesas += x.mesas; }); let mes = ''; l = Object.values(w).map((x) => { const m = rpF(x.dia, { month: 'short' }), nu = m !== mes; mes = m; return { v: Number(x[RP.dia]), t: 'Semana del ' + rpF(x.dia, { day: 'numeric', month: 'long' }), d: det(x), x: nu ? m : '' }; }); }
-  else l = d.dias.map((x, i) => { const lun = rpDia(x.dia).getDay() === 1; return { v: Number(x[RP.dia]), t: rpF(x.dia, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''), d: det(x), x: n <= 10 ? rpF(x.dia, { weekday: 'short' }) + '|' + rpDia(x.dia).getDate() : lun && i < n - 2 ? rpF(x.dia, { day: 'numeric', month: 'short' }) : '' }; });
-  document.getElementById('rpDias').innerHTML = '<div class="rp-h"><h2>' + (n > 62 ? 'Semana por semana' : 'Día por día') + '</h2>' + rpBot(RP.dia, [['venta', 'Venta'], ['mesas', 'Mesas']], 'rpPintaDias') + '</div>' + rpBarras(l, dine);
+  if (v) RP.dia = v; const d = RP.d, n = d.dias.length, ej = rpAv() ? 'mesas' : RP.dia, dine = ej === 'venta', det = (x) => dine ? rpPesos(x.venta) + ' en ' + crPlural(x.mesas, 'mesa', 'mesas') : crPlural(x.mesas, 'mesa', 'mesas'); let l;
+  if (n > 62) { const w = {}; d.dias.forEach((x) => { const f = rpDia(x.dia), k = rpSuma(x.dia, -((f.getDay() + 6) % 7)); (w[k] = w[k] || { dia: k, venta: 0, mesas: 0 }).venta += Number(x.venta); w[k].mesas += x.mesas; }); let mes = ''; l = Object.values(w).map((x) => { const m = rpF(x.dia, { month: 'short' }), nu = m !== mes; mes = m; return { v: Number(x[ej]), t: 'Semana del ' + rpF(x.dia, { day: 'numeric', month: 'long' }), d: det(x), x: nu ? m : '' }; }); }
+  else l = d.dias.map((x, i) => { const lun = rpDia(x.dia).getDay() === 1; return { v: Number(x[ej]), t: rpF(x.dia, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''), d: det(x), x: n <= 10 ? rpF(x.dia, { weekday: 'short' }) + '|' + rpDia(x.dia).getDate() : lun && i < n - 2 ? rpF(x.dia, { day: 'numeric', month: 'short' }) : '' }; });
+  document.getElementById('rpDias').innerHTML = '<div class="rp-h"><h2>' + (n > 62 ? 'Semana por semana' : 'Día por día') + '</h2>' + (rpAv() ? '' : rpBot(RP.dia, [['venta', 'Venta'], ['mesas', 'Mesas']], 'rpPintaDias')) + '</div>' + rpBarras(l, dine);
 }
 function rpPintaHoras() {
   const d = RP.d, c = document.getElementById('rpHoras'), hs = d.horas.map((x) => (x.h + 19) % 24); if (!hs.length) { c.remove(); return; }
@@ -3131,9 +3157,9 @@ function rpPintaHoras() {
   c.innerHTML = '<div class="rp-h"><h2>Cuándo se llena</h2></div><div class="rp-cal" style="grid-template-columns:34px repeat(' + cols.length + ',minmax(0,1fr))"><span class="c"></span>' + cols.map((h) => '<span class="c">' + (h % 12 || 12) + '</span>').join('') + filas.map((s) => '<span class="r">' + N[s] + '</span>' + cols.map((h) => { const q = v(s, h), p = q / mx; return '<span title="' + N[s] + ', ' + hora(h) + ': ' + (Math.round(q * 10) / 10) + ' mesas" style="background:' + (q ? 'rgba(249,115,22,' + (0.12 + p * 0.88).toFixed(2) + ')' : 'rgba(255,255,255,.03)') + ';color:' + (p > 0.74 ? '#120E0C' : '#EDEDED') + '">' + (q ? (q >= 0.95 ? Math.round(q) : '<1') : '') + '</span>'; }).join('')).join('') + '</div><p class="rp-n">Mesas que llegan en promedio cada hora, de ' + hora(cols[0]) + ' a ' + hora((cols[cols.length - 1] + 1) % 24) + '. Entre más naranja, más gente.</p>';
 }
 function rpPintaMes(o) {
-  if (o) RP.mes = o; const l = RP.d.meseros.slice(), nul = (x) => x == null; l.sort((a, b) => RP.mes === 'calif' ? (nul(a.calif) - nul(b.calif)) || b.calif - a.calif : RP.mes === 'respuesta' ? (nul(a.respuesta) - nul(b.respuesta)) || a.respuesta - b.respuesta : b.venta - a.venta);
+  if (o) RP.mes = o; const av = rpAv(), mo = av && RP.mes === 'venta' ? 'respuesta' : RP.mes, l = RP.d.meseros.slice(), nul = (x) => x == null; l.sort((a, b) => mo === 'calif' ? (nul(a.calif) - nul(b.calif)) || b.calif - a.calif : mo === 'respuesta' ? (nul(a.respuesta) - nul(b.respuesta)) || a.respuesta - b.respuesta : b.venta - a.venta);
   const mx = Math.max(1, ...l.map((m) => Number(m.venta))), gr = { venta: (m) => rpPesos(m.venta), calif: (m) => m.calif ? Number(m.calif).toFixed(1) + '★' : 'Sin opiniones', respuesta: (m) => m.respuesta == null ? 'Sin llamados' : rpMin(m.respuesta) };
-  document.getElementById('rpMes').innerHTML = '<div class="rp-h"><h2>Meseros</h2>' + rpBot(RP.mes, [['venta', 'Venta'], ['calif', 'Calificación'], ['respuesta', 'Rapidez']], 'rpPintaMes') + '</div>' + (l.length ? l.map((m) => '<div class="rp-f"><div><b>' + esc(m.nombre) + (m.activo ? '' : ' (ya no está)') + '</b><span class="v">' + gr[RP.mes](m) + '</span></div>' + (RP.mes === 'venta' ? '<div class="ba"><i style="width:' + m.venta / mx * 100 + '%"></i></div>' : '') + '<p>' + [crPlural(m.mesas, 'mesa', 'mesas'), m.con_pedido ? rpPesos(m.venta / m.con_pedido) + ' por mesa' : '', RP.mes !== 'calif' && m.calif ? Number(m.calif).toFixed(1) + '★' : '', RP.mes !== 'respuesta' && m.respuesta != null ? 'responde en ' + rpMin(m.respuesta) : '', m.fallas ? crPlural(m.fallas, 'problema', 'problemas') : ''].filter(Boolean).join(', ') + '</p></div>').join('') : '<p class="rp-n" style="margin:0">Ninguna mesa tenía mesero asignado. Asígnalas en Configuración, Personal.</p>');
+  document.getElementById('rpMes').innerHTML = '<div class="rp-h"><h2>Meseros</h2>' + rpBot(mo, [['venta', 'Venta'], ['calif', 'Calificación'], ['respuesta', 'Rapidez']].filter((x) => !av || x[0] !== 'venta'), 'rpPintaMes') + '</div>' + (l.length ? l.map((m) => '<div class="rp-f"><div><b>' + esc(m.nombre) + (m.activo ? '' : ' (ya no está)') + '</b><span class="v">' + gr[mo](m) + '</span></div>' + (mo === 'venta' ? '<div class="ba"><i style="width:' + m.venta / mx * 100 + '%"></i></div>' : '') + '<p>' + [crPlural(m.mesas, 'mesa', 'mesas'), m.con_pedido ? rpPesos(m.venta / m.con_pedido) + ' por mesa' : '', mo !== 'calif' && m.calif ? Number(m.calif).toFixed(1) + '★' : '', mo !== 'respuesta' && m.respuesta != null ? 'responde en ' + rpMin(m.respuesta) : '', m.fallas ? crPlural(m.fallas, 'problema', 'problemas') : ''].filter(Boolean).join(', ') + '</p></div>').join('') : '<p class="rp-n" style="margin:0">Ninguna mesa tenía mesero asignado. Asígnalas en Configuración, Personal.</p>');
 }
 function rpPintaPla(o) {
   if (o === 'mas') RP.todos = !RP.todos; else if (o) { RP.pla = o; RP.todos = false; } const d = RP.d, k = RP.pla, l = d.platillos.slice().sort((a, b) => b[k] - a[k]), mx = Math.max(1, ...l.map((p) => Number(p[k]))), ver = RP.todos ? l : l.slice(0, 7), hay = d.antes.mesas > 0;
@@ -3181,14 +3207,17 @@ function diaIso() { return new Date(zPartes(Date.now()) - aj('corte') * 36e5).to
 function inicioHoy() { const d = diaIso().split('-'), l = Date.UTC(+d[0], d[1] - 1, +d[2], aj('corte')); let t = l; for (let i = 0; i < 2; i++) t = l - (zPartes(t) - t); return new Date(t).toISOString(); }
 function ajAbrir() {
   const c = document.getElementById('cfg'), z = cfg('zona', 'America/Monterrey');
-  c.innerHTML = '<div class="aj"><div class="mn-cab"><h1>Ajustes</h1><span class="aj-e" id="ajE" role="status">Se guarda solo</span></div><section class="aj-g"><h2>Idiomas para tus clientes</h2><p>La página abre sola en el idioma de su celular. Si no lo tienes prendido, abre en inglés. A ti todo te llega en español.</p><div class="id-c" id="idC" role="group" aria-label="Idiomas"></div><p style="padding-bottom:16px">Los botones y avisos ya vienen traducidos. Tus platillos los traduces en Menú; lo que falte se ve en inglés o en español.</p></section>' + AJ.map((g) => '<section class="aj-g"><h2>' + g[0] + '</h2><p>' + g[1] + '</p>' + g[2].map((f) => '<div class="aj-f" data-k="' + f[0] + '"></div>').join('') +
+  c.innerHTML = '<div class="aj"><div class="mn-cab"><h1>Ajustes</h1><span class="aj-e" id="ajE" role="status">Se guarda solo</span></div><section class="aj-g"><h2>Qué hace el cliente desde su mesa</h2><p>Lo puedes cambiar cuando quieras. Los celulares abiertos se actualizan solos.</p><div class="av-op"><div class="cr-seg" role="group" aria-label="Qué hace el cliente desde su mesa"><button class="pb" aria-pressed="' + !soloAv() + '" onclick="avElige(0)"><b>Pedir y avisar</b><small>Pide desde su celular, llama, pide la cuenta y opina</small></button><button class="pb" aria-pressed="' + soloAv() + '" onclick="avElige(1)"><b>Solo avisos</b><small>Ve el menú, llama, pide la cuenta y opina. Tu mesero toma el pedido</small></button></div></div></section><section class="aj-g"><h2>Idiomas para tus clientes</h2><p>La página abre sola en el idioma de su celular. Si no lo tienes prendido, abre en inglés. A ti todo te llega en español.</p><div class="id-c" id="idC" role="group" aria-label="Idiomas"></div><p style="padding-bottom:16px">Los botones y avisos ya vienen traducidos. Tus platillos los traduces en Menú; lo que falte se ve en inglés o en español.</p></section>' + AJ.filter((g) => !avFuera(g[0])).map((g) => '<section class="aj-g"><h2>' + g[0] + '</h2><p>' + g[1] + '</p>' + g[2].filter((f) => !avFuera(f[0])).map((f) => '<div class="aj-f" data-k="' + f[0] + '"></div>').join('') +
     (g[0] === 'Tu día' ? '<div class="aj-f z"><div><label for="ajZ">Zona horaria</label><p>Para que las horas de los reportes salgan bien.</p></div><select id="ajZ" onchange="ajCambia(\'zona\',this.value)">' + AJ_Z.concat(AJ_Z.some((x) => x[0] === z) ? [] : [[z, z]]).map((x) => '<option value="' + esc(x[0]) + '"' + (x[0] === z ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('') + '</select></div>' : '') + '</section>').join('') + '</div>';
   Object.keys(AJ_D).forEach(ajFila); idPinta();
 }
 const ajLim = (k) => { const f = AJ_D[k]; return [k === 'cocina_rojo' ? Math.max(f[4], aj('cocina_naranja') + 1) : f[4], k === 'cocina_naranja' ? Math.min(f[5], aj('cocina_rojo') - 1) : f[5]]; };
+// En solo avisos no se ensena lo que depende de pedidos
+const avFuera = (k) => soloAv() && (k === 'min_alerta_pedido' || !moOn()) && ['min_alerta_pedido', 'min_listo', 'min_cocina', 'Cocina', 'Inventario', 'meta_envio'].indexOf(k) !== -1;
+function avElige(v) { if ((soloAv() ? 1 : 0) === v) return; const y = scrollY; ajCambia('solo_avisos', v); ajAbrir(); ajEstado('Guardando...'); window.scrollTo(0, y); const b = document.querySelector('.av-op [aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); }
 function ajFila(k) {
   const n = document.querySelector('.aj-f[data-k="' + k + '"]'); if (!n) return; const f = AJ_D[k], v = aj(k), l = ajLim(k);
-  if (!n.firstChild) n.innerHTML = '<div><b id="aj_' + k + '">' + f[1] + '</b>' + (f[2] ? '<p>' + f[2] + '</p>' : '') + '<button class="aj-r pb" onclick="ajCambia(\'' + k + '\',' + f[3] + ')">Recomendado: ' + ajV(f, f[3]) + '</button></div><div class="aj-p" role="group" aria-labelledby="aj_' + k + '"><button aria-label="Menos" onclick="ajPaso(\'' + k + '\',-1)">' + ICO_PL.menos + '</button><output aria-live="polite"></output><button aria-label="Más" onclick="ajPaso(\'' + k + '\',1)">' + ICO_PL.mas + '</button></div>';
+  if (!n.firstChild) n.innerHTML = '<div><b id="aj_' + k + '">' + (k === 'min_mesa_olvidada' && soloAv() ? 'Se sentaron y nadie ha pasado' : f[1]) + '</b>' + (f[2] ? '<p>' + f[2] + '</p>' : '') + '<button class="aj-r pb" onclick="ajCambia(\'' + k + '\',' + f[3] + ')">Recomendado: ' + ajV(f, f[3]) + '</button></div><div class="aj-p" role="group" aria-labelledby="aj_' + k + '"><button aria-label="Menos" onclick="ajPaso(\'' + k + '\',-1)">' + ICO_PL.menos + '</button><output aria-live="polite"></output><button aria-label="Más" onclick="ajPaso(\'' + k + '\',1)">' + ICO_PL.mas + '</button></div>';
   n.querySelector('output').textContent = ajV(f, v); n.querySelector('.aj-r').hidden = v === f[3]; const b = n.querySelectorAll('.aj-p button'); b[0].disabled = v <= l[0]; b[1].disabled = v >= l[1];
 }
 function ajPaso(k, s) { const f = AJ_D[k], l = ajLim(k); ajCambia(k, Math.round(Math.min(l[1], Math.max(l[0], aj(k) + s * f[6])) * 10) / 10); }
@@ -3202,7 +3231,7 @@ function ajCambia(k, v) {
 async function ajGuardar() {
   if (AJ_G.va) return; const p = AJ_G.p; if (!Object.keys(p).length) return; AJ_G.p = {}; AJ_G.va = true; clearTimeout(AJ_G.t);
   let r; try { r = await sb.rpc('config_ajustes_guardar', { p }); } catch (e) { r = { error: { message: 'network' } }; } AJ_G.va = false;
-  if (r.error) { S.negocio.config = AJ_G.antes || S.negocio.config; AJ_G.antes = null; AJ_G.p = {}; const t = sinRed(r.error) ? 'No se guardó: no hay conexión.' : /config_ajustes|schema cache/i.test(r.error.message) ? 'Falta correr paso-16-ajustes.sql en Supabase.' : r.error.message; if (document.getElementById('ajE')) { ajAbrir(); ajEstado('No se guardó', 'mal'); } avisar(t, true); return; }
+  if (r.error) { S.negocio.config = AJ_G.antes || S.negocio.config; AJ_G.antes = null; AJ_G.p = {}; const t = sinRed(r.error) ? 'No se guardó: no hay conexión.' : 'solo_avisos' in p && /Formato/.test(r.error.message) ? 'Falta correr paso-27-solo-avisos.sql en Supabase.' : /config_ajustes|schema cache/i.test(r.error.message) ? 'Falta correr paso-16-ajustes.sql en Supabase.' : r.error.message; if (document.getElementById('ajE')) { ajAbrir(); ajEstado('No se guardó', 'mal'); } avisar(t, true); return; }
   AJ_G.antes = Object.keys(AJ_G.p).length ? Object.assign({}, r.data) : null; S.negocio.config = Object.assign({}, r.data, AJ_G.p); RP.d = null;
   if (Object.keys(AJ_G.p).length) { ajGuardar(); return; } ajEstado('Guardado', 'ok'); if ('corte' in p || 'zona' in p) recargarPronto();
 }
@@ -3588,7 +3617,7 @@ function ivSube(x, c) { const a = Number(x.costo); if (!a || !c) return ''; cons
 
 // ---------- v25: puntos para clientes frecuentes ----------
 const PTS = { m: {}, d: null, e: '', q: '', t: null, p: {}, va: false, antes: null };
-const ptC = () => Object.assign({ on: 0, modo: 'visitas', monto: 100, premios: [{ p: 5, n: 'Postre de la casa' }, { p: 10, n: 'Un platillo gratis' }] }, cfg('puntos', {})), ptOn = () => Boolean(S.negocio && ptC().on === 1), ptTxt = (n) => crPlural(n, 'punto', 'puntos');
+const ptC = () => Object.assign({ on: 0, modo: 'visitas', monto: 100, premios: [{ p: 5, n: 'Postre de la casa' }, { p: 10, n: 'Un platillo gratis' }] }, cfg('puntos', {}), soloAv() ? { modo: 'visitas' } : {}), ptOn = () => Boolean(S.negocio && ptC().on === 1), ptTxt = (n) => crPlural(n, 'punto', 'puntos');
 async function ptLlama(f, a) { let r; try { r = await sb.rpc(f, a); } catch (e) { r = { error: { message: 'network' } }; } return r.error ? { error: sinRed(r.error) ? 'No hay conexión. No se guardó.' : /pts_|schema cache/i.test(r.error.message) ? 'Falta correr paso-20-puntos.sql en Supabase.' : r.error.message } : { data: r.data }; }
 // En la hoja de cada mesa
 function ptHueco(m, v) { if (!v || !ptOn()) return ''; const c = PTS.m[m.id]; if (!c || c.visita !== v.id || Date.now() - c.at > 6000) setTimeout(() => ptMesa(m.id), 0); return '<div id="ptM">' + (c && c.visita === v.id ? ptMesaHtml(m.id, c) : '') + '</div>'; }
@@ -3616,7 +3645,7 @@ function ptPagina() {
   ptSuelta();
   const c = document.getElementById('cfg'), C = ptC(), d = PTS.d, y = scrollY; if (!c) return;
   c.innerHTML = '<div class="aj"><div class="mn-cab"><h1>Puntos</h1><span class="aj-e" id="ptS" role="status">Se guarda solo</span></div><section class="aj-g"><h2>Clientes frecuentes</h2><p>El cliente pone su celular desde la mesa, o se lo pone el mesero. Los puntos se suman solos al cerrar la mesa.</p><div class="aj-f"><div><b>Dar puntos</b><p>Aparece en el menú de la mesa y en la hoja de cada mesa.</p></div><button class="sw" role="switch" aria-label="Dar puntos" aria-checked="' + (C.on === 1) + '" onclick="ptPrende(' + (C.on === 1 ? 0 : 1) + ')"></button></div></section>' +
-    (!C.on ? '' : '<section class="aj-g"><h2>Cómo se ganan</h2><p>Lo más fácil de explicar es por visita.</p><div class="cr-seg" style="margin-bottom:14px">' + [['visitas', 'Por visita', '1 punto cada vez que vienen'], ['consumo', 'Por consumo', '1 punto por cada tanto que gastan']].map((x) => '<button class="pb" aria-pressed="' + (C.modo === x[0]) + '" onclick="ptGuardaC({modo:\'' + x[0] + '\'});ptPagina()"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>').join('') + '</div>' + (C.modo === 'consumo' ? '<div class="aj-f"><div><label for="ptMo">Un punto por cada</label><p>' + ptEjemplo(C) + '</p></div><div class="iv-pr" style="width:124px"><input class="pt-i" style="padding-left:30px" id="ptMo" inputmode="numeric" maxlength="5" value="' + C.monto + '" onchange="ptMonto(this)"></div></div>' : '') + '</section>' +
+    (!C.on ? '' : '<section class="aj-g"><h2>Cómo se ganan</h2><p>' + (soloAv() ? 'En solo avisos, 1 punto cada vez que vienen. Revisa que tus premios pidan pocas visitas.' : 'Lo más fácil de explicar es por visita.') + '</p><div class="cr-seg" style="margin-bottom:14px"' + (soloAv() ? ' hidden' : '') + '>' + [['visitas', 'Por visita', '1 punto cada vez que vienen'], ['consumo', 'Por consumo', '1 punto por cada tanto que gastan']].map((x) => '<button class="pb" aria-pressed="' + (C.modo === x[0]) + '" onclick="ptGuardaC({modo:\'' + x[0] + '\'});ptPagina()"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>').join('') + '</div>' + (C.modo === 'consumo' ? '<div class="aj-f"><div><label for="ptMo">Un punto por cada</label><p>' + ptEjemplo(C) + '</p></div><div class="iv-pr" style="width:124px"><input class="pt-i" style="padding-left:30px" id="ptMo" inputmode="numeric" maxlength="5" value="' + C.monto + '" onchange="ptMonto(this)"></div></div>' : '') + '</section>' +
       '<section class="aj-g" style="padding-bottom:16px"><h2>Premios</h2><p>Empieza con uno que se alcance rápido: el primero es el que los hace regresar.</p><div id="ptPr">' + ptPremios(C) + '</div>' + (C.premios.length < 6 ? '<button class="rv-des pb" onclick="ptMas()">+ Otro premio</button>' : '') + '<p class="pl-error" id="ptPe" role="alert" style="margin:8px 0 0" hidden></p></section>' +
       '<section class="aj-g"><h2>Tus clientes</h2>' + (PTS.e ? '<p>' + esc(PTS.e) + '</p>' : !d ? '<p>Abriendo...</p>' : !d.total ? '<p>Todavía nadie. En cuanto alguien ponga su celular, aparece aquí.</p>' : '<div class="pt-k"><div><b>' + d.total + '</b><span>juntan puntos</span></div><div><b>' + d.regresan + '</b><span>han regresado</span></div><div><b>' + d.mes + '</b><span>visitas en 30 días</span></div><div><b>' + d.premios + '</b><span>premios en 30 días</span></div></div><input class="pt-i" type="search" style="margin-bottom:12px" placeholder="Buscar nombre o celular" aria-label="Buscar cliente" value="' + esc(PTS.q) + '" oninput="PTS.q=this.value;ptLista()"><div id="ptL"></div>') + '</section>') + '</div>'; ptLista(); window.scrollTo(0, y);
 }
