@@ -2,73 +2,76 @@
 <html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>Paddok para restaurantes</title>
+<meta name="robots" content="noindex"><title>Paddok para restaurantes</title>
 <meta name="claude:search" content="Página de Paddok para restaurantes con una escena 3D que avanza al deslizar: un celular toca la placa de la mesa 7, se abre el menú, suena el aviso y la cámara sube hasta ver todo el salón con lámparas verdes y rojas.">
 <meta name="description" content="Tu cliente toca la placa, al mesero le suena y tú ves todo el salón a tiempo. Pruébalo gratis una semana en tu restaurante.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4600c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..100,400..800&family=Michroma&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@62..100,400..800&family=Michroma&display=swap">
 <style>
-:root{color-scheme:dark;--fondo:#f4600c;--luz:#150a04;--texto:#2a1206;--naranja:#f97316;--verde:#34d399;--rojo:#ff5a4f}
-html.noche{--luz:#fff6ec;--texto:#e3d8cc}
+:root{color-scheme:dark;--tinta:#150a04;--texto:#2a1206;--naranja:#f97316;--verde:#34d399;--rojo:#ff5a4f}
+html.noche{--tinta:#fff6ec;--texto:#e3d8cc}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--fondo);transition:none;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fondo);color:var(--texto);font:400 18px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+html{background:#f4600c;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texto);font:400 18px/1.45 Saira,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;background:radial-gradient(90vmax 70vmax at 56% 58%,#ff9a34,#f9700f 52%,#ea5200)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--naranja);outline-offset:4px;border-radius:6px}
-#escena{position:fixed;inset:0;height:100lvh;z-index:0}
-#escena canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#escena canvas{opacity:0;transition:opacity .9s ease}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+#escena{position:fixed;inset:0;height:100lvh;z-index:1;pointer-events:none}
+#escena canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s ease}
 .lista #escena canvas{opacity:1}
-#escena::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,9,8,.78),rgba(11,9,8,0) 52%);opacity:var(--velo,0)}
-header{position:fixed;z-index:3;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px max(5vw,20px);pointer-events:none}
+#escena::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,9,8,.8),rgba(11,9,8,0) 52%);opacity:var(--velo,0)}
+header{position:fixed;z-index:3;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px max(3.2vw,18px);pointer-events:none}
 header>*{pointer-events:auto}
-header img{display:block;width:158px;height:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:12px;background:var(--naranja);color:#1a0b02;font-weight:700;font-size:18px;text-decoration:none;transition:transform .14s cubic-bezier(.23,1,.32,1),background .2s}
-.btn:active{transform:scale(.97)}
-.btn,.btn.ch{background:#150a04;color:#fff6ec}.btn.ch{min-height:46px;padding:0 18px;font-size:16px}.noche .btn{background:var(--naranja);color:#1a0b02}header img{transition:filter .3s;filter:brightness(0)}.noche header img{filter:none}
-@media(hover:hover){.btn:hover{background:#34190b}.noche .btn.ch:hover{background:#ff8a34}}
-main{position:relative;z-index:1;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-section{height:230svh;padding:0 max(5vw,20px);pointer-events:none}
-section>div{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:560px}
-section a{pointer-events:auto}
-.junto section>div{position:fixed;inset:0 auto 0 max(5vw,20px);width:calc(100% - 2*max(5vw,20px));will-change:transform,opacity}.junto section:not(:first-child)>div{opacity:0;visibility:hidden}
-main{cursor:grab}main.gira{cursor:grabbing}
-section:last-child{height:100svh}@media(min-width:761px){section:first-child>div{max-width:min(50vw,760px)}}
-h1,h2{margin:0;color:var(--luz);font-weight:700;font-stretch:88%;line-height:1;letter-spacing:-.018em;text-wrap:balance;transition:color .3s}
-h1{font-size:clamp(42px,6.1vw,86px)}
-h2{font-size:clamp(40px,5.4vw,76px)}
-p{margin:20px 0 0;max-width:30em;font-size:clamp(18px,1.5vw,21px);transition:color .3s;text-wrap:pretty}
-.btn{margin-top:30px}header .btn{margin:0}
-.pista{font-size:16px}
-#chip{position:fixed;z-index:2;left:0;top:0;display:grid;grid-template-columns:auto auto;gap:0 10px;align-items:center;padding:10px 16px 10px 14px;border-radius:14px;background:rgba(20,15,13,.86);color:var(--luz);font-weight:600;font-size:17px;line-height:1.25;white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 10px 40px rgba(0,0,0,.5);will-change:transform}
-#chip i{width:12px;height:12px;border-radius:50%;background:var(--rojo);grid-row:1/3}
-#chip small{grid-column:2;font-size:15px;font-weight:400;color:var(--texto);font-variant-numeric:tabular-nums}
-#chip.ok i{background:var(--verde)}
-.tel{font-size:18px;font-variant-numeric:tabular-nums}
+header img{display:block;width:158px;height:auto;transition:filter .3s;filter:brightness(0)}.noche header img{filter:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:12px;background:#150a04;color:#fff6ec;font-weight:700;font-size:18px;text-decoration:none;transition:transform .14s cubic-bezier(.23,1,.32,1),background .2s}
+.noche .btn{background:var(--naranja);color:#1a0b02}.btn:active{transform:scale(.97)}
+.btn.ch{min-height:46px;padding:0 18px;font-size:16px}
+@media(hover:hover){.btn:hover{background:#34190b}.noche .btn:hover{background:#ff8a34}}
+main{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}main.gira{cursor:grabbing}
+section{height:230svh;padding:0 max(3.2vw,18px)}
+section:last-child{height:100svh}
+h1,h2{margin:0;color:var(--tinta);font-weight:800;font-stretch:62%;text-transform:none}
+.atras{font-size:min(11.4vw,25svh);line-height:.8;letter-spacing:-.025em;color:#150a04}
+.atras span{display:block;overflow:clip;overflow-clip-margin:0px;padding:.13em 0 .24em;margin:-.11em 0 -.26em;white-space:nowrap}.atras .par{overflow:visible;padding:0;margin:0;display:flex;gap:.2em}@media(max-width:760px){.atras .par{display:block}}.atras i{display:block;font-style:normal;will-change:transform}
+.frente h2{font-size:clamp(56px,8.4vw,132px);line-height:.86;letter-spacing:-.02em;transition:color .3s}
+.frente p{margin:0;max-width:25em;font-size:clamp(18px,1.55vw,23px);line-height:1.4;transition:color .3s;text-wrap:pretty}
+.frente h2+p{margin-top:18px}.frente .btn{margin:22px 22px 0 0}.tel{font-variant-numeric:tabular-nums}
+.junto .atras{position:fixed;z-index:0;left:max(3.2vw,18px);top:max(11svh,84px);visibility:hidden}
+.junto .frente{position:fixed;z-index:2;left:max(3.2vw,18px);bottom:max(5svh,30px);width:min(37vw,560px);pointer-events:none;will-change:transform,opacity}.frente a{pointer-events:auto}
+.junto section:not(:first-child) .frente{opacity:0;visibility:hidden}
+.toca{font-size:min(33vw,62svh)}
+#reloj{position:fixed;z-index:2;left:max(3.2vw,18px);top:max(17svh,110px);color:var(--rojo);opacity:0;visibility:hidden;pointer-events:none;font-weight:800;font-stretch:62%}
+#reloj span{display:block;font-size:clamp(20px,1.9vw,28px);font-weight:600;font-stretch:88%;color:#fff6ec;line-height:1.2}
+#reloj b{display:block;font-size:24vw;line-height:.84;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-left:-.03em}
+#reloj.ok{color:var(--verde)}
+html:not(.junto) main{position:relative;z-index:2}html:not(.junto) section{height:auto;min-height:100svh;display:flex;flex-direction:column;padding-top:max(11svh,84px);padding-bottom:max(5svh,30px)}html:not(.junto) section+section{min-height:0;background:#f4600c;padding-top:40px}html:not(.junto) .frente{margin-top:auto}html:not(.junto) section+section .frente{margin-top:18px}html:not(.junto) #reloj{display:none}
 @media(max-width:760px){
- #escena::after{background:linear-gradient(0deg,rgba(11,9,8,.92) 6%,rgba(11,9,8,.62) 34%,rgba(11,9,8,0) 56%)}
- section>div{justify-content:flex-end;padding-bottom:max(34px,env(safe-area-inset-bottom));max-width:none}
- p{margin-top:14px}.btn{margin-top:22px;width:100%}header .btn{width:auto}header img{width:138px}
- .pista{margin-top:14px}
+ #escena::after{background:linear-gradient(0deg,rgba(11,9,8,.94) 8%,rgba(11,9,8,.66) 36%,rgba(11,9,8,0) 60%)}
+ .atras{font-size:min(23vw,10.4svh)}.toca{font-size:58vw}
+ .junto .frente{width:auto;right:18px;bottom:max(26px,env(safe-area-inset-bottom))}.frente h2{font-size:20vw}
+ .frente .btn{width:100%;margin:18px 0 0}header img{width:138px}.tel{margin-top:12px!important}
+ #reloj{top:auto;bottom:calc(max(26px,env(safe-area-inset-bottom)) + 74px)}#reloj b{font-size:47vw}
+ .conreloj h2{font-size:26px!important;font-stretch:88%;line-height:1.1;font-weight:700}.conreloj h2+p{margin-top:4px!important;font-size:17px}
 }
+@media(min-width:761px){.solo-cel{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:760px) and (max-height:740px){.tel{display:none}.junto .atras{top:74px}}
 </style>
 </head>
 <body>
 <div id="escena" aria-hidden="true"></div>
 <header><img src="assets/logo.webp" alt="Paddok, Centro de Comando" width="158" height="63"><a class="btn ch" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20ver%20Paddok%20en%20mi%20restaurante">Escríbenos</a></header>
 <main>
-<section><div><h1>¿Cuántas mesas se van molestas sin que te enteres?</h1><p>Paddok te avisa mientras siguen sentadas.</p><p class="pista">Baja y mira qué pasa cuando la tocan.</p></div></section>
-<section><div><h2>Tu cliente toca la placa</h2><p>Con su propio celular. No descarga nada.</p></div></section>
-<section><div><h2>Ve el menú y ordena</h2><p>Con fotos de tus platillos y en 9 idiomas. También llama al mesero o pide la cuenta.</p></div></section>
-<section><div><h2>Tú ves todo el salón</h2><p>Verde, todo va bien. Rojo, esa mesa ya esperó de más.</p></div></section>
-<section><div><h2>Al mesero le suena</h2><p>Si nadie va, insiste y le avisa al encargado. La mesa vuelve a verde antes de la mala reseña.</p></div></section>
-<section><div><h2>Pruébalo gratis una semana</h2><p>En 6 mesas y con un fin de semana completo. Te quedas con tu caja y el arranque se paga solo si te quedas.</p><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20probar%20Paddok%20una%20semana%20en%20mi%20restaurante">Quiero probarlo</a><p class="tel">WhatsApp 844 673 9253, Saltillo</p></div></section>
+<section><h1 class="atras" aria-label="¿Cuántas mesas se van molestas?"><span class="par"><span><i>¿Cuántas</i></span> <span><i>mesas</i></span></span><span class="par"><span><i>se van</i></span> <span><i>molestas?</i></span></span></h1><div class="frente"><p>Y tú ni te enteras. Paddok te avisa mientras siguen sentadas.</p></div></section>
+<section><h2 class="atras toca"><span><i>Toca</i></span></h2><div class="frente"><p>Tu cliente acerca su celular a la placa. No descarga nada.</p></div></section>
+<section><div class="frente"><h2>Y ordena</h2><p>Ve tu menú con fotos, en 9 idiomas. También llama al mesero o pide la cuenta.</p></div></section>
+<section><div class="frente conreloj"><h2>Tú ves todo el salón</h2><p>Verde, todo va bien. Rojo, ya esperó de más.</p></div></section>
+<section><div class="frente conreloj"><h2>Al mesero le suena</h2><p>Si nadie va, insiste y le avisa al encargado.</p></div></section>
+<section><h2 class="atras" aria-label="Pruébalo gratis una semana"><span class="par"><span><i>Pruébalo</i></span> <span><i>gratis</i></span></span><span><i>una semana</i></span></h2><div class="frente"><p>En 6 mesas y con un fin de semana completo. Te quedas con tu caja y el arranque se paga solo si te quedas.</p><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20probar%20Paddok%20una%20semana%20en%20mi%20restaurante">Quiero probarlo</a><p class="tel">WhatsApp 844 673 9253</p></div></section>
 </main>
-<div id="chip" aria-hidden="true"><i></i><span></span><small></small></div>
+<div id="reloj" aria-hidden="true"><span></span><b></b></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 <script type="module" src="escena.js"></script>
 </body>
