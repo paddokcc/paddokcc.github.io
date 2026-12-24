@@ -2,152 +2,134 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>Paddok CC · Centro de Comando para talleres de hojalatería y pintura</title>
-<meta name="description" content="Tu taller se mueve solo. Paddok CC mueve los carros entre etapas, arma la agenda y te avisa cuando algo se detiene. El sistema empuja al taller, no el taller al sistema.">
-<meta property="og:title" content="Paddok CC · Tu taller se mueve solo">
-<meta property="og:description" content="El sistema empuja al taller, no el taller al sistema. Pide tu demo por WhatsApp.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0B0C0E">
-<link rel="icon" type="image/png" href="https://moicilab.github.io/paddok/icono.png">
-<link rel="apple-touch-icon" href="https://moicilab.github.io/paddok/icono.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<title>Paddok para talleres de hojalatería y pintura</title>
+<meta name="description" content="Cada carro, cada pieza y cada técnico en una sola pantalla. Paddok avanza los carros, arma la agenda y te avisa cuando algo se detiene.">
+<meta property="og:title" content="Paddok CC · Tu taller se mueve solo"><meta property="og:description" content="El sistema empuja al taller, no el taller al sistema. Pide tu demo por WhatsApp."><meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="https://moicilab.github.io/paddok/icono.png"><link rel="apple-touch-icon" href="https://moicilab.github.io/paddok/icono.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@62..100,400..800&display=swap">
+<link rel="preload" as="image" href="secuencia/000.webp" fetchpriority="high">
 <style>
+:root{color-scheme:dark;--n:#f97316;--m:max(3.2vw,20px,env(safe-area-inset-left))}
 @view-transition{navigation:auto}
-body{margin:0;background:#0B0C0E}
-a{color:#F97316}a:hover{color:#FB923C}
-.cta:hover{background:#FB923C !important}
-details summary{cursor:pointer;list-style:none}
-.br{display:block;height:0}
-@media (max-width:600px){.br{display:inline}}
-details summary::-webkit-details-marker{display:none}
-details[open] .mas{transform:rotate(45deg)}
+*{box-sizing:border-box;min-width:0}
+html{background:#0a0b0d;-webkit-text-size-adjust:100%}
+body{margin:0;color:#c9ced5;font:400 19px/1.45 Saira,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--n);outline-offset:4px;border-radius:6px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}h1,h2{font-weight:800;font-stretch:62%;color:#fff;letter-spacing:-.02em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:12px;background:var(--n);color:#1a0b02;font:700 18px/1.1 Saira,sans-serif;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 0 #8a3a05,0 10px 20px rgba(0,0,0,.45);transition:transform .1s ease-out,box-shadow .1s ease-out}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.25),0 1px 0 #8a3a05}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px var(--m);pointer-events:none}header>*{pointer-events:auto}header img{width:158px}header .btn{min-height:46px;padding:0 18px;font-size:16px;box-shadow:none}
+header>a:first-child{transition:opacity .25s}.enmas header>a:first-child{opacity:0;pointer-events:none}
+/* la toma: una secuencia de fotos que avanza con el dedo */
+#toma{height:620svh;position:relative}
+#fijo{position:sticky;top:0;height:100svh;overflow:hidden;background:#0a0b0d}
+#cuadro{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fijo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,11,13,.72),rgba(10,11,13,0) 46%),linear-gradient(0deg,rgba(10,11,13,.8),rgba(10,11,13,0) 34%)}
+#fijo h1{position:absolute;z-index:2;left:var(--m);top:max(12svh,84px);font-size:min(12.1vw,30svh);line-height:.86;white-space:nowrap}
+
+.paso{position:absolute;z-index:2;left:var(--m);bottom:calc(max(5svh,24px) + 78px);width:min(34vw,520px)}
+.paso h2{font-size:clamp(46px,5.6vw,92px);line-height:.88}.paso p{margin-top:14px;font-size:clamp(19px,1.5vw,23px);line-height:1.38;color:#e2e5e9;text-wrap:pretty}.paso .btn{margin-top:20px}
+@media(min-width:761px){.paso:has(h2){bottom:auto;top:max(12svh,84px);width:auto;max-width:72vw}.paso:has(h2) h2{white-space:nowrap;font-size:clamp(46px,min(6.6vw,13svh),120px)}.paso:has(h2) p{max-width:27em}}
+.corre .paso,.corre #fijo h1{will-change:opacity,transform}
+/* las etapas reales del tablero */
+#etapas{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:max(3svh,16px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none}
+#etapas li{position:relative;padding-top:18px;font-size:17px;font-weight:600;line-height:1.2;color:#7f868f;transition:color .3s}
+#etapas li::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;border-radius:4px;background:#050607;box-shadow:inset 0 2px 4px #000,0 1px 0 rgba(255,255,255,.14)}
+#etapas li::after{content:"";position:absolute;top:1px;left:1px;right:1px;height:6px;border-radius:3px;background:linear-gradient(#ffb36b,#f97316 55%,#d95b06);box-shadow:0 0 12px rgba(249,115,22,.55);transform:scaleX(var(--k,0));transform-origin:0 50%}
+#etapas li.va{color:#fff}#etapas li.ya{color:#c9ced5}
+/* resto */
+.h{padding:max(13svh,96px) max(var(--m),calc((100% - 1240px)/2))}
+.h h2{font-size:clamp(48px,6.6vw,104px);line-height:.88}.h>p,.h .baja{margin-top:18px;max-width:34em;font-size:clamp(19px,1.5vw,22px)}
+.quejas{margin-top:46px;list-style:none}.quejas li{display:grid;grid-template-columns:1.1fr 1fr;gap:10px 48px;align-items:baseline;padding:26px 0;border-top:1px solid #ffffff24}.quejas b{font-size:clamp(28px,3.3vw,50px);font-weight:700;font-stretch:75%;line-height:1.02;color:#fff}
+.empuja{background:var(--n);color:#2a1002}.empuja h2{color:#170802;font-size:clamp(60px,10.4vw,170px);line-height:.82}.empuja p{font-weight:500}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:max(5vw,40px);align-items:center}.dos ul{list-style:none;margin-top:26px}.dos li{padding:16px 0;border-top:1px solid #ffffff24}.dos li b{color:#fff;font-size:22px;font-weight:700;display:block;margin-bottom:2px}
+.tag{border-radius:20px;box-shadow:0 40px 80px rgba(0,0,0,.6);margin:0 auto;width:min(100%,430px)}
+.pant{margin-top:44px;border-radius:20px;padding:14px;background:linear-gradient(170deg,#3a3e45,#1b1d21);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 50px 90px rgba(0,0,0,.65)}.pant img{width:100%;border-radius:10px;box-shadow:0 0 0 2px #000}
+.claro{background:#e6e8eb;color:#33383e}.claro h2,.claro b{color:#101215!important}.claro .fil{border-color:#10121530}
+.fils{margin-top:44px}.fil{display:grid;grid-template-columns:1fr 1.25fr;gap:8px 48px;padding:24px 0;border-top:1px solid;align-items:baseline}.fil b{font-size:clamp(26px,2.7vw,40px);font-weight:700;font-stretch:80%;line-height:1.05}
+.tels{display:flex;justify-content:center;gap:18px}.tels img{width:48%;max-width:290px;border-radius:34px;box-shadow:0 34px 70px rgba(0,0,0,.65)}.tels img+img{margin-top:56px}
+.llav{margin-top:40px;border-radius:18px;width:100%;mix-blend-mode:multiply}
+details{border-top:1px solid #ffffff24}details:last-of-type{border-bottom:1px solid #ffffff24}#pre h2{margin-bottom:34px}summary::marker{color:var(--n)}summary{min-height:64px;padding:18px 0;font-size:clamp(21px,2vw,28px);font-weight:600;color:#fff;cursor:pointer;line-height:1.25}details p{margin:0 0 24px;max-width:38em}
+.fin .btn{margin-top:30px}.fin nav{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:60px}.fin nav a{min-height:44px;display:inline-flex;align-items:center}.fin .cred{font-size:14px;color:#8d949c;max-width:60em;margin-top:26px}.adentro p+p{color:#fff;font-weight:600}
+#mover{display:none}.quieto #mover{display:inline-flex}
+.quieto #toma{height:auto}.quieto #fijo{position:relative;height:auto;min-height:100svh;padding:0 var(--m) 120px}.quieto #fijo h1,.quieto .paso{position:relative;left:0;top:0;bottom:auto;width:auto;max-width:640px}.quieto #fijo h1{padding-top:100px;margin-bottom:46svh}.quieto #cuadro{height:100svh}.quieto .paso{margin-top:40px}.quieto #fijo::after{display:none}
+@media(max-width:760px){
+ body{font-size:18px}header img{width:138px}
+ #fijo::after{background:linear-gradient(0deg,rgba(10,11,13,.9) 14%,rgba(10,11,13,0) 46%)}
+ #fijo h1{font-size:min(23.5vw,12.5svh);top:max(11svh,80px)}#fijo h1 span{display:block}.paso{right:var(--m);width:auto;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 74px)}.paso h2{font-size:min(15.5vw,8.6svh)}.paso .btn{width:100%}.paso:last-of-type h2{font-size:min(11.6vw,8svh);white-space:nowrap}
+ #etapas{gap:5px}#etapas li{font-size:0}#etapas li.va::marker{content:""}#etapas li b{display:none}#etapas li.va b{display:block;position:absolute;top:18px;font-size:17px;line-height:1.2;white-space:nowrap;left:0}#etapas li:nth-child(n+4).va b{left:auto;right:0}#etapas{padding-bottom:26px}
+ .quejas li,.dos,.fil{grid-template-columns:1fr}.pant{padding:7px;border-radius:14px}.fin .btn{width:100%}.tels img{border-radius:24px}
+}
+@media(max-height:500px) and (min-aspect-ratio:115/100){#fijo h1{font-size:min(11vw,20svh);top:70px}.paso{width:44vw;bottom:58px}.paso:has(h2){top:62px}.paso:has(h2) h2{font-size:13svh}.paso p{font-size:16px;margin-top:6px}.paso p,.paso a.btn{display:none}#etapas{bottom:max(10px,env(safe-area-inset-bottom))}#etapas li{font-size:13px;padding-top:12px;white-space:nowrap;overflow:hidden}}
 </style>
 </head>
 <body>
-<div style="background: #0B0C0E; color: #EDEDED; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55">
-
-<header style="max-width: 1200px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<a href="../index.html" aria-label="Paddok, ir al inicio" style="display:block"><img src="assets/logo.webp" alt="Paddok CC, Centro de Comando" style="height: 72px; width: auto; display: block"></a>
-<a class="cta" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20Paddok%20CC" target="_blank" rel="noopener" style="background: #F97316; color: #0B0C0E; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Pide tu demo</a>
-</header>
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 440px; min-width: 0">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #F97316; letter-spacing: 0.12em; margin-bottom: 18px">CENTRO DE COMANDO PARA TALLERES DE HOJALATERÍA Y PINTURA</div>
-<h1 style="margin: 0; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.04; font-weight: 800; letter-spacing: -0.02em">Tu taller se mueve solo.</h1>
-<p style="margin: 22px 0 32px; font-size: 20px; color: #B4B8C0; max-width: 520px">Cada carro, cada pieza y cada técnico en una sola pantalla. Paddok avanza los carros, arma la agenda y te avisa cuando algo se detiene. Tú solo decides.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a class="cta" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20Paddok%20CC" target="_blank" rel="noopener" style="background: #F97316; color: #0B0C0E; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 14px; display: inline-flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>Pide tu demo por WhatsApp</a>
-<a href="#como" style="color: #EDEDED; text-decoration: none; font-weight: 600; padding: 16px 22px; border-radius: 14px; border: 1px solid #2A2D33">Cómo funciona</a>
+<header><a href="../index.html" aria-label="Paddok, ir al inicio"><img src="assets/logo.webp" alt="Paddok, Centro de Comando" width="158" height="38"></a><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20Paddok%20CC">Pide tu demo</a></header>
+<main>
+<section id="toma"><div id="fijo"><canvas id="cuadro" role="img" aria-label="Un auto clásico llega en primario gris, se pinta de naranja y queda pulido"></canvas>
+<h1 data-a="0" data-b=".13"><span>Tu taller</span> <span>se mueve solo</span></h1>
+<div class="paso" data-a="0" data-b=".13"><p>Cada carro, cada pieza y cada técnico en una sola pantalla. Tú solo decides.</p><button class="btn" id="mover" type="button">Ver con movimiento</button></div>
+<div class="paso" data-a=".17" data-b=".37"><h2>El técnico acerca el celular</h2><p>Cada carro trae su etiqueta en el piso. Un toque y reporta, sube fotos o pide calidad.</p></div>
+<div class="paso" data-a=".41" data-b=".61"><h2>El carro avanza solo</h2><p>Paddok valida, lo pasa a la siguiente etapa y le asigna técnico.</p></div>
+<div class="paso" data-a=".65" data-b=".82"><h2>Tú lo ves todo en vivo</h2><p>Los indicadores se encienden solos cuando algo necesita tu atención.</p></div>
+<div class="paso" data-a=".87" data-b="2"><h2>Y tu cliente ya lo sabe</h2><p>Toca su llavero y ve en qué etapa va su carro, con fotos.</p><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20Paddok%20CC">Pide tu demo por WhatsApp</a></div>
+<ol id="etapas" aria-label="Etapas del carro"><li><b>Hojalatería</b></li><li><b>Preparación y pintura</b></li><li><b>Pulido y detallado</b></li><li><b>Control de calidad</b></li><li><b>Listo para entrega</b></li></ol>
+</div></section>
+</main>
+<div id="mas">
+<section class="h"><h2>¿Te suena?</h2><p>Lo que pasa en casi todos los talleres, todos los días.</p><ul class="quejas"><li><b>«¿Ya está mi carro?»</b><span>El teléfono no para. Alguien tiene que dejar lo que hace para ir a ver en qué va cada carro.</span></li><li><b>La pieza llegó y nadie avisó</b><span>El carro se queda días esperando porque nadie se acordó de citar al cliente.</span></li><li><b>La queja llegó a la aseguradora</b><span>El cliente se quejó, nadie lo atendió a tiempo y te enteras cuando te habla el supervisor.</span></li></ul></section>
+<section class="h empuja"><h2>El sistema empuja al taller, no el taller al sistema</h2><p>Nadie tiene que acordarse de capturar, mover o avisar. Paddok lo hace, y tu gente se dedica a reparar carros.</p></section>
+<section class="h"><h2>Todo el piso en una pantalla</h2><p>Cada carro en su etapa, con sus días y su semáforo.</p><div class="pant"><img src="assets/tablero.webp" alt="Tablero en vivo de Paddok con los carros del taller por etapa" width="910" height="648" loading="lazy"></div></section>
+<section class="h claro"><h2>Lo que otros sistemas no hacen</h2><p>Los demás te ayudan a cobrar. Paddok te ayuda a sacar los carros.</p><div class="fils"><div class="fil"><b>La agenda se arma sola</b><span>Llega la última pieza y el carro pasa a cita, respetando tu tope del día. Si el cliente no llega, sube el siguiente.</span></div><div class="fil"><b>Alertas desde el piso</b><span>Pieza incorrecta, daño oculto o falta de material: oficina se entera al instante y sabes cuánto tiempo se perdió.</span></div><div class="fil"><b>Tiempos y promesa reales</b><span>Cada carro tiene su tiempo objetivo y su fecha estimada. Te avisa cuando una promesa está en riesgo.</span></div><div class="fil"><b>Bonos calculados solos</b><span>Cada semana llega el corte con lo que hizo cada técnico. Sin cuentas a mano ni discusiones.</span></div></div></section>
+<section class="h dos"><div><h2>Tu taller en el bolsillo de tu cliente</h2><p class="baja">Le entregas un llavero con la marca de tu taller. Lo acerca a su celular y ve cómo va su carro, con fotos. Y no se acaba al entregar.</p><ul><li><b>Reseñas en Google con un toque</b>Y si algo salió mal, pueden decírtelo directo a ti.</li><li><b>Garantía a la mano</b>Reporta con fotos y tú decides con un toque.</li><li><b>Siempre regresa contigo</b>Su historial y tu WhatsApp, colgados con sus llaves.</li></ul></div><div class="tels"><img src="assets/llavero-app.webp" alt="Pantalla del llavero digital con el avance de la reparación" width="535" height="1080" loading="lazy"><img src="assets/tecnico-app.webp" alt="Pantalla del técnico con botones para reportar desde el piso" width="535" height="1070" loading="lazy"></div></section>
+<section class="h claro dos"><div><h2>Hardware con la marca de tu taller</h2><p class="baja">Etiquetas para cada carro, llaveros para tus clientes y stands de reseñas para tu mostrador. Diseñados e impresos para tu taller, listos para usar.</p><img class="llav" src="assets/llaveros.webp" alt="Llaveros NFC hexagonales con el logo del taller y el código del cliente" width="1200" height="442" loading="lazy"></div><img class="tag" src="assets/tag.webp" alt="Etiqueta P01 de Paddok con chip NFC y código QR" width="700" height="860" loading="lazy"></section>
+<section class="h empuja gar"><h2>Garantía de 90 días</h2><p>Antes de instalar medimos contigo días por carro, quejas y carros detenidos. A los 90 días comparamos. Si lo usaron y los números no mejoraron, te regresamos tus mensualidades.</p></section>
+<section class="h" id="pre"><h2>Lo que seguro te preguntas</h2>
+<details><summary>Ya tengo un sistema, ¿me sirve?</summary><p>Sí. Sigue valuando y facturando donde ya lo haces. Paddok se encarga de lo que tu sistema no hace: mover los carros, armar la agenda y atender las quejas a tiempo. Y si prefieres cambiarte, nosotros pasamos tus datos.</p></details>
+<details><summary>¿Y si mis técnicos no usan el celular?</summary><p>Acercar el celular a la etiqueta es un toque. Y si prefieres, la oficina o el jefe de piso también pueden avanzar los carros.</p></details>
+<details><summary>¿De quién son mis datos?</summary><p>Tuyos. Viven en la cuenta de Google de tu taller y los puedes exportar cuando quieras.</p></details>
+<details><summary>¿Tengo que instalar algo?</summary><p>No. Funciona en el navegador de la compu y del celular, y el cliente no instala ninguna app. Nosotros lo instalamos, pasamos tus datos y capacitamos a tu gente en tu taller.</p></details></section>
+<section class="h adentro"><h2>Lo vivimos desde adentro</h2><p>Trabajamos por años en talleres y agencias, y lo vimos todo: carros detenidos días esperando una pieza, quejas que nadie atendía hasta que llamaba la aseguradora, clientes molestos preguntando por su carro y técnicos peleando por los bonos cada semana.</p><p>Creamos Paddok porque conocemos lo que le duele a tu taller.</p></section>
+<section class="h fin"><h2>¿Lo vemos con tus carros?</h2><p>15 minutos, en tu taller o por videollamada. Sin compromiso.</p><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20Paddok%20CC">Escríbenos por WhatsApp</a><p>844 673 9253</p><nav><a href="../index.html">Ver los otros boxes</a><a href="../restaurantes/index.html">Paddok para restaurantes</a><span style="display:inline-flex;align-items:center">Instagram y Facebook: @paddokcc</span></nav><p class="cred">Modelos 3D «(Free) Buick Riviera Car» (<a href="https://sketchfab.com/3d-models/free-buick-riviera-car-670da1c2fd6c4aafb4c3f8f10ac9224c">S24frames</a>) e «Iridescent Dish with Olives» (© 2020 Wayfair, Eric Chadwick), con cambios, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p></section>
 </div>
-<p style="margin: 18px 0 0; font-size: 14px; color: #8A8F98">Te lo enseñamos en 15 minutos, con los carros de tu taller.</p>
-</div>
-<div style="flex: 1 1 520px; min-width: 0">
-<img src="assets/tablero.webp" alt="Tablero en vivo de Paddok con los carros del taller por etapa" style="width: 100%; display: block; border-radius: 18px; border: 1px solid #23262B">
-</div>
-</section>
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px">
-<h2 style="margin: 0 0 12px; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; font-weight: 800">¿Te suena?</h2>
-<p style="margin: 0 0 36px; color: #B4B8C0; font-size: 19px">Lo que pasa en casi todos los talleres, todos los días.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
-<div style="background: #131418; border: 1px solid #23262B; border-radius: 18px; padding: 28px"><div style="font-size: 22px; font-weight: 700; margin-bottom: 8px">«¿Ya está mi carro?»</div><div style="color: #B4B8C0">El teléfono no para. Alguien tiene que dejar lo que hace para ir a ver en qué va cada carro.</div></div>
-<div style="background: #131418; border: 1px solid #23262B; border-radius: 18px; padding: 28px"><div style="font-size: 22px; font-weight: 700; margin-bottom: 8px">La pieza llegó y nadie avisó</div><div style="color: #B4B8C0">El carro se queda días esperando porque nadie se acordó de citar al cliente.</div></div>
-<div style="background: #131418; border: 1px solid #23262B; border-radius: 18px; padding: 28px"><div style="font-size: 22px; font-weight: 700; margin-bottom: 8px">La queja llegó a la aseguradora</div><div style="color: #B4B8C0">El cliente se quejó, nadie lo atendió a tiempo y te enteras cuando te habla el supervisor.</div></div>
-</div>
-</section>
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; text-align: center">
-<p style="margin: 0 auto; max-width: 980px; font-size: clamp(32px, 4.6vw, 60px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em">El sistema <span style="color: #F97316">empuja</span> al taller,<span class="br"> </span>no el taller al sistema.</p>
-<p style="margin: 20px auto 0; max-width: 620px; color: #B4B8C0; font-size: 19px">Nadie tiene que acordarse de capturar, mover o avisar. Paddok lo hace, y tu gente se dedica a reparar carros.</p>
-</section>
-
-<section id="como" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 420px; min-width: 0">
-<img src="assets/tag.webp" alt="Etiqueta P01 de Paddok con chip NFC y código QR" style="width: 100%; max-width: 380px; margin: 0 auto; display: block; border-radius: 18px">
-</div>
-<div style="flex: 1 1 440px; min-width: 0">
-<h2 style="margin: 0 0 28px; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; font-weight: 800">Cómo funciona</h2>
-<div style="display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; gap: 18px"><div style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #F97316; color: #0B0C0E; font-weight: 800; display: flex; align-items: center; justify-content: center">1</div><div><div style="font-size: 20px; font-weight: 700">El técnico acerca el celular</div><div style="color: #B4B8C0">Cada carro trae su etiqueta en el piso. Un toque y reporta, sube fotos o pide calidad.</div></div></div>
-<div style="display: flex; gap: 18px"><div style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #F97316; color: #0B0C0E; font-weight: 800; display: flex; align-items: center; justify-content: center">2</div><div><div style="font-size: 20px; font-weight: 700">Paddok mueve el carro solo</div><div style="color: #B4B8C0">Valida, lo pasa a la siguiente etapa y le asigna técnico. Sin «pendientes de asignar».</div></div></div>
-<div style="display: flex; gap: 18px"><div style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #F97316; color: #0B0C0E; font-weight: 800; display: flex; align-items: center; justify-content: center">3</div><div><div style="font-size: 20px; font-weight: 700">Tú lo ves todo en vivo</div><div style="color: #B4B8C0">Los indicadores se encienden solo cuando algo necesita tu atención.</div></div></div>
-</div>
-</div>
-</section>
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px">
-<h2 style="margin: 0 0 12px; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; font-weight: 800">Lo que otros sistemas no hacen</h2>
-<p style="margin: 0 0 36px; color: #B4B8C0; font-size: 19px">Los demás te ayudan a cobrar. Paddok te ayuda a sacar los carros.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
-<div style="background: #131418; border: 1px solid #23262B; border-radius: 18px; padding: 28px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div style="font-size: 20px; font-weight: 700; margin: 14px 0 6px">La agenda se arma sola</div><div style="color: #B4B8C0">Llega la última pieza y el carro pasa a cita, respetando tu tope del día. Si el cliente no llega, sube el siguiente.</div></div>
-<div style="background: #131418; border: 1px solid #23262B; border-radius: 18px; padding: 28px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div style="font-size: 20px; font-weight: 700; margin: 14px 0 6px">Alertas desde el piso</div><div style="color: #B4B8C0">Pieza incorrecta, daño oculto o falta de material: oficina se entera al instante y sabes cuánto tiempo se perdió.</div></div>
-<div style="background: #131418; border: 1px solid #23262B; border-radius: 18px; padding: 28px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div style="font-size: 20px; font-weight: 700; margin: 14px 0 6px">Tiempos y promesa reales</div><div style="color: #B4B8C0">Cada carro tiene su tiempo objetivo y su fecha estimada. Te avisa cuando una promesa está en riesgo.</div></div>
-<div style="background: #131418; border: 1px solid #23262B; border-radius: 18px; padding: 28px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg><div style="font-size: 20px; font-weight: 700; margin: 14px 0 6px">Bonos calculados solos</div><div style="color: #B4B8C0">Cada semana llega el corte con lo que hizo cada técnico. Sin cuentas a mano ni discusiones.</div></div>
-</div>
-</section>
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 440px; min-width: 0">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #F97316; letter-spacing: 0.12em; margin-bottom: 14px">EL LLAVERO DEL CLIENTE</div>
-<h2 style="margin: 0 0 18px; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; font-weight: 800">Tu taller se queda en el bolsillo de tu cliente.</h2>
-<p style="margin: 0 0 22px; color: #B4B8C0; font-size: 19px">Le entregas un llavero con la marca de tu taller. Lo acerca a su celular y ve cómo va su carro, con fotos. Y no se acaba al entregar:</p>
-<div style="display: flex; flex-direction: column; gap: 12px; font-size: 17px">
-<div style="display: flex; gap: 12px"><span style="color: #F97316; font-weight: 800">·</span><span><b>Reseñas en Google con un toque.</b> Y si algo salió mal, pueden decírtelo directo a ti.</span></div>
-<div style="display: flex; gap: 12px"><span style="color: #F97316; font-weight: 800">·</span><span><b>Garantía a la mano:</b> reporta con fotos y tú decides con un toque.</span></div>
-<div style="display: flex; gap: 12px"><span style="color: #F97316; font-weight: 800">·</span><span><b>Siempre regresa contigo:</b> su historial y tu WhatsApp, colgados con sus llaves.</span></div>
-</div>
-</div>
-<div style="flex: 1 1 460px; min-width: 0; display: flex; gap: 16px; justify-content: center">
-<img src="assets/llavero-app.webp" alt="Pantalla del llavero digital con el avance de reparación" style="width: 48%; max-width: 280px; display: block; border-radius: 24px">
-<img src="assets/tecnico-app.webp" alt="Pantalla del técnico con botones para reportar desde el piso" style="width: 48%; max-width: 280px; display: block; border-radius: 24px; margin-top: 48px">
-</div>
-</section>
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px">
-<div style="background: #EDEDED; color: #0B0C0E; border-radius: 24px; padding: 48px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
-<div style="flex: 1 1 380px; min-width: 0">
-<h2 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 800">Hardware con la marca de tu taller</h2>
-<p style="margin: 0; font-size: 18px; color: #3A3D44">Etiquetas para cada carro, llaveros para tus clientes y stands de reseñas para tu mostrador. Diseñados e impresos para tu taller, listos para usar.</p>
-</div>
-<img src="assets/llaveros.webp" alt="Llaveros NFC hexagonales con el logo del taller y el código del cliente" style="flex: 1 1 420px; min-width: 0; width: 100%; display: block">
-</div>
-</section>
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 40px">
-<div style="flex: 1 1 360px; min-width: 0">
-<h2 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 800">Garantía de 90 días</h2>
-<p style="margin: 0 0 18px; color: #B4B8C0; font-size: 18px">Antes de instalar medimos contigo días por carro, quejas y carros detenidos. A los 90 días comparamos. Si lo usaron y los números no mejoraron, te regresamos tus mensualidades.</p>
-<p style="margin: 0; color: #8A8F98; font-size: 15px">Nosotros lo instalamos, pasamos tus datos y capacitamos a tu gente en tu taller.</p>
-</div>
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<details style="background: #131418; border: 1px solid #23262B; border-radius: 16px; padding: 20px 22px"><summary style="display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 18px">Ya tengo un sistema, ¿me sirve?<span class="mas" style="color: #F97316; transition: transform 200ms">+</span></summary><p style="margin: 12px 0 0; color: #B4B8C0">Sí. Sigue valuando y facturando donde ya lo haces. Paddok se encarga de lo que tu sistema no hace: mover los carros, armar la agenda y atender las quejas a tiempo. Y si prefieres cambiarte, nosotros pasamos tus datos.</p></details>
-<details style="background: #131418; border: 1px solid #23262B; border-radius: 16px; padding: 20px 22px"><summary style="display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 18px">¿Y si mis técnicos no usan el celular?<span class="mas" style="color: #F97316; transition: transform 200ms">+</span></summary><p style="margin: 12px 0 0; color: #B4B8C0">Acercar el celular a la etiqueta es un toque. Y si prefieres, la oficina o el jefe de piso también pueden avanzar los carros.</p></details>
-<details style="background: #131418; border: 1px solid #23262B; border-radius: 16px; padding: 20px 22px"><summary style="display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 18px">¿De quién son mis datos?<span class="mas" style="color: #F97316; transition: transform 200ms">+</span></summary><p style="margin: 12px 0 0; color: #B4B8C0">Tuyos. Viven en la cuenta de Google de tu taller y los puedes exportar cuando quieras.</p></details>
-<details style="background: #131418; border: 1px solid #23262B; border-radius: 16px; padding: 20px 22px"><summary style="display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 18px">¿Tengo que instalar algo?<span class="mas" style="color: #F97316; transition: transform 200ms">+</span></summary><p style="margin: 12px 0 0; color: #B4B8C0">No. Funciona en el navegador de la compu y del celular, y el cliente no instala ninguna app.</p></details>
-</div>
-</section>
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 96px">
-<div style="border: 1px solid #23262B; border-radius: 24px; padding: 56px 32px; text-align: center">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #F97316; letter-spacing: 0.12em; margin-bottom: 14px">QUIÉNES ESTAMOS DETRÁS</div>
-<h3 style="margin: 0 0 16px; font-size: clamp(26px, 3vw, 36px); line-height: 1.12; font-weight: 800">Lo vivimos desde adentro.</h3>
-<p style="margin: 0 auto 18px; max-width: 680px; color: #B4B8C0; font-size: 18px">Trabajamos por años en talleres y agencias, y lo vimos todo: carros detenidos días esperando una pieza, quejas que nadie atendía hasta que llamaba la aseguradora, clientes molestos preguntando por su carro y técnicos peleando por los bonos cada semana.</p>
-<p style="margin: 0 auto 48px; max-width: 680px; color: #EDEDED; font-size: 20px; font-weight: 600">Creamos Paddok porque conocemos lo que le duele a tu taller.</p>
-<h2 style="margin: 0 0 12px; font-size: clamp(32px, 4vw, 52px); line-height: 1.06; font-weight: 800">¿Lo vemos con tus carros?</h2>
-<p style="margin: 0 0 30px; color: #B4B8C0; font-size: 19px">15 minutos, en tu taller o por videollamada. Sin compromiso.</p>
-<a class="cta" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20Paddok%20CC" target="_blank" rel="noopener" style="background: #F97316; color: #0B0C0E; text-decoration: none; font-weight: 700; font-size: 18px; padding: 18px 30px; border-radius: 14px; display: inline-flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>Escríbenos por WhatsApp</a>
-<p style="margin: 16px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8A8F98">844 673 9253</p>
-</div>
-</section>
-
-<footer style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 40px; border-top: 1px solid #1C1E22; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; color: #8A8F98; font-size: 14px">
-<img src="assets/logo.webp" alt="Paddok CC, Centro de Comando" style="height: 84px; width: auto; display: block">
-<div style="display:flex;flex-wrap:wrap;gap:8px 24px"><a href="../restaurantes/index.html">Paddok para restaurantes</a><span>Instagram y Facebook: @paddokcc</span></div><div style="flex-basis:100%;font-size:13px">Modelos 3D «(Free) Buick Riviera Car» (<a href="https://sketchfab.com/3d-models/free-buick-riviera-car-670da1c2fd6c4aafb4c3f8f10ac9224c">S24frames</a>) e «Iridescent Dish with Olives» (© 2020 Wayfair, Eric Chadwick), con cambios, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</div>
-</footer>
-
-</div>
+<script>
+(() => {
+  const N = 64, raiz = document.documentElement, T = document.getElementById('toma'), cv = document.getElementById('cuadro'), g = cv.getContext('2d', { alpha: false }), im = new Array(N), listo = new Array(N).fill(false), et = [...document.querySelectorAll('#etapas li')], tx = [...document.querySelectorAll('[data-a]')].map((n) => ({ n, a: +n.dataset.a, b: +n.dataset.b, v: -1 }));
+  const lee = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, tope = (x) => Math.min(1, Math.max(0, x)), suave = (a, b, x) => { const t = tope((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  let quieto = matchMedia('(prefers-reduced-motion: reduce)').matches && lee('paddok-mov') !== '1', W = 0, H = 0, p = 0, q = 0, puesto = -1, corre = false, ant = 0;
+  // primero unos cuantos cuadros repartidos, luego los de en medio: se puede mover desde el principio
+  const trae = (i, prisa) => new Promise((ok) => { if (im[i]) { ok(); return; } const n = new Image(); im[i] = n; if (prisa) n.fetchPriority = 'high'; n.decoding = 'async'; n.onload = () => { listo[i] = true; if (Math.abs(q * (N - 1) - i) < 8) { puesto = -1; pide(); } ok(); }; n.onerror = () => { im[i] = null; ok(); }; n.src = 'secuencia/' + String(i).padStart(3, '0') + '.webp'; });
+  const cerca = (i) => { for (let d = 0; d < N; d++) { if (listo[i - d]) return i - d; if (listo[i + d]) return i + d; } return -1; };
+  function pinta(i) {
+    const n = im[i], movil = W < 761 && W < H, a = n.naturalWidth, b = n.naturalHeight, k = movil ? W * 1.3 / a : Math.max(W * 1.16 / a, H * 1.04 / b), w = a * k, h = b * k, x = movil ? (W - w) / 2 : 0, y = movil ? H * .435 - h * .5 : (H - h) * (H < 500 ? .3 : .06); if (movil) { g.fillStyle = '#0a0b0d'; g.fillRect(0, 0, W, H); }
+    g.imageSmoothingQuality = 'high'; g.drawImage(n, x, y, w, h);
+    if (movil) { const f = (y0, y1, s) => { const c = g.createLinearGradient(0, y0, 0, y1); for (let j = 0; j <= 6; j++) { const t = j / 6; c.addColorStop(t, 'rgba(10,11,13,' + (s ? 1 - t * t * (3 - 2 * t) : t * t * (3 - 2 * t)).toFixed(3) + ')'); } g.fillStyle = c; g.fillRect(0, Math.min(y0, y1) - 1, W, Math.abs(y1 - y0) + 2); }; f(y, y + h * .3, true); f(y + h * .7, y + h, false); }
+  }
+  const mide = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); puesto = -1; lee_(); pide(); };
+  const lee_ = () => { const r = T.getBoundingClientRect(); p = quieto ? 1 : tope(-r.top / Math.max(1, r.height - innerHeight)); };
+  const pide = () => { if (!corre) { corre = true; ant = performance.now(); requestAnimationFrame(vuelta); } };
+  function textos() {
+    if (quieto) return; tx.forEach((t) => { const v = (t.a ? suave(t.a, t.a + .035, q) : 1) * (1 - suave(t.b, t.b + .03, q)); if (Math.abs(v - t.v) < .002) return; t.v = v; t.n.style.opacity = v; t.n.style.transform = 'translateY(' + ((q < (t.a + t.b) / 2 ? 1 : -1) * (1 - v) * 26).toFixed(1) + 'px)'; t.n.style.visibility = v < .01 ? 'hidden' : ''; });
+    const c = [0, .17, .62, .78, .87, 1.0001]; et.forEach((n, i) => { const k = tope((q - c[i]) / (c[i + 1] - c[i])); n.style.setProperty('--k', (i === 4 && q >= .87 ? Math.max(k, .02) : k).toFixed(3)); n.classList.toggle('va', q >= c[i] && q < c[i + 1]); n.classList.toggle('ya', q >= c[i + 1]); });
+  }
+  function vuelta(t) {
+    const dt = Math.min(.05, (t - ant) / 1000); ant = t; q += (p - q) * (1 - Math.exp(-11 * dt)); if (Math.abs(p - q) < .0004 || quieto) q = p;
+    const i = cerca(Math.round(q * (N - 1))); if (i >= 0 && i !== puesto) { pinta(i); puesto = i; } textos();
+    if (q !== p) requestAnimationFrame(vuelta); else corre = false;
+  }
+  const arranca = () => { raiz.classList.toggle('quieto', quieto); raiz.classList.toggle('corre', !quieto); if (quieto) { et.forEach((n) => { n.style.setProperty('--k', 1); n.classList.add('ya'); }); tx.forEach((t) => { t.n.style.cssText = ''; t.v = -1; }); } mide(); };
+  document.getElementById('mover').addEventListener('click', () => { quieto = false; try { localStorage.setItem('paddok-mov', '1'); } catch (e) {} scrollTo(0, 0); arranca(); carga(); });
+  let cargando = false; async function carga() { if (cargando) return; cargando = true; const o = []; [16, 8, 4, 2, 1].forEach((s) => { for (let i = 0; i < N; i += s) if (o.indexOf(i) < 0) o.push(i); }); o.splice(1, 0, N - 1); let k = 0; const uno = async () => { while (k < o.length) { const i = o[k]; await trae(o[k++], k < 7); void i; } }; await Promise.all([uno(), uno(), uno(), uno(), uno(), uno()]); raiz.classList.add('completa'); }
+  addEventListener('scroll', () => { lee_(); pide(); }, { passive: true }); addEventListener('resize', mide);
+  arranca(); if (quieto) trae(N - 1, true).then(() => { puesto = -1; pide(); }); else { trae(0, true).then(() => { puesto = -1; pide(); carga(); }); }
+  window.TOMA = { ve: (x) => { p = q = x; const i = cerca(Math.round(q * (N - 1))); if (i >= 0) { pinta(i); puesto = i; } textos(); return i; } };
+  new IntersectionObserver((e) => raiz.classList.toggle('enmas', e[0].isIntersecting), { rootMargin: '-20px 0px -96% 0px' }).observe(document.getElementById('mas'));
+})();
+</script>
 </body>
 </html>
