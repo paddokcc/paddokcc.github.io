@@ -953,9 +953,71 @@ main .k{min-height:auto;border-radius:20px}
 .k-agot button{font-size:20px;min-height:56px;padding:10px 18px}
 .aviso.grande{font-size:24px;padding:18px 22px;top:auto;bottom:calc(18px + env(safe-area-inset-bottom))}
 .aviso.grande button{font-size:24px;min-height:52px;background:#16130F;color:#F6F7F3;border-radius:12px;padding:0 20px}
+/* v34: tablero de entrada */
+.tb{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:max(22px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));overflow:hidden;
+  background:radial-gradient(90% 60% at 50% 0,rgba(255,255,255,.13),rgba(255,255,255,0) 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,rgba(0,0,0,.05) 1px 2px,rgba(255,255,255,0) 2px 5px),linear-gradient(#24272c,#101215 62%,#0b0c0e)}
+.tb-p{position:relative;width:100%;max-width:392px;padding:26px 24px 24px;border-radius:26px;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,rgba(0,0,0,.035) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(165deg,#3a3e45,#23262b 45%,#1a1c20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -2px 0 rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.05),0 34px 60px -18px rgba(0,0,0,.85),0 8px 18px rgba(0,0,0,.45)}
+.tb-t{position:absolute;width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,transparent 45%,#15171a 45% 55%,transparent 55%),radial-gradient(circle at 35% 28%,#a5abb3,#5b6068 55%,#2c2f34);box-shadow:0 0 0 2px rgba(0,0,0,.38),0 1px 0 2px rgba(255,255,255,.08)}
+.tb-t:nth-of-type(1){top:13px;left:13px}.tb-t:nth-of-type(2){top:13px;right:13px;transform:rotate(38deg)}.tb-t:nth-of-type(3){bottom:13px;left:13px;transform:rotate(-24deg)}.tb-t:nth-of-type(4){bottom:13px;right:13px;transform:rotate(71deg)}
+.tb-l{display:block;width:272px;max-width:100%;height:auto;margin:-14px auto -6px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.9))}
+.tb h1{margin:0;text-align:center;font:700 21px/1.25 Inter,sans-serif;color:#F3F4F6;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.tb-e{margin:6px 0 0;min-height:22px;text-align:center;font-size:15px;line-height:1.35;color:#B9BEC6}.tb-e.mal{color:#FCA5A5}
+.tb-r{display:block;width:232px;max-width:66vw;height:auto;margin:6px auto 8px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.tb-r .ag{transition:transform 420ms cubic-bezier(.3,1.5,.5,1)}.tb-r .ar{transition:stroke-dashoffset 420ms cubic-bezier(.23,1,.32,1),stroke 260ms ease}
+.tb-r .led{fill:#2a1206;transition:fill 120ms ease}.tb-r .led.on{fill:#FF8A2B;filter:drop-shadow(0 0 4px #FF6A00)}
+.tb-r .ok{stroke-dasharray:70;stroke-dashoffset:70;opacity:0}.tb-r .ha{opacity:0;transition:opacity 300ms ease}
+.tb-r.prueba .ag{transition:none;animation:tbAg 1250ms cubic-bezier(.45,0,.2,1)}.tb-r.prueba .ar{transition:none;animation:tbAr 1250ms cubic-bezier(.45,0,.2,1)}
+@keyframes tbAg{45%,55%{transform:rotate(135deg)}}@keyframes tbAr{45%,55%{stroke-dashoffset:0}}
+.tb-r.busca .ag{animation:tbTi 90ms linear infinite alternate}@keyframes tbTi{from{transform:rotate(131deg)}to{transform:rotate(137deg)}}
+.tb-r.bien .ar{stroke:#34D399}.tb-r.bien .led{fill:#34D399;filter:drop-shadow(0 0 4px #10B981)}.tb-r.bien .ha{opacity:1}.tb-r.bien .ag,.tb-r.bien .eje{opacity:0;transition:opacity 140ms ease}.tb-r.bien .ok{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 300ms cubic-bezier(.23,1,.32,1) 80ms}
+.tb-r.mal .ar{stroke:#F87171}.tb-p.no{animation:tbNo 380ms cubic-bezier(.36,.07,.19,.97)}@keyframes tbNo{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.tk-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 12px;padding:14px;border-radius:20px;background:#0c0d0f;box-shadow:inset 0 3px 8px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.12)}
+.tecla{-webkit-appearance:none;appearance:none;height:58px;border:0;border-radius:13px;color:#F3F4F6;font:400 23px/1 Michroma,Inter,sans-serif;text-shadow:0 -1px 0 rgba(0,0,0,.7);touch-action:manipulation;-webkit-user-select:none;user-select:none;
+  background:linear-gradient(#454a52,#2d3137 55%,#25282d);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.4),0 5px 0 #131518,0 9px 12px rgba(0,0,0,.6);transition:transform 90ms ease-out,box-shadow 90ms ease-out,filter 90ms ease-out}
+.tecla:active,.tecla.baja{transform:translateY(4px);box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 1px 0 #131518,0 2px 3px rgba(0,0,0,.6);filter:brightness(1.12)}
+.tecla svg{width:25px;height:25px;display:block;margin:auto}.tecla.ir{color:#1a0b02;text-shadow:0 1px 0 rgba(255,255,255,.35);background:linear-gradient(#ffa14f,#f97316 50%,#e2610a);font:700 15px/1 Inter,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.2),0 5px 0 #8a3a05,0 9px 12px rgba(0,0,0,.6)}
+.tecla.ir:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.3),0 1px 0 #8a3a05}.tecla:disabled{opacity:.55}.tb-p .tecla.larga{width:100%;height:56px;font-size:17px;margin-top:6px}
+.tb-c{display:flex;flex-direction:column;gap:7px;margin-top:12px;font-size:15px;font-weight:600;color:#C7CBD1;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.tb-c input{height:54px;border:0;border-radius:13px;padding:0 16px;font:500 17px Inter,sans-serif;color:#fff;background:#0c0d0f;box-shadow:inset 0 3px 8px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.14);transition:box-shadow 160ms ease}.tb-c input:focus{outline:0;box-shadow:inset 0 3px 8px rgba(0,0,0,.9),0 0 0 2px #F97316,0 0 18px rgba(249,115,22,.25)}
+.tb-o{display:block;margin:16px auto 0;min-height:44px;padding:0 14px;border:0;background:none;color:#C7CBD1;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.3)}
+.tb input.pin{position:absolute;opacity:0;width:1px;height:1px;left:50%;bottom:0;padding:0;border:0;font-size:16px}
+.tb .quien{gap:12px;margin:14px 0 0}.tb .quien.uno{grid-template-columns:1fr}
+.tb .quien [data-u]{min-height:118px;border:0;border-radius:15px;color:#17191c;background:repeating-linear-gradient(0deg,rgba(255,255,255,.09) 0 1px,rgba(0,0,0,.05) 1px 2px),linear-gradient(160deg,#e4e7eb,#aab0b8 52%,#c9ced5);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.25),0 5px 0 #4a4f57,0 11px 16px rgba(0,0,0,.55);transition:transform 90ms ease-out,box-shadow 90ms ease-out}
+.tb .quien [data-u]:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #fff,0 1px 0 #4a4f57,0 2px 4px rgba(0,0,0,.55)}
+.tb .quien i{background:#15171a;color:#FF8A2B;box-shadow:inset 0 2px 5px #000,0 1px 0 rgba(255,255,255,.7);width:46px;height:46px;font-size:18px}.tb .quien b{text-shadow:0 1px 0 rgba(255,255,255,.55)}.tb .quien span{color:#33373d}.tb .q-x{color:#3f444b}
+@media (min-width:820px){.tb-p:not(.solo){max-width:860px;display:grid;grid-template-columns:1fr 1fr;column-gap:38px;align-items:center;padding:40px 48px}.tb-p:not(.solo) .tb-l{width:320px}.tb-p:not(.solo) .tecla{height:66px}.tb-p:not(.solo) .tb-r{width:300px}.tb-iz{padding-bottom:8px}}
+@media (max-height:700px) and (max-width:819px){.tb-r{width:176px}.tecla{height:50px}.tb-l{width:226px;margin:-10px auto -4px}.tb-p{padding:18px 20px 18px}.tk-g{gap:11px;padding:12px}}
+.tb-ar{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh}.tb-ar .tb-r{width:210px}
+
+/* v34: la app se abre desde el reloj y las vistas entran sin cortes */
+#llave{position:fixed;inset:0;z-index:0;overflow:hidden}#app.abre{position:relative;z-index:1;min-height:100vh;background:var(--fondo)}
+.fantasma{position:fixed;left:0;right:0;z-index:1;pointer-events:none;overflow:hidden;animation:seVa 210ms cubic-bezier(.4,0,.6,1) both}.fantasma .entra,.fantasma .llega,.fantasma .vivo{animation:none!important}.fantasma main{margin:0 auto}@keyframes seVa{to{opacity:0;transform:translateX(var(--va,-22px))}}
+.llega{animation:llega 340ms var(--ease) backwards}@keyframes llega{from{opacity:0;transform:translate3d(var(--dx,0),var(--dy,14px),0)}}
+.mz.llega{animation-name:llegaM}@keyframes llegaM{from{opacity:0;scale:.72}}
+.corre{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none}.tabs button{isolation:isolate;z-index:1}.tabs button.va{z-index:0}
+.hoja-sale{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;animation:seBorra 190ms ease both}.hoja-sale .hoja{animation:baja 190ms cubic-bezier(.4,0,1,1) both}@keyframes seBorra{to{opacity:0}}@keyframes baja{to{transform:translateY(60%)}}
+.hoja-fondo.ya,.hoja-fondo.ya .hoja{animation:none}@media (min-width:761px){.hoja-sale{align-items:center}.hoja-sale .hoja{border-radius:22px}@keyframes baja{to{transform:translateY(24px) scale(.97)}}}
+
+/* v34: materiales */
+.btn:not(.linea):not(.sec){background-image:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,0) 48%,rgba(0,0,0,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 3px 0 rgba(0,0,0,.42),0 6px 12px rgba(0,0,0,.32)}
+.btn.sec{background-image:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,0) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 3px 0 rgba(0,0,0,.45),0 6px 10px rgba(0,0,0,.28)}
+.btn.pb{transition:transform 90ms ease-out,box-shadow 90ms ease-out,opacity 160ms ease}.btn.pb:not(.linea):active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.28),0 1px 0 rgba(0,0,0,.42)}
+.telemetria{border:0;background:linear-gradient(rgba(255,255,255,.075),rgba(255,255,255,.02) 46%,rgba(0,0,0,0) 47%),#0e1012;box-shadow:inset 0 3px 9px rgba(0,0,0,.85),inset 0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.13)}
+.telemetria .tm{border-left-color:#000;box-shadow:inset 1px 0 0 rgba(255,255,255,.06)}.telemetria .tm:first-child{box-shadow:none}.telemetria .tm.activa{box-shadow:inset 0 0 0 2px var(--acento)}
+.tm.rojo b{text-shadow:0 0 16px rgba(248,113,113,.55)}.tm.naranja b{text-shadow:0 0 16px rgba(251,146,60,.5)}.tm.verde b{text-shadow:0 0 16px rgba(52,211,153,.4)}
+.tm span::before{width:9px;height:9px;background-image:radial-gradient(circle at 35% 28%,rgba(255,255,255,.85),rgba(255,255,255,0) 46%)}
+.plano{border:0;background:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.05),rgba(255,255,255,0) 60%),repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 64px),linear-gradient(#1b1815,#131110);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 12px 40px rgba(0,0,0,.5)}
+.mz svg{filter:drop-shadow(0 5px 5px rgba(0,0,0,.55))}.mz .cuerpo{fill:url(#mdMesa)}.mz.rojo .cuerpo{fill:url(#mdRojo)}.mz.libre .cuerpo{fill:url(#mdLibre)}.mz .silla{stroke:rgba(255,255,255,.2);stroke-width:.8}
+.mz .n{paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:1.5px}.mz .t{fill:#E3DCD3}
+.pzm{background-image:linear-gradient(150deg,rgba(255,214,170,.17),rgba(255,214,170,.03) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 8px rgba(0,0,0,.42)}
+@media (min-width:761px){.tabs button[aria-pressed="true"]{background-image:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,0));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 5px rgba(0,0,0,.4)}}
+.calma .tb *,.calma .llega,.calma .fantasma,.calma .hoja-sale,.calma .hoja-sale .hoja{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mdMesa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a4630"/><stop offset=".5" stop-color="#432a1b"/><stop offset="1" stop-color="#2c1b11"/></linearGradient><linearGradient id="mdRojo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c2c25"/><stop offset="1" stop-color="#3a1310"/></linearGradient><linearGradient id="mdLibre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a322c"/><stop offset="1" stop-color="#211c18"/></linearGradient></defs></svg>
 <div id="app"><div class="centro"><div class="spin" aria-hidden="true"></div></div></div>
 <script>
 // Paddok CC - app del personal para restaurantes (v12: Configuracion, Mesas y plano: arrastrar, agregar y quitar mesas y areas): mesero, cocina, salon en vivo y resumen del dueno
@@ -1002,6 +1064,7 @@ async function demoFresca() {
 async function iniciar() {
   const { data } = await sb.auth.getSession();
   if (!data || !data.session) { pintarLogin(); return; }
+  $app.innerHTML = '<div class="tb tb-ar">' + relojTb(false) + '<p class="tb-e" id="tbE">Abriendo...</p></div>'; estadoTb('prueba');
   await entrar();
 }
 // v17: quienes han entrado en este aparato (para una tablet compartida: tocas tu nombre y pones tu PIN)
@@ -1009,24 +1072,64 @@ const quienes = () => { try { return JSON.parse(localStorage.getItem('pd_quien')
 let LOG = null;
 function recordarQuien() { try { if (!LOG) return; const l = quienes().filter((q) => q.u !== LOG); l.unshift({ u: LOG, n: S.yo.nombre, r: S.yo.rol }); localStorage.setItem('pd_quien', JSON.stringify(l.slice(0, 8))); } catch (e) {} LOG = null; }
 function olvidarQuien(u) { try { localStorage.setItem('pd_quien', JSON.stringify(quienes().filter((q) => q.u !== u))); } catch (e) {} pintarLogin(); }
+// v34: el reloj de la entrada. La aguja sube con cada numero del PIN
+const CALMA = (() => { try { return localStorage.getItem('pd_mov') !== '1' && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+if (CALMA) document.documentElement.classList.add('calma');
+function relojTb(leds) {
+  let t = ''; for (let i = 0; i <= 36; i++) { const g = (-135 + i * 7.5) * Math.PI / 180, m = i % 6 === 0, a = m ? 76 : 81; t += '<line x1="' + (120 + Math.sin(g) * a).toFixed(1) + '" y1="' + (120 - Math.cos(g) * a).toFixed(1) + '" x2="' + (120 + Math.sin(g) * 87).toFixed(1) + '" y2="' + (120 - Math.cos(g) * 87).toFixed(1) + '" stroke="' + (i > 30 ? '#F97316' : m ? '#E8EAED' : '#6F757E') + '" stroke-width="' + (m ? 2.6 : 1.3) + '"/>'; }
+  let n = ''; for (let i = 0; i <= 6; i++) { const g = (-135 + i * 45) * Math.PI / 180; n += '<text x="' + (120 + Math.sin(g) * 63).toFixed(1) + '" y="' + (124.5 - Math.cos(g) * 63).toFixed(1) + '" text-anchor="middle" fill="#C7CBD1" font-family="Michroma,Inter,sans-serif" font-size="11">' + i + '</text>'; }
+  let l = ''; if (leds) for (let i = 0; i < 6; i++) l += '<circle class="led" cx="' + (92.5 + i * 11) + '" cy="176" r="3.6"/>';
+  return '<svg class="tb-r" id="tbR" viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="tbB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".22" stop-color="#8b9199"/><stop offset=".5" stop-color="#3b3f45"/><stop offset=".78" stop-color="#9aa0a8"/><stop offset="1" stop-color="#d9dde2"/></linearGradient><radialGradient id="tbC" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#23262b"/><stop offset="1" stop-color="#08090a"/></radialGradient><linearGradient id="tbV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="tbE" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#7d838b"/><stop offset="1" stop-color="#17191c"/></radialGradient><radialGradient id="tbH"><stop offset=".55" stop-color="#34D399" stop-opacity=".0"/><stop offset=".78" stop-color="#34D399" stop-opacity=".3"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/></radialGradient></defs>' +
+    '<circle cx="120" cy="120" r="118" fill="url(#tbB)"/><circle cx="120" cy="120" r="109" fill="#0a0b0c"/><circle cx="120" cy="120" r="106" fill="url(#tbC)"/>' +
+    '<path d="M50.7 189.300A98 98 0 1 1 189.300 189.300" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/><path class="ar" d="M50.7 189.300A98 98 0 1 1 189.300 189.300" fill="none" stroke="#F97316" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="100"/>' + t + n + l +
+    '<circle class="ha" cx="120" cy="120" r="108" fill="url(#tbH)"/><g class="ag" style="transform-origin:120px 120px;transform:rotate(-135deg)"><path d="M120 40l3.400 74h-6.800z" fill="#FF6A13"/><path d="M116.600 114h6.800l1.600 30h-10z" fill="#A83E05"/></g><circle class="eje" cx="120" cy="120" r="15" fill="url(#tbE)" stroke="#000" stroke-width="1.500"/><path class="ok" d="M96 121l17 17 32-35" fill="none" stroke="#34D399" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M22 104a100 100 0 0 1 196 0C190 84 154 78 120 78s-70 6-98 26z" fill="url(#tbV)"/></svg>';
+}
+function agujaTb(x) { const R = document.getElementById('tbR'); if (!R) return; R.classList.remove('prueba', 'mal'); R.querySelector('.ag').style.transform = 'rotate(' + (-135 + 270 * x) + 'deg)'; R.querySelector('.ar').style.strokeDashoffset = String(100 - 100 * x); const n = Math.round(x * 6); R.querySelectorAll('.led').forEach((l, i) => l.classList.toggle('on', i < n)); }
+const estadoTb = (c) => { const R = document.getElementById('tbR'); if (R) { R.classList.remove('prueba', 'busca', 'bien', 'mal'); if (c) R.classList.add(c); } };
+const tornillos = '<i class="tb-t"></i><i class="tb-t"></i><i class="tb-t"></i><i class="tb-t"></i>';
+// la app se abre como un circulo desde el centro del reloj
+function abrirDesdeReloj(pinta) {
+  const R = document.getElementById('tbR'); if (!R || CALMA || !$app.animate || !(window.CSS && CSS.supports && CSS.supports('clip-path', 'circle(10px at 5px 5px)'))) { pinta(); return; }
+  const c = R.getBoundingClientRect(), x = c.left + c.width / 2, y = c.top + c.height / 2, L = document.createElement('div'); L.id = 'llave'; L.setAttribute('aria-hidden', 'true'); while ($app.firstChild) L.appendChild($app.firstChild); L.querySelectorAll('[id]').forEach((n) => { if (!/^tb[A-Z]$/.test(n.id) || n.id === 'tbR') n.removeAttribute('id'); }); document.body.appendChild(L);
+  $app.classList.add('abre'); S.llega = 1; pinta(); window.scrollTo(0, 0);
+  const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 20, fin = () => { L.remove(); $app.classList.remove('abre'); };
+  const a = $app.animate([{ clipPath: 'circle(' + c.width * .2 + 'px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)' }], { duration: 640, easing: 'cubic-bezier(.65,0,.15,1)' }); a.onfinish = a.oncancel = fin; setTimeout(fin, 1200);
+}
+// al cambiar de vista: lo viejo se va, lo nuevo entra por partes, los numeros suben
+function animaVista(viejo, y0, dir) {
+  const M = $app.querySelector('main'); if (!M || CALMA) return;
+  if (viejo && dir) { const f = document.createElement('div'); f.className = 'fantasma'; f.setAttribute('aria-hidden', 'true'); f.style.top = (viejo.top) + 'px'; f.style.bottom = '0'; f.style.setProperty('--va', dir > 0 ? '-26px' : '26px'); viejo.n.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id')); f.appendChild(viejo.n); document.body.appendChild(f); setTimeout(() => f.remove(), 215); }
+  const dx = dir ? (dir > 0 ? '26px' : '-26px') : '0px', dy = dir ? '0px' : '16px', partes = [];
+  [...M.children].forEach((n) => { const h = n.matches('.telemetria') ? [n, ...n.children] : [n]; partes.push(...h); });
+  partes.slice(0, 14).forEach((n, i) => { n.style.setProperty('--dx', n.matches('.tm') ? '0px' : dx); n.style.setProperty('--dy', dy); n.style.animationDelay = (20 + i * 26) + 'ms'; n.classList.add('llega'); });
+  [...M.querySelectorAll('.torre>li,.pzm')].slice(0, 16).forEach((n, i) => { n.style.setProperty('--dy', '12px'); n.style.animationDelay = (70 + i * 26) + 'ms'; n.classList.add('llega'); });
+  [...M.querySelectorAll('.plano .mz')].slice(0, 60).forEach((n) => { n.style.animationDelay = (70 + (parseFloat(n.style.left) + parseFloat(n.style.top)) * 1.9) + 'ms'; n.classList.add('llega'); });
+  const cs = [...M.querySelectorAll('.tm b')].map((b) => ({ b, t: b.textContent, m: /^(\$?)(\d{1,6})(\/\d+|%)?$/.exec(b.textContent) })).filter((o) => o.m && +o.m[2] > 0); if (!cs.length) return;
+  const t0 = performance.now(), paso = (t) => { const k = Math.min(1, Math.max(0, (t - t0 - 160) / 620)), e = 1 - Math.pow(1 - k, 4); cs.forEach((o) => { o.b.textContent = k === 1 ? o.t : o.m[1] + Math.round(+o.m[2] * e) + (o.m[3] || ''); }); if (k < 1 && document.contains(cs[0].b)) requestAnimationFrame(paso); else cs.forEach((o) => { o.b.textContent = o.t; }); }; requestAnimationFrame(paso);
+}
 function pintarLogin(error, elegido, escrito) {
   const l = quienes(), u = elegido ? l.find((q) => q.u === elegido) : null, pin = u && u.u.indexOf('@') === -1, pre = escrito || new URLSearchParams(location.search).get('u') || '';
-  const cab = '<img class="logo-paddok" src="' + LOGO_SRC + '" alt="Paddok CC, Centro de Comando" style="margin:0 auto 6px">', mal = error ? '<div class="chico" role="alert" style="color:#FCA5A5;font-size:15px">' + esc(error) + '</div>' : '';
+  const logo = '<img class="tb-l" src="' + LOGO_SRC + '" alt="Paddok CC, Centro de Comando">', mueve = CALMA ? '<button type="button" class="tb-o" id="bMov">Activar animaciones</button>' : '', err = (t) => '<p class="tb-e' + (error ? ' mal' : '') + '" id="tbE"' + (error ? ' role="alert"' : ' aria-live="polite"') + '>' + esc(error || t) + '</p>';
+  const listoTb = () => { const m = document.getElementById('bMov'); if (m) m.onclick = () => { try { localStorage.setItem('pd_mov', '1'); } catch (e) {} location.reload(); }; const R = document.getElementById('tbR'); if (error) { R.classList.add('mal'); R.closest('.tb-p').classList.add('no'); if (navigator.vibrate) navigator.vibrate([40, 60, 40]); } else R.classList.add('prueba'); };
   if (l.length && !u && elegido !== false && !pre) {
-    $app.innerHTML = '<div class="login"><div class="entra">' + cab + '<p class="tenue" style="margin:0 0 6px;text-align:center;font-size:16px">¿Quién eres?</p>' + mal + '<div class="quien">' + l.map((q) => '<div><button type="button" class="pb" data-u="' + esc(q.u) + '"><i>' + esc((q.n || '?')[0].toUpperCase()) + '</i><b>' + esc(q.n) + '</b><span>' + esc(PUESTO[q.r] || '') + '</span></button><button type="button" class="q-x pb" aria-label="Quitar a ' + esc(q.n) + ' de este aparato" data-x="' + esc(q.u) + '">' + ICO_PL.x + '</button></div>').join('') + '</div><button type="button" class="btn sec pb" id="bOtro">Soy otra persona</button></div></div>';
-    document.querySelectorAll('[data-u]').forEach((b) => b.onclick = () => pintarLogin('', b.dataset.u)); document.querySelectorAll('[data-x]').forEach((b) => b.onclick = () => olvidarQuien(b.dataset.x)); document.getElementById('bOtro').onclick = () => pintarLogin('', false); return;
+    $app.innerHTML = '<div class="tb"><div class="tb-p">' + tornillos + '<div class="tb-iz">' + logo + relojTb(false) + '</div><div><h1>¿Quién eres?</h1>' + (error ? err('') : '') + '<div class="quien' + (l.length === 1 ? ' uno' : '') + '">' + l.map((q) => '<div><button type="button" data-u="' + esc(q.u) + '"><i>' + esc((q.n || '?')[0].toUpperCase()) + '</i><b>' + esc(q.n) + '</b><span>' + esc(PUESTO[q.r] || '') + '</span></button><button type="button" class="q-x pb" aria-label="Quitar a ' + esc(q.n) + ' de este aparato" data-x="' + esc(q.u) + '">' + ICO_PL.x + '</button></div>').join('') + '</div><button type="button" class="tb-o" id="bOtro">Soy otra persona</button>' + mueve + '</div></div></div>';
+    document.querySelectorAll('[data-u]').forEach((b) => b.onclick = () => pintarLogin('', b.dataset.u)); document.querySelectorAll('[data-x]').forEach((b) => b.onclick = () => olvidarQuien(b.dataset.x)); document.getElementById('bOtro').onclick = () => pintarLogin('', false); listoTb(); return;
   }
-  $app.innerHTML = '<div class="login"><form id="fLogin" class="entra" autocomplete="on">' + cab +
-    (u ? '<p style="margin:0 0 6px;text-align:center;font-size:20px;font-weight:700">Hola, ' + esc(u.n) + '</p><input id="email" name="username" type="hidden" value="' + esc(u.u) + '">' : '<p class="tenue" style="margin:0 0 10px;text-align:center">Entrada del personal</p><label class="campo">Usuario o correo<input id="email" name="username" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required value="' + esc(pre) + '"></label>') +
-    '<label class="campo">' + (pin ? 'Tu PIN' : u ? 'Contraseña' : 'PIN o contraseña') + '<input id="pass" name="password" type="password" autocomplete="current-password" required' + (pin ? ' inputmode="numeric" maxlength="6" class="pin"' : '') + '></label>' + mal +
-    '<button class="btn pb" id="bEntrar" type="submit">Entrar</button>' + (l.length ? '<button type="button" class="btn linea pb" id="bVolver">Ver quién más</button>' : '') +
-    (u ? '' : '<button type="button" class="cr-regresa pb" style="align-self:center;margin:6px 0 0" onclick="this.nextElementSibling.hidden=false;this.remove()">Ver la demo</button><div hidden><p class="chico tenue" style="margin:4px 0 10px">Toca quién eres y escribe la contraseña.</p><div class="atajos">' + DEMO_CORREOS.map((c) => '<button type="button" class="pb" data-mail="' + esc(c[1]) + '">' + esc(c[0]) + '</button>').join('') + '</div></div>') + '</form></div>';
-  const P = document.getElementById('pass'), E = document.getElementById('email'), F = document.getElementById('fLogin');
-  document.querySelectorAll('[data-mail]').forEach((b) => b.onclick = () => { E.value = b.dataset.mail; P.focus(); });
+  const otro = l.length ? '<button type="button" class="tb-o" id="bVolver">' + (u ? 'No soy ' + esc(u.n) : 'Ver quién más') + '</button>' : '';
+  $app.innerHTML = '<div class="tb"><form id="fLogin" class="tb-p entra" autocomplete="on">' + tornillos + '<div class="tb-iz">' + logo + relojTb(pin) + '<h1>' + (u ? 'Hola, ' + esc(u.n) : 'Entrada del personal') + '</h1>' + err(pin ? 'Escribe tu PIN' : '') + '</div><div>' +
+    (u ? '<input id="email" name="username" type="hidden" value="' + esc(u.u) + '">' : '<label class="tb-c">Usuario o correo<input id="email" name="username" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required value="' + esc(pre) + '"></label>') +
+    (pin ? '<input id="pass" name="password" type="password" autocomplete="current-password" required inputmode="none" maxlength="6" class="pin" aria-label="Tu PIN"><div class="tk-g">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'b', '0'].map((k) => '<button type="button" class="tecla" data-k="' + k + '"' + (k === 'b' ? ' aria-label="Borrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12 9.500l5 5M17 9.500l-5 5"/></svg>' : '>' + k) + '</button>').join('') + '<button class="tecla ir" id="bEntrar" type="submit">Entrar</button></div>'
+      : '<label class="tb-c">' + (u ? 'Contraseña' : 'PIN o contraseña') + '<input id="pass" name="password" type="password" autocomplete="current-password" required></label><div style="height:14px"></div><button class="tecla ir larga" id="bEntrar" type="submit">Entrar</button>') + otro +
+    (u ? '' : '<button type="button" class="tb-o" onclick="this.nextElementSibling.hidden=false;this.remove()">Ver la demo</button><div hidden><p class="chico" style="margin:14px 0 10px;color:#B9BEC6;font-size:15px">Toca quién eres y escribe la contraseña.</p><div class="atajos">' + DEMO_CORREOS.map((c) => '<button type="button" class="pb" data-mail="' + esc(c[1]) + '">' + esc(c[0]) + '</button>').join('') + '</div></div>') + mueve + '</div></form></div>';
+  const P = document.getElementById('pass'), E = document.getElementById('email'), F = document.getElementById('fLogin'); listoTb();
+  const lleva = () => agujaTb(pin ? P.value.length / 6 : ((E.value.trim() ? .5 : 0) + (P.value ? .5 : 0)));
+  document.querySelectorAll('[data-mail]').forEach((b) => b.onclick = () => { E.value = b.dataset.mail; lleva(); P.focus(); });
   if (document.getElementById('bVolver')) document.getElementById('bVolver').onclick = () => { if (location.search) history.replaceState(null, '', location.pathname); pintarLogin(); };
-  if (u || pre) P.focus(); if (pin) P.oninput = () => { if (/^\d{6}$/.test(P.value)) F.requestSubmit(); };
+  if (u || pre) P.focus(); E.oninput = P.oninput = () => { lleva(); if (pin && /^\d{6}$/.test(P.value)) setTimeout(() => { if (document.contains(P) && /^\d{6}$/.test(P.value)) F.requestSubmit ? F.requestSubmit() : document.getElementById('bEntrar').click(); }, 140); };
+  document.querySelectorAll('[data-k]').forEach((b) => { b.onpointerdown = (e) => { e.preventDefault(); const k = b.dataset.k; if (document.getElementById('bEntrar').disabled) return; b.classList.add('baja'); setTimeout(() => b.classList.remove('baja'), 110); if (navigator.vibrate) navigator.vibrate(12); P.value = k === 'b' ? P.value.slice(0, -1) : (P.value + k).slice(0, 6); P.oninput(); }; b.onclick = (e) => { if (!window.PointerEvent || (e.detail === 0 && !e.pointerType)) b.onpointerdown(e); }; });
   F.onsubmit = async (e) => {
-    e.preventDefault(); const b = document.getElementById('bEntrar'); if (b.disabled) return; b.disabled = true; b.textContent = 'Entrando...';
+    e.preventDefault(); const b = document.getElementById('bEntrar'); if (b.disabled) return; b.disabled = true; estadoTb('busca'); { const t = document.getElementById('tbE'); if (t) { t.className = 'tb-e'; t.textContent = 'Revisando...'; } }
     const us = E.value.trim().toLowerCase(), correo = us.indexOf('@') === -1; let error; LOG = us;
     try { ({ error } = await sb.auth.signInWithPassword({ email: correo ? us + DOMINIO : us, password: correo ? P.value.replace(/\s/g, '') : P.value })); } catch (x) { error = { message: 'network' }; }
     if (error) { LOG = null; pintarLogin(/invalid/i.test(error.message) ? (correo ? 'Ese usuario o PIN no es correcto.' : 'Correo o contraseña incorrectos.') : /ban/i.test(error.message) ? 'Tu acceso está dado de baja. Habla con tu encargado.' : /rate|many/i.test(error.message) ? 'Demasiados intentos. Espera unos minutos.' : sinRed(error) ? 'No hay internet. Intenta otra vez.' : error.message, u ? u.u : false, u ? '' : us); return; }
@@ -1047,7 +1150,8 @@ async function entrar() {
   await demoFresca();
   revisarNuevos();
   suscribir();
-  pintar();
+  if (LOG && document.getElementById('tbR') && !CALMA) { estadoTb('bien'); const t = document.getElementById('tbE'); if (t) t.textContent = 'Adelante, ' + yo.nombre; if (navigator.vibrate) navigator.vibrate(30); await new Promise((ok) => setTimeout(ok, 420)); }
+  abrirDesdeReloj(pintar);
   recordarQuien();
   avRevisar(); avDesbloquear(); puRevisar();
   const pm = new URLSearchParams(location.search).get('mesa'); if (pm || location.search) history.replaceState(null, '', location.pathname); abrirDeAviso(pm);
@@ -1311,6 +1415,7 @@ function pintar() {
       '<div class="yo"><span id="conexion" class="conexion' + (S.conectado ? '' : ' mal') + '" title="' + (S.conectado ? 'En vivo' : 'Sin conexión') + '"></span><span>' + esc(S.yo.nombre) + '</span>' + '<button class="pb campana' + (AV.on ? '' : ' off') + '" aria-label="Avisos' + (AV.on ? '' : ', sonido apagado') + '" onclick="hojaAvisos()">' + (AV.on ? ICO_PL.campana : ICO_PL.muda) + '</button>' + (esJefe ? '<button class="pb engrane" aria-pressed="' + (S.tab === 'config') + '" aria-label="Configuración" onclick="irTab(\'config\')">' + ICO_PL.engrane + '<em>Configuración</em></button>' : '') + '<button class="pb" onclick="salir()">Salir</button></div>' +
     '</header><main>' + cuerpo + '</main>';
   window.scrollTo(0, y);
+  if (S.llega) { const v = S.deja, d = S.desde, abre = $app.classList.contains('abre'); S.deja = S.desde = null; animaVista(v, y, abre ? 0 : S.llega); S.llega = 0; const b = document.querySelector('.tabs button[aria-current="page"]'); if (b && d && b.animate && !abre) { const n = b.getBoundingClientRect(); if (n.width && d.width) { const c = document.createElement('i'); c.className = 'corre'; b.classList.add('va'); c.style.background = innerWidth > 760 ? 'var(--hundido)' : 'rgba(249,115,22,.14)'; b.style.background = 'transparent'; b.appendChild(c); const A = c.animate([{ transform: 'translateX(' + (d.left - n.left) + 'px) scaleX(' + d.width / n.width + ')', transformOrigin: '0 50%' }, { transform: 'none', transformOrigin: '0 50%' }], { duration: 340, easing: 'cubic-bezier(.23,1,.32,1)' }); A.onfinish = () => { c.remove(); b.style.background = ''; b.classList.remove('va'); }; } } }
   if (S.tab === 'config') cfgAbrir();
 }
 const ICO_TAB = {
@@ -1328,7 +1433,9 @@ function pintarConexion() { const c = document.getElementById('conexion'); if (c
 function irTab(t) {
   if (S.tab === 'config' && t !== 'config' && cfgSucio()) { cfgPreguntar(() => irTab(t)); return; }
   if (S.tab === 'config' && t !== 'config') { PL = null; if (MN) mnTirarFotos(); MN = null; PE = null; }
-  const rp = document.getElementById('rp'); if (rp) rp.id = ''; const iv = document.getElementById('iv'); if (iv) iv.id = ''; const rv = document.getElementById('rv'); if (rv) { rv.id = ''; const x = document.getElementById('rvD'); if (x) x.id = ''; } if (t !== 'reservas') { RV.q = ''; RV.todas = null; } const mo = document.getElementById('mo'); if (mo) { mo.id = ''; mo.innerHTML = ''; } if (t === 'inventario' && IV.d) ivCargar(); if (t !== 'reservas' && RV.dia) { RV.dia = null; rvTraer(); } S.tab = t; pintar(); window.scrollTo(0, 0);
+  const rp = document.getElementById('rp'); if (rp) rp.id = ''; const iv = document.getElementById('iv'); if (iv) iv.id = ''; const rv = document.getElementById('rv'); if (rv) { rv.id = ''; const x = document.getElementById('rvD'); if (x) x.id = ''; } if (t !== 'reservas') { RV.q = ''; RV.todas = null; } const mo = document.getElementById('mo'); if (mo) { mo.id = ''; mo.innerHTML = ''; } if (t === 'inventario' && IV.d) ivCargar(); if (t !== 'reservas' && RV.dia) { RV.dia = null; rvTraer(); } const de = S.tab, orden = [...document.querySelectorAll('.tabs [data-t]')].map((b) => b.dataset.t), dir = de === t ? 0 : (orden.indexOf(t) < 0 ? 99 : orden.indexOf(t)) > (orden.indexOf(de) < 0 ? 99 : orden.indexOf(de)) ? 1 : -1;
+  if (dir && !CALMA) { const m = $app.querySelector('main'), a = document.querySelector('.tabs button[aria-current="page"]'); S.deja = m ? { n: m, top: m.getBoundingClientRect().top } : null; S.desde = a ? a.getBoundingClientRect() : null; S.llega = dir; }
+  TOCANDO = false; S.tab = t; pintar(); S.llega = 0; window.scrollTo(0, 0);
 }
 
 function reloj(desde) {
@@ -2699,15 +2806,16 @@ function hojaMesa(mesaId) {
   if (alto) document.querySelector('.hoja').scrollTop = alto;
 }
 function abrirHoja(html) {
+  const habia = Boolean(document.querySelector('.hoja-fondo'));
   document.querySelectorAll('.hoja-fondo').forEach((n) => n.remove());
   const f = document.createElement('div');
-  f.className = 'hoja-fondo';
+  f.className = 'hoja-fondo' + (habia ? ' ya' : '');
   f.innerHTML = '<div class="hoja" role="dialog" aria-modal="true"><div class="jalador" aria-hidden="true"></div>' + html + '</div>';
   f.addEventListener('click', (e) => { if (e.target === f && !f.dataset.fija) cerrarHoja(); });
   document.body.appendChild(f);
 }
 function fijarHoja() { const f = document.querySelector('.hoja-fondo'); if (f) f.dataset.fija = '1'; }  // un toque afuera no la cierra
-function cerrarHoja() { S.hojaMesa = null; TOMA = null; document.querySelectorAll('.hoja-fondo').forEach((n) => n.remove()); }
+function cerrarHoja() { S.hojaMesa = null; TOMA = null; document.querySelectorAll('.hoja-fondo').forEach((n) => { if (CALMA) { n.remove(); return; } n.className = 'hoja-sale'; n.setAttribute('aria-hidden', 'true'); n.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id')); n.querySelectorAll('.hoja').forEach((x) => { x.removeAttribute('role'); }); setTimeout(() => n.remove(), 195); }); }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('.hoja-fondo[data-fija]')) cerrarHoja(); });
 
 // Relojes y respaldo: repinta cada 20 s; recarga completa cada 60 s por si se perdio un aviso en vivo
