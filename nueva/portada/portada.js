@@ -24,7 +24,7 @@ async function iniciar() {
   const lienzo = (w, h, f, rgb = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (rgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   let sem = 7; const az = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
   await Promise.race([Promise.all([document.fonts.load('800 extra-condensed 100px "Saira"'), document.fonts.load('600 40px "Saira"')]), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
-  const foto = async (n) => { const t = await new THREE.TextureLoader().loadAsync('portada/' + n + '.webp'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const foto = async (n) => { const t = await new THREE.TextureLoader().loadAsync('portada/' + n + '.webp?v=1224e'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   const [logo, tMuro, tTa, tAu, tFr, tRe, tMe, bAuto] = await Promise.all([fetch('portada/logo.json').then((r) => r.json()), foto('muro'), foto('taller-fondo'), foto('taller-auto'), foto('taller-freno'), foto('resta-fondo'), foto('resta-mesa'), fetch('portada/auto.bin').then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).catch(() => null)]);
 
   // luz de estudio para el metal

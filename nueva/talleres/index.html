@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
 <meta name="robots" content="noindex">
+<meta charset="utf-8">
 <title>Paddok para talleres de hojalatería y pintura</title>
 <meta name="description" content="Cada carro, cada pieza y cada técnico en una sola pantalla. Paddok avanza los carros, arma la agenda y te avisa cuando algo se detiene.">
 <meta property="og:title" content="Paddok CC · Tu taller se mueve solo"><meta property="og:description" content="El sistema empuja al taller, no el taller al sistema. Pide tu demo por WhatsApp."><meta property="og:type" content="website">
@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0b0d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@62..100,400..800&display=swap">
-<link rel="preload" as="image" href="secuencia/000.webp" fetchpriority="high">
+<link rel="preload" as="image" href="secuencia/g000.webp?v=2" media="(min-width:600px) and (min-height:600px)" fetchpriority="high">
 <style>
 :root{color-scheme:dark;--n:#f97316;--m:max(3.2vw,20px,env(safe-area-inset-left))}
 @view-transition{navigation:auto}
@@ -29,7 +29,7 @@ header>a:first-child{transition:opacity .25s}.enmas header>a:first-child{opacity
 #toma{height:620svh;position:relative}
 #fijo{position:sticky;top:0;height:100svh;overflow:hidden;background:#0a0b0d}
 #cuadro{position:absolute;inset:0;width:100%;height:100%;display:block}
-#fijo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,11,13,.72),rgba(10,11,13,0) 46%),linear-gradient(0deg,rgba(10,11,13,.8),rgba(10,11,13,0) 34%)}
+#fijo::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 30% at 8% 84%,rgba(10,11,13,.86),rgba(10,11,13,0)),radial-gradient(58% 46% at 14% 14%,rgba(10,11,13,.72),rgba(10,11,13,0)),linear-gradient(0deg,rgba(10,11,13,.78),rgba(10,11,13,0) 26%)}
 #fijo h1{position:absolute;z-index:2;left:var(--m);top:max(12svh,84px);font-size:min(12.1vw,30svh);line-height:.86;white-space:nowrap}
 
 .paso{position:absolute;z-index:2;left:var(--m);bottom:calc(max(5svh,24px) + 78px);width:min(34vw,520px)}
@@ -42,6 +42,37 @@ header>a:first-child{transition:opacity .25s}.enmas header>a:first-child{opacity
 #etapas li::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;border-radius:4px;background:#050607;box-shadow:inset 0 2px 4px #000,0 1px 0 rgba(255,255,255,.14)}
 #etapas li::after{content:"";position:absolute;top:1px;left:1px;right:1px;height:6px;border-radius:3px;background:linear-gradient(#ffb36b,#f97316 55%,#d95b06);box-shadow:0 0 12px rgba(249,115,22,.55);transform:scaleX(var(--k,0));transform-origin:0 50%}
 #etapas li.va{color:#fff}#etapas li.ya{color:#c9ced5}
+/* avisos de la app junto al carro */
+.av{position:absolute;z-index:2;right:var(--m);bottom:calc(max(5svh,24px) + 84px);width:min(360px,30vw);display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;color:#C9CED5;font-size:16px;line-height:1.3;background:linear-gradient(170deg,rgba(52,57,65,.94),rgba(24,27,31,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 #000,0 24px 44px rgba(0,0,0,.6)}
+.av b{display:block;color:#fff;font-size:20px;font-weight:700;font-stretch:80%;line-height:1.1}.av .fi{flex:none;width:52px;height:52px;border-radius:13px;display:grid;place-items:center;background:#0b0d0f;box-shadow:inset 0 3px 8px #000,0 1px 0 rgba(255,255,255,.16);font:700 19px/1 Saira;color:#FFA95C}.av .fi.v{color:#5BF0B5;text-shadow:0 0 12px #10B981}.av .fi svg{width:30px;height:30px}
+/* asi funciona: las tres pantallas de verdad, trabajando juntas */
+#como{overflow:hidden;padding-top:88px;padding-bottom:88px;background:radial-gradient(90% 60% at 62% 46%,rgba(156,199,232,.13),rgba(156,199,232,0) 70%),#0a0b0d}
+.mesa{--e:cubic-bezier(.23,1,.32,1);position:relative;display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) minmax(0,270px);gap:clamp(16px,2.2vw,34px);align-items:center;margin-top:40px}
+.quien{margin:0 0 14px;font-size:22px;font-weight:700;font-stretch:80%;line-height:1.1;color:#8d949c;text-align:center;transition:color .3s}.ap.on .quien{color:#fff}
+.tel,.mon{position:relative;background:linear-gradient(150deg,#5b626b,#23272c 22%,#15171a 70%,#454b53);box-shadow:inset 0 0 0 1px #000,0 40px 70px rgba(0,0,0,.65);transition:box-shadow .4s}
+.tel{border-radius:40px;padding:9px}.mon{border-radius:20px;padding:11px}.ap.on .tel,.ap.on .mon{box-shadow:inset 0 0 0 1px #000,0 0 0 2px rgba(249,115,22,.85),0 0 60px rgba(249,115,22,.2),0 40px 70px rgba(0,0,0,.65)}
+.pan{position:relative;overflow:hidden;background:#0c0d0f;color:#EDEDED;font-size:14px;line-height:1.3;user-select:none}.tel .pan{border-radius:32px;padding:34px 13px 16px;min-height:470px;display:flex;flex-direction:column}.tel .pan::before{content:"";position:absolute;top:9px;left:50%;width:74px;height:18px;margin-left:-37px;border-radius:10px;background:#000}.mon .pan{border-radius:11px;padding:14px}
+.pl{border-radius:14px;background:linear-gradient(172deg,#2a2e34,#1d2024 46%,#17191c);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.5),0 10px 18px -8px rgba(0,0,0,.75)}
+.cj{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:82px;padding-top:9px;border-radius:10px;overflow:hidden;background:radial-gradient(70% 80% at 50% 0,rgba(190,222,248,.2),rgba(190,222,248,0) 74%),linear-gradient(#15181c,#0c0e10);box-shadow:inset 0 2px 7px rgba(0,0,0,.75)}.cj::before{content:"";position:absolute;left:14%;right:14%;top:6px;height:2px;border-radius:2px;background:#F4FAFF;box-shadow:0 0 9px 1px rgba(190,222,248,.85),0 6px 26px 7px rgba(156,199,232,.22)}
+.pg{position:relative;padding:8px 16px 7px;border-radius:8px;white-space:nowrap;font:800 22px/1 Saira;font-stretch:82%;letter-spacing:.035em;color:#15181b;text-shadow:0 1px 0 #fff,0 -1px 1px rgba(0,0,0,.35);background:radial-gradient(circle at 7px 50%,#596069 0 1.7px,#c9ced4 2px 3px,transparent 3.4px),radial-gradient(circle at calc(100% - 7px) 50%,#596069 0 1.7px,#c9ced4 2px 3px,transparent 3.4px),linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 60%),linear-gradient(#f6f8f9,#cfd5db);box-shadow:inset 0 0 0 1px #7f878f,inset 0 0 0 3px #eef1f3,inset 0 0 0 4px #a6adb5,0 5px 9px rgba(0,0,0,.65)}
+.pin{flex:none;width:44px;border-radius:5px;overflow:hidden;background:#f3f1ec;box-shadow:0 5px 9px rgba(0,0,0,.65)}.pin i{display:block;height:30px;background:linear-gradient(125deg,rgba(255,255,255,.75),rgba(255,255,255,0) 34%,rgba(255,255,255,0) 58%,rgba(255,255,255,.22) 60%,rgba(0,0,0,.24)),var(--pin)}.pin b{display:block;padding:2px 2px 3px;font:600 11px/1.1 Saira;font-stretch:75%;text-align:center;color:#33383e}
+.tg{display:inline-block;padding:4px 7px;border-radius:6px;font:700 13px/1 Saira;color:#2a1002;background:linear-gradient(#FFA95C,#F97316);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.cj u{position:absolute;right:7px;top:13px;padding:3px 7px;border-radius:6px;font:700 12px/1.1 Saira;color:#2a1002;text-decoration:none;background:linear-gradient(#FFA95C,#F97316)}
+.nv{font-size:21px;font-weight:700;font-stretch:80%;line-height:1.1;color:#fff}.px{display:inline-block;padding:3px 7px;border-radius:5px;font-weight:700;font-size:13px;color:#17191c;background:linear-gradient(#fff,#dfe3e7);box-shadow:inset 0 0 0 1px #8f969e}.gr{color:#9aa1a9}
+.tb{height:9px;border-radius:5px;background:#050607;box-shadow:inset 0 2px 4px #000,0 1px 0 rgba(255,255,255,.13);overflow:hidden}.tb i{display:block;height:100%;border-radius:5px;background:linear-gradient(#ffb572,#f97316 55%,#d95b06);transform-origin:0 50%;transition:transform .7s var(--e)}
+#pide{width:100%;min-height:62px;padding:8px 10px;margin-top:auto;font-size:17px;border-radius:14px;flex-direction:column;gap:3px}#pide small{font-size:14px;font-weight:500}#pide:disabled{opacity:1;color:#FBE3C4;background:linear-gradient(#5d4113,#3b2808);box-shadow:inset 0 3px 7px rgba(0,0,0,.5);cursor:default}#pide:disabled.ok{color:#CFFBE7;background:linear-gradient(#1f5a45,#123629)}
+.llama{animation:llama 1.7s ease-out infinite}@keyframes llama{0%{outline:2px solid rgba(249,115,22,.9);outline-offset:0}80%,100%{outline:2px solid rgba(249,115,22,0);outline-offset:14px}}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 6px 9px;margin-bottom:12px}.rel>div{text-align:center;font-size:14px;font-weight:600;font-stretch:85%;color:#fff}.rel span{position:relative;display:block;width:min(100%,104px);aspect-ratio:1;margin:0 auto 6px;border-radius:50%;background:conic-gradient(from 210deg,#eef1f4,#868d96 18%,#dfe3e8 32%,#5f666e 50%,#d9dee3 66%,#7b828b 84%,#eef1f4)}.rel svg{position:absolute;inset:0;width:100%;height:100%}.rel .ag{transform-origin:100px 100px;transition:transform .8s cubic-bezier(.3,1.35,.5,1)}.rel b{position:absolute;left:0;right:0;bottom:11%;font-size:18px;line-height:1;color:#fff}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:236px}.cl{border-radius:12px;padding:0 6px 6px;background:#121417;box-shadow:inset 0 8px 20px rgba(0,0,0,.5)}.cl h4{position:relative;margin:0 -6px 11px;padding:9px 8px 10px;min-height:52px;border-radius:12px 12px 4px 4px;font-size:15px;font-weight:700;font-stretch:76%;line-height:1.05;color:#fff;background:linear-gradient(#33373d,#1f2226);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);display:flex;align-items:center}.cl h4::after{content:"";position:absolute;left:9px;right:9px;bottom:-1px;height:3px;border-radius:2px;background:#FF8A2B;box-shadow:0 0 8px #FF6A00,0 0 18px #FF6A00}.cl:last-child h4::after{background:#5BF0B5;box-shadow:0 0 8px #10B981,0 0 18px #10B981}
+.tc{position:relative;padding:6px;margin-bottom:7px}.tc .cj{height:46px;gap:5px;padding-top:6px}.tc .cj::before{top:4px}.tc .pg{font-size:13.5px;padding:5px 9px 4px;border-radius:5px;letter-spacing:.01em;font-stretch:75%;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 60%),linear-gradient(#f6f8f9,#cfd5db);box-shadow:inset 0 0 0 1px #7f878f,inset 0 0 0 2px #eef1f3,0 3px 6px rgba(0,0,0,.6)}.tc .pin{width:19px;border-radius:3px}.tc .pin i{height:22px}.tc .pin b{display:none}.tc .n{margin-top:6px;font-size:15px;font-weight:700;font-stretch:78%;line-height:1.1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tc .g{font-size:13px;font-stretch:85%;color:#9aa1a9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tc.yo{z-index:3;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 2px #F97316,0 0 26px rgba(249,115,22,.35)}.tc.otro{opacity:.62}
+.val{position:absolute;z-index:5;left:50%;bottom:16px;display:flex;align-items:center;gap:14px;padding:11px 12px 13px 16px;border-radius:15px;white-space:nowrap;font-size:15px;transform:translate(-50%,24px);opacity:0;visibility:hidden;transition:transform .35s var(--e),opacity .25s,visibility 0s .35s;background:linear-gradient(170deg,#3a3f47,#1f2226);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 22px 40px rgba(0,0,0,.7)}.val.si{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s var(--e),opacity .2s}.val b{display:block;color:#fff}.val em{flex:none;font-style:normal;padding:11px 15px;border-radius:11px;font-weight:700;color:#1a0b02;background:linear-gradient(#ffa24f,#f97316 60%,#e5670e);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #8a3a05;transition:transform .1s,box-shadow .1s}.val em.ap2{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
+.ets{list-style:none;margin:12px 0 0;display:grid;gap:7px}.ets li{display:flex;align-items:center;gap:10px;font-size:15px;color:#767d85;transition:color .3s}.ets li::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:#050607;box-shadow:inset 0 2px 3px #000,0 0 0 1px rgba(255,255,255,.16);transition:background .3s,box-shadow .3s}.ets .ya{color:#c9ced5}.ets .ya::before{background:#34D399;box-shadow:0 0 9px rgba(52,211,153,.7)}.ets .va{color:#fff;font-weight:600}.ets .va::before{background:#F97316;box-shadow:0 0 11px #FF6A00}
+.cab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px max(4vw,30px);align-items:end}.narra{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:68px;justify-content:flex-end}.narra p{font-size:clamp(20px,1.7vw,25px);line-height:1.32;font-weight:500;color:#fff;text-wrap:balance;max-width:26em}.narra button{min-height:46px;padding:0 18px;border:0;border-radius:12px;font:600 16px Saira;color:#E4E7EA;cursor:pointer;background:linear-gradient(#464b53,#30343a 55%,#282b30);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 3px 0 #101214,0 6px 9px rgba(0,0,0,.4)}.narra button:active{transform:translateY(2px)}
+.pulso{position:absolute;z-index:6;left:0;top:0;width:16px;height:16px;margin:-8px;border-radius:50%;background:#FFC08A;box-shadow:0 0 14px 5px #FF7A1A,0 0 44px 14px rgba(255,106,0,.5);opacity:0;pointer-events:none}
+@media(max-width:1100px) and (min-width:761px){.mesa{grid-template-columns:minmax(0,230px) minmax(0,1fr)}.mesa .ap:nth-child(3){display:none}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cl:nth-child(-n+0){display:none}}
+@media(max-width:760px){.av{right:var(--m);left:var(--m);bottom:auto;top:max(11svh,82px);width:auto;padding:11px 13px}
+ #como{padding-left:0;padding-right:0}.cab{display:block;padding:0 var(--m)}.mesa{display:flex;gap:0;margin-top:20px;align-items:flex-start;transition:transform .55s cubic-bezier(.77,0,.175,1);will-change:transform}.ap{flex:0 0 100%;padding:0 max(16px,calc((100% - 330px)/2))}.ap.tab{padding:0 12px}#como{position:relative;padding-top:78px}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.mon .pan{padding:10px 9px 92px}.cl{display:none}.cl.ve{display:block}.cols{min-height:220px}.rel{padding:8px 6px 7px;margin-bottom:9px}.rel span{width:62px;margin-bottom:4px}.rel b{font-size:13px}.rel>div{font-size:13px}.val{left:9px;right:9px;bottom:10px;justify-content:space-between;white-space:normal;line-height:1.25;transform:translateY(24px)}.val.si{transform:none}.narra{margin-top:12px;min-height:84px;justify-content:flex-start}#otra{position:absolute;z-index:7;left:50%;bottom:26px;transform:translateX(-50%);white-space:nowrap}.quien{font-size:21px;margin-bottom:11px}.tel .pan{min-height:430px}.pulso{display:none}}
+.quieto .llama{animation:none}
 /* resto */
 .h{padding:max(13svh,96px) max(var(--m),calc((100% - 1240px)/2))}
 .h h2{font-size:clamp(48px,6.6vw,104px);line-height:.88}.h>p,.h .baja{margin-top:18px;max-width:34em;font-size:clamp(19px,1.5vw,22px)}
@@ -57,7 +88,7 @@ header>a:first-child{transition:opacity .25s}.enmas header>a:first-child{opacity
 details{border-top:1px solid #ffffff24}details:last-of-type{border-bottom:1px solid #ffffff24}#pre h2{margin-bottom:34px}summary::marker{color:var(--n)}summary{min-height:64px;padding:18px 0;font-size:clamp(21px,2vw,28px);font-weight:600;color:#fff;cursor:pointer;line-height:1.25}details p{margin:0 0 24px;max-width:38em}
 .fin .btn{margin-top:30px}.fin nav{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:60px}.fin nav a{min-height:44px;display:inline-flex;align-items:center}.fin .cred{font-size:14px;color:#8d949c;max-width:60em;margin-top:26px}.adentro p+p{color:#fff;font-weight:600}
 #mover{display:none}.quieto #mover{display:inline-flex}
-.quieto #toma{height:auto}.quieto #fijo{position:relative;height:auto;min-height:100svh;padding:0 var(--m) 120px}.quieto #fijo h1,.quieto .paso{position:relative;left:0;top:0;bottom:auto;width:auto;max-width:640px}.quieto #fijo h1{padding-top:100px;margin-bottom:46svh}.quieto #cuadro{height:100svh}.quieto .paso{margin-top:40px}.quieto #fijo::after{display:none}
+.quieto #toma{height:auto}.quieto #fijo{position:relative;height:auto;min-height:100svh;padding:0 var(--m) 120px}.quieto #fijo h1,.quieto .paso{position:relative;left:0;top:0;bottom:auto;width:auto;max-width:640px}.quieto #fijo h1{padding-top:100px;margin-bottom:46svh}.quieto #cuadro{height:100svh}.quieto .paso{margin-top:40px}.quieto .av{display:none}.quieto #fijo::after{display:none}
 @media(max-width:760px){
  body{font-size:18px}header img{width:138px}
  #fijo::after{background:linear-gradient(0deg,rgba(10,11,13,.9) 14%,rgba(10,11,13,0) 46%)}
@@ -74,6 +105,9 @@ details{border-top:1px solid #ffffff24}details:last-of-type{border-bottom:1px so
 <section id="toma"><div id="fijo"><canvas id="cuadro" role="img" aria-label="Un auto clásico llega en primario gris, se pinta de naranja y queda pulido"></canvas>
 <h1 data-a="0" data-b=".13"><span>Tu taller</span> <span>se mueve solo</span></h1>
 <div class="paso" data-a="0" data-b=".13"><p>Cada carro, cada pieza y cada técnico en una sola pantalla. Tú solo decides.</p><button class="btn" id="mover" type="button">Ver con movimiento</button></div>
+<div class="av" data-a=".2" data-b=".37"><span class="fi">P05</span><span><b>Calidad solicitada</b>Carlos Mendoza, hace un momento</span></div>
+<div class="av" data-a=".44" data-b=".61"><span class="fi v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg></span><span><b>Pasó a preparación y pintura</b>Lo toma Luis Hernández</span></div>
+<div class="av" data-a=".68" data-b=".82"><span class="fi">15</span><span><b>Carros en piso</b>2 listos para entrega, ninguno detenido</span></div>
 <div class="paso" data-a=".17" data-b=".37"><h2>El técnico acerca el celular</h2><p>Cada carro trae su etiqueta en el piso. Un toque y reporta, sube fotos o pide calidad.</p></div>
 <div class="paso" data-a=".41" data-b=".61"><h2>El carro avanza solo</h2><p>Paddok valida, lo pasa a la siguiente etapa y le asigna técnico.</p></div>
 <div class="paso" data-a=".65" data-b=".82"><h2>Tú lo ves todo en vivo</h2><p>Los indicadores se encienden solos cuando algo necesita tu atención.</p></div>
@@ -84,9 +118,15 @@ details{border-top:1px solid #ffffff24}details:last-of-type{border-bottom:1px so
 <div id="mas">
 <section class="h"><h2>¿Te suena?</h2><p>Lo que pasa en casi todos los talleres, todos los días.</p><ul class="quejas"><li><b>«¿Ya está mi carro?»</b><span>El teléfono no para. Alguien tiene que dejar lo que hace para ir a ver en qué va cada carro.</span></li><li><b>La pieza llegó y nadie avisó</b><span>El carro se queda días esperando porque nadie se acordó de citar al cliente.</span></li><li><b>La queja llegó a la aseguradora</b><span>El cliente se quejó, nadie lo atendió a tiempo y te enteras cuando te habla el supervisor.</span></li></ul></section>
 <section class="h empuja"><h2>El sistema empuja al taller, no el taller al sistema</h2><p>Nadie tiene que acordarse de capturar, mover o avisar. Paddok lo hace, y tu gente se dedica a reparar carros.</p></section>
-<section class="h"><h2>Todo el piso en una pantalla</h2><p>Cada carro en su etapa, con sus días y su semáforo.</p><div class="pant"><img src="assets/tablero.webp" alt="Tablero en vivo de Paddok con los carros del taller por etapa" width="910" height="648" loading="lazy"></div></section>
+<section class="h" id="como"><div class="cab"><h2>Así se mueve un carro</h2><div class="narra" aria-live="polite"><p id="nar"></p><button type="button" id="otra" hidden>Ver otra vez</button></div></div>
+<div class="mesa" id="mesa">
+<div class="ap" data-ap="0"><p class="quien">El técnico, en el piso</p><div class="tel"><div class="pan"><p class="gr" style="font-size:16px">Hola, <b style="color:#fff" id="tNom">Carlos Mendoza</b></p><div class="pl" style="padding:10px;margin:12px 0 14px"><div class="cj" data-auto></div><p class="nv" style="margin-top:10px">Nissan Versa 2022</p><p style="margin:7px 0 11px"><span class="tg">P05</span> <span class="gr" id="tEt"></span></p><div class="tb"><i id="tB"></i></div></div><p class="gr" style="margin-bottom:14px">Trabajo: <span style="color:#EDEDED">fascia delantera y cofre</span></p><button class="btn" id="pide" type="button"><span id="pT">Pedir calidad</span><small id="pS"></small></button></div></div></div>
+<div class="ap tab" data-ap="1"><p class="quien">Oficina, en la pantalla del taller</p><div class="mon"><div class="pan"><div class="pl rel" id="rel"></div><div class="cols" id="cols"></div><div class="val" id="val"><span><b>Calidad por validar</b><span class="gr" id="vT"></span></span><em id="vB">Validar</em></div></div></div></div>
+<div class="ap" data-ap="2"><p class="quien">Tu cliente, con su llavero</p><div class="tel"><div class="pan"><p class="gr" style="font-size:16px">Taller Demo</p><p class="nv" style="margin:3px 0 11px;font-size:25px" id="cT"></p><div class="cj" data-auto style="height:96px"></div><div class="tb" style="margin-top:14px"><i id="cB"></i></div><ol class="ets" id="ets"></ol><p class="gr" style="margin-top:auto;padding-top:14px">Entrega prometida: <b style="color:#fff">sábado</b></p></div></div></div>
+<i class="pulso" id="pulso"></i></div></section>
+<section class="h"><h2>Todo el piso en una pantalla</h2><p>Cada carro en su etapa, con sus días y su semáforo.</p><div class="pant"><img src="assets/tablero2.webp" alt="Tablero en vivo de Paddok con los carros del taller por etapa" width="1600" height="960" loading="lazy"></div></section>
 <section class="h claro"><h2>Lo que otros sistemas no hacen</h2><p>Los demás te ayudan a cobrar. Paddok te ayuda a sacar los carros.</p><div class="fils"><div class="fil"><b>La agenda se arma sola</b><span>Llega la última pieza y el carro pasa a cita, respetando tu tope del día. Si el cliente no llega, sube el siguiente.</span></div><div class="fil"><b>Alertas desde el piso</b><span>Pieza incorrecta, daño oculto o falta de material: oficina se entera al instante y sabes cuánto tiempo se perdió.</span></div><div class="fil"><b>Tiempos y promesa reales</b><span>Cada carro tiene su tiempo objetivo y su fecha estimada. Te avisa cuando una promesa está en riesgo.</span></div><div class="fil"><b>Bonos calculados solos</b><span>Cada semana llega el corte con lo que hizo cada técnico. Sin cuentas a mano ni discusiones.</span></div></div></section>
-<section class="h dos"><div><h2>Tu taller en el bolsillo de tu cliente</h2><p class="baja">Le entregas un llavero con la marca de tu taller. Lo acerca a su celular y ve cómo va su carro, con fotos. Y no se acaba al entregar.</p><ul><li><b>Reseñas en Google con un toque</b>Y si algo salió mal, pueden decírtelo directo a ti.</li><li><b>Garantía a la mano</b>Reporta con fotos y tú decides con un toque.</li><li><b>Siempre regresa contigo</b>Su historial y tu WhatsApp, colgados con sus llaves.</li></ul></div><div class="tels"><img src="assets/llavero-app.webp" alt="Pantalla del llavero digital con el avance de la reparación" width="535" height="1080" loading="lazy"><img src="assets/tecnico-app.webp" alt="Pantalla del técnico con botones para reportar desde el piso" width="535" height="1070" loading="lazy"></div></section>
+<section class="h dos"><div><h2>Tu taller en el bolsillo de tu cliente</h2><p class="baja">Le entregas un llavero con la marca de tu taller. Lo acerca a su celular y ve cómo va su carro, con fotos. Y no se acaba al entregar.</p><ul><li><b>Reseñas en Google con un toque</b>Y si algo salió mal, pueden decírtelo directo a ti.</li><li><b>Garantía a la mano</b>Reporta con fotos y tú decides con un toque.</li><li><b>Siempre regresa contigo</b>Su historial y tu WhatsApp, colgados con sus llaves.</li></ul></div><div class="tels"><img src="assets/llavero2.webp" alt="Pantalla del llavero digital con el avance de la reparación" width="535" height="1080" loading="lazy"><img src="assets/tecnico2.webp" alt="Pantalla del técnico con botones para reportar desde el piso" width="535" height="1080" loading="lazy"></div></section>
 <section class="h claro dos"><div><h2>Hardware con la marca de tu taller</h2><p class="baja">Etiquetas para cada carro, llaveros para tus clientes y stands de reseñas para tu mostrador. Diseñados e impresos para tu taller, listos para usar.</p><img class="llav" src="assets/llaveros.webp" alt="Llaveros NFC hexagonales con el logo del taller y el código del cliente" width="1200" height="442" loading="lazy"></div><img class="tag" src="assets/tag.webp" alt="Etiqueta P01 de Paddok con chip NFC y código QR" width="700" height="860" loading="lazy"></section>
 <section class="h empuja gar"><h2>Garantía de 90 días</h2><p>Antes de instalar medimos contigo días por carro, quejas y carros detenidos. A los 90 días comparamos. Si lo usaron y los números no mejoraron, te regresamos tus mensualidades.</p></section>
 <section class="h" id="pre"><h2>Lo que seguro te preguntas</h2>
@@ -99,18 +139,79 @@ details{border-top:1px solid #ffffff24}details:last-of-type{border-bottom:1px so
 </div>
 <script>
 (() => {
-  const N = 64, raiz = document.documentElement, T = document.getElementById('toma'), cv = document.getElementById('cuadro'), g = cv.getContext('2d', { alpha: false }), im = new Array(N), listo = new Array(N).fill(false), et = [...document.querySelectorAll('#etapas li')], tx = [...document.querySelectorAll('[data-a]')].map((n) => ({ n, a: +n.dataset.a, b: +n.dataset.b, v: -1 }));
+    const PINTURAS_ = [[/blanc|perla/, '#E9ECEF'], [/negr/, '#1D2024'], [/plata|platead/, '#B4BBC3'], [/gris|grafito|acero/, '#717880'], [/vino|guinda|tinto|borgo/, '#6B1426'], [/roj/, '#B5161D'], [/azul/, '#1E53A6'], [/verde/, '#2B6B49'], [/amarill/, '#E8B21A'], [/naranja|cobre/, '#E8620E'], [/dorad|oro|champ/, '#B99A5B'], [/caf|marr|chocolate|bronce/, '#5B3A26'], [/beige|arena|crema/, '#CDBFA4'], [/morad|lila|violeta/, '#5A3A86']];
+    function pinturaAuto_(o) {
+      const t = (String((o && o.Color) || '') + ' ' + String((o && o.Vehiculo) || '')).toLowerCase();
+      for (let i = 0; i < PINTURAS_.length; i++) if (PINTURAS_[i][0].test(t)) return PINTURAS_[i][1];
+      return '#59616A';
+    }
+    function medidor_(va, tope, color) {
+      const k = Math.min(1, Math.max(0, Number(va) || 0) / Math.max(1, tope)), A = -130, B = 260, rad = function (g) { return (g - 90) * Math.PI / 180; };
+      let m = '';
+      for (let i = 0; i <= 20; i++) {
+        const g = rad(A + B * i / 20), g5 = i % 5 === 0, r1 = g5 ? 60 : 67, enc = va > 0 && i / 20 <= k + 0.001;
+        m += '<line x1="' + (100 + r1 * Math.cos(g)).toFixed(1) + '" y1="' + (100 + r1 * Math.sin(g)).toFixed(1) + '" x2="' + (100 + 76 * Math.cos(g)).toFixed(1) + '" y2="' + (100 + 76 * Math.sin(g)).toFixed(1) + '" stroke="' + (enc ? color : '#5c636b') + '" stroke-width="' + (g5 ? 3.4 : 1.8) + '" stroke-linecap="round"/>';
+      }
+      return '<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="mdCara" cx=".5" cy=".36" r=".7"><stop offset="0" stop-color="#2b2f35"/><stop offset=".65" stop-color="#121417"/><stop offset="1" stop-color="#060708"/></radialGradient><radialGradient id="mdEje" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#eef1f4"/><stop offset=".5" stop-color="#7d848c"/><stop offset="1" stop-color="#24272b"/></radialGradient><linearGradient id="mdVid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>' +
+        '<circle cx="100" cy="100" r="90" fill="#050607"/><circle cx="100" cy="100" r="86" fill="url(#mdCara)"/>' + m +
+        '<g class="ag" style="transform:rotate(' + (A + B * k).toFixed(1) + 'deg)"><path d="M100 34l3.4 70h-6.8z" fill="#FF6A13"/><path d="M96.500 104h7l1.500 16h-10z" fill="#A83E05"/></g><circle cx="100" cy="100" r="11" fill="url(#mdEje)" stroke="#000"/>' +
+        '<path d="M18 86a83 83 0 0 1 164 0C158 70 130 65 100 65s-58 5-82 21z" fill="url(#mdVid)"/></svg>';
+    }
+
+  const $ = (i) => document.getElementById(i), M = $('mesa'), ETS = ['Hojalatería', 'Preparación y pintura', 'Pulido y detallado', 'Listo para entrega'], TEC = ['Carlos Mendoza', 'Luis Hernández', 'Sofía Herrera', ''], ap = [...document.querySelectorAll('.ap')], calmo = () => document.documentElement.classList.contains('quieto');
+  const yo = ['RTX-412-A', 'Rojo'], otros = [['Kia Rio 2023', 'Azul', 'QWE-117-H', 'Marco Ruiz'], ['Jeep Compass 2022', 'Verde', 'UJM-392-M', 'Arturo Pérez'], ['Mazda CX-5 2021', 'Gris', 'XCV-526-Q', 'Miguel Torres'], ['Ford Lobo 2021', 'Blanco', 'PLK-905-G', 'Recepción']];
+  let n = 0, ocupado = false, vivo = 0, tocado = false; const auto = ([p, c]) => '<span class="pg">' + p + '</span><span class="pin" style="--pin:' + pinturaAuto_({ Color: c }) + '"><i></i><b>' + c + '</b></span>';
+  document.querySelectorAll('[data-auto]').forEach((x) => { x.innerHTML = auto(yo); });
+  const tarj = (v, c, t, q, cl) => '<div class="pl tc ' + cl + '"><div class="cj">' + auto([t, c]) + '</div><p class="n">' + v + '</p><p class="g">' + q + '</p></div>';
+  $('cols').innerHTML = ETS.map((e, i) => '<div class="cl"><h4>' + e + '</h4>' + tarj(...otros[i], 'otro') + '</div>').join(''); $('ets').innerHTML = ETS.map((e) => '<li>' + e + '</li>').join('');
+  const cl = [...document.querySelectorAll('.cl')], caja = document.createElement('div'); caja.innerHTML = tarj('Nissan Versa 2022', 'Rojo', 'RTX-412-A', TEC[0], 'yo'); const mia = caja.firstChild;
+  $('rel').innerHTML = [['En piso', 15, 20, '#FF9A4A'], ['Listos para entrega', 1, 6, '#45E0A4'], ['Alertas', 0, 8, '#FF7068']].map((d) => '<div><span>' + medidor_(d[1], d[2], d[3]) + '<b>' + d[1] + '</b></span>' + d[0] + '</div>').join('');
+  const reloj = (i, v, t, c) => { const s = $('rel').children[i].firstChild, g = s.querySelector('.ag'), nue = document.createElement('div'); nue.innerHTML = medidor_(v, t, c); const li = nue.querySelectorAll('line'); s.querySelectorAll('line').forEach((l, k) => l.setAttribute('stroke', li[k].getAttribute('stroke'))); g.style.transform = nue.querySelector('.ag').style.transform; s.querySelector('b').textContent = v; };
+  const foco = (i) => { ap.forEach((a, k) => a.classList.toggle('on', k === i)); M.style.transform = innerWidth < 761 ? 'translateX(' + (-100 * i) + '%)' : ''; };
+  const dice = (t) => { $('nar').textContent = t; };
+  function tecnico() { const fin = n === 3; $('tNom').textContent = TEC[fin ? 2 : n]; $('tEt').textContent = ETS[n]; $('tB').style.transform = 'scaleX(' + (.4 + n * .2) + ')'; const b = $('pide'); b.disabled = fin; b.classList.toggle('ok', fin); b.classList.toggle('llama', !fin); $('pT').textContent = fin ? 'Trabajo terminado' : 'Pedir calidad'; $('pS').textContent = fin ? '' : 'para pasar a ' + ETS[n + 1].toLowerCase(); }
+  function tablero(anima) { const a = anima && mia.isConnected ? mia.getBoundingClientRect() : null; cl[n].insertBefore(mia, cl[n].children[1]); cl.forEach((c, i) => c.classList.toggle('ve', anima || n === 3 ? i === n || i === n - 1 : i === n || i === n + 1)); mia.querySelector('.g').textContent = TEC[n] || 'Recepción'; if (a && !calmo()) { const b = mia.getBoundingClientRect(); mia.animate([{ transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px)' }, { transform: 'translate(' + (a.left - b.left) * .5 + 'px,' + ((a.top - b.top) * .5 - 22) + 'px) scale(1.07) rotate(2deg)', offset: .5 }, { transform: 'none' }], { duration: 760, easing: 'cubic-bezier(.45,.05,.2,1)' }); } reloj(0, n === 3 ? 14 : 15, 20, '#FF9A4A'); reloj(1, n === 3 ? 2 : 1, 6, '#45E0A4'); }
+  function cliente() { $('cT').textContent = n === 3 ? 'Tu Versa está listo' : 'Tu Versa va en ' + ETS[n].toLowerCase(); $('cB').style.transform = 'scaleX(' + (n === 3 ? 1 : .4 + n * .2) + ')'; [...$('ets').children].forEach((l, i) => { l.className = i < n || n === 3 ? 'ya' : i === n ? 'va' : ''; }); }
+  const esp = (ms, v) => new Promise((ok, no) => setTimeout(() => (v === vivo ? ok() : no(0)), calmo() ? Math.min(ms, 900) : ms));
+  function pulso(de, a) { if (innerWidth < 1101 || calmo()) return; const m = M.getBoundingClientRect(), c = (e) => { const x = e.getBoundingClientRect(); return [x.left + x.width / 2 - m.left, x.top + x.height / 2 - m.top]; }, p = c(de), q = c(a), t = ([x, y]) => 'translate(' + x + 'px,' + y + 'px)'; $('pulso').animate([{ transform: t(p) + ' scale(.4)', opacity: 0 }, { transform: t([p[0] + (q[0] - p[0]) * .12, p[1] + (q[1] - p[1]) * .12]), opacity: 1, offset: .15 }, { transform: t([p[0] + (q[0] - p[0]) * .88, p[1] + (q[1] - p[1]) * .88]), opacity: 1, offset: .85 }, { transform: t(q) + ' scale(2.4)', opacity: 0 }], { duration: 620, easing: 'cubic-bezier(.6,0,.3,1)' }); }
+  async function avanza() {
+    if (ocupado || n > 2) return; ocupado = true; const v = vivo, b = $('pide');
+    try {
+      b.disabled = true; b.classList.remove('llama'); $('pT').textContent = 'Enviado a calidad'; $('pS').textContent = 'La oficina ya lo ve'; foco(0); dice(TEC[n].split(' ')[0] + ' terminó su parte y pide calidad con un toque.'); await esp(900, v);
+      pulso(b, $('val')); await esp(420, v); $('vT').textContent = 'Versa P05, a ' + ETS[n + 1].toLowerCase(); foco(1); $('val').classList.add('si'); dice('A la oficina le llega al instante. Nadie tuvo que ir a preguntar.'); await esp(1900, v);
+      $('vB').classList.add('ap2'); await esp(260, v); $('vB').classList.remove('ap2'); $('val').classList.remove('si'); n++; tablero(true); dice(n === 3 ? 'El carro pasa solo a entrega.' : 'El carro avanza solo y Paddok se lo asigna a ' + TEC[n] + '.'); await esp(1900, v);
+      pulso(mia, $('cT')); await esp(420, v); foco(2); cliente(); dice(n === 3 ? 'Y tu cliente ve en su llavero que ya puede pasar por él.' : 'Tu cliente toca su llavero y ve en qué va, sin llamarte.'); await esp(n === 3 ? 600 : 2300, v);
+      tecnico(); $('otra').hidden = n < 3; if (n < 3) { tablero(false); foco(0); dice('Ahora le toca a ' + TEC[n] + '. Toca otra vez.'); }
+    } catch (e) { return; } ocupado = false;
+  }
+  function inicio() { vivo++; ocupado = false; n = 0; $('val').classList.remove('si'); $('otra').hidden = true; tablero(false); tecnico(); cliente(); foco(0); dice('Carlos ya terminó la hojalatería del Versa. Toca el botón naranja, como si fueras él.'); }
+  $('pide').addEventListener('click', () => { tocado = true; avanza(); }); $('otra').addEventListener('click', inicio); addEventListener('resize', () => foco(ap.findIndex((a) => a.classList.contains('on')))); inicio();
+  // si nadie toca, la primera vuelta corre sola para que se entienda
+  new IntersectionObserver((e, ob) => { if (e[0].isIntersecting) { ob.disconnect(); setTimeout(() => { if (!tocado) avanza(); }, 1500); } }, { threshold: .55 }).observe(M);
+  window.COMO = { avanza, inicio, ve: (k) => { vivo++; ocupado = false; n = k; $('val').classList.remove('si'); tablero(false); tecnico(); cliente(); } };
+})();
+</script>
+<script>
+(() => {
+  const N = 127, raiz = document.documentElement, T = document.getElementById('toma'), cv = document.getElementById('cuadro'), g = cv.getContext('2d', { alpha: false }), et = [...document.querySelectorAll('#etapas li')], tx = [...document.querySelectorAll('[data-a]')].map((n) => ({ n, a: +n.dataset.a, b: +n.dataset.b, v: -1 }));
   const lee = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, tope = (x) => Math.min(1, Math.max(0, x)), suave = (a, b, x) => { const t = tope((x - a) / (b - a)); return t * t * (3 - 2 * t); };
   let quieto = matchMedia('(prefers-reduced-motion: reduce)').matches && lee('paddok-mov') !== '1', W = 0, H = 0, p = 0, q = 0, puesto = -1, corre = false, ant = 0;
-  // primero unos cuantos cuadros repartidos, luego los de en medio: se puede mover desde el principio
-  const trae = (i, prisa) => new Promise((ok) => { if (im[i]) { ok(); return; } const n = new Image(); im[i] = n; if (prisa) n.fetchPriority = 'high'; n.decoding = 'async'; n.onload = () => { listo[i] = true; if (Math.abs(q * (N - 1) - i) < 8) { puesto = -1; pide(); } ok(); }; n.onerror = () => { im[i] = null; ok(); }; n.src = 'secuencia/' + String(i).padStart(3, '0') + '.webp'; });
-  const cerca = (i) => { for (let d = 0; d < N; d++) { if (listo[i - d]) return i - d; if (listo[i + d]) return i + d; } return -1; };
+  // cada foto se baja una vez (blob) y se descomprime aparte, unas cuantas adelante de donde va el dedo: al pintar ya no se traba
+  const DIR = 'secuencia/' + (Math.min(innerWidth, innerHeight) < 600 ? 'c' : 'g'), bl = new Array(N), bm = new Map(), VEN = innerWidth < 761 ? 9 : 14; let enDeco = 0;
+  const trae = async (i) => { if (bl[i]) return; bl[i] = 1; try { const x = await fetch(DIR + String(i).padStart(3, '0') + '.webp?v=2'); if (!x.ok) throw 0; bl[i] = await x.blob(); if (Math.abs(p * (N - 1) - i) <= VEN) deco(); } catch (e) { bl[i] = 0; } };
+  const abre = (b) => window.createImageBitmap ? createImageBitmap(b) : new Promise((ok, no) => { const n = new Image(); n.onload = () => { ok(n); }; n.onerror = no; n.src = URL.createObjectURL(b); });
+  function deco() {
+    const c = Math.round(q * (N - 1)), h = Math.round(p * (N - 1)), s = h < c ? -1 : 1, l = [h]; for (let d = 0; d <= VEN; d++) { l.push(c + s * d); if (d < 4) l.push(c - s * d); }
+    for (const [k, v] of bm) if (Math.abs(k - c) > VEN + 3 && Math.abs(k - h) > 2 && k !== puesto) { bm.delete(k); if (v && v.close) v.close(); }
+    for (const i of l) { if (enDeco > 2) return; if (i < 0 || i >= N || bm.has(i) || !bl[i] || bl[i] === 1) continue; bm.set(i, null); enDeco++; abre(bl[i]).then((v) => { if (bm.has(i)) bm.set(i, v); else if (v.close) v.close(); }).catch(() => bm.delete(i)).finally(() => { enDeco--; pide(); deco(); }); }
+  }
+  const cerca = (i) => { let m = -1, d = 1e9; for (const [k, v] of bm) if (v && Math.abs(k - i) < d) { d = Math.abs(k - i); m = k; } return m; };
   function pinta(i) {
-    const n = im[i], movil = W < 761 && W < H, a = n.naturalWidth, b = n.naturalHeight, k = movil ? W * 1.3 / a : Math.max(W * 1.16 / a, H * 1.04 / b), w = a * k, h = b * k, x = movil ? (W - w) / 2 : 0, y = movil ? H * .435 - h * .5 : (H - h) * (H < 500 ? .3 : .06); if (movil) { g.fillStyle = '#0a0b0d'; g.fillRect(0, 0, W, H); }
+    const n = bm.get(i), movil = W < 761 && W < H, a = n.width, b = n.height, k = movil ? W * 1.3 / a : Math.max(W * 1.16 / a, H * 1.04 / b), w = a * k, h = b * k, x = movil ? (W - w) / 2 : 0, y = movil ? H * .435 - h * .5 : (H - h) * (H < 500 ? .3 : .06); if (movil) { g.fillStyle = '#0a0b0d'; g.fillRect(0, 0, W, H); }
     g.imageSmoothingQuality = 'high'; g.drawImage(n, x, y, w, h);
     if (movil) { const f = (y0, y1, s) => { const c = g.createLinearGradient(0, y0, 0, y1); for (let j = 0; j <= 6; j++) { const t = j / 6; c.addColorStop(t, 'rgba(10,11,13,' + (s ? 1 - t * t * (3 - 2 * t) : t * t * (3 - 2 * t)).toFixed(3) + ')'); } g.fillStyle = c; g.fillRect(0, Math.min(y0, y1) - 1, W, Math.abs(y1 - y0) + 2); }; f(y, y + h * .3, true); f(y + h * .7, y + h, false); }
   }
-  const mide = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); puesto = -1; lee_(); pide(); };
+  const mide = () => { const d = Math.min(devicePixelRatio || 1, innerWidth < 761 ? 2.5 : 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); puesto = -1; lee_(); pide(); };
   const lee_ = () => { const r = T.getBoundingClientRect(); p = quieto ? 1 : tope(-r.top / Math.max(1, r.height - innerHeight)); };
   const pide = () => { if (!corre) { corre = true; ant = performance.now(); requestAnimationFrame(vuelta); } };
   function textos() {
@@ -119,15 +220,27 @@ details{border-top:1px solid #ffffff24}details:last-of-type{border-bottom:1px so
   }
   function vuelta(t) {
     const dt = Math.min(.05, (t - ant) / 1000); ant = t; q += (p - q) * (1 - Math.exp(-11 * dt)); if (Math.abs(p - q) < .0004 || quieto) q = p;
-    const i = cerca(Math.round(q * (N - 1))); if (i >= 0 && i !== puesto) { pinta(i); puesto = i; } textos();
+    deco(); const i = cerca(Math.round(q * (N - 1))); if (i >= 0 && i !== puesto) { pinta(i); puesto = i; } textos();
     if (q !== p) requestAnimationFrame(vuelta); else corre = false;
   }
   const arranca = () => { raiz.classList.toggle('quieto', quieto); raiz.classList.toggle('corre', !quieto); if (quieto) { et.forEach((n) => { n.style.setProperty('--k', 1); n.classList.add('ya'); }); tx.forEach((t) => { t.n.style.cssText = ''; t.v = -1; }); } mide(); };
   document.getElementById('mover').addEventListener('click', () => { quieto = false; try { localStorage.setItem('paddok-mov', '1'); } catch (e) {} scrollTo(0, 0); arranca(); carga(); });
-  let cargando = false; async function carga() { if (cargando) return; cargando = true; const o = []; [16, 8, 4, 2, 1].forEach((s) => { for (let i = 0; i < N; i += s) if (o.indexOf(i) < 0) o.push(i); }); o.splice(1, 0, N - 1); let k = 0; const uno = async () => { while (k < o.length) { const i = o[k]; await trae(o[k++], k < 7); void i; } }; await Promise.all([uno(), uno(), uno(), uno(), uno(), uno()]); raiz.classList.add('completa'); }
+  // un solo archivo con todas las fotos, ordenadas de lejos a cerca: se van usando conforme llegan
+  let cargando = false; async function carga() {
+    if (cargando) return; cargando = true; const con = navigator.connection || {}, tope_ = con.saveData || /2g/.test(con.effectiveType || '') ? 43 : N;
+    try {
+      const x = await fetch(DIR + '.bin?v=2'); if (!x.ok) throw 0; const l = x.body && x.body.getReader ? x.body.getReader() : null, tr = []; let tiene = 0, ind = null, k = 0, falta = 4, fin = false;
+      const saca = (n) => { const o = new Uint8Array(n); let a = 0; while (a < n) { const c = tr[0], m = Math.min(c.length, n - a); o.set(m === c.length ? c : c.subarray(0, m), a); a += m; if (m === c.length) tr.shift(); else tr[0] = c.subarray(m); } tiene -= n; return o; };
+      let cab = 0;
+      while (!fin) {
+        if (l) { const z = await l.read(); if (z.done) fin = true; else { tr.push(z.value); tiene += z.value.length; } } else { const u = new Uint8Array(await x.arrayBuffer()); tr.push(u); tiene = u.length; fin = true; }
+        while (tiene >= falta) { const u = saca(falta); if (!cab) { cab = falta = new DataView(u.buffer).getUint32(0, true); } else if (!ind) { ind = JSON.parse(new TextDecoder().decode(u)); falta = ind[0][1]; } else { const f = ind[k++][0]; bl[f] = new Blob([u], { type: 'image/webp' }); if (Math.abs(p * (N - 1) - f) <= VEN) deco(); if (k >= tope_ || k >= ind.length) { fin = true; if (l && k < ind.length) l.cancel(); break; } falta = ind[k][1]; } }
+      }
+    } catch (e) { cargando = false; } raiz.classList.add('completa'); pide();
+  }
   addEventListener('scroll', () => { lee_(); pide(); }, { passive: true }); addEventListener('resize', mide);
-  arranca(); if (quieto) trae(N - 1, true).then(() => { puesto = -1; pide(); }); else { trae(0, true).then(() => { puesto = -1; pide(); carga(); }); }
-  window.TOMA = { ve: (x) => { p = q = x; const i = cerca(Math.round(q * (N - 1))); if (i >= 0) { pinta(i); puesto = i; } textos(); return i; } };
+  arranca(); if (quieto) trae(N - 1).then(() => { puesto = -1; pide(); }); else trae(0).then(() => { puesto = -1; pide(); carga(); });
+  window.TOMA = { ve: async (x) => { p = q = x; const i = Math.round(q * (N - 1)); await trae(i); if (!bm.get(i)) bm.set(i, await abre(bl[i])); pinta(i); puesto = i; textos(); return i; } };
   new IntersectionObserver((e) => raiz.classList.toggle('enmas', e[0].isIntersecting), { rootMargin: '-20px 0px -96% 0px' }).observe(document.getElementById('mas'));
 })();
 </script>
