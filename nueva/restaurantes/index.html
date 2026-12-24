@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><title>Paddok para restaurantes</title>
+<meta name="claude:search" content="Página de Paddok para restaurantes con una escena 3D que avanza al deslizar: un celular toca la placa de la mesa 7, se abre el menú, suena el aviso y la cámara sube hasta ver todo el salón con lámparas verdes y rojas.">
+<meta name="description" content="Tu cliente toca la placa, al mesero le suena y tú ves todo el salón a tiempo. Pruébalo gratis una semana en tu restaurante.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4600c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@62..100,400..800&family=Michroma&display=swap">
+<style>
+:root{color-scheme:dark;--tinta:#150a04;--texto:#2a1206;--naranja:#f97316;--verde:#34d399;--rojo:#ff5a4f}
+html.noche{--tinta:#fff6ec;--texto:#e3d8cc}
+*{box-sizing:border-box;min-width:0}
+html{background:#f4600c;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texto);font:400 18px/1.45 Saira,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;background:radial-gradient(90vmax 70vmax at 56% 58%,#ff9a34,#f9700f 52%,#ea5200)}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+#escena{position:fixed;inset:0;height:100lvh;z-index:1;pointer-events:none}
+#escena canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s ease}
+.lista #escena canvas{opacity:1}
+#escena::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,9,8,.8),rgba(11,9,8,0) 52%);opacity:var(--velo,0)}
+header{position:fixed;z-index:3;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px max(3.2vw,18px);pointer-events:none}
+header>*{pointer-events:auto}
+header img{display:block;width:158px;height:auto;transition:filter .3s;filter:brightness(0)}.noche header img{filter:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:12px;background:#150a04;color:#fff6ec;font-weight:700;font-size:18px;text-decoration:none;transition:transform .14s cubic-bezier(.23,1,.32,1),background .2s}
+.noche .btn{background:var(--naranja);color:#1a0b02}.btn:active{transform:scale(.97)}
+button.btn{border:0;font-family:inherit;cursor:pointer}html:not(.lista.quieto) #mover{display:none}.junto .frente button{pointer-events:auto}
+.btn.ch{min-height:46px;padding:0 18px;font-size:16px}
+@media(hover:hover){.btn:hover{background:#34190b}.noche .btn:hover{background:#ff8a34}}
+main{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}main.gira{cursor:grabbing}
+section{height:230svh;padding:0 max(3.2vw,18px)}
+section:last-child{height:100svh}
+h1,h2{margin:0;color:var(--tinta);font-weight:800;font-stretch:62%;text-transform:none}
+.atras{font-size:min(11.4vw,25svh);line-height:.8;letter-spacing:-.025em;color:#150a04}
+.atras span{display:block;overflow:clip;overflow-clip-margin:0px;padding:.13em 0 .24em;margin:-.11em 0 -.26em;white-space:nowrap}.atras .par{overflow:visible;padding:0;margin:0;display:flex;gap:.2em}@media(max-width:760px){.atras .par{display:block}}.atras i{display:block;font-style:normal;will-change:transform}
+.frente h2{font-size:clamp(56px,8.4vw,132px);line-height:.86;letter-spacing:-.02em;transition:color .3s}
+.frente p{margin:0;max-width:25em;font-size:clamp(18px,1.55vw,23px);line-height:1.4;transition:color .3s;text-wrap:pretty}
+.frente h2+p{margin-top:18px}.frente .btn{margin:22px 22px 0 0}.tel{font-variant-numeric:tabular-nums}
+.junto .atras{position:fixed;z-index:0;left:max(3.2vw,18px);top:max(11svh,84px);visibility:hidden}
+.junto .frente{position:fixed;z-index:2;left:max(3.2vw,18px);bottom:max(5svh,30px);width:min(37vw,560px);pointer-events:none;will-change:transform,opacity}.frente a{pointer-events:auto}
+.junto section:not(:first-child) .frente{opacity:0;visibility:hidden}
+.toca{font-size:min(33vw,62svh)}
+#reloj{position:fixed;z-index:2;left:max(3.2vw,18px);top:max(17svh,110px);color:var(--rojo);opacity:0;visibility:hidden;pointer-events:none;font-weight:800;font-stretch:62%}
+#reloj span{display:block;font-size:clamp(20px,1.9vw,28px);font-weight:600;font-stretch:88%;color:#fff6ec;line-height:1.2}
+#reloj b{display:block;font-size:24vw;line-height:.84;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-left:-.03em}
+#reloj.ok{color:var(--verde)}
+html:not(.junto) main{position:relative;z-index:2}html:not(.junto) section{height:auto;min-height:100svh;display:flex;flex-direction:column;padding-top:max(11svh,84px);padding-bottom:max(5svh,30px)}html:not(.junto) section+section{min-height:0;background:#f4600c;padding-top:40px}html:not(.junto) .frente{margin-top:auto}html:not(.junto) section+section .frente{margin-top:18px}html:not(.junto) #reloj{display:none}
+@media(max-width:760px){
+ #escena::after{background:linear-gradient(0deg,rgba(11,9,8,.94) 8%,rgba(11,9,8,.66) 36%,rgba(11,9,8,0) 60%)}
+ .atras{font-size:min(23vw,10.4svh)}.toca{font-size:58vw}
+ .junto .frente{width:auto;right:18px;bottom:max(26px,env(safe-area-inset-bottom))}.frente h2{font-size:20vw}
+ .frente .btn{width:100%;margin:18px 0 0}header img{width:138px}.tel{margin-top:12px!important}
+ #reloj{top:auto;bottom:calc(max(26px,env(safe-area-inset-bottom)) + 74px)}#reloj b{font-size:47vw}
+ .conreloj h2{font-size:26px!important;font-stretch:88%;line-height:1.1;font-weight:700}.conreloj h2+p{margin-top:4px!important;font-size:17px}
+}
+@media(min-width:761px){.solo-cel{display:none}}
+@media(prefers-reduced-motion:reduce){html.quieto *,html.quieto *::before,html.quieto *::after{animation:none!important;transition:none!important}}
+@media(max-width:760px){#mover{min-height:46px!important;margin-top:12px!important}}
+@media(max-width:760px) and (max-height:740px){.tel{display:none}.junto .atras{top:74px}}
+@view-transition{navigation:auto}
+header{z-index:4!important}.enmas header>a:first-child{visibility:hidden}.enmas:not(.pieoscuro) header .btn{background:#150a04;color:#fff6ec}.pieoscuro header .btn{background:#f97316;color:#1a0b02}html:not(.junto) #mas section{background:#fff;display:block;min-height:0}html:not(.junto) #mas .dos{display:grid}html:not(.junto) #mas .fin{background:#150a04}
+#mas{position:relative;z-index:3;background:#fff;color:#2a1206;font-size:19px;--tinta:#150a04}
+.hoja{height:auto!important;padding:max(12svh,90px) max(3.2vw,18px,calc((100% - 1200px)/2))!important}.hoja+.hoja{padding-top:0!important}
+.hoja h2{font-size:clamp(46px,6vw,92px);line-height:.9;letter-spacing:-.02em;color:#150a04;text-wrap:balance;max-width:13em}.hoja p{margin:18px 0 0;max-width:34em;line-height:1.45}.hoja h3{margin:0;font-size:26px;color:#150a04}
+.tabla{margin-top:44px;border-top:3px solid #150a04}.tabla>div{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid #150a0433}.tabla b{font-size:clamp(22px,2.2vw,32px);font-weight:600}.tabla strong{font-size:clamp(52px,6vw,88px);line-height:.85;font-weight:800;font-stretch:62%;color:#d94a00;font-variant-numeric:tabular-nums}.tabla .cab{padding:12px 0;color:#6b5648;font-size:17px}.tabla i{display:none}.tabla div:not(.cab) span{font-size:24px;font-variant-numeric:tabular-nums}.hoja .nota{color:#6b5648;font-size:17px}
+.dos{display:grid;grid-template-columns:1.5fr 1fr;gap:max(5vw,34px);align-items:end}.dos ul{list-style:none;margin:30px 0 0;padding:0}.dos li{padding:14px 0;border-top:1px solid #150a0433;font-size:22px;line-height:1.3}
+details{border-top:1px solid #150a0433}details:last-of-type{border-bottom:1px solid #150a0433}#preguntas h2{margin-bottom:34px}summary{min-height:64px;padding:16px 0;font-size:clamp(21px,2vw,27px);font-weight:600;color:#150a04;cursor:pointer;line-height:1.25}details p{margin:0 0 24px!important}
+.hoja.fin{background:#150a04;color:#e3d8cc;padding-top:max(12svh,90px)!important;padding-bottom:46px!important}.fin h2{color:#fff}.fin .btn{margin-top:30px;background:#f97316;color:#1a0b02}.hoja .cred{font-size:14px;color:#a4968a;max-width:60em;margin-top:26px}.fin nav{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:60px}.fin nav a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+@media(max-width:760px){.tabla .cab{display:none}.tabla>div{grid-template-columns:1fr auto;gap:4px 16px}.tabla strong{grid-row:1/3;grid-column:2;font-size:58px}.tabla i{display:inline;font-style:normal}.tabla div:not(.cab) span{font-size:18px}.dos{grid-template-columns:1fr}.fin .btn{width:100%}}
+</style>
+</head>
+<body>
+<div id="escena" aria-hidden="true"></div>
+<header><a href="../index.html" aria-label="Paddok, ir al inicio"><img src="assets/logo.webp" alt="Paddok, Centro de Comando" width="158" height="63"></a><a class="btn ch" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20ver%20Paddok%20en%20mi%20restaurante">Escríbenos</a></header>
+<main>
+<section><h1 class="atras" aria-label="¿Cuántas mesas se van molestas?"><span class="par"><span><i>¿Cuántas</i></span> <span><i>mesas</i></span></span><span class="par"><span><i>se van</i></span> <span><i>molestas?</i></span></span></h1><div class="frente"><p>Y tú ni te enteras. Paddok te avisa mientras siguen sentadas.</p><button class="btn" id="mover" type="button">Ver con movimiento</button></div></section>
+<section><h2 class="atras toca"><span><i>Toca</i></span></h2><div class="frente"><p>Tu cliente acerca su celular a la placa. No descarga nada.</p></div></section>
+<section><div class="frente"><h2>Y ordena</h2><p>Ve tu menú con fotos, en 9 idiomas. También llama al mesero o pide la cuenta.</p></div></section>
+<section><div class="frente conreloj"><h2>Tú ves todo el salón</h2><p>Verde, todo va bien. Rojo, ya esperó de más.</p></div></section>
+<section><div class="frente conreloj"><h2>Al mesero le suena</h2><p>Si nadie va, insiste y le avisa al encargado.</p></div></section>
+<section><h2 class="atras" aria-label="Pruébalo gratis una semana"><span class="par"><span><i>Pruébalo</i></span> <span><i>gratis</i></span></span><span><i>una semana</i></span></h2><div class="frente"><p>En 6 mesas y con un fin de semana completo. Te quedas con tu caja y el arranque se paga solo si te quedas.</p><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20probar%20Paddok%20una%20semana%20en%20mi%20restaurante">Quiero probarlo</a><p class="tel">WhatsApp 844 673 9253</p></div></section>
+</main>
+<div id="mas">
+<section class="hoja" id="precios"><h2>Un precio por tamaño, no por módulos</h2><p class="baja">Todos traen el sistema completo. No cobramos comisión por venta.</p>
+<div class="tabla" role="table" aria-label="Precios por número de mesas">
+<div role="row" class="cab"><span role="columnheader">Tu salón</span><span role="columnheader">Al mes</span><span role="columnheader">Arranque, una sola vez</span></div>
+<div role="row"><b role="cell">Hasta 15 mesas</b><strong role="cell">$430</strong><span role="cell"><i>Arranque </i>$2,990</span></div>
+<div role="row"><b role="cell">16 a 30 mesas</b><strong role="cell">$690</strong><span role="cell"><i>Arranque </i>$3,990</span></div>
+<div role="row"><b role="cell">31 a 50 mesas</b><strong role="cell">$890</strong><span role="cell"><i>Arranque </i>$5,990</span></div>
+</div><p class="nota">Pesos mexicanos, más IVA.</p></section>
+<section class="hoja dos" id="incluye"><div><h2>Llegamos con todo listo</h2><ul><li>Una placa por mesa y otra para tu mostrador</li><li>Tu menú cargado, con fotos y en 9 idiomas</li><li>Instalación en tu restaurante</li><li>Capacitación para tus meseros, cocina y barra</li></ul></div><div><h3>Lo que no incluye</h3><p>Caja, factura, terminal, tablets ni pantallas. Paddok trabaja junto a la caja que ya tienes.</p></div></section>
+<section class="hoja" id="preguntas"><h2>Lo que seguro te preguntas</h2>
+<details><summary>¿Tengo que cambiar mi caja?</summary><p>No. Sigues cobrando igual que hoy. Paddok se encarga del salón: el menú, los pedidos, los avisos y los tiempos.</p></details>
+<details><summary>¿Y si no quiero que pidan desde el celular?</summary><p>Lo dejas en «solo avisos». Tu cliente ve el menú, llama al mesero y pide la cuenta, y el mesero levanta la orden como siempre.</p></details>
+<details><summary>¿Mi cliente tiene que descargar algo?</summary><p>No. Acerca su celular a la placa y se abre en su navegador.</p></details>
+<details><summary>¿Qué pasa cuando termina la semana?</summary><p>Si te quedas, pagas el arranque y tu primer mes. Si no te convenció, no pagas nada.</p></details>
+</section>
+<section class="hoja fin"><h2>Escoge 6 mesas y pruébalo</h2><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20probar%20Paddok%20una%20semana%20en%20mi%20restaurante">Quiero probarlo</a><p>WhatsApp 844 673 9253</p><nav><a href="../index.html">Ver los otros boxes</a><a href="../talleres/index.html">Paddok para talleres</a></nav><p class="cred">Modelos 3D «(Free) Buick Riviera Car» (<a href="https://sketchfab.com/3d-models/free-buick-riviera-car-670da1c2fd6c4aafb4c3f8f10ac9224c">S24frames</a>) e «Iridescent Dish with Olives» (© 2020 Wayfair, Eric Chadwick), con cambios, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p></section>
+</div>
+<div id="reloj" aria-hidden="true"><span></span><b></b></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module" src="escena.js"></script>
+<script>new IntersectionObserver((e)=>document.documentElement.classList.toggle('pieoscuro',e[0].isIntersecting),{rootMargin:'-40px 0px -95% 0px'}).observe(document.querySelector('.fin'));new IntersectionObserver((e)=>document.documentElement.classList.toggle('enmas',e[0].isIntersecting),{rootMargin:'-20px 0px -96% 0px'}).observe(document.getElementById('mas'))</script>
+</body>
+</html>
