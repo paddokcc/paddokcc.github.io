@@ -179,7 +179,7 @@ async function iniciar() {
   // ---------- Camara: una toma en 6 marcas. [posicion, mira, lente, corrimiento en compu, corrimiento en celular] ----------
   const marcas = [
     [V(-.75, 1.05, 4.5), V(0, .52, 0), 30, [-.27, -.1], [0, -.17]],
-    [V(-2.7, .95, 1.75), V(0, .6, .32), 34, [-.24, -.04], [-.03, -.06]],
+    [V(-2.95, 1.02, 1.9), V(0, .68, .32), 34, [-.24, -.04], [-.03, -.06]],
     [V(-.25, 1.62, 3.95), V(.05, 1.26, .6), 33, [-.2, 0], [0, .1]],
     [V(-4, 74, 62), V(-4, -3, 7), 34, [-.17, 0], [0, .17]],
     [V(16, 40, 40), V(6, -3, -2), 36, [-.17, 0], [0, .17]],
@@ -202,8 +202,8 @@ async function iniciar() {
     return sal;
   }
   // Celular: [posicion, inclinacion]. En la marca 1 la punta toca la placa
-  const toque = PLACA.clone().addScaledVector(NORMAL, .1).add(V(0, -.36, .15));
-  const celFin = [V(1.02, .8, .5), [-.04, -.3, -.02]], cels = [[V(1.9, 2.6, 3.4), [-.5, -.7, .5]], [toque, [-.385, 0, 0]], [V(.12, 1.33, .72), [-.05, .16, -.02]], [V(.1, 1.0, .9), [-.5, .1, 0]]];
+  const toque = V(.16, .80, .33);
+  const celFin = [V(1.02, .8, .5), [-.04, -.3, -.02]], cels = [[V(1.9, 2.6, 3.4), [-.5, -.7, .5]], [toque, [-.17, 0, -.05]], [V(.12, 1.33, .72), [-.05, .16, -.02]], [V(.1, 1.0, .9), [-.5, .1, 0]]];
   const cal = new THREE.Color('#ffd9b4'), cVer = new THREE.Color('#35d39a'), cRoj = new THREE.Color('#ff2a14'), cAmb = new THREE.Color('#ffa62b'), tc = new THREE.Color(), t2 = new THREE.Color(), t3 = new THREE.Color(), t4 = new THREE.Color(), cDia = new THREE.Color('#fff3e6'), tv = V(0, 0, 0), tm = V(0, 0, 0), e1 = new THREE.Euler(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
   let W = 1, H = 1, movil = false;
   const medir = () => { W = caja.clientWidth; H = caja.clientHeight; movil = W < 761; R.setSize(W, H, false); C.aspect = W / H; armaToma(); };
