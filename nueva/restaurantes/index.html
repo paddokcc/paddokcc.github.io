@@ -7,16 +7,16 @@
 <meta name="claude:search" content="Página de Paddok para restaurantes con una escena 3D que avanza al deslizar: un celular toca la placa de la mesa 7, se abre el menú, suena el aviso y la cámara sube hasta ver todo el salón con lámparas verdes y rojas.">
 <meta name="description" content="Tu cliente toca la placa, al mesero le suena y tú ves todo el salón a tiempo. Pruébalo gratis una semana en tu restaurante.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4600c">
+<meta name="theme-color" content="#0d0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@62..100,400..800&family=Michroma&display=swap">
 <style>
-:root{color-scheme:dark;--tinta:#150a04;--texto:#2a1206;--naranja:#f97316;--verde:#34d399;--rojo:#ff5a4f}
+:root{color-scheme:dark;--tinta:#f3e8dc;--texto:#efe5db;--naranja:#f97316;--verde:#34d399;--rojo:#ff4a2c}
 html.noche{--tinta:#fff6ec;--texto:#e3d8cc}
 *{box-sizing:border-box;min-width:0}
-html{background:#f4600c;-webkit-text-size-adjust:100%}
+html{background:#0d0b0b;-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--texto);font:400 18px/1.45 Saira,system-ui,sans-serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;background:radial-gradient(90vmax 70vmax at 56% 58%,#ff9a34,#f9700f 52%,#ea5200)}
+body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;background:#0d0b0b url(assets/muro.webp) 50% 50%/cover no-repeat}
 a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
 #escena{position:fixed;inset:0;height:100lvh;z-index:1;pointer-events:none}
@@ -82,6 +82,22 @@ details{border-top:1px solid #150a0433}details:last-of-type{border-bottom:1px so
 .dentro ul{list-style:none;margin:34px 0 0;padding:0}.dentro li{padding:18px 0;border-top:1px solid #ffffff2b;font-size:19px;line-height:1.4}.dentro li b{display:block;font-size:26px;line-height:1.15;font-weight:700;font-stretch:85%;color:#fff;margin-bottom:4px}
 .dentro .coci{margin-top:max(12svh,96px)}
 @media(max-width:760px){.marco{padding:6px;border-radius:10px;margin-top:30px}.dentro>.marco{margin-left:-14px;margin-right:-14px}.par2{grid-template-columns:1fr;margin-top:80px}.marco.cel{order:2;max-width:300px;margin:0 auto}.dentro .rueda{margin-left:-18px;margin-right:-18px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:0;-webkit-overflow-scrolling:touch}.dentro .rueda img{width:190vw;max-width:none}}
+/* 25 dic: la escena y toda la pagina en el cemento de la app, con luz roja escondida */
+.atras{color:#f3e8dc;-webkit-mask:url(assets/pintura.webp) 0 0/1500px 940px;mask:url(assets/pintura.webp) 0 0/1500px 940px}
+header img,.noche header img{filter:none}.btn,.noche .btn,.enmas:not(.pieoscuro) header .btn,.pieoscuro header .btn,.endentro header .btn,.fin .btn{background:#f3e8dc!important;color:#1e0a07!important}
+@media(hover:hover){.btn:hover,.noche .btn:hover,.fin .btn:hover,.enmas header .btn:hover{background:#fff!important}}
+#mas{background:#0d0b0b;color:#d9cfc6;--tinta:#f3e8dc}
+#mas>.muro{position:absolute;inset:0;pointer-events:none}#mas>.hoja{position:relative}
+#mas .hoja,html:not(.junto) #mas section,html:not(.junto) #mas .fin,#mas .hoja.dentro{background:none}
+#mas .hoja h2,#mas .hoja h3,#mas summary,#mas .tabla b{color:#f3e8dc}#mas .hoja .nota,#mas .tabla .cab{color:#b9aea5}
+#mas .tabla{border-top-color:#f3e8dc}#mas :is(.tabla>div,details:last-of-type){border-bottom-color:#ffffff30}#mas :is(.dos li,details){border-top-color:#ffffff30}
+#mas .tabla strong{color:#ff5a3a}#mas .hoja p{color:#d9cfc6}#mas .hoja .cred{color:#a79c94}#mas .fin nav a{color:#f3e8dc}
+#mas summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px}#mas summary::-webkit-details-marker{display:none}
+#mas summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(#ff5a3a,#ff5a3a) 50%/18px 2.5px no-repeat,linear-gradient(#ff5a3a,#ff5a3a) 50%/2.5px 18px no-repeat;transition:transform .2s cubic-bezier(.23,1,.32,1)}#mas details[open] summary::after{transform:rotate(45deg)}
+.enmas header{background:#100e0ef2;box-shadow:0 1px 0 #ffffff1f;transform:translateY(-101%);transition:transform .26s cubic-bezier(.23,1,.32,1)}.enmas.sube header{transform:none}.enmas header>a:first-child{visibility:visible!important}
+html:not(.junto) section+section{background:none}
+@media(max-width:760px){body::before{background-image:url(assets/muro-cel.webp)}}
+#mas>.muro i{background:linear-gradient(rgba(10,8,8,.46),rgba(10,8,8,.5)),url(assets/cemento.webp) right top/cover no-repeat}
 </style>
 </head>
 <body>
@@ -95,8 +111,8 @@ details{border-top:1px solid #150a0433}details:last-of-type{border-bottom:1px so
 <section><div class="frente conreloj"><h2>Al mesero le suena</h2><p>Si nadie va, insiste y le avisa al encargado.</p></div></section>
 <section><h2 class="atras" aria-label="Pruébalo gratis una semana"><span class="par"><span><i>Pruébalo</i></span> <span><i>gratis</i></span></span><span><i>una semana</i></span></h2><div class="frente"><p>En 6 mesas y con un fin de semana completo. Te quedas con tu caja y el arranque se paga solo si te quedas.</p><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20probar%20Paddok%20una%20semana%20en%20mi%20restaurante">Quiero probarlo</a><p class="tel">WhatsApp 844 673 9253</p></div></section>
 </main>
-<div id="mas">
-<section class="hoja dentro" id="dentro"><div class="muro" aria-hidden="true"><i></i></div><h2>Así se ve tu noche por dentro</h2><p>Tu plano, con tus mesas. La que se enciende en rojo ya esperó de más.</p>
+<div id="mas"><div class="muro" aria-hidden="true"><i></i></div>
+<section class="hoja dentro" id="dentro"><h2>Así se ve tu noche por dentro</h2><p>Tu plano, con tus mesas. La que se enciende en rojo ya esperó de más.</p>
 <div class="marco"><div class="cine"><video src="assets/app-pc.mp4" poster="assets/app-pc.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="La app de Paddok en movimiento: entrada con PIN, el salón con sus mesas, la ficha de una mesa y la cocina"></video><button type="button" aria-label="Reproducir o pausar el video">Ver con movimiento</button></div></div>
 <div class="par2"><div class="marco cel"><div class="cine"><video src="assets/app-cel.mp4" poster="assets/app-cel.webp" width="540" height="1168" muted loop playsinline preload="none" aria-label="La pantalla del mesero en su celular: llamados por atender, sus mesas y las reservaciones"></video><button type="button" aria-label="Reproducir o pausar el video">Ver con movimiento</button></div></div><div><h2>El mesero lo trae en su celular</h2><ul><li><b>Lo más urgente, hasta arriba</b>Qué mesa, qué necesita y cuánto lleva esperando.</li><li><b>Un toque y sigue la que sigue</b>Avisa que ya fue y el tiempo se detiene.</li><li><b>Las reservaciones, a la mano</b>Quién viene, a qué hora y a qué mesa.</li></ul></div></div>
 <div class="coci"><h2>En cocina, cada comanda dice cuánto lleva</h2><p>La regla marca los minutos. Luego dice «Urge» y luego «Ya se pasó». Tú escoges los tiempos.</p><div class="marco rueda"><img src="assets/cocina.webp" alt="Pantalla de cocina: comandas colgadas de un riel, con los minutos de cada una y el botón Listo" width="1860" height="930" loading="lazy"></div></div>
@@ -130,5 +146,8 @@ details{border-top:1px solid #150a0433}details:last-of-type{border-bottom:1px so
     new IntersectionObserver((e) => { ve = e[0].isIntersecting; pon(); }, { threshold: .3 }).observe(c); }); })();
 </script>
 <script>new IntersectionObserver((e)=>document.documentElement.classList.toggle('endentro',e[0].isIntersecting),{rootMargin:'-40px 0px -95% 0px'}).observe(document.getElementById('dentro'))</script>
+<script>// abajo de la escena, la barra se esconde al bajar y regresa al subir: ya no tapa textos
+(() => { const h = document.documentElement; let y = scrollY, ac = 0; addEventListener('scroll', () => { const d = scrollY - y; y = scrollY; ac = Math.sign(d) === Math.sign(ac) ? ac + d : d; if (ac < -12) h.classList.add('sube'); else if (ac > 8) h.classList.remove('sube'); }, { passive: true }); document.querySelector('header').addEventListener('focusin', () => h.classList.add('sube')); })();
+</script>
 </body>
 </html>

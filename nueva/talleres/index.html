@@ -92,7 +92,7 @@ details{border-top:1px solid #ffffff24}details:last-of-type{border-bottom:1px so
 @media(max-width:760px){
  body{font-size:18px}header img{width:138px}
  #fijo::after{background:linear-gradient(0deg,rgba(10,11,13,.9) 14%,rgba(10,11,13,0) 46%)}
- #fijo h1{font-size:min(23.5vw,12.5svh);top:max(11svh,80px)}#fijo h1 span{display:block}.paso{right:var(--m);width:auto;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 74px)}.paso h2{font-size:min(15.5vw,8.6svh)}.paso .btn{width:100%}.paso:last-of-type h2{font-size:min(11.6vw,8svh);white-space:nowrap}
+ #fijo h1{font-size:min(20.6vw,12.5svh);top:max(11svh,80px)}#fijo h1 span{display:block}.paso{right:var(--m);width:auto;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 74px)}.paso h2{font-size:min(15.5vw,8.6svh)}.paso .btn{width:100%}.paso:last-of-type h2{font-size:min(11.6vw,8svh);white-space:nowrap}
  #etapas{gap:5px}#etapas li{font-size:0}#etapas li.va::marker{content:""}#etapas li b{display:none}#etapas li.va b{display:block;position:absolute;top:18px;font-size:17px;line-height:1.2;white-space:nowrap;left:0}#etapas li:nth-child(n+4).va b{left:auto;right:0}#etapas{padding-bottom:26px}
  .quejas li,.dos,.fil{grid-template-columns:1fr}.pant{padding:7px;border-radius:14px}.fin .btn{width:100%}.tels img{border-radius:24px}
 }
@@ -116,6 +116,7 @@ details{border-top:1px solid #ffffff24}details:last-of-type{border-bottom:1px so
 .ets li::before{background:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}.ets .ya::before{background:var(--n);box-shadow:none}.ets .va::before{background:none;box-shadow:inset 0 0 0 3px var(--n),0 0 11px rgba(249,115,22,.7)}
 .narra button{color:#14131a;background:#ece8e0;box-shadow:none}.pant{background:linear-gradient(170deg,#474856,#1b1b24)}
 @media(max-width:760px){.rel{padding:9px 2px}.rel>div{flex-direction:column;gap:4px;font-size:13px;text-align:center}.rel b{font-size:26px}.rel>div:first-child b{width:40px;height:40px;font-size:18px}.rel>div{align-self:flex-end}}
+.enmas header{background:#0b0d10f2;box-shadow:0 1px 0 #ffffff1f;transform:translateY(-101%);transition:transform .26s cubic-bezier(.23,1,.32,1)}.enmas.sube header{transform:none}.enmas header>a:first-child{opacity:1!important;pointer-events:auto!important}
 </style>
 </head>
 <body>
@@ -257,6 +258,9 @@ details{border-top:1px solid #ffffff24}details:last-of-type{border-bottom:1px so
     const pinta = () => { b.textContent = v.paused ? 'Ver con movimiento' : 'Pausar'; c.classList.toggle('va', !v.paused); }, pon = () => { if (quiere && ve) { const p = v.play(); if (p) p.catch(pinta); } else v.pause(); };
     v.muted = true; ['play', 'pause'].forEach((n) => v.addEventListener(n, pinta)); b.addEventListener('click', () => { quiere = v.paused; ve = true; pon(); });
     new IntersectionObserver((e) => { ve = e[0].isIntersecting; pon(); }, { threshold: .3 }).observe(c); }); })();
+</script>
+<script>// abajo de la escena, la barra se esconde al bajar y regresa al subir: ya no tapa textos
+(() => { const h = document.documentElement; let y = scrollY, ac = 0; addEventListener('scroll', () => { const d = scrollY - y; y = scrollY; ac = Math.sign(d) === Math.sign(ac) ? ac + d : d; if (ac < -12) h.classList.add('sube'); else if (ac > 8) h.classList.remove('sube'); }, { passive: true }); document.querySelector('header').addEventListener('focusin', () => h.classList.add('sube')); })();
 </script>
 </body>
 </html>
