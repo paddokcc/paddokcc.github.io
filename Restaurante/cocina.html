@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="icono-180.png">
 <title>Cocina, Paddok</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Atkinson+Hyperlegible:400,700|Big+Shoulders+Display:800,900">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Instrument+Sans:400,500,600,700|Big+Shoulders+Display:800,900">
 <style>
 /* Paddok, pantalla de cocina ligera. Escrita para tablets viejas (iOS 10): sin gap, sin funciones modernas */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -79,9 +79,51 @@ h2{clear:both;font-size:24px;padding:22px 8px 8px}
 @media (max-width:900px){.tk,.pl{width:50%}#jun{float:none;width:auto;clear:both}.con #com{margin-right:0}}
 @media (min-width:1400px){.tk{width:25%}}
 @media (max-width:560px){.tk,.pl{width:100%}#cif span+span{display:none}}
+
+/* ---- Estilo industrial, version ligera: imagenes JPG, sin transparencias pesadas ni animaciones ---- */
+body{background:#141213;color:#F6F0E8;font-family:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif}
+#fondo{position:fixed;top:0;left:0;right:0;bottom:0;background:#141213 url(arte/cocina-muro.jpg) center/cover no-repeat;z-index:-1}
+button,input{border-radius:5px}button:focus,input:focus{outline-color:#FFB43C}
+.me small,.ve small{font-family:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif}
+#top{background:none;padding:14px 16px 10px}#top h1{font-size:34px;font-weight:600;letter-spacing:-.5px}
+#hor{font-family:"Big Shoulders Display","Helvetica Neue",sans-serif;font-weight:800;font-size:32px;color:#F6F0E8}
+#cif{color:#D5CAC0}#cif b{font-family:"Big Shoulders Display","Helvetica Neue",sans-serif;font-weight:800;font-size:34px;vertical-align:-2px}#cif .r b{color:#FF9A84}
+.bt,#top .z{background:#2E2B2B;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #000;border-radius:6px}.bt b{background:#E8432C;border-radius:14px}
+#top .z button.si{background:#F1E8DC;color:#140D0A}
+#cue{padding:4px 8px 120px}
+.riel{height:26px;margin:0 8px -8px;border-radius:3px;background:#4b4c4e;background:-webkit-linear-gradient(#77797b,#3d3e40 45%,#232425);background:linear-gradient(#77797b,#3d3e40 45%,#232425);box-shadow:0 5px 8px rgba(0,0,0,.6)}
+.tk{padding:0 8px 16px;position:relative}
+.pa{background:#2B2B2C url(arte/acero.jpg);color:#F6F0E8;border-radius:7px;padding-bottom:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 8px 14px rgba(0,0,0,.55)}
+.ca,.med .ca,.mal .ca{position:relative;height:122px;padding:9px 14px;overflow:hidden;background:rgba(0,0,0,.34);color:#F6F0E8}
+.med .ca{background:#F7A428;background:-webkit-linear-gradient(#FFB43C,#EE9415);background:linear-gradient(#FFB43C,#EE9415);color:#160B02}
+.mal .ca{background:#D62115;background:-webkit-linear-gradient(#EE2C1A,#BE150D);background:linear-gradient(#EE2C1A,#BE150D);color:#fff}
+.me{font-size:88px;line-height:86px}.me small{font-size:17px;line-height:22px;font-weight:600}
+.me.la{font-size:50px;line-height:56px}
+.ti{position:absolute;right:14px;top:16px;float:none;font-size:54px;line-height:44px;font-weight:800}.ti small{font-family:"Instrument Sans","Helvetica Neue",sans-serif;font-size:18px;font-weight:600}
+.et{position:absolute;right:14px;bottom:12px;background:#160B02;color:#fff;border-radius:4px;padding:4px 10px;font-size:17px;line-height:24px;font-weight:700}.mal .et{background:#4A0804}
+.ra{padding:11px 12px 0;overflow:hidden;font-size:0}.ra s{float:left;height:11px;border-right:4px solid transparent;-webkit-background-clip:padding-box;background-clip:padding-box;background-color:#0E0E0F}.ra s.p{background-color:#EFE6DA}.ra s.m{background-color:#FFB43C}.mal .ra s{background-color:#FF3B22}
+.mt{padding:8px 14px 8px;font-size:17px;color:#D0C8BF}
+.it,.con .it{padding:12px 12px 12px 66px;min-height:66px;font-size:23px;line-height:1.18;font-weight:600;border-top:1px solid rgba(255,255,255,.17)}
+.it i,.con .it i{left:12px;top:11px;width:42px;height:42px;border-radius:4px;background:#EFE6DA;color:#110C0A;font-size:32px;line-height:42px;text-align:center;font-weight:800}
+.it u,.con .it u,.nt u{background:#FFB43C;color:#160B02;border-radius:4px;padding:4px 9px;font-size:18px;line-height:1.25;font-weight:700}.it u{margin-top:7px}
+.it.x{color:#9A948D}.it.x i{background:#6d6862}.nt{padding:12px;border-top:1px solid rgba(255,255,255,.17)}.nt u{display:block}
+.al{margin:2px 12px 10px;border-radius:4px;background:#fff;color:#A3120B;border-left:8px solid #E0200F}
+.li{width:-webkit-calc(100% - 24px);width:calc(100% - 24px);margin:8px 12px 0;height:78px;border-radius:5px;background:#EFE6DA;background:-webkit-linear-gradient(#F6EEE3,#DCD0C1);background:linear-gradient(#F6EEE3,#DCD0C1);color:#140D0A;font-family:"Instrument Sans","Helvetica Neue",sans-serif;font-weight:700;font-size:29px;letter-spacing:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.24),0 3px 0 #000}
+.li:active{background:#fff}.li:before{content:"";display:inline-block;width:10px;height:20px;margin:0 16px 4px 0;border:solid #140D0A;border-width:0 4px 4px 0;-webkit-transform:rotate(42deg);transform:rotate(42deg);vertical-align:middle}
+.con #com{margin-right:232px}#jun{width:232px;padding:0 8px}.ju{background:none;padding:0}.ju h2{font-size:21px;font-weight:600;padding:0 0 8px}.ju h2+.ln{border-top-color:rgba(255,255,255,.3)}.ju .ve+h2{padding-top:18px}
+.ln{border-top:1px solid rgba(255,255,255,.2);padding:12px 46px 11px 0;min-height:50px;font-size:18px;font-weight:500}.ln b{left:auto;right:2px;top:5px;font-size:36px;color:#fff;font-weight:800}
+.ve,.ju .ve{background:#2B2B2C url(arte/acero.jpg);border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 3px 5px rgba(0,0,0,.5);font-weight:800;font-size:29px;line-height:36px}.ju .ve{float:none;margin:0 0 9px;padding:8px 12px;overflow:hidden}.ju .ve small{float:right;line-height:38px}
+.ve.mal,.ju .ve.mal{background:#2B2B2C url(arte/acero.jpg);border-left:8px solid #EE2C1A}.ve.mal small{color:#FF9A84;font-weight:700}
+#hoj{background:#1A1717}.pl button{background:#F1E8DC;border-radius:5px;font-weight:600}.pl button.a{background:#C4170E}#hoj .cb button,.go{background:#F1E8DC;color:#140D0A}
+.pan input{background:#F1E8DC}.vac b{font-family:"Big Shoulders Display","Helvetica Neue",sans-serif;font-weight:800;font-size:52px}#avi{background:#F1E8DC;border-radius:6px}#avi.mal{background:#B91C1C}
+@media (min-width:1100px){#fondo{background-image:url(arte/cocina-muro-grande.jpg)}}
+@media (max-width:560px){#top .d{float:none;clear:both}#hor{font-size:27px;margin-right:10px}#top .bt{padding:0 13px;font-size:17px}}
+@media (min-width:1700px){#app{zoom:1.3}}
+.nue .pa{-webkit-animation:none;animation:none;box-shadow:0 0 0 6px #FFB43C}
 </style>
 </head>
 <body>
+<div id="fondo"></div>
 <div id="app"><div class="pan"><div class="m n">Abriendo...</div><p>Si se queda aquí, revisa el WiFi y vuelve a cargar la página.</p></div></div>
 <script>
 (function () {
@@ -202,6 +244,9 @@ h2{clear:both;font-size:24px;padding:22px 8px 8px}
     var jefe = S.yo.rol === 'dueno' || S.yo.rol === 'gerente'; S.firma = '';
     app.innerHTML = '<div id="top">' + (jefe && S.barra ? '<div class="z"><button data-z="cocina">Cocina</button><button data-z="barra">Barra</button></div>' : '<h1>' + (S.zona === 'barra' ? 'Barra' : 'Cocina') + '</h1>') + '<div id="cif"></div><div class="d"><span id="hor"></span><button class="bt" data-g="1" id="bag">Agotados</button><button class="bt" data-s="1">Salir</button></div></div><div id="red" class="oc" role="alert"></div><div id="cue"><div class="vac"><b>Cargando...</b></div></div>';
   }
+  // «300 g» no se parte en dos renglones
+  function junta(s) { return esc(s).replace(/(\d) (g|kg|ml|l|pz)\b/g, '$1&nbsp;$2').replace(/ (\(\d+\))/g, '&nbsp;$1'); }
+  function raya(e, nar, n) { var i, x = ''; for (i = 0; i < n; i++) x += '<s style="width:' + (100 / n) + '%"' + (i < e ? ' class="' + (i >= nar ? 'm' : 'p') + '"' : '') + '></s>'; return x; }
   function pinta() {
     if (!S.turno || !$('cue')) return;
     var r = $('red'); if (!S.ini) S.ini = new Date().getTime();
@@ -211,20 +256,21 @@ h2{clear:both;font-size:24px;padding:22px 8px 8px}
     for (i = 0; i < b.length; i++) b[i].className = b[i].getAttribute('data-z') === S.zona ? 'si' : '';
     for (i = 0; i < S.ped.length; i++) if (mio(S.ped[i])) (porHacer(S.ped[i]) ? h : S.ped[i].estado === 'listo' ? l : []).push(S.ped[i]);
     l.sort(function (a, z) { return ms(a.listo_at) - ms(z.listo_at); });
-    $('cif').innerHTML = '<span><b>' + h.length + '</b>por hacer</span>' + (h.length ? '<span><b>' + min(h[0].capturado_at || h[0].creado_at) + ' min</b>la m\u00e1s vieja</span>' : '');
+    $('cif').innerHTML = '<span><b>' + h.length + '</b>por hacer</span>' + (h.length ? '<span' + (min(h[0].capturado_at || h[0].creado_at) >= roj ? ' class="r"' : '') + '><b>' + min(h[0].capturado_at || h[0].creado_at) + ' min</b>la m\u00e1s vieja</span>' : '');
     var na = suyos().filter(function (x) { return !x.disponible; }).length; $('bag').innerHTML = 'Agotados' + (na ? '<b>' + na + '</b>' : '');
-    var jt = {}, jl = [], jh = '', col = window.innerWidth <= 560 ? 1 : window.innerWidth <= 900 ? 2 : window.innerWidth >= 1400 ? 4 : 3, out = '';
+    var rn = Math.max(5, Math.min(20, roj)), enV = '', jt = {}, jl = [], jh = '', col = window.innerWidth <= 560 ? 1 : window.innerWidth <= 900 ? 2 : window.innerWidth >= 1400 ? 4 : 3, out = '';
     for (i = 0; i < h.length; i++) {
       p = h[i]; for (k = 0; k < p.pedido_items.length; k++) { var y = p.pedido_items[k]; if (!S.tach[y.id]) { if (!jt[y.nombre]) { jt[y.nombre] = 0; jl.push(y.nombre); } jt[y.nombre] += y.cantidad; } }
       u = lugar(p); e = min(p.capturado_at || p.creado_at); c = e >= roj ? 'mal' : e >= nar ? 'med' : ''; t = '';
-      for (k = 0; k < p.pedido_items.length; k++) { var x = p.pedido_items[k], s = [x.variante, x.nota].filter(Boolean).join(', '); t += '<div class="it' + (S.tach[x.id] ? ' x' : '') + '" data-t="' + x.id + '"><i class="n">' + x.cantidad + '</i>' + esc(x.nombre) + (s ? '<u>' + esc(s) + '</u>' : '') + '</div>'; }
-      out += (i && i % col === 0 ? '<div class="sal"></div>' : '') + '<div class="tk ' + c + (S.nuevos[p.id] ? ' nue' : '') + '"><div class="pa"><div class="ca"><div class="me n"><small>' + esc(u.pre) + '</small>' + esc(u.num) + '</div><div class="ti n">' + e + '<small>min</small></div></div><div class="mt">' + esc(u.meta) + (u.meta ? ', ' : '') + hora(ms(p.capturado_at || p.creado_at)) + '</div>' +
-        (p.alergia ? '<span class="al">ALERGIA: ' + esc(p.alergia) + '<small>' + (p.alergia_ok_at ? 'Confirmada por ' + esc(p.alergia_ok_por || 'el personal') + ', ' + hora(ms(p.alergia_ok_at)) : 'Sin confirmar: pregunta antes de prepararlo') + '</small></span>' : '') + t + (p.nota ? '<div class="nt"><u>' + esc(p.nota) + '</u></div>' : '') + '<button class="li n" data-l="' + p.id + '" aria-label="' + esc(u.voz) + ' listo">LISTO</button></div></div>';
+      for (k = 0; k < p.pedido_items.length; k++) { var x = p.pedido_items[k], s = [x.variante, x.nota].filter(Boolean).join(', '); t += '<div class="it' + (S.tach[x.id] ? ' x' : '') + '" data-t="' + x.id + '"><i class="n">' + x.cantidad + '</i>' + junta(x.nombre) + (s ? '<u>' + esc(s) + '</u>' : '') + '</div>'; }
+      out += (i && i % col === 0 ? '<div class="sal"></div>' : '') + '<div class="tk ' + c + (S.nuevos[p.id] ? ' nue' : '') + '"><div class="pa"><div class="ca"><div class="me n' + (u.num.length > 3 ? ' la' : '') + '"><small>' + esc(u.pre) + '</small>' + esc(u.num) + '</div><div class="ti n">' + e + '<small>min</small></div>' + (c ? '<div class="et">' + (c === 'mal' ? 'Ya se pas\u00f3' : 'Urge') + '</div>' : '') + '</div><div class="ra">' + raya(e, nar, rn) + '</div><div class="mt">' + esc(u.meta) + (u.meta ? ', ' : '') + hora(ms(p.capturado_at || p.creado_at)) + '</div>' +
+        (p.alergia ? '<span class="al">ALERGIA: ' + esc(p.alergia) + '<small>' + (p.alergia_ok_at ? 'Confirmada por ' + esc(p.alergia_ok_por || 'el personal') + ', ' + hora(ms(p.alergia_ok_at)) : 'Sin confirmar: pregunta antes de prepararlo') + '</small></span>' : '') + t + (p.nota ? '<div class="nt"><u>' + esc(p.nota) + '</u></div>' : '') + '<button class="li n" data-l="' + p.id + '" aria-label="' + esc(u.voz) + ' listo">Listo</button></div></div>';
     }
-    jl.sort(function (a, z) { return jt[z] - jt[a]; }); for (i = 0; i < jl.length; i++) jh += '<div class="ln"><b class="n">' + jt[jl[i]] + '</b>' + esc(jl[i]) + '</div>';
-    if (jh) jh = '<div id="jun"><div class="ju"><h2>Todo junto</h2><p>Lo que falta de todas las comandas</p>' + jh + '</div></div>';
-    if (!h.length) out = '<div class="vac"><b>Sin comandas</b>Cuando llegue un pedido, aparece aqu\u00ed y suena.</div>';
-    if (l.length) { out += '<h2>' + (S.zona === 'barra' ? 'En la barra, por entregar' : 'En la ventana, por entregar') + '</h2>'; for (i = 0; i < l.length; i++) { u = lugar(l[i]); e = min(l[i].listo_at || l[i].creado_at); out += '<div class="ve n' + (e >= ml ? ' mal' : '') + '">' + esc(u.pre ? u.pre + ' ' + u.num : u.num) + '<small>' + e + ' min</small></div>'; } }
+    jl.sort(function (a, z) { return jt[z] - jt[a]; }); for (i = 0; i < jl.length; i++) jh += '<div class="ln"><b class="n">' + jt[jl[i]] + '</b>' + junta(jl[i]) + '</div>';
+    for (i = 0; i < l.length; i++) { u = lugar(l[i]); e = min(l[i].listo_at || l[i].creado_at); enV += '<div class="ve n' + (e >= ml ? ' mal' : '') + '">' + esc(u.pre ? u.pre + ' ' + u.num : u.num) + '<small>' + e + ' min</small></div>'; }
+    if (enV) enV = '<h2>' + (S.zona === 'barra' ? 'En la barra' : 'En la ventana') + '</h2>' + enV; if (jh) jh = '<h2>Todo junto</h2>' + jh;
+    if (enV || jh) jh = '<div id="jun"><div class="ju">' + enV + jh + '</div></div>';
+    out = h.length ? '<div class="riel"></div>' + out : '<div class="vac"><b>Sin comandas</b>Cuando llegue un pedido, aparece aqu\u00ed y suena.</div>';
     var cha = window.innerWidth <= 900; out = '<div class="' + (jh && !cha ? 'con' : '') + '">' + (cha ? '' : jh) + '<div id="com">' + out + '</div>' + (cha ? jh : '') + '</div>';
     if (out !== S.firma) { S.firma = out; $('cue').innerHTML = out; }
   }
