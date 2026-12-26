@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Paddok para talleres de hojalatería y pintura</title>
+<link rel="canonical" href="https://paddokcc.github.io/talleres/">
+<meta property="og:url" content="https://paddokcc.github.io/talleres/"><meta property="og:image" content="https://paddokcc.github.io/talleres/assets/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Cada carro, cada pieza y cada técnico en una sola pantalla. Paddok avanza los carros, arma la agenda y te avisa cuando algo se detiene.">
+<meta property="og:title" content="Paddok CC · Tu taller se mueve solo"><meta property="og:description" content="El sistema empuja al taller, no el taller al sistema. Pide tu demo por WhatsApp."><meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="https://moicilab.github.io/paddok/icono.png"><link rel="apple-touch-icon" href="https://moicilab.github.io/paddok/icono.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@62..100,400..800&display=swap">
+<link rel="preload" as="image" href="secuencia/g000.webp?v=2" media="(min-width:600px) and (min-height:600px)" fetchpriority="high">
+<style>
+:root{color-scheme:dark;--n:#f97316;--m:max(3.2vw,20px,env(safe-area-inset-left))}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+html{background:#0a0b0d;-webkit-text-size-adjust:100%}
+body{margin:0;color:#c9ced5;font:400 19px/1.45 Saira,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--n);outline-offset:4px;border-radius:6px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}h1,h2{font-weight:800;font-stretch:62%;color:#fff;letter-spacing:-.02em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:12px;background:var(--n);color:#1a0b02;font:700 18px/1.1 Saira,sans-serif;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 0 #8a3a05,0 10px 20px rgba(0,0,0,.45);transition:transform .1s ease-out,box-shadow .1s ease-out}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.25),0 1px 0 #8a3a05}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px var(--m);pointer-events:none}header>*{pointer-events:auto}header img{width:158px}header .btn{min-height:46px;padding:0 18px;font-size:16px;box-shadow:none}
+header>a:first-child{transition:opacity .25s}.enmas header>a:first-child{opacity:0;pointer-events:none}
+/* la toma: una secuencia de fotos que avanza con el dedo */
+#toma{height:620svh;position:relative}
+#fijo{position:sticky;top:0;height:100svh;overflow:hidden;background:#0a0b0d}
+#cuadro{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fijo::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 30% at 8% 84%,rgba(10,11,13,.86),rgba(10,11,13,0)),radial-gradient(58% 46% at 14% 14%,rgba(10,11,13,.72),rgba(10,11,13,0)),linear-gradient(0deg,rgba(10,11,13,.78),rgba(10,11,13,0) 26%)}
+#fijo h1{position:absolute;z-index:2;left:var(--m);top:max(12svh,84px);font-size:min(12.1vw,30svh);line-height:.86;white-space:nowrap}
+
+.paso{position:absolute;z-index:2;left:var(--m);bottom:calc(max(5svh,24px) + 78px);width:min(34vw,520px)}
+.paso h2{font-size:clamp(46px,5.6vw,92px);line-height:.88}.paso p{margin-top:14px;font-size:clamp(19px,1.5vw,23px);line-height:1.38;color:#e2e5e9;text-wrap:pretty}.paso .btn{margin-top:20px}
+@media(min-width:761px){.paso:has(h2){bottom:auto;top:max(12svh,84px);width:auto;max-width:72vw}.paso:has(h2) h2{white-space:nowrap;font-size:clamp(46px,min(6.6vw,13svh),120px)}.paso:has(h2) p{max-width:27em}}
+.corre .paso,.corre #fijo h1{will-change:opacity,transform}
+/* las etapas reales del tablero */
+#etapas{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:max(3svh,16px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none}
+#etapas li{position:relative;padding-top:18px;font-size:17px;font-weight:600;line-height:1.2;color:#7f868f;transition:color .3s}
+#etapas li::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;border-radius:4px;background:#050607;box-shadow:inset 0 2px 4px #000,0 1px 0 rgba(255,255,255,.14)}
+#etapas li::after{content:"";position:absolute;top:1px;left:1px;right:1px;height:6px;border-radius:3px;background:linear-gradient(#ffb36b,#f97316 55%,#d95b06);box-shadow:0 0 12px rgba(249,115,22,.55);transform:scaleX(var(--k,0));transform-origin:0 50%}
+#etapas li.va{color:#fff}#etapas li.ya{color:#c9ced5}
+/* avisos de la app junto al carro */
+.av{position:absolute;z-index:2;right:var(--m);bottom:calc(max(5svh,24px) + 84px);width:min(360px,30vw);display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;color:#C9CED5;font-size:16px;line-height:1.3;background:linear-gradient(170deg,rgba(52,57,65,.94),rgba(24,27,31,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 #000,0 24px 44px rgba(0,0,0,.6)}
+.av b{display:block;color:#fff;font-size:20px;font-weight:700;font-stretch:80%;line-height:1.1}.av .fi{flex:none;width:52px;height:52px;border-radius:13px;display:grid;place-items:center;background:#0b0d0f;box-shadow:inset 0 3px 8px #000,0 1px 0 rgba(255,255,255,.16);font:700 19px/1 Saira;color:#FFA95C}.av .fi.v{color:#5BF0B5;text-shadow:0 0 12px #10B981}.av .fi svg{width:30px;height:30px}
+/* asi funciona: las tres pantallas de verdad, trabajando juntas */
+#como{overflow:hidden;padding-top:88px;padding-bottom:88px;background:radial-gradient(90% 60% at 62% 46%,rgba(156,199,232,.13),rgba(156,199,232,0) 70%),#0a0b0d}
+.mesa{--e:cubic-bezier(.23,1,.32,1);position:relative;display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) minmax(0,270px);gap:clamp(16px,2.2vw,34px);align-items:center;margin-top:40px}
+.quien{margin:0 0 14px;font-size:22px;font-weight:700;font-stretch:80%;line-height:1.1;color:#8d949c;text-align:center;transition:color .3s}.ap.on .quien{color:#fff}
+.tel,.mon{position:relative;background:linear-gradient(150deg,#5b626b,#23272c 22%,#15171a 70%,#454b53);box-shadow:inset 0 0 0 1px #000,0 40px 70px rgba(0,0,0,.65);transition:box-shadow .4s}
+.tel{border-radius:40px;padding:9px}.mon{border-radius:20px;padding:11px}.ap.on .tel,.ap.on .mon{box-shadow:inset 0 0 0 1px #000,0 0 0 2px rgba(249,115,22,.85),0 0 60px rgba(249,115,22,.2),0 40px 70px rgba(0,0,0,.65)}
+.pan{position:relative;overflow:hidden;background:#0c0d0f;color:#EDEDED;font-size:14px;line-height:1.3;user-select:none}.tel .pan{border-radius:32px;padding:34px 13px 16px;min-height:470px;display:flex;flex-direction:column}.tel .pan::before{content:"";position:absolute;top:9px;left:50%;width:74px;height:18px;margin-left:-37px;border-radius:10px;background:#000}.mon .pan{border-radius:11px;padding:14px}
+.pl{border-radius:14px;background:linear-gradient(172deg,#2a2e34,#1d2024 46%,#17191c);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.5),0 10px 18px -8px rgba(0,0,0,.75)}
+.cj{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:82px;padding-top:9px;border-radius:10px;overflow:hidden;background:radial-gradient(70% 80% at 50% 0,rgba(190,222,248,.2),rgba(190,222,248,0) 74%),linear-gradient(#15181c,#0c0e10);box-shadow:inset 0 2px 7px rgba(0,0,0,.75)}.cj::before{content:"";position:absolute;left:14%;right:14%;top:6px;height:2px;border-radius:2px;background:#F4FAFF;box-shadow:0 0 9px 1px rgba(190,222,248,.85),0 6px 26px 7px rgba(156,199,232,.22)}
+.pg{position:relative;padding:8px 16px 7px;border-radius:8px;white-space:nowrap;font:800 22px/1 Saira;font-stretch:82%;letter-spacing:.035em;color:#15181b;text-shadow:0 1px 0 #fff,0 -1px 1px rgba(0,0,0,.35);background:radial-gradient(circle at 7px 50%,#596069 0 1.7px,#c9ced4 2px 3px,transparent 3.4px),radial-gradient(circle at calc(100% - 7px) 50%,#596069 0 1.7px,#c9ced4 2px 3px,transparent 3.4px),linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 60%),linear-gradient(#f6f8f9,#cfd5db);box-shadow:inset 0 0 0 1px #7f878f,inset 0 0 0 3px #eef1f3,inset 0 0 0 4px #a6adb5,0 5px 9px rgba(0,0,0,.65)}
+.pin{flex:none;width:44px;border-radius:5px;overflow:hidden;background:#f3f1ec;box-shadow:0 5px 9px rgba(0,0,0,.65)}.pin i{display:block;height:30px;background:linear-gradient(125deg,rgba(255,255,255,.75),rgba(255,255,255,0) 34%,rgba(255,255,255,0) 58%,rgba(255,255,255,.22) 60%,rgba(0,0,0,.24)),var(--pin)}.pin b{display:block;padding:2px 2px 3px;font:600 11px/1.1 Saira;font-stretch:75%;text-align:center;color:#33383e}
+.tg{display:inline-block;padding:4px 7px;border-radius:6px;font:700 13px/1 Saira;color:#2a1002;background:linear-gradient(#FFA95C,#F97316);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.cj u{position:absolute;right:7px;top:13px;padding:3px 7px;border-radius:6px;font:700 12px/1.1 Saira;color:#2a1002;text-decoration:none;background:linear-gradient(#FFA95C,#F97316)}
+.nv{font-size:21px;font-weight:700;font-stretch:80%;line-height:1.1;color:#fff}.px{display:inline-block;padding:3px 7px;border-radius:5px;font-weight:700;font-size:13px;color:#17191c;background:linear-gradient(#fff,#dfe3e7);box-shadow:inset 0 0 0 1px #8f969e}.gr{color:#9aa1a9}
+.tb{height:9px;border-radius:5px;background:#050607;box-shadow:inset 0 2px 4px #000,0 1px 0 rgba(255,255,255,.13);overflow:hidden}.tb i{display:block;height:100%;border-radius:5px;background:linear-gradient(#ffb572,#f97316 55%,#d95b06);transform-origin:0 50%;transition:transform .7s var(--e)}
+#pide{width:100%;min-height:62px;padding:8px 10px;margin-top:auto;font-size:17px;border-radius:14px;flex-direction:column;gap:3px}#pide small{font-size:14px;font-weight:500}#pide:disabled{opacity:1;color:#FBE3C4;background:linear-gradient(#5d4113,#3b2808);box-shadow:inset 0 3px 7px rgba(0,0,0,.5);cursor:default}#pide:disabled.ok{color:#CFFBE7;background:linear-gradient(#1f5a45,#123629)}
+.llama{animation:llama 1.7s ease-out infinite}@keyframes llama{0%{outline:2px solid rgba(249,115,22,.9);outline-offset:0}80%,100%{outline:2px solid rgba(249,115,22,0);outline-offset:14px}}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 6px 9px;margin-bottom:12px}.rel>div{text-align:center;font-size:14px;font-weight:600;font-stretch:85%;color:#fff}.rel span{position:relative;display:block;width:min(100%,104px);aspect-ratio:1;margin:0 auto 6px;border-radius:50%;background:conic-gradient(from 210deg,#eef1f4,#868d96 18%,#dfe3e8 32%,#5f666e 50%,#d9dee3 66%,#7b828b 84%,#eef1f4)}.rel svg{position:absolute;inset:0;width:100%;height:100%}.rel .ag{transform-origin:100px 100px;transition:transform .8s cubic-bezier(.3,1.35,.5,1)}.rel b{position:absolute;left:0;right:0;bottom:11%;font-size:18px;line-height:1;color:#fff}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:236px}.cl{border-radius:12px;padding:0 6px 6px;background:#121417;box-shadow:inset 0 8px 20px rgba(0,0,0,.5)}.cl h4{position:relative;margin:0 -6px 11px;padding:9px 8px 10px;min-height:52px;border-radius:12px 12px 4px 4px;font-size:15px;font-weight:700;font-stretch:76%;line-height:1.05;color:#fff;background:linear-gradient(#33373d,#1f2226);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);display:flex;align-items:center}.cl h4::after{content:"";position:absolute;left:9px;right:9px;bottom:-1px;height:3px;border-radius:2px;background:#FF8A2B;box-shadow:0 0 8px #FF6A00,0 0 18px #FF6A00}.cl:last-child h4::after{background:#5BF0B5;box-shadow:0 0 8px #10B981,0 0 18px #10B981}
+.tc{position:relative;padding:6px;margin-bottom:7px}.tc .cj{height:46px;gap:5px;padding-top:6px}.tc .cj::before{top:4px}.tc .pg{font-size:13.5px;padding:5px 9px 4px;border-radius:5px;letter-spacing:.01em;font-stretch:75%;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 60%),linear-gradient(#f6f8f9,#cfd5db);box-shadow:inset 0 0 0 1px #7f878f,inset 0 0 0 2px #eef1f3,0 3px 6px rgba(0,0,0,.6)}.tc .pin{width:19px;border-radius:3px}.tc .pin i{height:22px}.tc .pin b{display:none}.tc .n{margin-top:6px;font-size:15px;font-weight:700;font-stretch:78%;line-height:1.1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tc .g{font-size:13px;font-stretch:85%;color:#9aa1a9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tc.yo{z-index:3;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 2px #F97316,0 0 26px rgba(249,115,22,.35)}.tc.otro{opacity:.62}
+.val{position:absolute;z-index:5;left:50%;bottom:16px;display:flex;align-items:center;gap:14px;padding:11px 12px 13px 16px;border-radius:15px;white-space:nowrap;font-size:15px;transform:translate(-50%,24px);opacity:0;visibility:hidden;transition:transform .35s var(--e),opacity .25s,visibility 0s .35s;background:linear-gradient(170deg,#3a3f47,#1f2226);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 22px 40px rgba(0,0,0,.7)}.val.si{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s var(--e),opacity .2s}.val b{display:block;color:#fff}.val em{flex:none;font-style:normal;padding:11px 15px;border-radius:11px;font-weight:700;color:#1a0b02;background:linear-gradient(#ffa24f,#f97316 60%,#e5670e);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #8a3a05;transition:transform .1s,box-shadow .1s}.val em.ap2{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
+.ets{list-style:none;margin:12px 0 0;display:grid;gap:7px}.ets li{display:flex;align-items:center;gap:10px;font-size:15px;color:#767d85;transition:color .3s}.ets li::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:#050607;box-shadow:inset 0 2px 3px #000,0 0 0 1px rgba(255,255,255,.16);transition:background .3s,box-shadow .3s}.ets .ya{color:#c9ced5}.ets .ya::before{background:#34D399;box-shadow:0 0 9px rgba(52,211,153,.7)}.ets .va{color:#fff;font-weight:600}.ets .va::before{background:#F97316;box-shadow:0 0 11px #FF6A00}
+.cab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px max(4vw,30px);align-items:end}.narra{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:68px;justify-content:flex-end}.narra p{font-size:clamp(20px,1.7vw,25px);line-height:1.32;font-weight:500;color:#fff;text-wrap:balance;max-width:26em}.narra button{min-height:46px;padding:0 18px;border:0;border-radius:12px;font:600 16px Saira;color:#E4E7EA;cursor:pointer;background:linear-gradient(#464b53,#30343a 55%,#282b30);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 3px 0 #101214,0 6px 9px rgba(0,0,0,.4)}.narra button:active{transform:translateY(2px)}
+.pulso{position:absolute;z-index:6;left:0;top:0;width:16px;height:16px;margin:-8px;border-radius:50%;background:#FFC08A;box-shadow:0 0 14px 5px #FF7A1A,0 0 44px 14px rgba(255,106,0,.5);opacity:0;pointer-events:none}
+@media(max-width:1100px) and (min-width:761px){.mesa{grid-template-columns:minmax(0,230px) minmax(0,1fr)}.mesa .ap:nth-child(3){display:none}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cl:nth-child(-n+0){display:none}}
+@media(max-width:760px){.av{right:var(--m);left:var(--m);bottom:auto;top:max(11svh,82px);width:auto;padding:11px 13px}
+ #como{padding-left:0;padding-right:0}.cab{display:block;padding:0 var(--m)}.mesa{display:flex;gap:0;margin-top:20px;align-items:flex-start;transition:transform .55s cubic-bezier(.77,0,.175,1);will-change:transform}.ap{flex:0 0 100%;padding:0 max(16px,calc((100% - 330px)/2))}.ap.tab{padding:0 12px}#como{position:relative;padding-top:78px}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.mon .pan{padding:10px 9px 92px}.cl{display:none}.cl.ve{display:block}.cols{min-height:220px}.rel{padding:8px 6px 7px;margin-bottom:9px}.rel span{width:62px;margin-bottom:4px}.rel b{font-size:13px}.rel>div{font-size:13px}.val{left:9px;right:9px;bottom:10px;justify-content:space-between;white-space:normal;line-height:1.25;transform:translateY(24px)}.val.si{transform:none}.narra{margin-top:12px;min-height:84px;justify-content:flex-start}#otra{position:absolute;z-index:7;left:50%;bottom:26px;transform:translateX(-50%);white-space:nowrap}.quien{font-size:21px;margin-bottom:11px}.tel .pan{min-height:430px}.pulso{display:none}}
+.quieto .llama{animation:none}
+/* resto */
+.h{padding:max(13svh,96px) max(var(--m),calc((100% - 1240px)/2))}
+.h h2{font-size:clamp(48px,6.6vw,104px);line-height:.88}.h>p,.h .baja{margin-top:18px;max-width:34em;font-size:clamp(19px,1.5vw,22px)}
+.quejas{margin-top:46px;list-style:none}.quejas li{display:grid;grid-template-columns:1.1fr 1fr;gap:10px 48px;align-items:baseline;padding:26px 0;border-top:1px solid #ffffff24}.quejas b{font-size:clamp(28px,3.3vw,50px);font-weight:700;font-stretch:75%;line-height:1.02;color:#fff}
+.empuja{background:var(--n);color:#2a1002}.empuja h2{color:#170802;font-size:clamp(60px,10.4vw,170px);line-height:.82}.empuja p{font-weight:500}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:max(5vw,40px);align-items:center}.dos ul{list-style:none;margin-top:26px}.dos li{padding:16px 0;border-top:1px solid #ffffff24}.dos li b{color:#fff;font-size:22px;font-weight:700;display:block;margin-bottom:2px}
+.tag{border-radius:20px;box-shadow:0 40px 80px rgba(0,0,0,.6);margin:0 auto;width:min(100%,430px)}
+.pant{margin-top:44px;border-radius:20px;padding:14px;background:linear-gradient(170deg,#3a3e45,#1b1d21);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 50px 90px rgba(0,0,0,.65)}.pant img{width:100%;border-radius:10px;box-shadow:0 0 0 2px #000}
+.claro{background:#e6e8eb;color:#33383e}.claro h2,.claro b{color:#101215!important}.claro .fil{border-color:#10121530}
+.fils{margin-top:44px}.fil{display:grid;grid-template-columns:1fr 1.25fr;gap:8px 48px;padding:24px 0;border-top:1px solid;align-items:baseline}.fil b{font-size:clamp(26px,2.7vw,40px);font-weight:700;font-stretch:80%;line-height:1.05}
+.tels{display:flex;justify-content:center;gap:18px}.tels img{width:48%;max-width:290px;border-radius:34px;box-shadow:0 34px 70px rgba(0,0,0,.65)}.tels img+img{margin-top:56px}
+.llav{margin-top:40px;border-radius:18px;width:100%;mix-blend-mode:multiply}
+details{border-top:1px solid #ffffff24}details:last-of-type{border-bottom:1px solid #ffffff24}#pre h2{margin-bottom:34px}summary::marker{color:var(--n)}summary{min-height:64px;padding:18px 0;font-size:clamp(21px,2vw,28px);font-weight:600;color:#fff;cursor:pointer;line-height:1.25}details p{margin:0 0 24px;max-width:38em}
+.fin .btn{margin-top:30px}.fin nav{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:60px}.fin nav a{min-height:44px;display:inline-flex;align-items:center}.fin .cred{font-size:14px;color:#8d949c;max-width:60em;margin-top:26px}.adentro p+p{color:#fff;font-weight:600}
+#mover{display:none}.quieto #mover{display:inline-flex}
+.quieto #toma{height:auto}.quieto #fijo{position:relative;height:auto;min-height:100svh;padding:0 var(--m) 120px}.quieto #fijo h1,.quieto .paso{position:relative;left:0;top:0;bottom:auto;width:auto;max-width:640px}.quieto #fijo h1{padding-top:100px;margin-bottom:46svh}.quieto #cuadro{height:100svh}.quieto .paso{margin-top:40px}.quieto .av{display:none}.quieto #fijo::after{display:none}
+@media(max-width:760px){
+ body{font-size:18px}header img{width:138px}
+ #fijo::after{background:linear-gradient(0deg,rgba(10,11,13,.9) 14%,rgba(10,11,13,0) 46%)}
+ #fijo h1{font-size:min(20.6vw,12.5svh);top:max(11svh,80px)}#fijo h1 span{display:block}.paso{right:var(--m);width:auto;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 74px)}.paso h2{font-size:min(15.5vw,8.6svh)}.paso .btn{width:100%}.paso:last-of-type h2{font-size:min(11.6vw,8svh);white-space:nowrap}
+ #etapas{gap:5px}#etapas li{font-size:0}#etapas li.va::marker{content:""}#etapas li b{display:none}#etapas li.va b{display:block;position:absolute;top:18px;font-size:17px;line-height:1.2;white-space:nowrap;left:0}#etapas li:nth-child(n+4).va b{left:auto;right:0}#etapas{padding-bottom:26px}
+ .quejas li,.dos,.fil{grid-template-columns:1fr}.pant{padding:7px;border-radius:14px}.fin .btn{width:100%}.tels img{border-radius:24px}
+}
+@media(max-height:500px) and (min-aspect-ratio:115/100){#fijo h1{font-size:min(11vw,20svh);top:70px}.paso{width:44vw;bottom:58px}.paso:has(h2){top:62px}.paso:has(h2) h2{font-size:13svh}.paso p{font-size:16px;margin-top:6px}.paso p,.paso a.btn{display:none}#etapas{bottom:max(10px,env(safe-area-inset-bottom))}#etapas li{font-size:13px;padding-top:12px;white-space:nowrap;overflow:hidden}}
+.cine{position:relative}.cine video{display:block;width:100%;height:auto;background:#0b0a0a}.cine button{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 18px;border:0;border-radius:10px;font:600 16px Saira,sans-serif;color:#17120f;background:#f3eadf;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.5);transition:opacity .25s,transform .14s}.cine button:active{transform:scale(.97)}.cine.va button{opacity:.0}.cine.va:hover button,.cine.va button:focus-visible{opacity:1}@media(hover:none){.cine.va button{opacity:.72}}
+.cine button{color:#14131a;background:#ecE8e0}.pant video{border-radius:10px;box-shadow:0 0 0 2px #000}
+/* las tres pantallas con el vidrio y los colores de la app nueva */
+.tel,.mon{background:linear-gradient(150deg,#5a5c68,#22222b 22%,#131319 70%,#40404c)}
+.pan{background:radial-gradient(90% 60% at 100% 0,rgba(70,86,170,.34),transparent 70%),radial-gradient(80% 55% at 0 100%,rgba(104,52,170,.5),transparent 72%),#0b0b14}
+.pl{border:1px solid rgba(255,255,255,.13);background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.045));box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.cj{height:auto!important;justify-content:flex-start;gap:9px;padding:0;background:none;box-shadow:none;overflow:visible}.cj::before{display:none}
+.pg,.tc .pg{order:2;padding:0;border-radius:0;background:none;box-shadow:none;text-shadow:none;color:#d6d6de;font:500 16px/1.2 Saira;letter-spacing:.04em}.tc .pg{font-size:13px}
+.cj .pin,.tc .pin{flex:none;width:18px;height:18px;padding:0;border-radius:6px;overflow:hidden;background:var(--pin);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 0 1px rgba(255,255,255,.18)}.tc .pin{width:14px;height:14px;border-radius:4px}.cj .pin i{display:block;width:100%;height:100%;background:none;box-shadow:none}.cj .pin b{display:none}
+.nv{font-weight:600!important}.tg{color:#ececf2;background:rgba(255,255,255,.14);box-shadow:none}
+.tb{height:3px;background:rgba(255,255,255,.16);box-shadow:none}.tb i{background:var(--n)}
+#pide{background:#ece8e0;color:#14131a;box-shadow:0 10px 24px rgba(0,0,0,.45)}#pide:disabled{color:#f5dfc0;background:rgba(249,150,60,.18);box-shadow:inset 0 0 0 1px rgba(249,150,60,.45)}#pide:disabled.ok{color:#c9f7e2;background:rgba(52,211,153,.16);box-shadow:inset 0 0 0 1px rgba(52,211,153,.45)}
+.rel{display:flex;gap:0;padding:12px 4px;align-items:center}.rel>div{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:500;font-stretch:90%;line-height:1.1;text-align:left;color:#c9c9d3}.rel>div+div{border-left:1px solid rgba(255,255,255,.13)}.rel b{position:static;font-size:34px;font-weight:500;color:#fff}.rel>div:first-child b{display:grid;place-items:center;width:52px;height:52px;font-size:24px;border-radius:50%;border:2px solid var(--n);border-left-color:rgba(255,255,255,.2)}
+.cl{background:none;box-shadow:none;padding:0}.cl h4{margin:0 0 9px;padding:0 2px 9px;min-height:44px;border-radius:0;background:none;box-shadow:none;align-items:flex-end}.cl h4::after,.cl:last-child h4::after{left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.2);box-shadow:none}
+.tc{padding:10px}.tc .n{margin-top:7px}.tc.yo{border-color:var(--n);box-shadow:0 0 26px rgba(249,115,22,.28)}.tc.otro{opacity:.75}
+.val{border:1px solid rgba(255,255,255,.2);background:#2a2838;box-shadow:0 22px 40px rgba(0,0,0,.7)}.val em{color:#14131a;background:#ece8e0;box-shadow:none}.val em.ap2{transform:scale(.95);box-shadow:none}
+.ets li::before{background:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}.ets .ya::before{background:var(--n);box-shadow:none}.ets .va::before{background:none;box-shadow:inset 0 0 0 3px var(--n),0 0 11px rgba(249,115,22,.7)}
+.narra button{color:#14131a;background:#ece8e0;box-shadow:none}.pant{background:linear-gradient(170deg,#474856,#1b1b24)}
+@media(max-width:760px){.rel{padding:9px 2px}.rel>div{flex-direction:column;gap:4px;font-size:13px;text-align:center}.rel b{font-size:26px}.rel>div:first-child b{width:40px;height:40px;font-size:18px}.rel>div{align-self:flex-end}}
+.enmas header{background:#0b0d10f2;box-shadow:0 1px 0 #ffffff1f;transform:translateY(-101%);transition:transform .26s cubic-bezier(.23,1,.32,1)}.enmas.sube header{transform:none}.enmas header>a:first-child{opacity:1!important;pointer-events:auto!important}
+/* 25 dic: la demostracion siempre cabe completa en la ventana, y se puede abrir en pantalla completa */
+@media(min-width:761px){:is(.marco,.pant):has(>.cine>video[width="1280"]){width:min(100%,calc((100svh - 104px)*1.6 + 24px));margin-left:auto;margin-right:auto}.marco.cel{width:min(100%,calc((100svh - 70px)*.4623 + 20px));justify-self:center}.marco.rueda{width:min(100%,calc((100svh - 60px)*2 + 24px));margin-left:auto;margin-right:auto}}
+.grande{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:14px auto 0;padding:0 20px;border:1px solid #ffffff4d;border-radius:10px;background:#0b0a0ab3;color:#f3eadf;font:600 17px/1 Saira,sans-serif;cursor:pointer;transition:transform .14s cubic-bezier(.23,1,.32,1),background .2s}.grande:active{transform:scale(.97)}.grande::before{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23f3eadf' stroke-width='2'%3E%3Cpath d='M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4'/%3E%3C/svg%3E")}@media(hover:hover){.grande:hover{background:#f3eadf26}}
+.cine .sal{display:none}.cine:fullscreen{display:flex;align-items:center;justify-content:center;background:#000}.cine:fullscreen video{width:100%;height:100%;object-fit:contain;border-radius:0;box-shadow:none}.cine:fullscreen .sal{display:block;top:18px;bottom:auto;right:18px}.cine.va:fullscreen button{opacity:0}.cine.va.mueve:fullscreen button,.cine:fullscreen button:focus-visible{opacity:1}.cine.va:fullscreen:not(.mueve){cursor:none}
+/* 25 dic: en computadora, titulo, instrucciones y pantallas caben juntos en una sola ventana */
+@media(min-width:1000px){#como,#piso{min-height:100svh;padding-top:clamp(28px,5svh,90px);padding-bottom:clamp(28px,5svh,90px);display:flex;flex-direction:column;justify-content:center}
+#como h2{font-size:min(6.2vw,11svh,96px)}#como .cab{align-items:center}#como .narra{min-height:66px;justify-content:center}#como .narra p{font-size:clamp(21px,1.75vw,27px)}#como .mesa{margin-top:clamp(16px,3svh,44px)}#como .quien{margin-bottom:clamp(8px,1.6svh,18px)}#como .tel .pan{min-height:clamp(330px,calc(100svh - 292px),470px)}
+#piso{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(28px,3.4vw,56px);justify-content:stretch}#piso>h2{grid-area:2/1;font-size:min(5.2vw,11svh,84px)}#piso>p{grid-area:3/1;max-width:none}#piso>.grande{grid-area:4/1;justify-self:start;margin:24px 0 0;white-space:nowrap}#piso>.pant{grid-area:1/2/-1/3;align-self:center;justify-self:end;margin:0;width:min(100%,calc((100svh - 100px)*1.6 + 28px))}}
+@media(min-width:1000px) and (max-height:800px){.enmas.leyendo header{transform:translateY(-101%)}}
+@media(min-width:1000px) and (max-height:720px){#como .tel .pan{padding-top:36px;padding-bottom:12px}#como .cols{min-height:0}}
+</style>
+</head>
+<body>
+<header><a href="../index.html" aria-label="Paddok, ir al inicio"><img src="assets/logo.webp" alt="Paddok, Centro de Comando" width="158" height="38"></a><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20Paddok%20CC">Pide tu demo</a></header>
+<main>
+<section id="toma"><div id="fijo"><canvas id="cuadro" role="img" aria-label="Un auto clásico llega en primario gris, se pinta de naranja y queda pulido"></canvas>
+<h1 data-a="0" data-b=".13"><span>Tu taller</span> <span>se mueve solo</span></h1>
+<div class="paso" data-a="0" data-b=".13"><p>Cada carro, cada pieza y cada técnico en una sola pantalla. Tú solo decides.</p><button class="btn" id="mover" type="button">Ver con movimiento</button></div>
+<div class="av" data-a=".2" data-b=".37"><span class="fi">P05</span><span><b>Calidad solicitada</b>Carlos Mendoza, hace un momento</span></div>
+<div class="av" data-a=".44" data-b=".61"><span class="fi v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg></span><span><b>Pasó a preparación y pintura</b>Lo toma Luis Hernández</span></div>
+<div class="av" data-a=".68" data-b=".82"><span class="fi">15</span><span><b>Carros en piso</b>2 listos para entrega, ninguno detenido</span></div>
+<div class="paso" data-a=".17" data-b=".37"><h2>El técnico acerca el celular</h2><p>Cada carro trae su etiqueta en el piso. Un toque y reporta, sube fotos o pide calidad.</p></div>
+<div class="paso" data-a=".41" data-b=".61"><h2>El carro avanza solo</h2><p>Paddok valida, lo pasa a la siguiente etapa y le asigna técnico.</p></div>
+<div class="paso" data-a=".65" data-b=".82"><h2>Tú lo ves todo en vivo</h2><p>Los indicadores se encienden solos cuando algo necesita tu atención.</p></div>
+<div class="paso" data-a=".87" data-b="2"><h2>Y tu cliente ya lo sabe</h2><p>Toca su llavero y ve en qué etapa va su carro, con fotos.</p><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20Paddok%20CC">Pide tu demo por WhatsApp</a></div>
+<ol id="etapas" aria-label="Etapas del carro"><li><b>Hojalatería</b></li><li><b>Preparación y pintura</b></li><li><b>Pulido y detallado</b></li><li><b>Control de calidad</b></li><li><b>Listo para entrega</b></li></ol>
+</div></section>
+</main>
+<div id="mas">
+<section class="h"><h2>¿Te suena?</h2><p>Lo que pasa en casi todos los talleres, todos los días.</p><ul class="quejas"><li><b>«¿Ya está mi carro?»</b><span>El teléfono no para. Alguien tiene que dejar lo que hace para ir a ver en qué va cada carro.</span></li><li><b>La pieza llegó y nadie avisó</b><span>El carro se queda días esperando porque nadie se acordó de citar al cliente.</span></li><li><b>La queja llegó a la aseguradora</b><span>El cliente se quejó, nadie lo atendió a tiempo y te enteras cuando te habla el supervisor.</span></li></ul></section>
+<section class="h empuja"><h2>El sistema empuja al taller, no el taller al sistema</h2><p>Nadie tiene que acordarse de capturar, mover o avisar. Paddok lo hace, y tu gente se dedica a reparar carros.</p></section>
+<section class="h" id="como"><div class="cab"><h2>Así se mueve un carro</h2><div class="narra" aria-live="polite"><p id="nar"></p><button type="button" id="otra" hidden>Ver otra vez</button></div></div>
+<div class="mesa" id="mesa">
+<div class="ap" data-ap="0"><p class="quien">El técnico, en el piso</p><div class="tel"><div class="pan"><p class="gr" style="font-size:16px">Hola, <b style="color:#fff" id="tNom">Carlos Mendoza</b></p><div class="pl" style="padding:10px;margin:12px 0 14px"><div class="cj" data-auto></div><p class="nv" style="margin-top:10px">Nissan Versa 2022</p><p style="margin:7px 0 11px"><span class="tg">P05</span> <span class="gr" id="tEt"></span></p><div class="tb"><i id="tB"></i></div></div><p class="gr" style="margin-bottom:14px">Trabajo: <span style="color:#EDEDED">fascia delantera y cofre</span></p><button class="btn" id="pide" type="button"><span id="pT">Pedir calidad</span><small id="pS"></small></button></div></div></div>
+<div class="ap tab" data-ap="1"><p class="quien">Oficina, en la pantalla del taller</p><div class="mon"><div class="pan"><div class="pl rel" id="rel"></div><div class="cols" id="cols"></div><div class="val" id="val"><span><b>Calidad por validar</b><span class="gr" id="vT"></span></span><em id="vB">Validar</em></div></div></div></div>
+<div class="ap" data-ap="2"><p class="quien">Tu cliente, con su llavero</p><div class="tel"><div class="pan"><p class="gr" style="font-size:16px">Taller Demo</p><p class="nv" style="margin:3px 0 11px;font-size:25px" id="cT"></p><div class="cj" data-auto style="height:96px"></div><div class="tb" style="margin-top:14px"><i id="cB"></i></div><ol class="ets" id="ets"></ol><p class="gr" style="margin-top:auto;padding-top:14px">Entrega prometida: <b style="color:#fff">sábado</b></p></div></div></div>
+<i class="pulso" id="pulso"></i></div></section>
+<section class="h" id="piso"><h2>Todo el piso en una pantalla</h2><p>Cada carro en su etapa, con sus días y su semáforo.</p><div class="pant"><div class="cine"><video src="assets/app-pc.mp4" poster="assets/app-pc.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="La app de Paddok para talleres en movimiento: la cortina sube, el tablero por etapas, un carro que avanza, su ficha y el modo tele"></video><button type="button" aria-label="Reproducir o pausar el video">Ver con movimiento</button></div></div></section>
+<section class="h claro"><h2>Lo que otros sistemas no hacen</h2><p>Los demás te ayudan a cobrar. Paddok te ayuda a sacar los carros.</p><div class="fils"><div class="fil"><b>La agenda se arma sola</b><span>Llega la última pieza y el carro pasa a cita, respetando tu tope del día. Si el cliente no llega, sube el siguiente.</span></div><div class="fil"><b>Alertas desde el piso</b><span>Pieza incorrecta, daño oculto o falta de material: oficina se entera al instante y sabes cuánto tiempo se perdió.</span></div><div class="fil"><b>Tiempos y promesa reales</b><span>Cada carro tiene su tiempo objetivo y su fecha estimada. Te avisa cuando una promesa está en riesgo.</span></div><div class="fil"><b>Bonos calculados solos</b><span>Cada semana llega el corte con lo que hizo cada técnico. Sin cuentas a mano ni discusiones.</span></div></div></section>
+<section class="h dos"><div><h2>Tu taller en el bolsillo de tu cliente</h2><p class="baja">Le entregas un llavero con la marca de tu taller. Lo acerca a su celular y ve cómo va su carro, con fotos. Y no se acaba al entregar.</p><ul><li><b>Reseñas en Google con un toque</b>Y si algo salió mal, pueden decírtelo directo a ti.</li><li><b>Garantía a la mano</b>Reporta con fotos y tú decides con un toque.</li><li><b>Siempre regresa contigo</b>Su historial y tu WhatsApp, colgados con sus llaves.</li></ul></div><div class="tels"><img src="assets/llavero3.webp" alt="Pantalla del llavero digital con el avance de la reparación" width="535" height="1080" loading="lazy"><img src="assets/tecnico3.webp" alt="Pantalla del técnico con botones para reportar desde el piso" width="535" height="1080" loading="lazy"></div></section>
+<section class="h claro dos"><div><h2>Hardware con la marca de tu taller</h2><p class="baja">Etiquetas para cada carro, llaveros para tus clientes y stands de reseñas para tu mostrador. Diseñados e impresos para tu taller, listos para usar.</p><img class="llav" src="assets/llaveros.webp" alt="Llaveros NFC hexagonales con el logo del taller y el código del cliente" width="1200" height="442" loading="lazy"></div><img class="tag" src="assets/tag.webp" alt="Etiqueta P01 de Paddok con chip NFC y código QR" width="700" height="860" loading="lazy"></section>
+<section class="h empuja gar"><h2>Garantía de 90 días</h2><p>Antes de instalar medimos contigo días por carro, quejas y carros detenidos. A los 90 días comparamos. Si lo usaron y los números no mejoraron, te regresamos tus mensualidades.</p></section>
+<section class="h" id="pre"><h2>Lo que seguro te preguntas</h2>
+<details><summary>Ya tengo un sistema, ¿me sirve?</summary><p>Sí. Sigue valuando y facturando donde ya lo haces. Paddok se encarga de lo que tu sistema no hace: mover los carros, armar la agenda y atender las quejas a tiempo. Y si prefieres cambiarte, nosotros pasamos tus datos.</p></details>
+<details><summary>¿Y si mis técnicos no usan el celular?</summary><p>Acercar el celular a la etiqueta es un toque. Y si prefieres, la oficina o el jefe de piso también pueden avanzar los carros.</p></details>
+<details><summary>¿De quién son mis datos?</summary><p>Tuyos. Viven en la cuenta de Google de tu taller y los puedes exportar cuando quieras.</p></details>
+<details><summary>¿Tengo que instalar algo?</summary><p>No. Funciona en el navegador de la compu y del celular, y el cliente no instala ninguna app. Nosotros lo instalamos, pasamos tus datos y capacitamos a tu gente en tu taller.</p></details></section>
+<section class="h adentro"><h2>Lo vivimos desde adentro</h2><p>Trabajamos por años en talleres y agencias, y lo vimos todo: carros detenidos días esperando una pieza, quejas que nadie atendía hasta que llamaba la aseguradora, clientes molestos preguntando por su carro y técnicos peleando por los bonos cada semana.</p><p>Creamos Paddok porque conocemos lo que le duele a tu taller.</p></section>
+<section class="h fin"><h2>¿Lo vemos con tus carros?</h2><p>15 minutos, en tu taller o por videollamada. Sin compromiso.</p><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20Paddok%20CC">Escríbenos por WhatsApp</a><p>844 673 9253</p><nav><a href="../index.html">Ver los otros boxes</a><a href="../restaurantes/index.html">Paddok para restaurantes</a><span style="display:inline-flex;align-items:center">Instagram y Facebook: @paddokcc</span></nav><p class="cred">Modelos 3D «(Free) Buick Riviera Car» (<a href="https://sketchfab.com/3d-models/free-buick-riviera-car-670da1c2fd6c4aafb4c3f8f10ac9224c">S24frames</a>) e «Iridescent Dish with Olives» (© 2020 Wayfair, Eric Chadwick), con cambios, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p></section>
+</div>
+<script>
+(() => {
+    const PINTURAS_ = [[/blanc|perla/, '#E9ECEF'], [/negr/, '#1D2024'], [/plata|platead/, '#B4BBC3'], [/gris|grafito|acero/, '#717880'], [/vino|guinda|tinto|borgo/, '#6B1426'], [/roj/, '#B5161D'], [/azul/, '#1E53A6'], [/verde/, '#2B6B49'], [/amarill/, '#E8B21A'], [/naranja|cobre/, '#E8620E'], [/dorad|oro|champ/, '#B99A5B'], [/caf|marr|chocolate|bronce/, '#5B3A26'], [/beige|arena|crema/, '#CDBFA4'], [/morad|lila|violeta/, '#5A3A86']];
+    function pinturaAuto_(o) {
+      const t = (String((o && o.Color) || '') + ' ' + String((o && o.Vehiculo) || '')).toLowerCase();
+      for (let i = 0; i < PINTURAS_.length; i++) if (PINTURAS_[i][0].test(t)) return PINTURAS_[i][1];
+      return '#59616A';
+    }
+  const $ = (i) => document.getElementById(i), M = $('mesa'), ETS = ['Hojalatería', 'Preparación y pintura', 'Pulido y detallado', 'Listo para entrega'], TEC = ['Carlos Mendoza', 'Luis Hernández', 'Sofía Herrera', ''], ap = [...document.querySelectorAll('.ap')], calmo = () => document.documentElement.classList.contains('quieto');
+  const yo = ['RTX-412-A', 'Rojo'], otros = [['Kia Rio 2023', 'Azul', 'QWE-117-H', 'Marco Ruiz'], ['Jeep Compass 2022', 'Verde', 'UJM-392-M', 'Arturo Pérez'], ['Mazda CX-5 2021', 'Gris', 'XCV-526-Q', 'Miguel Torres'], ['Ford Lobo 2021', 'Blanco', 'PLK-905-G', 'Recepción']];
+  let n = 0, ocupado = false, vivo = 0, tocado = false; const auto = ([p, c]) => '<span class="pg">' + p + '</span><span class="pin" style="--pin:' + pinturaAuto_({ Color: c }) + '"><i></i><b>' + c + '</b></span>';
+  document.querySelectorAll('[data-auto]').forEach((x) => { x.innerHTML = auto(yo); });
+  const tarj = (v, c, t, q, cl) => '<div class="pl tc ' + cl + '"><div class="cj">' + auto([t, c]) + '</div><p class="n">' + v + '</p><p class="g">' + q + '</p></div>';
+  $('cols').innerHTML = ETS.map((e, i) => '<div class="cl"><h4>' + e + '</h4>' + tarj(...otros[i], 'otro') + '</div>').join(''); $('ets').innerHTML = ETS.map((e) => '<li>' + e + '</li>').join('');
+  const cl = [...document.querySelectorAll('.cl')], caja = document.createElement('div'); caja.innerHTML = tarj('Nissan Versa 2022', 'Rojo', 'RTX-412-A', TEC[0], 'yo'); const mia = caja.firstChild;
+  $('rel').innerHTML = [['En piso', 15, 20, '#FF9A4A'], ['Listos para entrega', 1, 6, '#45E0A4'], ['Alertas', 0, 8, '#FF7068']].map((d) => '<div><b>' + d[1] + '</b>' + d[0] + '</div>').join('');
+  const reloj = (i, v) => { $('rel').children[i].firstChild.textContent = v; };
+  const foco = (i) => { ap.forEach((a, k) => a.classList.toggle('on', k === i)); M.style.transform = innerWidth < 761 ? 'translateX(' + (-100 * i) + '%)' : ''; };
+  const dice = (t) => { $('nar').textContent = t; };
+  function tecnico() { const fin = n === 3; $('tNom').textContent = TEC[fin ? 2 : n]; $('tEt').textContent = ETS[n]; $('tB').style.transform = 'scaleX(' + (.4 + n * .2) + ')'; const b = $('pide'); b.disabled = fin; b.classList.toggle('ok', fin); b.classList.toggle('llama', !fin); $('pT').textContent = fin ? 'Trabajo terminado' : 'Pedir calidad'; $('pS').textContent = fin ? '' : 'para pasar a ' + ETS[n + 1].toLowerCase(); }
+  function tablero(anima) { const a = anima && mia.isConnected ? mia.getBoundingClientRect() : null; cl[n].insertBefore(mia, cl[n].children[1]); cl.forEach((c, i) => c.classList.toggle('ve', anima || n === 3 ? i === n || i === n - 1 : i === n || i === n + 1)); mia.querySelector('.g').textContent = TEC[n] || 'Recepción'; if (a && !calmo()) { const b = mia.getBoundingClientRect(); mia.animate([{ transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px)' }, { transform: 'translate(' + (a.left - b.left) * .5 + 'px,' + ((a.top - b.top) * .5 - 22) + 'px) scale(1.07) rotate(2deg)', offset: .5 }, { transform: 'none' }], { duration: 760, easing: 'cubic-bezier(.45,.05,.2,1)' }); } reloj(0, n === 3 ? 14 : 15); reloj(1, n === 3 ? 2 : 1); }
+  function cliente() { $('cT').textContent = n === 3 ? 'Tu Versa está listo' : 'Tu Versa va en ' + ETS[n].toLowerCase(); $('cB').style.transform = 'scaleX(' + (n === 3 ? 1 : .4 + n * .2) + ')'; [...$('ets').children].forEach((l, i) => { l.className = i < n || n === 3 ? 'ya' : i === n ? 'va' : ''; }); }
+  const esp = (ms, v) => new Promise((ok, no) => setTimeout(() => (v === vivo ? ok() : no(0)), calmo() ? Math.min(ms, 900) : ms));
+  function pulso(de, a) { if (innerWidth < 1101 || calmo()) return; const m = M.getBoundingClientRect(), c = (e) => { const x = e.getBoundingClientRect(); return [x.left + x.width / 2 - m.left, x.top + x.height / 2 - m.top]; }, p = c(de), q = c(a), t = ([x, y]) => 'translate(' + x + 'px,' + y + 'px)'; $('pulso').animate([{ transform: t(p) + ' scale(.4)', opacity: 0 }, { transform: t([p[0] + (q[0] - p[0]) * .12, p[1] + (q[1] - p[1]) * .12]), opacity: 1, offset: .15 }, { transform: t([p[0] + (q[0] - p[0]) * .88, p[1] + (q[1] - p[1]) * .88]), opacity: 1, offset: .85 }, { transform: t(q) + ' scale(2.4)', opacity: 0 }], { duration: 620, easing: 'cubic-bezier(.6,0,.3,1)' }); }
+  async function avanza() {
+    if (ocupado || n > 2) return; ocupado = true; const v = vivo, b = $('pide');
+    try {
+      b.disabled = true; b.classList.remove('llama'); $('pT').textContent = 'Enviado a calidad'; $('pS').textContent = 'La oficina ya lo ve'; foco(0); dice(TEC[n].split(' ')[0] + ' terminó su parte y pide calidad con un toque.'); await esp(900, v);
+      pulso(b, $('val')); await esp(420, v); $('vT').textContent = 'Versa P05, a ' + ETS[n + 1].toLowerCase(); foco(1); $('val').classList.add('si'); dice('A la oficina le llega al instante. Nadie tuvo que ir a preguntar.'); await esp(1900, v);
+      $('vB').classList.add('ap2'); await esp(260, v); $('vB').classList.remove('ap2'); $('val').classList.remove('si'); n++; tablero(true); dice(n === 3 ? 'El carro pasa solo a entrega.' : 'El carro avanza solo y Paddok se lo asigna a ' + TEC[n] + '.'); await esp(1900, v);
+      pulso(mia, $('cT')); await esp(420, v); foco(2); cliente(); dice(n === 3 ? 'Y tu cliente ve en su llavero que ya puede pasar por él.' : 'Tu cliente toca su llavero y ve en qué va, sin llamarte.'); await esp(n === 3 ? 600 : 2300, v);
+      tecnico(); $('otra').hidden = n < 3; if (n < 3) { tablero(false); foco(0); dice('Ahora le toca a ' + TEC[n] + '. Toca otra vez.'); }
+    } catch (e) { return; } ocupado = false;
+  }
+  function inicio() { vivo++; ocupado = false; n = 0; $('val').classList.remove('si'); $('otra').hidden = true; tablero(false); tecnico(); cliente(); foco(0); dice('Carlos ya terminó la hojalatería del Versa. Toca «Pedir calidad», como si fueras él.'); }
+  $('pide').addEventListener('click', () => { tocado = true; avanza(); }); $('otra').addEventListener('click', inicio); addEventListener('resize', () => foco(ap.findIndex((a) => a.classList.contains('on')))); inicio();
+  // si nadie toca, la primera vuelta corre sola para que se entienda
+  new IntersectionObserver((e, ob) => { if (e[0].isIntersecting) { ob.disconnect(); setTimeout(() => { if (!tocado) avanza(); }, 1500); } }, { threshold: .55 }).observe(M);
+  window.COMO = { avanza, inicio, ve: (k) => { vivo++; ocupado = false; n = k; $('val').classList.remove('si'); tablero(false); tecnico(); cliente(); } };
+})();
+</script>
+<script>
+(() => {
+  const N = 127, raiz = document.documentElement, T = document.getElementById('toma'), cv = document.getElementById('cuadro'), g = cv.getContext('2d', { alpha: false }), et = [...document.querySelectorAll('#etapas li')], tx = [...document.querySelectorAll('[data-a]')].map((n) => ({ n, a: +n.dataset.a, b: +n.dataset.b, v: -1 }));
+  const lee = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, tope = (x) => Math.min(1, Math.max(0, x)), suave = (a, b, x) => { const t = tope((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  let quieto = matchMedia('(prefers-reduced-motion: reduce)').matches && lee('paddok-mov') !== '1', W = 0, H = 0, p = 0, q = 0, puesto = -1, corre = false, ant = 0;
+  // cada foto se baja una vez (blob) y se descomprime aparte, unas cuantas adelante de donde va el dedo: al pintar ya no se traba
+  const DIR = 'secuencia/' + (Math.min(innerWidth, innerHeight) < 600 ? 'c' : 'g'), bl = new Array(N), bm = new Map(), VEN = innerWidth < 761 ? 9 : 14; let enDeco = 0;
+  const trae = async (i) => { if (bl[i]) return; bl[i] = 1; try { const x = await fetch(DIR + String(i).padStart(3, '0') + '.webp?v=2'); if (!x.ok) throw 0; bl[i] = await x.blob(); if (Math.abs(p * (N - 1) - i) <= VEN) deco(); } catch (e) { bl[i] = 0; } };
+  const abre = (b) => window.createImageBitmap ? createImageBitmap(b) : new Promise((ok, no) => { const n = new Image(); n.onload = () => { ok(n); }; n.onerror = no; n.src = URL.createObjectURL(b); });
+  function deco() {
+    const c = Math.round(q * (N - 1)), h = Math.round(p * (N - 1)), s = h < c ? -1 : 1, l = [h]; for (let d = 0; d <= VEN; d++) { l.push(c + s * d); if (d < 4) l.push(c - s * d); }
+    for (const [k, v] of bm) if (Math.abs(k - c) > VEN + 3 && Math.abs(k - h) > 2 && k !== puesto) { bm.delete(k); if (v && v.close) v.close(); }
+    for (const i of l) { if (enDeco > 2) return; if (i < 0 || i >= N || bm.has(i) || !bl[i] || bl[i] === 1) continue; bm.set(i, null); enDeco++; abre(bl[i]).then((v) => { if (bm.has(i)) bm.set(i, v); else if (v.close) v.close(); }).catch(() => bm.delete(i)).finally(() => { enDeco--; pide(); deco(); }); }
+  }
+  const cerca = (i) => { let m = -1, d = 1e9; for (const [k, v] of bm) if (v && Math.abs(k - i) < d) { d = Math.abs(k - i); m = k; } return m; };
+  function pinta(i) {
+    const n = bm.get(i), movil = W < 761 && W < H, a = n.width, b = n.height, k = movil ? W * 1.3 / a : Math.max(W * 1.16 / a, H * 1.04 / b), w = a * k, h = b * k, x = movil ? (W - w) / 2 : 0, y = movil ? H * .435 - h * .5 : (H - h) * (H < 500 ? .3 : .06); if (movil) { g.fillStyle = '#0a0b0d'; g.fillRect(0, 0, W, H); }
+    g.imageSmoothingQuality = 'high'; g.drawImage(n, x, y, w, h);
+    if (movil) { const f = (y0, y1, s) => { const c = g.createLinearGradient(0, y0, 0, y1); for (let j = 0; j <= 6; j++) { const t = j / 6; c.addColorStop(t, 'rgba(10,11,13,' + (s ? 1 - t * t * (3 - 2 * t) : t * t * (3 - 2 * t)).toFixed(3) + ')'); } g.fillStyle = c; g.fillRect(0, Math.min(y0, y1) - 1, W, Math.abs(y1 - y0) + 2); }; f(y, y + h * .3, true); f(y + h * .7, y + h, false); }
+  }
+  const mide = () => { const d = Math.min(devicePixelRatio || 1, innerWidth < 761 ? 2.5 : 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); puesto = -1; lee_(); pide(); };
+  const lee_ = () => { const r = T.getBoundingClientRect(); p = quieto ? 1 : tope(-r.top / Math.max(1, r.height - innerHeight)); };
+  const pide = () => { if (!corre) { corre = true; ant = performance.now(); requestAnimationFrame(vuelta); } };
+  function textos() {
+    if (quieto) return; tx.forEach((t) => { const v = (t.a ? suave(t.a, t.a + .035, q) : 1) * (1 - suave(t.b, t.b + .03, q)); if (Math.abs(v - t.v) < .002) return; t.v = v; t.n.style.opacity = v; t.n.style.transform = 'translateY(' + ((q < (t.a + t.b) / 2 ? 1 : -1) * (1 - v) * 26).toFixed(1) + 'px)'; t.n.style.visibility = v < .01 ? 'hidden' : ''; });
+    const c = [0, .17, .62, .78, .87, 1.0001]; et.forEach((n, i) => { const k = tope((q - c[i]) / (c[i + 1] - c[i])); n.style.setProperty('--k', (i === 4 && q >= .87 ? Math.max(k, .02) : k).toFixed(3)); n.classList.toggle('va', q >= c[i] && q < c[i + 1]); n.classList.toggle('ya', q >= c[i + 1]); });
+  }
+  function vuelta(t) {
+    const dt = Math.min(.05, (t - ant) / 1000); ant = t; q += (p - q) * (1 - Math.exp(-11 * dt)); if (Math.abs(p - q) < .0004 || quieto) q = p;
+    deco(); const i = cerca(Math.round(q * (N - 1))); if (i >= 0 && i !== puesto) { pinta(i); puesto = i; } textos();
+    if (q !== p) requestAnimationFrame(vuelta); else corre = false;
+  }
+  const arranca = () => { raiz.classList.toggle('quieto', quieto); raiz.classList.toggle('corre', !quieto); if (quieto) { et.forEach((n) => { n.style.setProperty('--k', 1); n.classList.add('ya'); }); tx.forEach((t) => { t.n.style.cssText = ''; t.v = -1; }); } mide(); };
+  document.getElementById('mover').addEventListener('click', () => { quieto = false; try { localStorage.setItem('paddok-mov', '1'); } catch (e) {} scrollTo(0, 0); arranca(); carga(); });
+  // un solo archivo con todas las fotos, ordenadas de lejos a cerca: se van usando conforme llegan
+  let cargando = false; async function carga() {
+    if (cargando) return; cargando = true; const con = navigator.connection || {}, tope_ = con.saveData || /2g/.test(con.effectiveType || '') ? 43 : N;
+    try {
+      const x = await fetch(DIR + '.bin?v=2'); if (!x.ok) throw 0; const l = x.body && x.body.getReader ? x.body.getReader() : null, tr = []; let tiene = 0, ind = null, k = 0, falta = 4, fin = false;
+      const saca = (n) => { const o = new Uint8Array(n); let a = 0; while (a < n) { const c = tr[0], m = Math.min(c.length, n - a); o.set(m === c.length ? c : c.subarray(0, m), a); a += m; if (m === c.length) tr.shift(); else tr[0] = c.subarray(m); } tiene -= n; return o; };
+      let cab = 0;
+      while (!fin) {
+        if (l) { const z = await l.read(); if (z.done) fin = true; else { tr.push(z.value); tiene += z.value.length; } } else { const u = new Uint8Array(await x.arrayBuffer()); tr.push(u); tiene = u.length; fin = true; }
+        while (tiene >= falta) { const u = saca(falta); if (!cab) { cab = falta = new DataView(u.buffer).getUint32(0, true); } else if (!ind) { ind = JSON.parse(new TextDecoder().decode(u)); falta = ind[0][1]; } else { const f = ind[k++][0]; bl[f] = new Blob([u], { type: 'image/webp' }); if (Math.abs(p * (N - 1) - f) <= VEN) deco(); if (k >= tope_ || k >= ind.length) { fin = true; if (l && k < ind.length) l.cancel(); break; } falta = ind[k][1]; } }
+      }
+    } catch (e) { cargando = false; } raiz.classList.add('completa'); pide();
+  }
+  addEventListener('scroll', () => { lee_(); pide(); }, { passive: true }); addEventListener('resize', mide);
+  arranca(); if (quieto) trae(N - 1).then(() => { puesto = -1; pide(); }); else trae(0).then(() => { puesto = -1; pide(); carga(); });
+  window.TOMA = { ve: async (x) => { p = q = x; const i = Math.round(q * (N - 1)); await trae(i); if (!bm.get(i)) bm.set(i, await abre(bl[i])); pinta(i); puesto = i; textos(); return i; } };
+  new IntersectionObserver((e) => raiz.classList.toggle('enmas', e[0].isIntersecting), { rootMargin: '-20px 0px -96% 0px' }).observe(document.getElementById('mas'));
+})();
+</script>
+<script>
+// videos de la app: corren solo cuando se ven; con las animaciones apagadas esperan el boton
+(() => { let ok = !matchMedia('(prefers-reduced-motion: reduce)').matches; try { if (localStorage.getItem('paddok-mov') === '1') ok = true; } catch (e) {}
+  document.querySelectorAll('.cine').forEach((c) => { const v = c.querySelector('video'), b = c.querySelector('button'); let quiere = ok, ve = false;
+    const pinta = () => { b.textContent = v.paused ? 'Ver con movimiento' : 'Pausar'; c.classList.toggle('va', !v.paused); }, pon = () => { if (quiere && ve) { const p = v.play(); if (p) p.catch(pinta); } else v.pause(); };
+    v.muted = true; ['play', 'pause'].forEach((n) => v.addEventListener(n, pinta)); b.addEventListener('click', () => { quiere = v.paused; ve = true; pon(); });
+    new IntersectionObserver((e) => { ve = e[0].isIntersecting; pon(); }, { threshold: .3 }).observe(c); }); })();
+</script>
+<script>// abajo de la escena, la barra se esconde al bajar y regresa al subir: ya no tapa textos
+(() => { const h = document.documentElement; let y = scrollY, ac = 0; addEventListener('scroll', () => { const d = scrollY - y; y = scrollY; ac = Math.sign(d) === Math.sign(ac) ? ac + d : d; if (ac < -12) h.classList.add('sube'); else if (ac > 8) h.classList.remove('sube'); }, { passive: true }); document.querySelector('header').addEventListener('focusin', () => h.classList.add('sube')); })();
+</script>
+<script>
+// boton de pantalla completa para la demostracion de la app (en iPhone abre el reproductor del telefono)
+document.querySelectorAll('.cine').forEach((c) => { const v = c.querySelector('video'), b = c.querySelector('button'); if (v.getAttribute('width') !== '1280' || !(c.requestFullscreen || v.webkitEnterFullscreen)) return;
+  const g = document.createElement('button'), s = document.createElement('button'); g.type = s.type = 'button'; g.className = 'grande'; g.textContent = 'Ver en pantalla completa'; s.className = 'sal'; s.textContent = 'Cerrar'; c.parentElement.after(g); c.appendChild(s); let t = 0;
+  g.addEventListener('click', () => { if (v.paused) b.click(); if (c.requestFullscreen) c.requestFullscreen().catch(() => {}); else if (v.readyState > 0) v.webkitEnterFullscreen(); else v.addEventListener('loadedmetadata', () => { try { v.webkitEnterFullscreen(); } catch (e) {} }, { once: true }); });
+  s.addEventListener('click', () => document.exitFullscreen()); c.addEventListener('pointermove', () => { c.classList.add('mueve'); clearTimeout(t); t = setTimeout(() => c.classList.remove('mueve'), 1800); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) g.scrollIntoView({ block: 'nearest' }); }); });
+</script>
+<script>
+// mientras se lee «Asi se mueve un carro», la barra de arriba no tapa las instrucciones
+new IntersectionObserver((e) => document.documentElement.classList.toggle('leyendo', e[e.length - 1].isIntersecting), { threshold: .6 }).observe(document.getElementById('como'));
+</script>
+</body>
+</html>
