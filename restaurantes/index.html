@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="dark" class="noche">
 <head>
 <meta charset="utf-8">
 <title>Paddok para restaurantes</title>
 <meta property="og:title" content="Paddok para restaurantes"><meta property="og:description" content="Tu cliente toca la placa, al mesero le suena y tú ves todo el salón a tiempo. Pruébalo gratis una semana."><meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="https://moicilab.github.io/paddok/icono.png"><link rel="apple-touch-icon" href="https://moicilab.github.io/paddok/icono.png">
 <link rel="canonical" href="https://paddokcc.github.io/restaurantes/">
-<meta property="og:url" content="https://paddokcc.github.io/restaurantes/"><meta property="og:image" content="https://paddokcc.github.io/restaurantes/assets/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://paddokcc.github.io/restaurantes/"><meta property="og:image" content="https://paddokcc.github.io/restaurantes/assets/compartir-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Tu cliente toca la placa, al mesero le suena y tú ves todo el salón a tiempo. Pruébalo gratis una semana en tu restaurante.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="recorrido/c000.webp?v=3" media="(max-width:760px)" fetchpriority="high"><link rel="preload" as="image" href="recorrido/g000.webp?v=3" media="(min-width:761px) and (min-height:600px)" fetchpriority="high">
 <meta name="theme-color" content="#0d0b0b">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@62..100,400..800&family=Michroma&display=swap">
 <style>
 :root{color-scheme:dark;--tinta:#f3e8dc;--texto:#efe5db;--naranja:#f97316;--verde:#34d399;--rojo:#ff4a2c}
 html.noche{--tinta:#fff6ec;--texto:#e3d8cc}
@@ -107,19 +106,24 @@ html:not(.junto) section+section{background:none}
 /* 25 dic: en celular la cocina se ve entera y cada precio dice que es */
 .tabla small,.grande.solo{display:none}#cocG{padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;overflow:hidden}#cocG img{position:absolute;left:50%;top:50%;width:min(calc(100dvh - 88px),200vw);height:auto;transform:translate(-50%,-50%) translateY(-34px) rotate(90deg)}#cocG button{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);min-height:48px;padding:0 26px;border:0;border-radius:10px;background:#f3e8dc;color:#1e0a07;font:600 17px/1 Saira,sans-serif}@media(orientation:landscape){#cocG img{width:min(100vw,200dvh);transform:translate(-50%,-50%)}#cocG button{left:auto;right:16px;transform:none}}
 @media(max-width:760px){.dentro .rueda{overflow:visible;margin-left:-14px;margin-right:-14px;border-radius:10px}.dentro .rueda img{width:100%;max-width:100%}.grande.solo{display:flex}.tabla>div{align-items:start}.tabla b{align-self:end}.tabla strong{text-align:right}.tabla small{display:block;margin-top:9px;font-size:17px;line-height:1.1;font-weight:500;font-stretch:100%;letter-spacing:0;color:#d9cfc6}}
+
+/* recorrido: la camara avanza con el dedo */
+main{cursor:auto;user-select:auto;-webkit-user-select:auto}#toma{height:1000svh!important;min-height:0!important;padding:0!important;position:relative;display:block!important}
+#fijo{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#0a0808}
+#cuadro{position:absolute;inset:0;width:100%;height:100%;display:block}
+.paso{position:absolute;z-index:2;left:max(3.2vw,18px);bottom:calc(100lvh - 100svh + max(7svh,44px));width:min(38vw,600px);will-change:transform,opacity}.paso:not(:first-of-type){opacity:0;visibility:hidden}
+.paso :is(h1,h2){font-size:clamp(58px,7.6vw,128px);line-height:.88;letter-spacing:-.02em;color:#f3e8dc;text-wrap:balance}.paso p{text-shadow:0 1px 14px #0a0808,0 0 3px #0a0808;margin:18px 0 0;font-size:clamp(18px,1.55vw,23px);line-height:1.4;max-width:25em;color:#e6dcd2;text-wrap:pretty}.paso .btn{margin-top:24px}
+html.quieto #mover{display:inline-flex!important}
+@media(max-width:760px){.paso{right:18px;width:auto;bottom:calc(100lvh - 100svh + max(24px,env(safe-area-inset-bottom)))}.paso :is(h1,h2){font-size:min(17vw,9.6svh)}.paso p{margin-top:10px;font-size:18px}.paso .btn{width:100%;margin-top:16px}}
+@media(max-height:560px) and (orientation:landscape){.paso{width:44vw}.paso :is(h1,h2){font-size:44px}.paso p{font-size:16px;margin-top:8px}.paso .btn{margin-top:12px;min-height:46px}}
+.quieto #toma{height:auto!important}.quieto #fijo{position:relative;height:auto;min-height:100svh;padding:0 max(3.2vw,18px) 90px}.quieto #cuadro{height:100svh}.quieto .paso{position:relative;left:0;right:0;bottom:auto;width:auto;max-width:640px;opacity:1!important;visibility:visible!important;transform:none!important;margin-top:44px}.quieto #fijo{padding-top:100svh}.quieto .paso:first-of-type{position:absolute;top:0;left:max(3.2vw,18px);right:18px;width:auto;height:100svh;margin:0;padding-bottom:max(6svh,28px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}@media(min-width:761px){.quieto .paso:first-of-type{width:38vw}}
+@font-face{font-family:Saira;src:url(recorrido/saira.woff2) format('woff2');font-weight:400 800;font-stretch:62% 100%;font-display:swap}
+#medidor{position:fixed;z-index:9;right:10px;top:70px;padding:6px 10px;background:#000c;color:#fff;font:600 15px/1.3 ui-monospace,monospace;border-radius:8px}
 </style>
 </head>
 <body>
-<div id="escena" aria-hidden="true"></div>
 <header><a href="../index.html" aria-label="Paddok, ir al inicio"><img src="assets/logo.webp" alt="Paddok, Centro de Comando" width="158" height="63"></a><a class="btn ch" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20ver%20Paddok%20en%20mi%20restaurante">Escríbenos</a></header>
-<main>
-<section><h1 class="atras" aria-label="¿Cuántas mesas se van molestas?"><span class="par"><span><i>¿Cuántas</i></span> <span><i>mesas</i></span></span><span class="par"><span><i>se van</i></span> <span><i>molestas?</i></span></span></h1><div class="frente"><p>Y tú ni te enteras. Paddok te avisa mientras siguen sentadas.</p><button class="btn" id="mover" type="button">Ver con movimiento</button></div></section>
-<section><h2 class="atras toca"><span><i>Toca</i></span></h2><div class="frente"><p>Tu cliente acerca su celular a la placa. No descarga nada.</p></div></section>
-<section><div class="frente"><h2>Y ordena</h2><p>Ve tu menú con fotos, en 9 idiomas. También llama al mesero o pide la cuenta.</p></div></section>
-<section><div class="frente conreloj"><h2>Tú ves todo el salón</h2><p>Verde, todo va bien. Rojo, ya esperó de más.</p></div></section>
-<section><div class="frente conreloj"><h2>Al mesero le suena</h2><p>Si nadie va, insiste y le avisa al encargado.</p></div></section>
-<section><h2 class="atras" aria-label="Pruébalo gratis una semana"><span class="par"><span><i>Pruébalo</i></span> <span><i>gratis</i></span></span><span><i>una semana</i></span></h2><div class="frente"><p>En 6 mesas y con un fin de semana completo. Te quedas con tu caja y el arranque se paga solo si te quedas.</p><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20probar%20Paddok%20una%20semana%20en%20mi%20restaurante">Quiero probarlo</a><p class="tel">WhatsApp 844 673 9253</p></div></section>
-</main>
+<main><section id="toma"><div id="fijo"><canvas id="cuadro" role="img" aria-label="Recorrido por un restaurante de noche: la calle, el salón visto desde arriba, la mesa 7, la cocina y la mesa ya servida"></canvas><div class="paso" data-a="0" data-b="0.055"><h1>¿Cuántas mesas se van molestas?</h1><p>Y tú ni te enteras. Paddok te avisa mientras siguen sentadas.</p><button class="btn" id="mover" type="button">Ver con movimiento</button></div><div class="paso" data-a="0.11" data-b="0.225"><h2>Tú ves todo el salón</h2><p>Verde, todo va bien. Rojo, ya esperó de más.</p></div><div class="paso" data-a="0.285" data-b="0.332"><h2>Toca</h2><p>Tu cliente acerca su celular a la placa. No descarga nada.</p></div><div class="paso" data-a="0.352" data-b="0.415"><h2>Y ordena</h2><p>Ve tu menú con fotos, en 9 idiomas. También llama al mesero o pide la cuenta.</p></div><div class="paso" data-a="0.585" data-b="0.71"><h2>Cocina sabe cuál urge</h2><p>Cada comanda dice cuánto lleva. La termina y toca «Listo».</p></div><div class="paso" data-a="0.795" data-b="0.885"><h2>Y vuelve a verde</h2><p>La mesa ya tiene su comida y tú lo viste sin levantarte.</p></div><div class="paso" data-a="0.955" data-b="2"><h2>Pruébalo gratis una semana</h2><p>En 6 mesas y con un fin de semana completo. Te quedas con tu caja y el arranque se paga solo si te quedas.</p><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20probar%20Paddok%20una%20semana%20en%20mi%20restaurante">Quiero probarlo</a></div></div></section></main>
 <div id="mas"><div class="muro" aria-hidden="true"><i></i></div>
 <section class="hoja dentro" id="dentro"><h2>Así se ve tu noche por dentro</h2><p>Tu plano, con tus mesas. La que se enciende en rojo ya esperó de más.</p>
 <div class="marco"><div class="cine"><video src="assets/app-pc.mp4" poster="assets/app-pc.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="La app de Paddok en movimiento: entrada con PIN, el salón con sus mesas, la ficha de una mesa y la cocina"></video><button type="button" aria-label="Reproducir o pausar el video">Ver con movimiento</button></div></div>
@@ -142,9 +146,61 @@ html:not(.junto) section+section{background:none}
 </section>
 <section class="hoja fin"><h2>Escoge 6 mesas y pruébalo</h2><a class="btn" href="https://wa.me/528446739253?text=Hola%2C%20quiero%20probar%20Paddok%20una%20semana%20en%20mi%20restaurante">Quiero probarlo</a><p>WhatsApp 844 673 9253</p><nav><a href="../index.html">Ver los otros boxes</a><a href="../talleres/index.html">Paddok para talleres</a></nav><p class="cred">Modelos 3D «(Free) Buick Riviera Car» (<a href="https://sketchfab.com/3d-models/free-buick-riviera-car-670da1c2fd6c4aafb4c3f8f10ac9224c">S24frames</a>) e «Iridescent Dish with Olives» (© 2020 Wayfair, Eric Chadwick), con cambios, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p></section>
 </div>
-<div id="reloj" aria-hidden="true"><span></span><b></b></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
-<script type="module" src="escena.js"></script>
+<script>
+(() => {
+  const N = 246, raiz = document.documentElement, T = document.getElementById('toma'), cv = document.getElementById('cuadro'), g = cv.getContext('2d', { alpha: false }), tx = [...document.querySelectorAll('[data-a]')].map((n) => ({ n, a: +n.dataset.a, b: +n.dataset.b, v: -1 }));
+  const lee = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, tope = (x) => Math.min(1, Math.max(0, x)), suave = (a, b, x) => { const t = tope((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  let quieto = matchMedia('(prefers-reduced-motion: reduce)').matches && lee('paddok-mov') !== '1', W = 0, H = 0, p = 0, q = 0, puesto = -1, corre = false, ant = 0;
+  // cada foto se baja una vez (blob) y se descomprime aparte, unas cuantas adelante de donde va el dedo: al pintar ya no se traba
+  const DIR = 'recorrido/' + (Math.min(innerWidth, innerHeight) < 600 || innerWidth < 761 ? 'c' : 'g'), bl = new Array(N), bm = new Map(), VEN = innerWidth < 761 ? 9 : 14; let enDeco = 0;
+  const trae = async (i) => { if (bl[i]) return; bl[i] = 1; try { const x = await fetch(DIR + (i ? 'fin' : '000') + '.webp?v=2'); if (!x.ok) throw 0; bl[i] = await x.blob(); if (Math.abs(p * (N - 1) - i) <= VEN) deco(); } catch (e) { bl[i] = 0; } };
+  const abre = (b) => window.createImageBitmap ? createImageBitmap(b) : new Promise((ok, no) => { const n = new Image(); n.onload = () => { ok(n); }; n.onerror = no; n.src = URL.createObjectURL(b); });
+  function deco() {
+    const c = Math.round(q * (N - 1)), h = Math.round(p * (N - 1)), s = h < c ? -1 : 1, l = [h]; for (let d = 0; d <= VEN; d++) { l.push(c + s * d); if (d < 4) l.push(c - s * d); }
+    for (const [k, v] of bm) if (Math.abs(k - c) > VEN + 3 && Math.abs(k - h) > 2 && k !== puesto) { bm.delete(k); if (v && v.close) v.close(); }
+    for (const i of l) { if (enDeco > 2) return; if (i < 0 || i >= N || bm.has(i) || !bl[i] || bl[i] === 1) continue; bm.set(i, null); enDeco++; abre(bl[i]).then((v) => { if (bm.has(i)) bm.set(i, v); else if (v.close) v.close(); }).catch(() => bm.delete(i)).finally(() => { enDeco--; pide(); deco(); }); }
+  }
+  const cerca = (i) => { let m = -1, d = 1e9; for (const [k, v] of bm) if (v && Math.abs(k - i) < d) { d = Math.abs(k - i); m = k; } return m; };
+  // celular: la toma llena el ancho y se funde abajo, donde va el texto. Computadora: a la derecha, con el texto a la izquierda
+  const vela = (x0, y0, x1, y1, X, Y, w, h) => { const c = g.createLinearGradient(x0, y0, x1, y1); for (let j = 0; j <= 8; j++) { const t = j / 8; c.addColorStop(t, 'rgba(10,8,8,' + (1 - t * t * (3 - 2 * t)).toFixed(3) + ')'); } g.fillStyle = c; g.fillRect(X, Y, w, h); };
+  function pinta(i) {
+    const n = bm.get(i), movil = W < 761 && W < H, a = n.width, b = n.height; g.fillStyle = '#0a0808'; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = 'high';
+    if (movil) { const k = Math.max(W * 1.2 / a, H * .7 / b), w = a * k, h = b * k, x = (W - w) / 2, y = 0; g.drawImage(n, x, y, w, h); vela(0, 0, 0, 90, 0, 0, W, 90); vela(0, h, 0, h * .60, 0, h * .60 - 1, W, h * .4 + 2); }
+    else if (a < b) { const k = Math.max(H / b, W * .60 / a), w = a * k, h = b * k, x = W - w, y = (H - h) * .5; g.drawImage(n, x, y, w, h); vela(x - 1, 0, x + w * .34, 0, x - 1, 0, w * .34 + 2, H); }
+    else { const k = Math.max(W / a, H / b), w = a * k, h = b * k; g.drawImage(n, (W - w) * .7, (H - h) * .5, w, h); g.globalAlpha = .84; vela(0, 0, W * .56, 0, 0, 0, W * .56, H); g.globalAlpha = .72; vela(0, H, 0, H * .5, 0, H * .5, W, H * .5 + 1); g.globalAlpha = .6; vela(0, 0, 0, 110, 0, 0, W, 110); g.globalAlpha = 1; }
+  }
+  const mide = () => { const d = Math.min(devicePixelRatio || 1, innerWidth < 761 ? 2.5 : 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); puesto = -1; lee_(); pide(); };
+  const lee_ = () => { const r = T.getBoundingClientRect(); p = quieto ? 1 : tope(-r.top / Math.max(1, r.height - innerHeight)); };
+  const pide = () => { if (!corre) { corre = true; ant = performance.now(); requestAnimationFrame(vuelta); } };
+  function textos() {
+    if (quieto) return; tx.forEach((t) => { const v = (t.a ? suave(t.a, t.a + .035, q) : 1) * (1 - suave(t.b, t.b + .03, q)); if (Math.abs(v - t.v) < .002) return; t.v = v; t.n.style.opacity = v; t.n.style.transform = 'translateY(' + ((q < (t.a + t.b) / 2 ? 1 : -1) * (1 - v) * 26).toFixed(1) + 'px)'; t.n.style.visibility = v < .01 ? 'hidden' : 'visible'; });
+  }
+  function vuelta(t) {
+    const dt = Math.min(.05, (t - ant) / 1000); ant = t; q += (p - q) * (1 - Math.exp(-11 * dt)); if (Math.abs(p - q) < .0004 || quieto) q = p;
+    deco(); const i = cerca(Math.round(q * (N - 1))); if (i >= 0 && i !== puesto) { pinta(i); puesto = i; } textos();
+    if (q !== p) requestAnimationFrame(vuelta); else corre = false;
+  }
+  const arranca = () => { raiz.classList.toggle('quieto', quieto); raiz.classList.toggle('corre', !quieto); if (quieto) { tx.forEach((t) => { t.n.style.cssText = ''; t.v = -1; }); } mide(); };
+  document.getElementById('mover').addEventListener('click', () => { quieto = false; try { localStorage.setItem('paddok-mov', '1'); } catch (e) {} scrollTo(0, 0); arranca(); carga(); });
+  // un solo archivo con todas las fotos, ordenadas de lejos a cerca: se van usando conforme llegan
+  let cargando = false; async function carga() {
+    if (cargando) return; cargando = true; const con = navigator.connection || {}, tope_ = con.saveData || /2g/.test(con.effectiveType || '') ? 62 : N;
+    try {
+      const x = await fetch(DIR + '.bin?v=2'); if (!x.ok) throw 0; const l = x.body && x.body.getReader ? x.body.getReader() : null, tr = []; let tiene = 0, ind = null, k = 0, falta = 4, fin = false;
+      const saca = (n) => { const o = new Uint8Array(n); let a = 0; while (a < n) { const c = tr[0], m = Math.min(c.length, n - a); o.set(m === c.length ? c : c.subarray(0, m), a); a += m; if (m === c.length) tr.shift(); else tr[0] = c.subarray(m); } tiene -= n; return o; };
+      let cab = 0;
+      while (!fin) {
+        if (l) { const z = await l.read(); if (z.done) fin = true; else { tr.push(z.value); tiene += z.value.length; } } else { const u = new Uint8Array(await x.arrayBuffer()); tr.push(u); tiene = u.length; fin = true; }
+        while (tiene >= falta) { const u = saca(falta); if (!cab) { cab = falta = new DataView(u.buffer).getUint32(0, true); } else if (!ind) { ind = JSON.parse(new TextDecoder().decode(u)); falta = ind[0][1]; } else { const f = ind[k++][0]; bl[f] = new Blob([u], { type: 'image/webp' }); if (Math.abs(p * (N - 1) - f) <= VEN) deco(); if (k >= tope_ || k >= ind.length) { fin = true; if (l && k < ind.length) l.cancel(); break; } falta = ind[k][1]; } }
+      }
+    } catch (e) { cargando = false; } raiz.classList.add('completa'); pide();
+  }
+  addEventListener('scroll', () => { lee_(); pide(); }, { passive: true }); addEventListener('resize', mide);
+  arranca(); if (quieto) trae(N - 1).then(() => { puesto = -1; pide(); }); else trae(0).then(() => { puesto = -1; pide(); carga(); });
+  if (location.hash === '#medir') { const m = document.createElement('div'); m.id = 'medidor'; document.body.append(m); let n = 0, u = performance.now(), peor = 0, z = u; (function c(t) { n++; peor = Math.max(peor, t - z); z = t; if (t - u > 1000) { m.textContent = Math.round(n * 1000 / (t - u)) + ' cuadros · peor ' + Math.round(peor) + ' ms' + (raiz.classList.contains('completa') ? '' : ' · cargando'); n = 0; u = t; peor = 0; } requestAnimationFrame(c); })(u); }
+  window.TOMA = { ve: async (x) => { p = q = x; const i = Math.round(q * (N - 1)); if (!bl[i] || bl[i] === 1) return -1; if (!bm.get(i)) bm.set(i, await abre(bl[i])); pinta(i); puesto = i; textos(); return i; } };
+})();
+</script>
 <script>new IntersectionObserver((e)=>document.documentElement.classList.toggle('pieoscuro',e[0].isIntersecting),{rootMargin:'-40px 0px -95% 0px'}).observe(document.querySelector('.fin'));new IntersectionObserver((e)=>document.documentElement.classList.toggle('enmas',e[0].isIntersecting),{rootMargin:'-20px 0px -96% 0px'}).observe(document.getElementById('mas'))</script>
 <script>
 // videos de la app: corren solo cuando se ven; con las animaciones apagadas esperan el boton
