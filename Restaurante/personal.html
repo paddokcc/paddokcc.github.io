@@ -1556,6 +1556,7 @@ html.claro.claro{--vid:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,250
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="vnA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient><linearGradient id="vnB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#ffc9a8" stop-opacity=".3"/></linearGradient><linearGradient id="mdMesa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a4630"/><stop offset=".5" stop-color="#432a1b"/><stop offset="1" stop-color="#2c1b11"/></linearGradient><linearGradient id="mdRojo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c2c25"/><stop offset="1" stop-color="#3a1310"/></linearGradient><linearGradient id="mdLibre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a322c"/><stop offset="1" stop-color="#211c18"/></linearGradient><linearGradient id="mdBisel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".22" stop-color="#8b9199"/><stop offset=".5" stop-color="#3b3f45"/><stop offset=".78" stop-color="#9aa0a8"/><stop offset="1" stop-color="#d9dde2"/></linearGradient><radialGradient id="mdCara" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#262a2f"/><stop offset="1" stop-color="#090a0b"/></radialGradient><radialGradient id="mdEje" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#9aa0a8"/><stop offset="1" stop-color="#17191c"/></radialGradient><linearGradient id="mdVidrio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>
 <div id="app"><div class="centro"><div class="spin" aria-hidden="true"></div></div></div>
 <script>
+// v41: la barra se escribe B1 en lo que esta esperando, en los avisos y en el resumen
 // v40: modo claro con luz de tarde, mesas encendidas y Liquid Glass; la pista de etapas se prende
 // v39: modo claro en cemento gris limpio y barra de secciones en vidrio
 // v38: industrial. Cemento con luz que se mueve, acero, nogal, diafragma en la entrada y comandas de placa
@@ -2007,9 +2008,9 @@ function tarjetaPendiente(p, enHoja, pos, conMesero) {
   const mesero = conMesero ? nombreDe(p.mesa.mesero_id) : '';
   return '<li class="t-fila ' + p.clase + (pos === 1 && !enHoja && p.clase === 'rojo' ? ' gran' : '') + '">' +
     '<span class="t-pos" aria-label="Posición ' + (pos || 1) + '">' + (pos || 1) + '</span>' +
-    (enHoja ? '<span class="t-num" style="cursor:default">' : '<button class="t-num" onclick="hojaMesa(\'' + p.mesa.id + '\')" aria-label="Abrir ' + esc(p.mesa.nombre || 'Mesa ' + p.mesa.numero) + '">') + '<small>' + (p.mesa.nombre ? 'Barra' : 'Mesa') + '</small>' + esc(p.mesa.nombre ? p.mesa.nombre.replace('Barra ', '') : p.mesa.numero) + (enHoja ? '</span>' : '</button>') +
+    (enHoja ? '<span class="t-num" style="cursor:default">' : '<button class="t-num" onclick="hojaMesa(\'' + p.mesa.id + '\')" aria-label="Abrir ' + esc(p.mesa.nombre || 'Mesa ' + p.mesa.numero) + '">') + '<small>' + esc(parteMesa(p.mesa).pre) + '</small>' + esc(etiquetaMesa(p.mesa)) + (enHoja ? '</span>' : '</button>') +
     '<div class="t-cuerpo"><div class="t-que">' + esc(p.que) + '</div>' +
-      (p.al ? '<span class="al-a">ALERGIA: ' + esc(p.al) + '<small>Pregunta en la mesa antes de enviar</small></span>' : '') + ((p.det || mesero) ? '<div class="t-det">' + esc([p.det, mesero].filter(Boolean).join(' · ')) + '</div>' : '') +
+      (p.al ? '<span class="al-a">ALERGIA: ' + esc(p.al) + '<small>Pregunta en la mesa antes de enviar</small></span>' : '') + ((p.det || mesero || p.mesa.nombre) ? '<div class="t-det">' + esc([p.mesa.nombre, p.det, mesero].filter(Boolean).join(' · ')) + '</div>' : '') +
       ((p.accion || verMesa) ? '<div class="t-acc">' + (p.accion ? '<button class="btn chico pb' + (p.al ? ' al-b' : '') + '" onclick="accion(\'' + p.tipo + '\',' + idArg + ',this)">' + esc(p.accion) + '</button>' : '') + verMesa + '</div>' : '') +
     '</div>' +
     '<span class="t-reloj" data-desde="' + esc(p.desde) + '">' + reloj(p.desde) + '</span></li>';
@@ -2017,7 +2018,7 @@ function tarjetaPendiente(p, enHoja, pos, conMesero) {
 function tarjetaMesa(m) {
   const e = estadoMesa(m);
   const color = { libre: 'var(--libre)', verde: 'var(--verde)', naranja: 'var(--naranja)', rojo: 'var(--rojo)' }[e.clase];
-  return '<button class="m pb ' + e.clase + (/^Reservada/.test(e.texto) ? ' rv-ap' : '') + '" onclick="hojaMesa(\'' + m.id + '\')" aria-label="Mesa ' + m.numero + ': ' + esc(e.texto) + '">' +
+  return '<button class="m pb ' + e.clase + (/^Reservada/.test(e.texto) ? ' rv-ap' : '') + '" onclick="hojaMesa(\'' + m.id + '\')" aria-label="' + esc(m.nombre || 'Mesa ' + m.numero) + ': ' + esc(e.texto) + '">' +
     '<span class="punto' + (e.clase === 'rojo' ? ' vivo' : '') + '" style="background:' + color + '"></span>' +
     '<span class="n">' + esc(etiquetaMesa(m)) + '</span>' +
     '<span class="e">' + esc(e.texto) + (e.v ? '<br><span class="m-reloj" data-desde="' + e.v.abierta_at + '">' + reloj(e.v.abierta_at) + '</span>' : '') + '</span>' + (e.v ? rvMarca(m) : '') + '</button>';
@@ -2071,7 +2072,7 @@ function vistaSalon() {
     if (!ms.length) return '';
     return '<section class="pz"><h3>' + esc(a.nombre) + ' <span>' + ms.filter((m) => visitaAbierta(m.id)).length + '/' + ms.length + '</span></h3><div class="pz-grid">' + ms.map((m) => {
       const e = estadoMesa(m);
-      return '<button class="pzm pb ' + e.clase + ' ' + m.forma + (pasaFiltroMesa(m) ? '' : ' atenuada') + '" onclick="hojaMesa(\'' + m.id + '\')" aria-label="Mesa ' + m.numero + ': ' + esc(e.texto) + '">' +
+      return '<button class="pzm pb ' + e.clase + ' ' + m.forma + (pasaFiltroMesa(m) ? '' : ' atenuada') + '" onclick="hojaMesa(\'' + m.id + '\')" aria-label="' + esc(m.nombre || 'Mesa ' + m.numero) + ': ' + esc(e.texto) + '">' +
         '<span class="n">' + esc(etiquetaMesa(m)) + '</span>' + (e.v ? '<span class="t" data-desde="' + e.v.abierta_at + '">' + reloj(e.v.abierta_at) + '</span>' : '<span class="t">' + (e.clase === 'verde' ? esc(e.texto) : 'libre') + '</span>') + rvMarca(m) + '</button>';
     }).join('') + '</div></section>';
   }).join('');
@@ -2388,9 +2389,9 @@ function vistaResumen() {
         (top.length ? top.map((x) => '<button class="plato-btn pb' + (S.drillRes === 'plato:' + x[0] ? ' activa' : '') + '" onclick="filtrar(\'plato:' + esc(x[0]).replace(/&#39;/g, '') + '\')"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px"><span>' + esc(x[0]) + '</span><span class="mono">' + x[1] + '</span></div><div class="barrita"><i style="width:' + Math.round(x[1] * 100 / maxTop) + '%"></i></div></button>').join('') : '<div class="tenue chico">Sin pedidos todavía</div>') + '</div>') +
       '<div class="tarjeta" style="grid-column:1/-1"><div class="sec-titulo" style="margin-top:0">Lo que dijeron los clientes</div>' +
         (bajas.length ? bajas.map((v) => '<button class="coment coment-btn pb" onclick="S.drillRes=\'visita:' + v.id + '\';pintar();setTimeout(()=>{const d=document.getElementById(\'detalleRes\');if(d)d.scrollIntoView({behavior:\'smooth\'})},30)"><span class="mono" style="color:' + (v.calificacion <= 3 ? 'var(--rojo)' : 'var(--verde)') + '">' + (v.calificacion ? v.calificacion + '★' : '') + '</span> ' +
-          '<b>Mesa ' + esc(mesaDe(v.mesa_id).numero) + '</b> · ' + esc(nombreDe(mesaDe(v.mesa_id).mesero_id) || '') + ' · ' + hora(v.abierta_at) + (v.comentario ? '<div class="tenue" style="margin-top:4px">«' + esc(v.comentario) + '»</div>' : '') + '</button>').join('')
+          '<b>' + esc(rvMesas([v.mesa_id])) + '</b> · ' + esc(nombreDe(mesaDe(v.mesa_id).mesero_id) || '') + ' · ' + hora(v.abierta_at) + (v.comentario ? '<div class="tenue" style="margin-top:4px">«' + esc(v.comentario) + '»</div>' : '') + '</button>').join('')
           : '<div class="tenue chico">Sin comentarios todavía</div>') +
-        fallas.map((l) => '<button class="coment coment-btn pb" onclick="S.drillRes=\'visita:' + l.visita_id + '\';pintar();setTimeout(()=>{const d=document.getElementById(\'detalleRes\');if(d)d.scrollIntoView({behavior:\'smooth\'})},30)"><span class="mono" style="color:var(--naranja)">!</span> <b>Mesa ' + esc(mesaDe(l.mesa_id).numero) + '</b> · ' + hora(l.creado_at) + ' · ' + esc(l.detalle || 'Algo no está bien') +
+        fallas.map((l) => '<button class="coment coment-btn pb" onclick="S.drillRes=\'visita:' + l.visita_id + '\';pintar();setTimeout(()=>{const d=document.getElementById(\'detalleRes\');if(d)d.scrollIntoView({behavior:\'smooth\'})},30)"><span class="mono" style="color:var(--naranja)">!</span> <b>' + esc(rvMesas([l.mesa_id])) + '</b> · ' + hora(l.creado_at) + ' · ' + esc(l.detalle || 'Algo no está bien') +
           ' · <span class="' + (l.atendido_at ? '' : 'tenue') + '" style="color:' + (l.atendido_at ? 'var(--verde)' : 'var(--rojo)') + '">' + (l.atendido_at ? 'atendido en ' + Math.max(0, Math.round((new Date(l.atendido_at) - new Date(l.creado_at)) / 60000)) + ' min' : 'sin atender') + '</span></button>').join('') +
       '</div>' +
     '</div>';
@@ -3474,7 +3475,7 @@ function avTarjeta(p, n) {
   if (p) {
     const quien = avJefe() ? nombreDe(p.mesa.mesero_id) : '', id = typeof p.id === 'number' ? p.id : '\'' + p.id + '\'';
     const sub = [avJefe() || p.clase === 'rojo' ? 'Lleva ' + fmtMin(p.edad) + ' esperando' : '', quien ? 'Atiende ' + quien : '', p.al ? 'ALERGIA: ' + p.al : '', p.det].filter(Boolean).join('. ');
-    a.innerHTML = '<button class="av-m" onclick="avAbrir(this,\'' + p.mesa.id + '\')"><span class="av-n"><small>' + (p.mesa.nombre ? 'Barra' : 'Mesa') + '</small>' + esc(p.mesa.nombre ? p.mesa.nombre.replace('Barra ', '') : p.mesa.numero) + '</span><span class="av-t"><b>' + esc(p.que) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</span></button>' +
+    a.innerHTML = '<button class="av-m" onclick="avAbrir(this,\'' + p.mesa.id + '\')"><span class="av-n"><small>' + esc(parteMesa(p.mesa).pre) + '</small>' + esc(etiquetaMesa(p.mesa)) + '</span><span class="av-t"><b>' + esc(p.que) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</span></button>' +
       '<div class="av-b">' + (p.accion ? '<button class="btn chico pb' + (p.al ? ' al-b' : '') + '" onclick="accion(\'' + p.tipo + '\',' + id + ',this)">' + esc(p.accion) + '</button>' : '') + '<button class="av-x pb" aria-label="Cerrar aviso" onclick="avQuitar(this.closest(\'.av\'))">' + ICO_PL.x + '</button></div>';
   } else a.innerHTML = '<button class="av-m" onclick="avQuitar(this.closest(\'.av\'));irTab(\'mesero\')"><span class="av-n">' + n + '</span><span class="av-t"><b>Mesas esperando</b><span>Toca para verlas en orden.</span></span></button><div class="av-b"><button class="av-x pb" aria-label="Cerrar aviso" onclick="avQuitar(this.closest(\'.av\'))">' + ICO_PL.x + '</button></div>';
   c.prepend(a); while (c.children.length > 3) c.lastElementChild.remove();
