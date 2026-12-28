@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paddok: mira cómo trabaja</title>
+<meta name="description" content="Mira en 22 segundos cómo trabaja un restaurante o un taller con Paddok.">
+<meta name="theme-color" content="#0b0a0c">
+<meta property="og:title" content="Paddok: mira cómo trabaja">
+<meta property="og:description" content="Mira cómo trabaja un restaurante o un taller con Paddok.">
+<meta property="og:image" content="https://paddokcc.github.io/tarjeta/restaurante.jpg">
+<style>
+@font-face{font-family:Saira;src:url(saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:#0b0a0c;color:#f6f0e8;font:500 17px/1.45 Saira,system-ui,sans-serif;min-height:100dvh}
+main{max-width:460px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.logo{width:168px;height:auto;display:block}
+.giros{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#1b181a;border-radius:12px}
+button,a.b{font:inherit;color:inherit;border:0;border-radius:9px;min-height:50px;cursor:pointer;touch-action:manipulation;transition:transform .14s ease-out,background-color .18s ease}
+button:active,a.b:active{transform:scale(.975)}
+:focus-visible{outline:3px solid #ff8430;outline-offset:3px}
+.giros button{background:none;font-weight:600;color:#c9bfb5}
+.giros button[aria-pressed=true]{background:#f1e8dc;color:#140d0a}
+.cine{position:relative;border-radius:14px;overflow:hidden;background:#000;height:min(62dvh,760px);display:flex;justify-content:center}
+video{height:100%;width:100%;object-fit:contain;display:block}
+.son{position:absolute;left:12px;bottom:6px;min-height:44px;padding:0 18px;background:#f1e8dc;color:#140d0a;font-weight:600}
+.son[hidden]{display:none}
+a.b{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;min-height:58px}
+.fr{font-size:19px;line-height:1.35;text-wrap:balance}
+.wa{background:#c8201e;color:#fff}.gu{background:#262224}
+.pie{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:#b3a9a0}.pie a{color:#f6f0e8;padding:8px 0;text-underline-offset:4px}
+small{font-size:13px;color:#8f867f}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1 style="line-height:0"><img class="logo" src="logo.webp" width="900" height="214" alt="Paddok, Centro de Comando"></h1>
+  <div class="giros" role="group" aria-label="Escoge tu giro">
+    <button id="br" aria-pressed="true">Restaurantes</button><button id="bt" aria-pressed="false">Talleres</button>
+  </div>
+  <div class="cine"><video id="v" playsinline muted loop preload="metadata" poster="restaurante.jpg" src="restaurante.mp4" aria-label="Video: así trabaja un restaurante con Paddok"></video><button class="son" id="son">Activar sonido</button></div>
+  <p class="fr" id="fr">Así de fácil lo usan tus clientes: acercan su celular y listo. Sin descargar nada.</p>
+  <a class="b wa" id="wa" href="https://wa.me/528446739253">Escríbeme por WhatsApp</a>
+  <a class="b gu" href="juanma-paddok.vcf" download>Guardar mi contacto</a>
+  <div class="pie"><a id="mas" href="../restaurantes/">Ver más de Restaurantes</a><a href="https://www.instagram.com/paddokcc">Instagram</a></div>
+  <small>Sax: tonejs-instruments, CC BY 3.0</small>
+</main>
+<script>
+(function(){
+  var g={r:['restaurante','un restaurante','Restaurantes','../restaurantes/','mi restaurante'],t:['taller','un taller','Talleres','../talleres/','mi taller']},v=document.getElementById('v'),son=document.getElementById('son'),$=function(i){return document.getElementById(i)};
+  function toca(){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}
+  function pon(k,ini){var d=g[k];$('br').setAttribute('aria-pressed',k==='r');$('bt').setAttribute('aria-pressed',k==='t');
+    if(!ini||k==='t'){v.poster=d[0]+'.jpg';v.src=d[0]+'.mp4'}
+    v.setAttribute('aria-label','Video: así trabaja '+d[1]+' con Paddok');$('mas').href=d[3];$('fr').textContent=k==='t'?'Así de fácil lo usa tu taller: acercan su celular y listo. Sin descargar nada.':'Así de fácil lo usan tus clientes: acercan su celular y listo. Sin descargar nada.';$('mas').textContent='Ver más de '+d[2];
+    $('wa').href='https://wa.me/528446739253?text='+encodeURIComponent('Hola JuanMa, vi el video de Paddok y quiero verlo en '+d[4]+'.');
+    if(ini&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;son.hidden=true;v.muted=false}else toca()}
+  $('br').onclick=function(){pon('r')};$('bt').onclick=function(){pon('t')};
+  son.onclick=function(){v.muted=false;v.currentTime=0;v.controls=true;son.hidden=true;toca()};
+  pon(/[?&]g=t/.test(location.search)?'t':'r',true);
+})();
+</script>
+</body>
+</html>
