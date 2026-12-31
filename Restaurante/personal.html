@@ -675,6 +675,10 @@ body:has(.hoja-fondo) #avs .av:not(:first-child){display:none}
 .rp-f{padding:12px 0;border-top:1px solid var(--linea)}.rp-h+.rp-f{border-top:0;padding-top:0}.rp-f>div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.rp-f b{font-size:16px;min-width:0}.rp-f .v{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}.rp-f p{margin:4px 0 0;font-size:14px;color:var(--tenue);line-height:1.45}.rp-f p strong{color:var(--texto2);font-weight:650}
 .rp-f .ba{height:6px;border-radius:3px;background:var(--hundido);margin-top:9px;overflow:hidden}.rp-f .ba i{display:block;height:100%;border-radius:3px;background:var(--acento)}
 .rp-mas{width:100%;min-height:46px;margin-top:10px}
+.ct-q{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.ct-q>*{display:block;min-width:0;border:1px solid var(--linea);border-radius:14px;padding:10px 13px;background:var(--hundido)}.ct-q small{display:block;color:var(--tenue);font-size:13px;line-height:1.35}.ct-q b,.ct-q input{display:block;width:100%;min-width:0;margin:3px 0 0;padding:0;border:0;outline:0;background:transparent;color:var(--texto);font:600 22px/1.3 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.ct-q label{border-color:var(--acento);cursor:text}.ct-q label:focus-within{box-shadow:0 0 0 2px var(--acento)}.ct-q #ctI#ctI,.ct-q #ctI#ctI:focus-visible{outline:0!important;box-shadow:none!important;background:transparent!important}@media (max-width:360px){.ct-q>*{padding:10px 11px}.ct-q b,.ct-q input{font-size:19px}}.ct-q input::placeholder{color:var(--tenue);font-weight:500;font-size:17px;letter-spacing:0}
+.ct-m{margin:0 0 12px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.42;border:1px solid var(--linea);background:var(--hundido)}.ct-m:empty{display:none}.ct-m b{font-weight:700}.ct-m.mal{color:#fff;border-color:transparent;background:linear-gradient(180deg,#C9261F,#931612);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}.ct-m.bien{color:#fff;border-color:transparent;background:linear-gradient(180deg,#0E8157,#075B3C);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.ct-f{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:60px;padding:11px 0;border:0;border-top:1px solid var(--linea);background:transparent;color:var(--texto);text-align:left;font:inherit}.ct-f b{display:block;font-size:16px;font-weight:650}.ct-f small{display:block;margin-top:2px;font-size:13.5px;color:var(--tenue)}.ct-f>span:last-child{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}.ct-f.ojo b{color:var(--troj)}
+.ct-p{padding:0 0 13px;font-size:14.5px;line-height:1.75;color:var(--texto2);font-variant-numeric:tabular-nums}.ct-p div{display:flex;justify-content:space-between;gap:14px}.ct-bot{width:100%;margin:0 0 16px}
 .rp-vacio{padding:56px 20px;text-align:center;color:var(--tenue);font-size:16px;line-height:1.5}.rp-vacio b{display:block;color:var(--texto);font-size:19px;margin-bottom:6px}
 @media (max-width:860px){.rp-g{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){.rp-k{grid-template-columns:1fr 1fr}.rp-k div{padding:14px}.rp-k dd{font-size:20px}.rp-k.ch dd{font-size:16px}.rp-s{padding:16px 14px}.rp-seg{width:100%}.rp-seg button{padding:0 8px;font-size:14.5px}.rp-cal span{height:30px;font-size:12.5px;border-radius:5px}.rp-cab .btn span{display:none}.rp-fechas label{flex:1}.rp-fechas input{width:100%;padding:0 8px}}
@@ -2380,6 +2384,7 @@ function vistaResumen() {
   const bajas = hoy.filter((v) => v.calificacion && v.calificacion <= 3 || v.comentario).sort((a, b) => (a.calificacion || 9) - (b.calificacion || 9));
   return '<div class="marca" style="font-size:24px;margin-bottom:4px">Así va el día</div><div class="chico tenue" style="margin-bottom:14px">' +
       new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · se actualiza solo</div>' +
+    (soloAv() ? '' : '<button class="btn sec pb ct-bot" onclick="ctHoja()">Cuadrar con tu caja</button>') +
     '<div class="dz">' +
       relojKpi(prom || null, 5, prom ? prom.toFixed(1) + '★' : '—', 'Calificación promedio (' + calif.length + ')', prom >= aj('meta_calif') - 0.05 ? 'verde' : prom >= aj('meta_calif') - 0.5 ? 'naranja' : prom ? 'rojo' : '', 'calif', [0, 1, 2, 3, 4, 5]) +
       relojKpi(calif.length ? cinco * 100 / calif.length : null, 100, calif.length ? Math.round(cinco * 100 / calif.length) + '%' : '—', 'Calificaron con 5 estrellas', '', 'cinco', [0, 20, 40, 60, 80, 100]) +
@@ -3809,6 +3814,7 @@ async function rpCargar() {
   const n = ++RP.n; RP.va = true; RP.error = ''; rpPintar();
   let r; try { r = await sb.rpc('reporte', { p_desde: RP.desde, p_hasta: RP.hasta }); } catch (e) { r = { error: { message: 'network' } }; }
   if (n !== RP.n) return; RP.va = false;
+  if (!r.error) ctCargar(RP.desde, RP.hasta);
   if (r.error) RP.error = sinRed(r.error) ? 'No se pudo abrir. Revisa tu conexión.' : /reporte|schema cache/i.test(r.error.message) ? 'Falta correr paso-15-reportes.sql en Supabase.' : r.error.message; else RP.d = r.data;
   rpPintar();
 }
@@ -3834,10 +3840,59 @@ function rpPintar() {
   c.innerHTML = fechas + '<div class="rp' + (RP.va ? ' va' : '') + '"><div class="rp-cab"><div><h1>' + rpRango(d.desde, d.hasta) + '</h1><p>' + contra + (d.hasta >= h ? ' El día de hoy todavía no termina.' : '') + '</p></div><button class="btn sec pb" aria-label="Descargar para Excel" onclick="rpBajar()">' + trazo('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>') + '<span>Descargar</span></button></div>' +
     '<dl class="rp-k">' + (rpAv() ? k('Mesas atendidas', rpN(t.mesas), hay && rpCambio(t.mesas, a.mesas)) + k('Responder a un llamado', rpMin(t.respuesta), hay && rpCambio(t.respuesta, a.respuesta, true)) : k('Venta en pedidos', rpPesos(t.venta), hay && rpCambio(t.venta, a.venta)) + k('Mesas atendidas', rpN(t.mesas), hay && rpCambio(t.mesas, a.mesas)) + k('Promedio por mesa', t.con_pedido ? rpPesos(pm(t)) : 'Sin datos', hay && rpCambio(pm(t), pm(a)))) + (rpAv() ? k('Tiempo en la mesa', rpMin(t.estancia)) : '') + k('Calificación', t.calif ? Number(t.calif).toFixed(1) + '★' : 'Sin datos', hay && rpCambio(t.calif, a.calif, false, true), t.ncalif ? (t.ncalif === 1 ? '1 opinión' : rpN(t.ncalif) + ' opiniones') : '') + '</dl>' +
     (t.ordenes ? '<dl class="rp-k">' + k('Mostrador', rpPesos(t.venta_ordenes), a.ordenes ? rpCambio(t.venta_ordenes, a.venta_ordenes) : '') + k('Pedidos de mostrador', rpN(t.ordenes), a.ordenes ? rpCambio(t.ordenes, a.ordenes) : '') + k('Promedio por pedido', rpPesos(t.venta_ordenes / t.ordenes)) + '</dl>' : '') + '<dl class="rp-k ch"' + (rpAv() ? ' style="grid-template-columns:1fr"' : '') + '>' + (rpAv() ? '' : k('Responder a un llamado', rpMin(t.respuesta), hay && rpCambio(t.respuesta, a.respuesta, true)) + k('Preparar un pedido', rpMin(t.preparar), hay && rpCambio(t.preparar, a.preparar, true)) + k('Tiempo en la mesa', rpMin(t.estancia))) + k('«Algo no está bien»', rpN(t.fallas), '', t.fallas ? (t.fallas_ok === t.fallas ? 'Todos atendidos' : t.fallas_ok + ' atendidos') : 'Ningún problema') + '</dl>' +
-    '<div class="rp-g">' + rpIdeas() + (n > 1 ? '<section class="rp-s an" id="rpDias"></section>' : '') + '<section class="rp-s an" id="rpHoras"></section><section class="rp-s' + (rpAv() ? ' an' : '') + '" id="rpMes"></section>' + (rpAv() ? '' : '<section class="rp-s" id="rpPla"></section>') + rpOpiniones() + '</div>' +
+    '<div class="rp-g">' + (n === 1 && !rpAv() ? '<section class="rp-s an" id="ct"></section>' : '') + rpIdeas() + (n > 1 ? '<section class="rp-s an" id="rpDias"></section>' : '') + '<section class="rp-s an" id="rpHoras"></section><section class="rp-s' + (rpAv() ? ' an' : '') + '" id="rpMes"></section>' + (rpAv() ? '' : '<section class="rp-s" id="rpPla"></section>') + rpOpiniones() + '</div>' +
     '<p class="rp-n">' + (rpAv() ? '' : 'La venta es la suma de lo que se pidió en Paddok, al precio que tenía ese día. No incluye descuentos ni propinas; tu corte de caja es el que manda. ') + 'Cada día va de ' + ajV(AJ_D.corte, aj('corte')) + ' a ' + ajV(AJ_D.corte, aj('corte')) + '.</p></div>';
-  if (n > 1) rpPintaDias(); rpPintaHoras(); rpPintaMes(); if (!rpAv()) rpPintaPla();
+  ctPintar(); if (n > 1) rpPintaDias(); rpPintaHoras(); rpPintaMes(); if (!rpAv()) rpPintaPla();
 }
+// ---------- v39: totales por mesa, para cuadrar con la caja (paso 28) ----------
+const CT = { d: null, error: '', ab: null, txt: '', n: 0, va: null };
+async function ctCargar(a, b) {
+  const n = ++CT.n; CT.d = null; CT.error = ''; CT.ab = null; CT.txt = ''; ctPintar();
+  if ((rpDia(b) - rpDia(a)) / 864e5 > 62) { CT.error = 'largo'; return; }
+  let r; try { r = await sb.rpc('cuentas', { p_desde: a, p_hasta: b }); } catch (e) { r = { error: { message: 'network' } }; }
+  if (n !== CT.n) return;
+  if (r.error) CT.error = sinRed(r.error) ? 'No se pudo abrir. Revisa tu conexión.' : /cuentas|schema cache/i.test(r.error.message) ? 'Falta correr paso-28-totales-por-mesa.sql en Supabase.' : r.error.message;
+  else { CT.d = r.data; if (CT.d.caja != null) CT.txt = dinero(CT.d.caja).slice(1); }
+  ctPintar();
+}
+const ctSuma = () => CT.d.mesas.reduce((s, x) => s + Number(x.total), 0) + Number(CT.d.mostrador[1]);
+const ctCent = (x) => Math.round(Number(x) * 100);
+function ctPintar() {
+  const c = document.getElementById('ct'); if (!c) return; const d = CT.d, tit = '<div class="rp-h" style="margin-bottom:4px"><h2>Totales por mesa</h2></div>';
+  if (CT.error) { c.innerHTML = tit + '<p class="rp-n">' + esc(CT.error) + '</p>'; return; }
+  if (!d) { c.innerHTML = tit + '<p class="rp-n" role="status">Sumando las cuentas...</p>'; return; }
+  const ab = d.abiertas[0], abre = ab ? '<p class="rp-n" style="margin:0 0 12px">' + (ab === 1 ? 'Hay 1 mesa abierta' : 'Hay ' + ab + ' mesas abiertas') + ' con ' + dinero(d.abiertas[1]) + '. Se suma' + (ab === 1 ? '' : 'n') + ' al cerrarla' + (ab === 1 ? '' : 's') + '.</p>' : '';
+  if (!d.mesas.length && !d.mostrador[0]) { c.innerHTML = tit + '<p class="rp-n" style="margin:0 0 10px">Todavía no se cierra ninguna mesa.</p>' + abre; return; }
+  c.innerHTML = tit + '<p class="rp-n" style="margin:0 0 14px">Para cuadrar con tu caja. Toca una mesa para ver qué pidió.</p>' +
+    '<div class="ct-q"><div><small>En Paddok, ' + crPlural(d.mesas.length, 'mesa', 'mesas') + '</small><b>' + dinero(ctSuma()) + '</b></div><label><small>En tu caja</small><input id="ctI" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="¿Cuánto cerró?" value="' + esc(CT.txt ? '$' + CT.txt : '') + '" oninput="ctEscribe(this)" onchange="ctGuarda(this)" onkeydown="if(event.key===\'Enter\')this.blur()"></label></div>' +
+    '<div class="ct-m" id="ctM" role="status"></div>' + abre + '<div id="ctL"></div>';
+  ctLista(); ctMira();
+}
+function ctLista() {
+  const l = document.getElementById('ctL'), d = CT.d; if (!l) return; const ojo = ctIguales().map((x) => x.id);
+  l.innerHTML = (d.mostrador[0] ? '<div class="ct-f"><span><b>Mostrador</b><small>' + crPlural(d.mostrador[0], 'pedido cobrado', 'pedidos cobrados') + '</small></span><span>' + dinero(d.mostrador[1]) + '</span></div>' : '') +
+    d.mesas.map((x) => { const si = CT.ab === x.id; return '<button class="ct-f pb' + (ojo.indexOf(x.id) !== -1 ? ' ojo' : '') + '" aria-expanded="' + si + '" onclick="ctAbre(\'' + x.id + '\')"><span><b>' + esc(x.mesa) + '</b><small>' + esc([x.mesero, hora(x.de) + (x.a ? ' a ' + hora(x.a) : '')].filter(Boolean).join(', ')) + '</small></span><span>' + dinero(x.total) + '</span></button>' +
+      (si ? '<div class="ct-p">' + x.items.map((i) => '<div><span>' + i[0] + ' ' + esc(i[1]) + (i[2] ? ' (' + esc(i[2]) + ')' : '') + '</span><span>' + dinero(i[3]) + '</span></div>').join('') + '</div>' : ''); }).join('');
+}
+function ctAbre(id) { CT.ab = CT.ab === id ? null : id; ctLista(); }
+const ctCaja = () => { const v = CT.txt.trim() ? ivNumero(CT.txt) : null; return v; };
+const ctFalta = () => { const v = CT.d ? ctCaja() : null; return v == null ? null : ctCent(ctSuma()) - ctCent(v); };
+const ctIguales = () => { const f = ctFalta(); return f > 0 ? CT.d.mesas.filter((x) => ctCent(x.total) === f) : []; };
+function ctMira() {
+  const m = document.getElementById('ctM'); if (!m) return; const f = ctFalta(), i = ctIguales().map((x) => esc(x.mesa));
+  m.className = 'ct-m' + (f == null ? '' : f > 0 ? ' mal' : f < 0 ? '' : ' bien');
+  m.innerHTML = f == null ? (CT.txt.trim() ? 'Escribe solo la cantidad, por ejemplo 18430.' : '') : f === 0 ? '<b>Cuadra con tu caja.</b>'
+    : f > 0 ? '<b>Faltan ' + dinero(f / 100) + ' en tu caja.</b> ' + (i.length === 1 ? 'Es lo mismo que la cuenta de ' + i[0] + ': revisa si se cobró.' : i.length > 1 ? 'Es lo mismo que cada una de estas cuentas: ' + i.join(', ') + '. Revisa cuál falta.' : 'Puede ser un descuento, una cortesía o algo que se canceló al cobrar.')
+    : '<b>Sobran ' + dinero(-f / 100) + ' en tu caja.</b> Puede ser propina o algo que se cobró sin pasar por Paddok.';
+}
+function ctEscribe(e) { CT.txt = e.value.replace(/\$/g, ''); ctMira(); }
+async function ctGuarda(e) {
+  CT.txt = e.value.replace(/\$/g, ''); const v = ctCaja(), dia = CT.d && CT.d.desde; ctMira(); ctLista(); if (!dia || (CT.txt.trim() && v == null)) return;
+  if (v != null) { CT.txt = dinero(v).slice(1); e.value = '$' + CT.txt; }
+  let r; try { r = await sb.rpc('caja_guardar', { p_dia: dia, p_monto: v }); } catch (x) { r = { error: { message: 'network' } }; }
+  if (r.error) avisar(sinRed(r.error) ? 'Sin internet: no se guardó lo de tu caja.' : r.error.message, true); else if (CT.d && CT.d.desde === dia) CT.d.caja = v;
+}
+function ctHoja() { const h = rpHoy(); abrirHoja('<section id="ct"></section>'); ctCargar(h, h); }
 // Frases con lo que conviene ver primero (solo cuando hay datos suficientes)
 function rpIdeas() {
   const d = RP.d, n = rpDias(), l = [], b = (x) => '<b>' + esc(x) + '</b>', dias = d.dias.filter((x) => x.mesas);
@@ -3895,7 +3950,8 @@ function rpOpiniones() {
 // Archivo para Excel (CSV): protegido contra textos que empiezan como formula
 async function rpBajar() {
   const d = RP.d, q = (x) => { let s = x == null ? '' : typeof x === 'number' ? String(x) : String(x); if (typeof x !== 'number' && /^[=+\-@\t]/.test(s)) s = '\'' + s; return '"' + s.replace(/"/g, '""') + '"'; }, n = (x) => x == null ? '' : Number(x);
-  const f = [[d.nombre], ['Reporte', d.desde + ' a ' + d.hasta], [], ['Día', 'Mesas', 'Venta en pedidos', 'Calificación']].concat(d.dias.map((x) => [x.dia, x.mesas, n(x.venta), n(x.calif)]), [[], ['Mesero', 'Mesas', 'Venta en pedidos', 'Calificación', 'Opiniones', 'Minutos en responder', 'Problemas']], d.meseros.map((m) => [m.nombre, m.mesas, n(m.venta), n(m.calif), m.ncalif, n(m.respuesta), m.fallas]), [[], ['Platillo', 'Categoría', 'Cantidad', 'Venta', 'Cantidad del periodo anterior']], d.platillos.map((p) => [p.nombre, p.categoria, n(p.cant), n(p.venta), n(p.antes)]));
+  const f = [[d.nombre], ['Reporte', d.desde + ' a ' + d.hasta], [], ['Día', 'Mesas', 'Venta en pedidos', 'Calificación']].concat(d.dias.map((x) => [x.dia, x.mesas, n(x.venta), n(x.calif)]), [[], ['Mesero', 'Mesas', 'Venta en pedidos', 'Calificación', 'Opiniones', 'Minutos en responder', 'Problemas']], d.meseros.map((m) => [m.nombre, m.mesas, n(m.venta), n(m.calif), m.ncalif, n(m.respuesta), m.fallas]), [[], ['Platillo', 'Categoría', 'Cantidad', 'Venta', 'Cantidad del periodo anterior']], d.platillos.map((p) => [p.nombre, p.categoria, n(p.cant), n(p.venta), n(p.antes)]),
+    CT.d && CT.d.desde === d.desde && CT.d.hasta === d.hasta && CT.d.mesas.length ? [[], ['Día', 'Mesa cerrada', 'Mesero', 'Llegaron', 'Se fueron', 'Total']].concat(CT.d.mesas.map((x) => [x.dia, x.mesa, x.mesero, hora(x.de), x.a ? hora(x.a) : '', n(x.total)])) : []);
   const nom = 'Reporte ' + d.desde + ' a ' + d.hasta + '.csv', b = new Blob(['\ufeff' + f.map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' });
   try { const a = new File([b], nom, { type: 'text/csv' }); if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [a] })) { await navigator.share({ files: [a] }); return; } } catch (e) { if (e.name === 'AbortError') return; }
   const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); avisar('Reporte descargado. Se abre con Excel.');
