@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0807">
+<meta name="robots" content="noindex">
+<title>Tu visita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Hanken+Grotesk:wght@400..800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Paddok CC: lo que abre el QR de la cuenta impresa. Usa opinion (paso 29) y cliente_calificar -->
+<style>
+:root{--fondo:#0B0807;--alto:#211915;--texto:#F8EEE4;--tenue:#B9A99B;--acento:#F97316;--tinta:#160B04;--aviso:#FFC24B;--mal:#FF8A80;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html{background:#050403;-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:480px;min-height:100dvh;background:var(--fondo);color:var(--texto);font:400 17px/1.45 'Hanken Grotesk',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;display:flex}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:32px 24px calc(32px + env(safe-area-inset-bottom))}
+h1{margin:0 0 10px;font:400 34px/1.12 Bevan,Rockwell,Georgia,serif;text-wrap:balance}p{margin:0;color:var(--tenue)}.de{font-weight:700;color:var(--texto);margin-bottom:26px}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;transition:transform 150ms var(--ease)}button:active{transform:scale(.97)}button:focus-visible,textarea:focus-visible{outline:2px solid #FF8A3C;outline-offset:3px;border-radius:8px}
+.es{display:flex;gap:2px;margin:22px 0 0 -8px}.es button{width:58px;height:58px;display:grid;place-items:center;color:#5d4f45}.es svg{width:42px;height:42px;transition:transform 220ms var(--ease)}.es .on{color:var(--aviso)}.es .on svg{transform:scale(1.1)}
+label{display:block;font-weight:700;margin:28px 0 8px}textarea{display:block;width:100%;min-height:112px;border:0;border-radius:14px;background:var(--alto);padding:14px 16px;resize:vertical}
+.btn{width:100%;min-height:58px;border-radius:14px;background:var(--acento);color:var(--tinta);font-weight:800;margin-top:14px}.btn:disabled{opacity:.45}
+.mal{color:var(--mal);font-weight:600;margin-top:16px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const sb = window.supabase.createClient('https://ifqjxywiarokhsypqvoh.supabase.co', 'sb_publishable_P6rGQIrZ2V2yxqvnOk8sVQ_6sh9IZo-');
+const V = new URLSearchParams(location.search).get('v') || '', EN = !/^es/i.test(navigator.language || 'es');
+const T = EN ? { p: 'How was everything?', s: 'One tap. The owner reads it.', e: ['Terrible', 'Bad', 'Okay', 'Good', 'Excellent'], bien: 'Anything you want to tell us? (optional)', mal: 'What went wrong? (optional)', envia: 'Send', ok: 'Thank you!', okS: 'Your rating is saved.', no: 'This receipt can no longer be rated.', noS: 'Ratings close two hours after your visit.', red: 'No internet. Try again.', ab: 'Opening...' }
+  : { p: '¿Cómo estuvo todo?', s: 'Un toque y listo. Lo lee el encargado.', e: ['Muy mal', 'Mal', 'Regular', 'Bien', 'Excelente'], bien: '¿Algo que nos quieras decir? (opcional)', mal: '¿Qué salió mal? (opcional)', envia: 'Enviar', ok: '¡Gracias!', okS: 'Tu calificación ya quedó guardada.', no: 'Esta cuenta ya no se puede calificar.', noS: 'Se puede hasta dos horas después de tu visita.', red: 'No hay internet. Intenta otra vez.', ab: 'Abriendo...' };
+const A = document.getElementById('app'), esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+document.documentElement.lang = EN ? 'en' : 'es'; let N = 0, D = null;
+const fin = (h, s) => { A.innerHTML = (D ? '<p class="de">' + esc(D.negocio) + '</p>' : '') + '<h1 tabindex="-1">' + h + '</h1><p>' + s + '</p>'; };
+async function pide(f, a) { try { return await sb.rpc(f, a); } catch (e) { return { error: { message: 'network' } }; } }
+async function abre() {
+  A.innerHTML = '<p>' + T.ab + '</p>'; const r = await pide('opinion', { p_token: V });
+  if (r.error) { A.innerHTML = '<h1>' + T.red + '</h1><button class="btn" onclick="abre()">' + (EN ? 'Try again' : 'Intentar otra vez') + '</button>'; return; }
+  D = r.data; if (!D || !D.puede) { fin(T.no, T.noS); return; } if (D.calificacion) { fin(T.ok, T.okS); return; }
+  A.innerHTML = '<p class="de">' + esc(D.negocio) + '</p><h1>' + T.p + '</h1><p>' + T.s + '</p><div class="es" role="group" aria-label="' + T.p + '">' + T.e.map((x, i) => '<button aria-label="' + (i + 1) + ': ' + x + '" aria-pressed="false" onclick="toca(' + (i + 1) + ')"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.700 5.700 6.200.8-4.500 4.300 1.100 6.200L12 17l-5.500 3 1.100-6.200L3.100 9.500l6.200-.8z"/></svg></button>').join('') + '</div><p class="mal" id="mal" role="alert" hidden></p><div id="mas" hidden><label for="tx" id="lb"></label><textarea id="tx" maxlength="500"></textarea><button class="btn" id="bt" onclick="manda()">' + T.envia + '</button></div>';
+}
+// La estrella se guarda al tocarla; el comentario es aparte
+async function toca(n) {
+  N = n; const b = [...document.querySelectorAll('.es button')]; b.forEach((x, i) => { x.classList.toggle('on', i < n); x.setAttribute('aria-pressed', String(i === n - 1)); });
+  document.getElementById('lb').textContent = n <= 3 ? T.mal : T.bien; document.getElementById('mas').hidden = false; guarda(null);
+}
+async function guarda(c) {
+  const m = document.getElementById('mal'), r = await pide('cliente_calificar', { p_token: V, p_calificacion: N, p_comentario: c }); m.hidden = !r.error; if (r.error) m.textContent = /fetch|network|load failed/i.test(r.error.message) ? T.red : T.no; return !r.error;
+}
+async function manda() { const b = document.getElementById('bt'); b.disabled = true; if (await guarda(document.getElementById('tx').value.trim() || null)) { fin(T.ok, T.okS); A.querySelector('h1').focus(); } else b.disabled = false; }
+abre();
+</script>
+</body>
+</html>

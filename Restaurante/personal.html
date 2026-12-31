@@ -641,6 +641,17 @@ body:has(.hoja-fondo) #avs .av:not(:first-child){display:none}
 .pp-f i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #5B616B;display:flex;align-items:center;justify-content:center}.pp-f i svg{width:16px;height:16px;stroke-width:3;color:#052E16;opacity:0}
 .pp-f.ya i{background:var(--verde);border-color:var(--verde)}.pp-f.ya i svg{opacity:1}
 .pp-f div{flex:1;min-width:0}.pp-f b{font-size:16px}.pp-f span{display:block;font-size:14px;color:var(--tenue);margin-top:2px}.pp-f em{font-style:normal;font-weight:700;font-size:14.5px;color:var(--tnar)}
+/* v45: impresora */
+.ip-a{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px;border-radius:9px;background:#B3200F;color:#fff}.ip-a p{margin:0;flex:1 1 260px;font-size:16px;line-height:1.4}.ip-a span{display:flex;gap:8px;flex-wrap:wrap}.ip-a button{min-height:46px;padding:0 16px;border:0;border-radius:7px;background:#fff;color:#7A1408;font:700 16px Inter,sans-serif}.ip-a button.s{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.k>#ipA{grid-column:1/-1}.k>#ipA .ip-a{margin:0 0 4px;font-size:17px}#ipA:empty{display:none}
+.ip-b{display:flex!important;align-items:center;justify-content:center;gap:9px;width:100%;margin:14px 0 4px}.ip-b svg{flex:none;width:20px;height:20px}
+.ip-c{flex:none;width:44px;height:44px;margin:-10px -8px -10px 0;border:0;background:transparent;color:inherit;opacity:.8;display:inline-grid;place-items:center;vertical-align:middle}.ip-c svg{width:20px;height:20px}
+.ip-l{flex:none;width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--tenue)}.ip-l.si{background:var(--verde);box-shadow:none}.ip-l.no{background:var(--rojo);box-shadow:none}
+.ip-m{display:flex;gap:22px;align-items:flex-start;overflow-x:auto;padding:6px 2px 26px;margin:0 0 4px}.ip-t{flex:none;background:#fff;box-shadow:0 16px 26px -14px rgba(0,0,0,.75);border-radius:2px}
+.ip-s{max-width:560px}.ip-s button{min-height:54px!important}.ip-r{color:var(--troj,var(--rojo))}#ipU:empty{display:none}
+@media (max-width:560px){.ip-m{margin-right:-14px}}
+.k:has(>#ipA:not(:empty)){grid-template-rows:auto auto 1fr}
+.ip-t{width:80mm}.ip-t.c{width:58mm}
 /* Hoja de QR para imprimir (tamaño carta, 6 por hoja) */
 #imp{display:none}
 @page{size:letter;margin:10mm}
@@ -1569,6 +1580,7 @@ html.claro.claro{--vid:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,250
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="vnA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient><linearGradient id="vnB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#ffc9a8" stop-opacity=".3"/></linearGradient><linearGradient id="mdMesa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a4630"/><stop offset=".5" stop-color="#432a1b"/><stop offset="1" stop-color="#2c1b11"/></linearGradient><linearGradient id="mdRojo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c2c25"/><stop offset="1" stop-color="#3a1310"/></linearGradient><linearGradient id="mdLibre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a322c"/><stop offset="1" stop-color="#211c18"/></linearGradient><linearGradient id="mdBisel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".22" stop-color="#8b9199"/><stop offset=".5" stop-color="#3b3f45"/><stop offset=".78" stop-color="#9aa0a8"/><stop offset="1" stop-color="#d9dde2"/></linearGradient><radialGradient id="mdCara" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#262a2f"/><stop offset="1" stop-color="#090a0b"/></radialGradient><radialGradient id="mdEje" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#9aa0a8"/><stop offset="1" stop-color="#17191c"/></radialGradient><linearGradient id="mdVidrio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>
 <div id="app"><div class="centro"><div class="spin" aria-hidden="true"></div></div></div>
 <script>
+// v45: impresora de tickets (Configuracion, Impresora). Nace apagada
 // v42: los nombres del menu lateral van en vidrio esmerilado (modo claro)
 // v41: la barra se escribe B1 en lo que esta esperando, en los avisos y en el resumen
 // v40: modo claro con luz de tarde, mesas encendidas y Liquid Glass; la pista de etapas se prende
@@ -1717,7 +1729,7 @@ async function entrar() {
   const pm = new URLSearchParams(location.search).get('mesa'); if (pm || location.search) history.replaceState(null, '', location.pathname); abrirDeAviso(pm);
   setTimeout(() => { if (AV.on && (!AUDIO || AUDIO.state !== 'running') && ['mesero', 'dueno', 'gerente'].indexOf(S.yo.rol) !== -1) avisar('Toca la pantalla una vez para activar el sonido de los avisos.'); }, 1200);
 }
-async function salir() { if (S.tab === 'config' && cfgSucio()) { cfgPreguntar(salir); return; } if (S.canal) sb.removeChannel(S.canal); if (PU.hay && lsLee('pd_push', false)) await Promise.race([puApagar(true), new Promise((ok) => setTimeout(ok, 2500))]); await sb.auth.signOut(); location.reload(); }
+async function salir() { if (S.tab === 'config' && cfgSucio()) { cfgPreguntar(salir); return; } if (S.canal) sb.removeChannel(S.canal); if (PU.hay && lsLee('pd_push', false)) await Promise.race([puApagar(true), new Promise((ok) => setTimeout(ok, 2500))]); await ipEspera(); await sb.auth.signOut(); location.reload(); }
 
 // ---------- Datos ----------
 // v32: una lectura que no contesta en 1.2 s se vuelve a pedir; gana la primera que llegue (solo para leer)
@@ -1985,7 +1997,7 @@ function pintar() {
       '<span style="font-weight:700;font-size:16px;white-space:nowrap">' + esc(S.negocio ? S.negocio.nombre : 'Paddok') + '</span>' +
       '<nav class="tabs' + (tabs.length > 1 ? ' tabs-varias' : '') + (muchas ? ' t7' : '') + '" aria-label="Secciones">' + (tabs.length > 1 ? tabs.map((t, i) => '<button data-t="' + t[0] + '" class="pb' + (muchas && i > 4 ? ' ex' : '') + '" aria-label="' + esc(t[1]) + (t[4] ? ', ' + t[4] + ' pendientes' : '') + '" aria-pressed="' + (S.tab === t[0]) + '" onclick="irTab(\'' + t[0] + '\')"' + (S.tab === t[0] ? ' aria-current="page"' : '') + '>' + ICO_TAB[t[3]] + '<span class="tl">' + t[1] + '</span><span class="tc">' + t[2] + '</span>' + (t[4] ? '<b class="glob' + (t[5] ? ' rojo' : '') + '" aria-label="' + t[4] + ' pendientes">' + (t[4] > 99 ? '99+' : t[4]) + '</b>' : '') + '</button>').join('') + (muchas ? '<button class="pb masb" aria-pressed="' + tabs.slice(5).some((t) => t[0] === S.tab) + '" onclick="moMasTabs()">' + ICO_TAB.mas + '<span class="tl">Más</span><span class="tc">Más</span>' + (tabs.slice(5).some((t) => t[4]) ? '<b class="glob">' + tabs.slice(5).reduce((a, t) => a + t[4], 0) + '</b>' : '') + '</button>' : '') : '') + '</nav>' +
       '<div class="yo">' + (esJefe && S.tab === 'salon' && comandero() && !soloAv() ? '<button class="pb tp" onclick="tomarPedido()">+ Tomar pedido</button>' : '') + '<span id="conexion" class="conexion' + (S.conectado ? '' : ' mal') + '" title="' + (S.conectado ? 'En vivo' : 'Sin conexión') + '"></span><span>' + esc(S.yo.nombre) + '</span>' + '<button class="pb campana' + (AV.on ? '' : ' off') + '" aria-label="Avisos' + (AV.on ? '' : ', sonido apagado') + '" onclick="hojaAvisos()">' + (AV.on ? ICO_PL.campana : ICO_PL.muda) + '</button>' + btnTema() + (esJefe ? '<button class="pb engrane" aria-pressed="' + (S.tab === 'config') + '" aria-label="Configuración" onclick="irTab(\'config\')">' + ICO_PL.engrane + '<em>Configuración</em></button>' : '') + '<button class="pb" onclick="salir()">Salir</button></div>' +
-    '</header><main>' + cuerpo + '</main>';
+    '</header><main><div id="ipA">' + ipAviso() + '</div>' + cuerpo + '</main>';
   window.scrollTo(0, y);
   if (S.llega) { const v = S.deja, d = S.desde, abre = $app.classList.contains('abre'); S.deja = S.desde = null; animaVista(v, y, abre ? 0 : S.llega); S.llega = 0; const b = document.querySelector('.tabs button[aria-current="page"]'); if (b && d && b.animate && !abre) { const n = b.getBoundingClientRect(); if (n.width && d.width) { const c = document.createElement('i'); c.className = 'corre'; b.classList.add('va'); c.style.background = innerWidth > 760 ? 'var(--hundido)' : 'rgba(240,84,34,.14)'; b.style.background = 'transparent'; b.appendChild(c); const A = c.animate([{ transform: 'translateX(' + (d.left - n.left) + 'px) scaleX(' + d.width / n.width + ')', transformOrigin: '0 50%' }, { transform: 'none', transformOrigin: '0 50%' }], { duration: 340, easing: 'cubic-bezier(.23,1,.32,1)' }); A.onfinish = () => { c.remove(); b.style.background = ''; b.classList.remove('va'); }; } } }
   if (S.tab === 'config') cfgAbrir(); if (S.tab === 'cocina') kDespues();
@@ -2275,7 +2287,7 @@ function vistaCocina() {
   const filasConteo = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
   const junto = '<aside class="k-junto" aria-label="Todo junto"><div class="k-sec">Todo junto</div><p>Lo que falta de todas las comandas</p>' +
     (filasConteo.length ? filasConteo.map((x) => { const f = (S.menu.find((y) => y.nombre === x[0]) || {}).foto_url; return '<div class="k-cuenta">' + (f ? '<img src="' + esc(f) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<i></i>') + '<span>' + esc(x[0]) + '</span><b>' + x[1] + '</b></div>'; }).join('') : '<p>Nada pendiente.</p>') + '</aside>';
-  return '<div class="k">' + top + '<div class="k-izq">' + ahoraHtml + sigueHtml + '</div><div class="k-der">' + ventana + junto + '</div></div>' +
+  return '<div class="k">' + top + (esJefeK() ? '' : '<div id="ipA">' + ipAviso() + '</div>') + '<div class="k-izq">' + ahoraHtml + sigueHtml + '</div><div class="k-der">' + ventana + junto + '</div></div>' +
     (S.yo.rol !== 'cocina' && S.yo.rol !== 'barra' || S.cocinaActiva ? '' :
       '<div class="k-arranque"><button class="pb" onclick="empezarTurno()">Empezar turno<small>Activa el pitido y deja la pantalla siempre encendida</small></button></div>');
 }
@@ -2681,7 +2693,7 @@ const plOcupada = (id) => Boolean(visitaAbierta(id));
 const plId = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 window.addEventListener('beforeunload', (e) => { if (plSucio()) { e.preventDefault(); e.returnValue = ''; } });
 
-function vistaConfig() { return '<div class="cfg-fija"><nav class="cfg-nav" aria-label="Configuración">' + [['menu', 'Menú'], ['plano', 'Mesas'], ['personal', 'Personal'], ['reservas', 'Reservas'], ['mostrador', 'Mostrador'], ['puntos', 'Puntos'], ['ajustes', 'Ajustes']].map((x) => '<button class="pb" data-c="' + x[0] + '" aria-current="' + (CFG === x[0]) + '" onclick="irConfig(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</nav></div><div id="cfg"></div>'; }
+function vistaConfig() { return '<div class="cfg-fija"><nav class="cfg-nav" aria-label="Configuración">' + [['menu', 'Menú'], ['plano', 'Mesas'], ['personal', 'Personal'], ['reservas', 'Reservas'], ['mostrador', 'Mostrador'], ['puntos', 'Puntos'], ['impresora', 'Impresora'], ['ajustes', 'Ajustes']].map((x) => '<button class="pb" data-c="' + x[0] + '" aria-current="' + (CFG === x[0]) + '" onclick="irConfig(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</nav></div><div id="cfg"></div>'; }
 function plCargar(d) {
   PL = { version: d.version, areas: d.areas.map((a) => ({ id: a.id, nombre: a.nombre })), mesas: d.mesas, hist: [], sel: null, guardando: false };
   PL.orig = plFoto();
@@ -3063,7 +3075,7 @@ function irConfig(t) {
   document.querySelectorAll('.cfg-nav button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.c === t)));
   cfgAbrir(); window.scrollTo(0, 0);
 }
-function cfgAbrir() { document.getElementById('cfg').className = ''; if (CFG === 'plano') { document.getElementById('cfg').innerHTML = '<div class="pl-carga">Abriendo el plano...</div>'; plAbrir(); } else if (CFG === 'personal') peAbrir(); else if (CFG === 'ajustes') ajAbrir(); else if (CFG === 'reservas') rcAbrir(); else if (CFG === 'puntos') ptAbrir(); else if (CFG === 'mostrador') mcAbrir(); else mnAbrir(); const n = document.querySelector('.cfg-nav'), a = n && n.querySelector('[aria-current="true"]'); if (a) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }
+function cfgAbrir() { document.getElementById('cfg').className = ''; if (CFG === 'plano') { document.getElementById('cfg').innerHTML = '<div class="pl-carga">Abriendo el plano...</div>'; plAbrir(); } else if (CFG === 'personal') peAbrir(); else if (CFG === 'ajustes') ajAbrir(); else if (CFG === 'reservas') rcAbrir(); else if (CFG === 'puntos') ptAbrir(); else if (CFG === 'mostrador') mcAbrir(); else if (CFG === 'impresora') ipAbrir(); else mnAbrir(); const n = document.querySelector('.cfg-nav'), a = n && n.querySelector('[aria-current="true"]'); if (a) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }
 window.addEventListener('beforeunload', (e) => { if (mnSucio()) { e.preventDefault(); e.returnValue = ''; } });
 
 const mnIdiomas = () => (cfg('idiomas', ['es']) || []).filter((i) => i !== 'es' && IDI_N[i]);
@@ -3401,9 +3413,9 @@ function hojaMesa(mesaId) {
     const est = { nuevo: comandero() ? 'Sin enviar a cocina' : 'Sin pasar a caja', capturado: comandero() ? 'En cocina' : 'En caja / cocina', preparando: 'Preparando', listo: 'Listo para llevar', entregado: 'Entregado', cancelado: 'Cancelado' };
     cuerpo = '<div class="renglon"><span class="tenue">Sentados desde</span><span>' + hora(v.abierta_at) + ' · ' + fmtMin(minDesde(v.abierta_at)) + '</span></div>' +
       '<div class="renglon"><span class="tenue">Idioma del cliente</span><span>' + esc(IDI_E[(v.idioma || 'es').slice(0, 2)] || v.idioma) + '</span></div>' +
-      (soloAv() && !peds.length ? '' : '<div class="sec-titulo">Pedidos</div>') + (peds.length ? peds.map((p) => '<div class="renglon"><span>' + alHtml(p) + esc(textoItems(p.id)) + '</span><span class="tenue" style="white-space:nowrap">' + esc(destinoDe(p) === 'mesero' && p.estado === 'listo' ? 'Te toca servirlo' : destinoDe(p) === 'barra' && (p.estado === 'capturado' || p.estado === 'preparando') ? 'En barra' : est[p.estado]) + ' · ' + hora(p.creado_at) + '</span></div>').join('') : soloAv() ? '' : '<p class="tenue chico">Todavía no piden.</p>') +
+      (soloAv() && !peds.length ? '' : '<div class="sec-titulo">Pedidos</div>') + (peds.length ? peds.map((p) => '<div class="renglon"><span>' + alHtml(p) + esc(textoItems(p.id)) + '</span><span class="tenue" style="white-space:nowrap">' + esc(destinoDe(p) === 'mesero' && p.estado === 'listo' ? 'Te toca servirlo' : destinoDe(p) === 'barra' && (p.estado === 'capturado' || p.estado === 'preparando') ? 'En barra' : est[p.estado]) + ' · ' + hora(p.creado_at) + ipBotCom(p) + '</span></div>').join('') : soloAv() ? '' : '<p class="tenue chico">Todavía no piden.</p>') +
       (lls.length ? '<div class="sec-titulo">Llamados</div>' + lls.map((l) => '<div class="renglon"><span>' + esc({ mesero: 'Llamó al mesero', cuenta: 'Pidió la cuenta', todo_bien: 'Dijo «todo bien»', algo_falla: 'Algo no está bien' }[l.tipo]) + (l.detalle ? ' · ' + esc(l.detalle) : '') + '</span><span class="tenue" style="white-space:nowrap">' + hora(l.creado_at) + (l.atendido_at && l.tipo !== 'todo_bien' ? ' → ' + hora(l.atendido_at) : '') + '</span></div>').join('') : '') +
-      (comandero() && (peds.length || !soloAv()) ? ((c) => c ? '<div class="recibo">' + c + '</div>' : '')(cuentaHtml(peds)) : '') +
+      (comandero() && (peds.length || !soloAv()) ? ((c) => c ? '<div class="recibo">' + c + '</div>' + ipBotCuenta(v.id) : '')(cuentaHtml(peds)) : '') +
       '<button class="btn sec pb" style="width:100%;margin-top:16px" onclick="cerrarMesa(\'' + m.id + '\',this)">Cerrar mesa (ya pagaron y se fueron)</button>';
   }
   if (comandero() && !soloAv()) cuerpo = '<button class="btn pb" style="width:100%;margin:4px 0 6px" onclick="tomarPedido(\'' + m.id + '\')">+ Tomar pedido</button>' + cuerpo;
@@ -4033,7 +4045,7 @@ async function ajGuardar() {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) ajGuardar(); });
 // Los demas aparatos toman los ajustes nuevos sin volver a entrar
-async function ajFresco() { if (!S.yo || document.hidden || AJ_G.va || AJ_G.antes || RCG.antes || PTS.antes || MOG.antes || CR.el || IDG) return; try { const r = await sb.from('negocios').select('*').eq('id', S.yo.negocio_id).maybeSingle(); if (r.data && !AJ_G.antes && JSON.stringify(r.data.config) !== JSON.stringify(S.negocio.config)) { S.negocio = r.data; if (document.getElementById('ajE')) ajAbrir(); else if (document.getElementById('rcE')) rcAbrir(); else if (document.getElementById('mcE')) { if (!document.activeElement || ['INPUT', 'TEXTAREA', 'SELECT'].indexOf(document.activeElement.tagName) === -1) mcAbrir(); } else if (document.getElementById('ptS')) { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') ptPagina(); } else { if (rvOn() && !RV.d) await rvTraer(); pintar(); } } } catch (e) {} }
+async function ajFresco() { if (!S.yo || document.hidden || AJ_G.va || AJ_G.antes || RCG.antes || PTS.antes || MOG.antes || IP.antes || CR.el || IDG) return; try { const r = await sb.from('negocios').select('*').eq('id', S.yo.negocio_id).maybeSingle(); if (r.data && !AJ_G.antes && JSON.stringify(r.data.config) !== JSON.stringify(S.negocio.config)) { S.negocio = r.data; if (document.getElementById('ajE')) ajAbrir(); else if (document.getElementById('rcE')) rcAbrir(); else if (document.getElementById('mcE')) { if (!document.activeElement || ['INPUT', 'TEXTAREA', 'SELECT'].indexOf(document.activeElement.tagName) === -1) mcAbrir(); } else if (document.getElementById('ipE')) { if (!document.activeElement || ['INPUT', 'TEXTAREA'].indexOf(document.activeElement.tagName) === -1) ipAbrir(); } else if (document.getElementById('ptS')) { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') ptPagina(); } else { if (rvOn() && !RV.d) await rvTraer(); pintar(); } } } catch (e) {} }
 setInterval(ajFresco, 60000);
 
 // ---------- v21: inventario y recetas ----------
@@ -4584,7 +4596,7 @@ async function moCobrado(id, k, entrega, b) { const o = moDe(id), r = await moLl
 function moMas(id) {
   const o = moDe(id), e = moEst(o), viva = e !== 'fin' && e !== 'cancel', bt = (t, f, c) => '<button class="btn ' + (c || 'sec') + ' pb rv-u" onclick="' + f + '">' + t + '</button>';
   abrirHoja('<div class="rv-det"><h2>Pedido ' + o.folio + (o.nombre ? ', ' + esc(o.nombre) : '') + '</h2><p>' + esc(moItems(o)) + '</p><div class="rv-bt">' + (o.telefono ? '<a class="btn sec pb" href="tel:' + esc(o.telefono) + '">Llamar</a><a class="btn sec pb" target="_blank" rel="noopener" href="https://wa.me/' + o.telefono.replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola' + (o.nombre ? ' ' + o.nombre.split(' ')[0] : '') + ', te escribimos de ' + S.negocio.nombre + '. ' + (e === 'camino' ? 'Tu pedido ' + o.folio + ' ya va en camino.' : e === 'listo' ? 'Tu pedido ' + o.folio + ' ya está listo.' : 'Sobre tu pedido ' + o.folio + ':')) + '">WhatsApp</a>' : '') +
-    (viva && o.pago ? bt('Cambiar forma de pago', 'moCobra(\'' + id + '\')') : '') + (e === 'cocina' ? bt('Ya está listo', 'moListo(\'' + id + '\',this)') : '') + (viva && o.pago && e === 'cocina' ? bt('Ya se entregó', 'moAvanza(\'' + id + '\',\'entregado\',this)') : '') + (e === 'fin' ? bt('Regresarlo a la lista', 'moAvanza(\'' + id + '\',\'regresa\',this)') : '') + (viva ? '<button class="btn linea pb rv-u" style="color:var(--troj)" onclick="moCancela(\'' + id + '\',this)">Cancelar pedido</button>' : '') + bt('Cerrar', 'cerrarHoja()') + '</div></div>');
+    (viva && o.pago ? bt('Cambiar forma de pago', 'moCobra(\'' + id + '\')') : '') + (e === 'cocina' ? bt('Ya está listo', 'moListo(\'' + id + '\',this)') : '') + (viva && o.pago && e === 'cocina' ? bt('Ya se entregó', 'moAvanza(\'' + id + '\',\'entregado\',this)') : '') + (e === 'fin' ? bt('Regresarlo a la lista', 'moAvanza(\'' + id + '\',\'regresa\',this)') : '') + (e !== 'espera' ? ipBotCuenta(id).replace('ip-b', 'ip-b rv-u').replace('Imprimir cuenta', 'Imprimir ticket') : '') + (viva ? '<button class="btn linea pb rv-u" style="color:var(--troj)" onclick="moCancela(\'' + id + '\',this)">Cancelar pedido</button>' : '') + bt('Cerrar', 'cerrarHoja()') + '</div></div>');
 }
 async function moCancela(id, b) { const o = moDe(id); if (!b.dataset.si) { b.dataset.si = 1; b.textContent = o.pago ? 'Toca otra vez. Hay que devolver ' + dinero(o.total) : 'Toca otra vez para cancelarlo'; return; } if (await moHaz('mos_cancelar', { p_id: id }, b)) { cerrarHoja(); avisar('Pedido ' + o.folio + ' cancelado.' + (o.pago ? ' Devuelve ' + dinero(o.total) + '.' : '')); } }
 
@@ -4709,7 +4721,165 @@ async function mcGuarda() {
   if (Object.keys(MOG.p).length) { S.negocio.config = Object.assign({}, r.data, { mostrador: Object.assign({}, r.data.mostrador, MOG.p) }); mcGuarda(); return; } MOG.antes = null; S.negocio.config = r.data; mcDice('Guardado', 'ok'); if ('on' in p || 'mesas' in p) { if (p.on === 1) mcAbrir(); await cargarTodo(); rvTabs(); }
 }
 
-const appLibre = () => !AJ_G.antes && !RCG.antes && !PTS.antes && !MOG.antes && !(MO.o && MO.o.l.length) && !IC && S.yo && !TG && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
+// ---------- v45: impresora de tickets ----------
+// Una computadora del local (la «estacion») pide lo que falta por imprimir y lo saca. Los demas aparatos solo mandan.
+const IP_L = { cocina: 'Cocina', barra: 'Barra', caja: 'Caja' };
+const ipC = () => Object.assign({ on: 0, cocina: 1, barra: 1, sola: 0, qr: 1, datos: '', pie: 'Gracias por tu visita.' }, cfg('impresora', {}));
+const ipOn = () => Boolean(S.yo && S.negocio && ipC().on === 1);
+const IP = { e: null, st: 0, va: false, hechos: [], ya: new Set(), viejos: 0, ocupado: [], mal: 0, w: null, f: null, lento: false, p: {}, t: null, guarda: false, antes: null, arma: null };
+const ipYo = () => { try { return JSON.parse(localStorage.getItem('pd_imp')) || null; } catch (e) { return null; } };
+const ipPon = (x) => { try { if (x) localStorage.setItem('pd_imp', JSON.stringify(x)); else localStorage.removeItem('pd_imp'); } catch (e) {} };
+const ipPC = () => matchMedia('(pointer:fine)').matches && innerWidth > 760;
+async function ipLlama(f, a) { let r; try { r = await sb.rpc(f, a); } catch (e) { r = { error: { message: 'network' } }; } return r.error ? { error: sinRed(r.error) ? 'No hay internet.' : /imp_|schema cache/i.test(r.error.message) ? 'Falta correr paso-29-impresion.sql en Supabase.' : r.error.message, red: sinRed(r.error) } : { data: r.data }; }
+
+// ---- El papel. Todo en negro puro: la termica no hace grises
+const IP_CSS = '*{box-sizing:border-box;margin:0;padding:0}html,body{background:#fff}.pp{color:#000;background:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:600;font-size:12.5px;line-height:1.28;max-width:72mm;margin:0 auto;padding:3mm .5mm 5mm;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pp.c{max-width:48mm}@page{margin:0}' +
+  '.r{display:flex;justify-content:space-between;gap:10px}.r>:last-child{text-align:right;flex:none}.m{font-size:50px;font-weight:800;line-height:1.02;letter-spacing:-.045em;margin:3px 0 2px}.m.l{font-size:32px}.c .m{font-size:40px}.c .m.l{font-size:26px}.l1{border-top:2px solid #000;margin:8px 0}.l2{border-top:1.500px dashed #000;margin:9px 0}' +
+  '.n{background:#000;color:#fff;font-size:15.500px;font-weight:800;padding:6px 8px;line-height:1.2;margin:0 0 8px}.n small{display:block;font-size:12px;font-weight:600;margin-top:1px}.i{display:grid;grid-template-columns:27px 1fr;font-size:17.500px;font-weight:800;line-height:1.16;margin:8px 0;break-inside:avoid}.i small{display:block;font-size:13.500px;font-weight:600;line-height:1.25;margin-top:1px}.i mark{display:table;background:#000;color:#fff;font-size:13.500px;font-weight:800;padding:2px 6px;margin-top:3px;line-height:1.25}.tach b,.tach span>span{text-decoration:line-through;text-decoration-thickness:2px}' +
+  '.k{text-align:center}.g{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.p{white-space:pre-line}.x{font-size:13px;margin:5px 0}.tt{align-items:baseline;font-size:16px;font-weight:800}.tt b{font-size:27px;letter-spacing:-.03em;font-weight:800}.c .tt b{font-size:23px}.q svg{width:31mm;height:31mm;display:block;margin:0 auto}.q b{display:block;font-size:14px;font-weight:800;margin-top:2px}';
+const ipMayus = (t) => String(t).toLocaleUpperCase('es-MX');
+function ipHtml(d, ancho) {
+  const r = (a, b, c) => '<div class="r' + (c ? ' ' + c : '') + '"><span>' + a + '</span><span>' + b + '</span></div>', L1 = '<div class="l1"></div>', L2 = '<div class="l2"></div>', ab = '<div class="pp' + (ancho === 58 ? ' c' : '') + '">';
+  const rep = d.repetida ? '<div class="n">REPETIDA<small>Puede que ya haya salido. Revisa antes de prepararla.</small></div>' : d.otra_vez && d.tipo === 'comanda' ? '<div class="n">COPIA<small>Alguien la mandó imprimir otra vez.</small></div>' : '';
+  const grande = '<div class="m' + (String(d.mesa).length > 9 ? ' l' : '') + '">' + esc(d.mesa) + '</div>';
+  if (d.tipo === 'prueba') return ab + '<div class="k"><div class="g">' + esc(d.negocio) + '</div><p class="x">Prueba de impresora</p></div>' + L1 + '<div class="m l">' + IP_L[d.lugar] + '</div><p>' + esc(new Date(d.at).toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' })) + '</p>' + L2 + '<div class="i"><b>1</b><span>Si lees esto completo<small>y no se corta de los lados</small><mark>YA QUEDÓ</mark></span></div>' + L2 + '<p>Acentos: á é í ó ú ñ ¿ ¡ $</p></div>';
+  if (d.tipo === 'comanda' || d.tipo === 'cancela') {
+    const x = d.tipo === 'cancela', ap = Object.keys(d.aparte || {}).filter((k) => k !== d.lugar), n = d.items.reduce((a, i) => a + i.c, 0), QUE = { cocina: 'Cocina lleva', barra: 'Barra lleva', mesero: 'El mesero lleva' };
+    return ab + r(ipMayus(IP_L[d.lugar] || d.lugar), hora(d.hora)) + grande + (d.orden ? r(esc(MO_T[d.orden]), esc(d.nombre || '')) : r(d.mesero ? 'Mesero: ' + esc(d.mesero) : 'Sin mesero', d.pedido ? 'Pedido ' + d.pedido : '')) + L1 +
+      (x ? '<div class="n">CANCELADO<small>Ya no lo prepares.</small></div>' : rep) + (d.alergia && !x ? '<div class="n">ALERGIA: ' + esc(ipMayus(d.alergia)) + '<small>' + (d.alergia_ok ? 'La confirmó ' + esc(d.alergia_ok) : 'Falta confirmarla con el cliente') + '</small></div>' : '') +
+      d.items.map((i) => '<div class="i' + (x ? ' tach' : '') + '"><b>' + i.c + '</b><span><span>' + esc(i.n) + '</span>' + (i.v ? '<small>' + esc(i.v) + '</small>' : '') + (i.nota ? '<mark>' + esc(ipMayus(i.nota)) + '</mark>' : '') + '</span></div>').join('') +
+      (d.nota && !x ? '<div class="n" style="margin:10px 0 0">' + esc(d.nota) + '</div>' : '') + L2 + r(crPlural(n, d.lugar === 'barra' ? 'bebida' : 'platillo', d.lugar === 'barra' ? 'bebidas' : 'platillos'), ap.map((k) => QUE[k] + ' ' + d.aparte[k]).join('<br>')) + '</div>';
+  }
+  const fe = new Date(d.at).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
+  return ab + '<div class="k"><div class="g">' + esc(d.negocio) + '</div>' + (d.datos ? '<p class="p" style="margin-top:3px">' + esc(d.datos) + '</p>' : '') + '<p style="margin-top:6px">' + esc(d.mesa) + (d.orden ? ', ' + MO_T[d.orden].toLowerCase() + (d.nombre ? '<br>' + esc(d.nombre) : '') : d.mesero ? ', te atendió ' + esc(d.mesero) : '') + '<br>' + fe + ', ' + '<span style="white-space:nowrap">' + (d.orden ? hora(d.de) : hora(d.de) + ' a ' + hora(d.at)) + '</span></p></div>' + L1 +
+    d.items.map((i) => r(i.c + ' ' + esc(i.n) + (i.v ? ' (' + esc(i.v) + ')' : ''), dinero(i.t), 'x')).join('') + (Number(d.envio) ? r('Envío', dinero(d.envio), 'x') : '') + L1 + '<div class="r tt"><span>Total</span><b>' + dinero(d.total) + '</b></div>' +
+    (d.pago ? '<p>Pagado: ' + MO_P[d.pago].toLowerCase() + '</p>' : d.sera ? '<p>Paga en ' + MO_P[d.sera].toLowerCase() + (Number(d.con) > Number(d.total) ? ' con ' + dinero(d.con) + '. Cambio: ' + dinero(d.con - d.total) : '') + '</p>' : d.orden ? '' : '<p>La propina no está incluida.</p>') +
+    (d.direccion ? L2 + '<p><b>Entregar en:</b> ' + esc(d.direccion) + (d.telefono ? '<br>' + esc(rvTel(d.telefono)) : '') + '</p>' : '') + L2 + (d.token ? '<div class="k q">' + qrSvg(new URL('opina.html?v=' + d.token, location.href).href) + '<b>¿Cómo estuvo todo?</b><p>Apunta tu cámara y cuéntanos</p></div>' + L2 : '') +
+    '<div class="k">' + (d.pie ? '<p>' + esc(d.pie) + '</p>' : '') + '<p>No es factura.</p></div></div>';
+}
+// Un cuadro escondido con su propia hoja. No se le dice el tamano: si no coincide con el del rollo, Chrome centra el ticket y le pone fecha y encabezado
+function ipCuadro() {
+  if (IP.f && IP.f.isConnected) return Promise.resolve(IP.f);
+  return new Promise((ok) => {
+    const f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.title = 'Impresión'; f.style.cssText = 'position:fixed;left:-9999px;top:0;width:420px;height:900px;border:0;visibility:hidden'; document.body.appendChild(f);
+    const d = f.contentDocument; d.open(); d.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Paddok</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&display=swap"><style>' + IP_CSS + '</style></head><body></body></html>'); d.close(); IP.f = f; ok(f);
+  });
+}
+async function ipSaca(p, ancho) {
+  const f = await ipCuadro(), d = f.contentDocument; d.body.innerHTML = ipHtml(p, ancho);
+  try { await Promise.race([Promise.all([d.fonts.load('600 12px Inter'), d.fonts.load('800 12px Inter')]).then(() => d.fonts.ready), new Promise((ok) => setTimeout(ok, 2500))]); } catch (e) {}
+  const t = Date.now(); await new Promise((ok) => { let ya = false; const fin = () => { if (!ya) { ya = true; ok(); } }; f.contentWindow.onafterprint = fin; try { f.contentWindow.print(); } catch (e) {} setTimeout(fin, 1500); });
+  IP.lento = Date.now() - t > 5000;   // si alguien tuvo que darle a «Imprimir», no se abrio con su acceso directo
+}
+// Chrome se cae si la pagina se recarga mientras imprime: antes de salir o de actualizarse se espera a que termine
+const ipQuieta = () => !IP.va && Date.now() - (IP.fin || 0) > 2500;
+async function ipEspera() { IP.alto = true; for (let i = 0; i < 40 && !ipQuieta(); i++) await new Promise((ok) => setTimeout(ok, 200)); }
+// ---- La estacion
+async function ipVuelta() {
+  const yo = ipYo(); if (!yo || !S.yo || IP.va || IP.alto || !ipOn() || yo.neg !== S.yo.negocio_id) return; IP.va = true;
+  try {
+    const h = IP.hechos.slice(), r = await ipLlama('imp_tomar', { p_estacion: yo.id, p_nombre: yo.nombre, p_lugares: yo.lugares, p_hechos: h, p_forzar: Boolean(yo.forzar) });
+    if (r.error) { IP.mal++; if (IP.mal === 5) ipPinta(); return; }
+    const antes = JSON.stringify([IP.viejos, IP.ocupado, IP.mal > 4]); IP.mal = 0; IP.hechos = IP.hechos.filter((x) => h.indexOf(x) === -1); if (h.length) ipGuardaYa(); if (yo.forzar) { delete yo.forzar; ipPon(yo); }
+    IP.viejos = r.data.viejos; IP.ocupado = r.data.ocupado; if (JSON.stringify([IP.viejos, IP.ocupado, false]) !== antes) ipPinta();
+    for (const p of r.data.papeles) {
+      if (!IP.ya.has(p.id)) { await ipSaca(p, yo.ancho); IP.fin = Date.now(); IP.ya.add(p.id); IP.ult = { at: Date.now(), que: p.tipo === 'prueba' ? 'prueba' : p.mesa }; }
+      IP.hechos.push(p.id); ipGuardaYa();
+    }
+    if (r.data.papeles.length) { ipMarca(); setTimeout(ipVuelta, 60); }
+  } finally { IP.va = false; }
+}
+// Lo que ya salio se recuerda en la computadora: si se cierra antes de avisarlo, no sale doble
+function ipGuardaYa() { try { localStorage.setItem('pd_impya', JSON.stringify([[...IP.ya].slice(-80), IP.hechos])); } catch (e) {} }
+try { const x = JSON.parse(localStorage.getItem('pd_impya') || '[[],[]]'); x[0].forEach((y) => IP.ya.add(y)); IP.hechos = x[1]; } catch (e) {}
+// El reloj va en un hilo aparte: el navegador frena los relojes de una ventana minimizada
+function ipReloj() {
+  if (IP.w) return; const c = () => { ipVuelta(); };
+  try { IP.w = new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(1)},4000)'], { type: 'text/javascript' }))); IP.w.onmessage = c; } catch (e) { IP.w = setInterval(c, 4000); }
+  ipVuelta(); if (ipPC()) mantenerEncendida();
+}
+// ---- Todos ven si algo se quedo sin salir
+async function ipMira() {
+  if (!S.yo || !ipOn() || IP.st) return; IP.st = 1; const r = await ipLlama('imp_estado', {}); IP.st = 0; if (r.error) return;
+  const a = JSON.stringify(IP.e && [IP.e.faltan, ipVivas(IP.e)]); IP.e = r.data; if (a !== JSON.stringify([IP.e.faltan, ipVivas(IP.e)])) ipPinta();
+}
+const ipVivas = (e) => Object.keys((e && e.impresoras) || {}).map((k) => k + e.impresoras[k].viva + e.impresoras[k].nombre);
+setInterval(() => { if (!document.hidden) ipMira(); }, 20000);
+setInterval(() => { if (S.yo && ipOn() && ipYo()) ipReloj(); if (S.yo && ipOn() && !IP.e && !document.hidden) ipMira(); }, 1500);
+function ipAviso() {
+  if (!ipOn()) return ''; const yo = ipYo(), b = (t, f, c) => '<button class="pb' + (c ? ' s' : '') + '" onclick="' + f + '">' + t + '</button>'; let h = '';
+  if (yo && yo.neg === S.yo.negocio_id) {
+    if (IP.mal > 4) h += '<div class="ip-a"><p><b>Esta computadora no puede imprimir.</b> No hay internet. Lo que falte sale solo cuando regrese.</p></div>';
+    if (IP.viejos) h += '<div class="ip-a"><p><b>' + (IP.viejos === 1 ? 'Un ticket se quedó' : IP.viejos + ' tickets se quedaron') + ' sin imprimir hace más de 15 minutos.</b></p><span>' + b('Imprimir', 'ipViejos(true,this)') + b('Ya no hace falta', 'ipViejos(false,this)', 1) + '</span></div>';
+    IP.ocupado.forEach((o) => { h += '<div class="ip-a"><p><b>' + IP_L[o.lugar] + ' ya se imprime en «' + esc(o.nombre) + '».</b> Aquí no va a salir.</p>' + (esJefeK() ? '<span>' + b('Mejor aquí', 'ipForzar()') + b('Dejarlo allá', 'ipQuita(\'' + o.lugar + '\')', 1) + '</span>' : '') + '</div>'; });
+  }
+  const f = ((IP.e && IP.e.faltan) || []).filter((x) => !(IP.viejos && Date.now() - new Date(x.desde) > 9e5)); if (f.length && !IP.viejos && IP.mal < 5) { const l = [...new Set(f.map((x) => x.lugar))], uno = f.length === 1, quien = [...new Set(f.map((x) => x.mesa))];
+    h += '<div class="ip-a"><p><b>' + (uno ? 'Un ticket no ha salido' : f.length + ' tickets no han salido') + ' en ' + l.map((x) => IP_L[x].toLowerCase()).join(' ni en ') + ':</b> ' + esc(quien.slice(0, 4).join(', ')) + (quien.length > 4 ? ' y ' + (quien.length - 4) + ' más' : '') + '. Revisa que la computadora de la impresora esté prendida y con Paddok abierto. El pedido sí llegó a la pantalla.</p></div>'; }
+  return h;
+}
+function ipPinta() { const n = document.getElementById('ipA'); if (n) n.innerHTML = ipAviso(); if (document.getElementById('ipE')) { ipMarca(); ipLugares(); } }
+async function ipViejos(si, b) { b.disabled = true; const r = await ipLlama('imp_viejos', { p_estacion: ipYo().id, p_imprimir: si }); if (r.error) { b.disabled = false; avisar(r.error, true); return; } IP.viejos = 0; IP.e = null; ipPinta(); ipVuelta(); }
+function ipForzar() { const y = ipYo(); y.forzar = 1; ipPon(y); IP.ocupado = []; ipPinta(); ipVuelta(); }
+function ipQuita(l) { const y = ipYo(); y.lugares = y.lugares.filter((x) => x !== l); if (!y.lugares.length) { ipParar(); return; } ipPon(y); IP.ocupado = IP.ocupado.filter((o) => o.lugar !== l); ipPinta(); if (document.getElementById('ipE')) ipAbrir(); }
+// ---- Mandar a imprimir
+async function ipManda(tipo, id, b) {
+  if (b) b.disabled = true; const r = await ipLlama('imp_pedir', { p_tipo: tipo, p_id: String(id) }); if (b) setTimeout(() => { b.disabled = false; }, 1200); if (r.error) { avisar(r.error, true); return; }
+  const d = r.data, l = IP_L[d.lugar].toLowerCase(); if (ipYo()) ipVuelta();
+  if (d.apagado) { avisar('En Configuración, Impresora, está apagado imprimir en ' + l + '.', true); return; }
+  if (!d.prendida) { avisar('La impresora de ' + l + ' está apagada. Sale en cuanto la prendan.', true); return; }
+  avisar((tipo === 'cuenta' ? 'La cuenta sale en caja.' : tipo === 'prueba' ? 'Prueba enviada a ' + l + '.' : 'La comanda sale otra vez en ' + l + '.') + (d.sin_enviar ? ' No trae lo que falta enviar a cocina.' : ''));
+}
+const ipBotCuenta = (v) => ipOn() ? '<button class="btn sec pb ip-b" onclick="ipManda(\'cuenta\',\'' + v + '\',this)">' + ICO_IMP + '<span>Imprimir cuenta</span></button>' : '';
+const ipBotCom = (p) => ipOn() && ['nuevo', 'espera', 'cancelado'].indexOf(p.estado) === -1 && ipC()[destinoDe(p)] === 1 ? '<button class="pb ip-c" aria-label="Imprimir otra vez la comanda de ' + (destinoDe(p) === 'barra' ? 'barra' : 'cocina') + ', ' + hora(p.creado_at) + '" onclick="ipManda(\'comanda\',' + p.id + ',this)">' + ICO_IMP + '</button>' : '';
+
+// ---- Configuracion / Impresora
+function ipAbrir() {
+  const c = document.getElementById('cfg'), C = ipC(), y = scrollY, sw = (k, t, d) => '<div class="aj-f"><div><b>' + t + '</b>' + (d ? '<p>' + d + '</p>' : '') + '</div><button class="sw" role="switch" aria-label="' + t + '" aria-checked="' + (C[k] === 1) + '" onclick="ipPone(\'' + k + '\',' + (C[k] === 1 ? 0 : 1) + ')"></button></div>';
+  c.innerHTML = '<div class="aj"><div class="mn-cab"><h1>Impresora</h1><span class="aj-e" id="ipE" role="status">Se guarda solo</span></div><section class="aj-g"><h2>Tickets en papel</h2><p>Para impresoras térmicas de 80 o 58 mm. La pantalla de cocina sigue igual, con o sin papel.</p>' + sw('on', 'Usar impresora', 'Necesitas una computadora prendida en el local, conectada a la impresora.') +
+    (C.on ? sw('cocina', 'Comandas en cocina', 'Salen solas cuando se manda el pedido.') + (hayBarra() ? sw('barra', 'Comandas en barra') : '') + (comandero() ? sw('sola', 'La cuenta sale sola', 'Cuando el cliente la pide desde su mesa. Si lo apagas, el mesero la manda con un toque.') : '') : '') + '</section>' +
+    (!C.on ? '' : '<section class="aj-g"><h2>Dónde se imprime</h2><p>Cada lugar lo imprime una sola computadora.</p><div id="ipL"></div></section><section class="aj-g" id="ipP"></section>' +
+      '<section class="aj-g"><h2>Así salen</h2><p>Con un pedido de ejemplo.</p><div class="ip-m"><div class="ip-t" role="img" aria-label="Ejemplo de comanda"></div>' + (comandero() ? '<div class="ip-t" role="img" aria-label="Ejemplo de cuenta"></div>' : '') + '</div>' + (comandero() ? sw('qr', 'Código para que opinen', 'El cliente apunta su cámara y califica su visita.') + '<div class="aj-f rv-z"><div><label for="ipD">Datos del restaurante</label><p>Dirección, teléfono o lo que quieras que salga arriba de la cuenta.</p></div><textarea class="ln-ta" id="ipD" maxlength="200" oninput="ipEscribe(\'datos\',this)" onchange="ipPone(\'datos\',this.value.trim(),true)">' + esc(C.datos) + '</textarea></div><div class="aj-f rv-z"><div><label for="ipQ">Despedida</label></div><input class="rv-in" id="ipQ" maxlength="80" value="' + esc(C.pie) + '" oninput="ipEscribe(\'pie\',this)" onchange="ipPone(\'pie\',this.value.trim(),true)"></div>' : '') + '</section>') + '</div>'; window.scrollTo(0, y);
+  if (C.on) { ipMuestra(); ipLugares(); ipPanel(); ipMira(); }
+}
+function ipEscribe(k, n) { ipMuestra({ [k]: n.value }); }
+function ipMuestra(m) {
+  const C = Object.assign(ipC(), m || {}), t = document.querySelectorAll('.ip-t'), a = (ipYo() || {}).ancho || (IP.arma || {}).ancho || 80, at = new Date(), de = new Date(at - 53e5); at.setSeconds(0);
+  const g = { negocio: S.negocio.nombre, mesa: 'Mesa 7', mesero: 'Luis', at: at.toISOString() };
+  [Object.assign({ tipo: 'comanda', lugar: 'cocina', hora: at.toISOString(), pedido: 2, alergia: 'Nuez', alergia_ok: 'Luis', aparte: hayBarra() ? { barra: 3 } : {}, items: [{ c: 2, n: 'Tacos de arrachera', nota: 'Sin cebolla' }, { c: 1, n: 'Rib eye 400 g', v: 'Término medio' }, { c: 1, n: 'Queso fundido', nota: 'Al centro' }] }, g),
+    Object.assign({ tipo: 'cuenta', de: de.toISOString(), datos: C.datos, pie: C.pie, token: C.qr ? 'muestra' : null, total: 1198, items: [{ c: 2, n: 'Tacos de arrachera', t: 378 }, { c: 1, n: 'Rib eye 400 g', t: 520 }, { c: 1, n: 'Queso fundido', t: 135 }, { c: 3, n: 'Limonada', t: 165 }] }, g)].forEach((d, i) => { if (!t[i]) return; t[i].classList.toggle('c', a === 58); const s = t[i].shadowRoot || t[i].attachShadow({ mode: 'open' }); s.innerHTML = '<style>' + IP_CSS + '</style>' + ipHtml(d, a); });
+}
+function ipLugares() {
+  const n = document.getElementById('ipL'); if (!n) return; const C = ipC(), e = (IP.e && IP.e.impresoras) || {}, yo = ipYo();
+  n.innerHTML = ['cocina', 'barra', 'caja'].filter((l) => l === 'caja' ? comandero() || moOn() : l === 'barra' ? hayBarra() && C.barra : C.cocina).map((l) => { const x = e[l], aqui = x && yo && x.estacion === yo.id; return '<div class="aj-f"><div><b>' + IP_L[l] + '</b><p>' + (!IP.e ? 'Revisando...' : !x ? 'Todavía sin impresora' : x.viva ? 'Prendida' + (aqui ? ' en esta computadora' : ' en «' + esc(x.nombre) + '»') : 'Apagada. La última vez fue a las ' + hora(x.visto) + ' en «' + esc(x.nombre) + '»') + '</p></div>' + (x && x.viva ? '<button class="btn sec chico pb" onclick="ipManda(\'prueba\',\'' + l + '\',this)">Probar</button>' : '') + '<i class="ip-l' + (x ? x.viva ? ' si' : ' no' : '') + '"></i></div>'; }).join('');
+}
+const ipLg = () => ['cocina', 'barra', 'caja'].filter((l) => l === 'caja' ? comandero() || moOn() : l === 'barra' ? hayBarra() : true);
+function ipPanel() {
+  const n = document.getElementById('ipP'), yo = ipYo(); if (!n) return;
+  if (!yo && !ipPC()) { n.innerHTML = '<h2>Preparar la computadora</h2><p style="padding-bottom:14px">Abre Paddok en la computadora que tiene la impresora, entra aquí mismo y toca «Empezar a imprimir aquí». Desde un celular no se puede.</p>'; return; }
+  if (yo) { n.innerHTML = '<h2>Esta computadora</h2><p>Se llama «' + esc(yo.nombre) + '» e imprime ' + yo.lugares.map((l) => IP_L[l].toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' y $1') + ', en papel de ' + yo.ancho + ' mm. Deja Paddok abierto. Puede entrar cualquiera de tu personal: sigue imprimiendo.</p><p id="ipU"></p><div class="rv-2" style="padding-bottom:18px"><button class="btn sec pb" onclick="ipCambia()">Cambiar</button><button class="btn sec pb" onclick="ipParar()">Dejar de imprimir aquí</button></div>'; ipMarca(); return; }
+  if (!IP.arma) IP.arma = { nombre: 'Computadora de caja', lugares: ipLg(), ancho: 80 }; const A = IP.arma, bt = (on, f, t, s) => '<button class="pb" aria-pressed="' + on + '" onclick="' + f + '"><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</button>';
+  n.innerHTML = '<h2>Imprimir en esta computadora</h2><p>Antes, pon la impresora como predeterminada en Windows y abre Paddok con el acceso directo «Paddok Impresora». Así sale sin preguntar.</p><div class="aj-f rv-z"><div><b id="ipX1">Qué sale aquí</b></div><div class="cr-seg ip-s" role="group" aria-labelledby="ipX1">' + ipLg().map((l) => bt(A.lugares.indexOf(l) !== -1, 'ipArmaL(\'' + l + '\')', l === 'caja' ? 'Cuentas' : 'Comandas de ' + l)).join('') + '</div></div><div class="aj-f rv-z"><div><b id="ipX2">Ancho del papel</b></div><div class="cr-seg ip-s" role="group" aria-labelledby="ipX2">' + bt(A.ancho === 80, 'ipArmaA(80)', '80 mm', 'El más común') + bt(A.ancho === 58, 'ipArmaA(58)', '58 mm', 'El angosto') + '</div></div><div class="aj-f rv-z"><div><label for="ipN">Nombre de esta computadora</label></div><input class="rv-in" id="ipN" maxlength="30" autocomplete="off" value="' + esc(A.nombre) + '" oninput="IP.arma.nombre=this.value"></div><button class="btn pb" style="width:100%;margin:4px 0 18px"' + (A.lugares.length ? '' : ' disabled') + ' onclick="ipEmpieza()">Empezar a imprimir aquí</button>';
+}
+const ipArmaL = (l) => { const a = IP.arma.lugares, i = a.indexOf(l); if (i < 0) a.push(l); else a.splice(i, 1); ipPanel(); }, ipArmaA = (a) => { IP.arma.ancho = a; ipPanel(); ipMuestra(); };
+async function ipEmpieza() {
+  const A = IP.arma, l = ipLg().filter((x) => A.lugares.indexOf(x) !== -1), yo = { id: 'pc-' + plId(), neg: S.yo.negocio_id, nombre: A.nombre.trim() || 'Computadora', lugares: l, ancho: A.ancho }; if (A.id) yo.id = A.id; if (IP.t) await ipGuarda();
+  ipPon(yo); IP.arma = null; IP.ocupado = []; ipReloj(); await ipVuelta(); IP.e = null; ipPanel(); await ipMira(); ipPinta(); avisar('Lista. Toca «Probar» para sacar un ticket.');
+}
+async function ipCambia() { const y = ipYo(); IP.arma = { id: y.id, nombre: y.nombre, lugares: y.lugares.slice(), ancho: y.ancho }; ipPon(null); await ipLlama('imp_soltar', { p_estacion: y.id }); ipPanel(); ipMira(); }
+async function ipParar() { const y = ipYo(); ipPon(null); IP.viejos = 0; IP.ocupado = []; if (y) await ipLlama('imp_soltar', { p_estacion: y.id }); IP.e = null; await ipMira(); if (document.getElementById('ipE')) { ipPanel(); ipLugares(); } ipPinta(); avisar('Esta computadora ya no imprime.'); }
+function ipMarca() { const n = document.getElementById('ipU'); if (!n) return; n.innerHTML = IP.lento ? '<b class="ip-r">Windows está preguntando antes de imprimir.</b> Cierra esta ventana y abre Paddok con el acceso directo «Paddok Impresora».' : IP.ult ? 'Lo último que mandó: ' + esc(IP.ult.que) + ', ' + hora(IP.ult.at) : ''; }
+function ipDice(t, c) { const e = document.getElementById('ipE'); if (e) { e.textContent = t; e.className = 'aj-e' + (c ? ' ' + c : ''); } }
+function ipPone(k, v, callado) {
+  if (ipC()[k] === v) return; if (!IP.antes) IP.antes = S.negocio.config; S.negocio.config = Object.assign({}, S.negocio.config, { impresora: Object.assign({}, S.negocio.config.impresora, { [k]: v }) }); IP.p[k] = v; if (!callado) { const a = document.activeElement && document.activeElement.getAttribute('aria-label'); ipAbrir(); if (a) { const b = [...document.querySelectorAll('.sw')].find((x) => x.getAttribute('aria-label') === a); if (b) b.focus({ preventScroll: true }); } }
+  ipDice('Guardando...'); clearTimeout(IP.t); IP.t = setTimeout(ipGuarda, 400);
+}
+async function ipGuarda() {
+  clearTimeout(IP.t); IP.t = null; if (IP.guarda || !Object.keys(IP.p).length) return; const p = IP.p; IP.p = {}; IP.guarda = true; const r = await ipLlama('imp_config', { p }); IP.guarda = false;
+  if (r.error) { S.negocio.config = IP.antes || S.negocio.config; IP.antes = null; IP.p = {}; if (document.getElementById('ipE')) { ipAbrir(); ipDice('No se guardó', 'mal'); } avisar(r.error, true); return; }
+  if (Object.keys(IP.p).length) { S.negocio.config = Object.assign({}, r.data, { impresora: Object.assign({}, r.data.impresora, IP.p) }); ipGuarda(); return; } IP.antes = null; S.negocio.config = r.data; ipDice('Guardado', 'ok'); IP.e = null; ipMira();
+}
+
+const appLibre = () => !AJ_G.antes && !IP.antes && ipQuieta() && !IP.arma && !RCG.antes && !PTS.antes && !MOG.antes && !(MO.o && MO.o.l.length) && !IC && S.yo && !TG && !cfgSucio() && !(MN && MN.nuevo) && !TOMA && !document.querySelector('.hoja-fondo,.mn-ver,.cr-fondo') && !S.cocinaActiva;
 setInterval(() => { if (!document.hidden) revisarVersion(appLibre); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarVersion(appLibre); });
 const avLimpia = async () => { try { const g = await navigator.serviceWorker.getRegistration(); if (g) (await g.getNotifications()).forEach((n) => n.close()); } catch (e) {} };
