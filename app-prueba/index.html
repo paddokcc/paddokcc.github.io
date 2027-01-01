@@ -4,27 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Paddok CC">
   <title>Paddok CC</title>
   <link rel="icon" type="image/png" href="https://moicilab.github.io/paddok/icono.png">
   <link rel="apple-touch-icon" href="https://moicilab.github.io/paddok/icono.png">
 <script>
 /* PADDOK TALLERES en Supabase: la app habla con la funcion talleres en lugar de Google */
 (function () {
-  var q = new URLSearchParams(location.search), API = 'https://gxmeueogtrsphzsibehv.supabase.co/functions/v1/talleres', T = (q.get('t') || 'demo').toLowerCase();
+  var q = new URLSearchParams(location.search), API = 'https://gxmeueogtrsphzsibehv.supabase.co/functions/v1/talleres', T = (q.get('t') || 'demo').toLowerCase(), VIVOS = [], SIN = false, ULT_V = null;
   function uid() { if (crypto.randomUUID) return crypto.randomUUID(); var b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; var h = Array.from(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); return h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5'); }
   window.PADDOK_TIEMPOS = [];
-  function pide(f, a, ok, no) {
-    var cuerpo = JSON.stringify({ t: T, f: f, a: a, op: uid() }), v = 0, t0 = Date.now();
-    (function va() {
-      var c = new AbortController(), r = setTimeout(function () { c.abort(); }, 45000);
-      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: cuerpo, signal: c.signal }).then(function (x) { if (x.status >= 500) throw new TypeError('red'); return x.json(); }).then(function (d) {
-        clearTimeout(r); PADDOK_TIEMPOS.push([f, Date.now() - t0]); if (PADDOK_TIEMPOS.length > 200) PADDOK_TIEMPOS.shift();
-        if (d.e !== undefined) no(new Error(d.e)); else ok(d.r);
-      }, function () { clearTimeout(r); if (++v < 4) setTimeout(va, 500 * v * v); else no(new Error('No hay conexi\u00f3n con el servidor. Revisa tu internet e intenta otra vez.')); });
-    })();
+  // ---- Copia en este aparato de lo ultimo que se vio. Se borra al salir de la sesion
+  var LEE = { getAppData: 1, getMarcaTaller: 1, getDireccionData: 1, getDireccionKpis: 1, getUsuariosOficinaParaLogin: 1 }, BD = null;
+  function bd() { return BD || (BD = new Promise(function (ok, no) { var r = indexedDB.open('paddok-' + T, 1); r.onupgradeneeded = function () { r.result.createObjectStore('copia'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; })); }
+  function caja(modo, fn) { return bd().then(function (d) { return new Promise(function (ok, no) { var x = d.transaction('copia', modo), r = fn(x.objectStore('copia')); x.oncomplete = function () { ok(r && r.result); }; x.onerror = function () { no(x.error); }; }); }); }
+  function borra() { caja('readwrite', function (s) { return s.clear(); }).catch(function () {}); }
+  function llave(f, a) { return f + '|' + JSON.stringify((a || []).slice(1)); }
+  function token() { try { return JSON.parse(localStorage.getItem('taller_session') || '{}').token || ''; } catch (e) { return ''; } }
+  function copia(f, a, r) { if (!LEE[f] || (a[1] && f === 'getAppData')) return; if (/^get(App|Dir)/.test(f) && (!a[0] || a[0] !== token())) return; caja('readwrite', function (s) { return s.put({ tok: a[0] || '', r: r, cuando: Date.now() }, llave(f, a)); }).catch(function () {}); }
+  function traeCopia(f, a) { if (!LEE[f]) return Promise.resolve(null); return caja('readonly', function (s) { return s.get(llave(f, a)); }).then(function (c) { return c && (!/^get(App|Dir)/.test(f) || (c.tok && c.tok === a[0] && c.tok === token())) ? c : null; }).catch(function () { return null; }); }
+  var quita = Storage.prototype.removeItem; Storage.prototype.removeItem = function (k) { if (k === 'taller_session') borra(); return quita.call(this, k); };
+  // ---- Aviso de que no hay senal
+  function aviso(si, cuando) {
+    SIN = si; var n = document.getElementById('pdSinRed'); if (!si) { if (n) n.remove(); return; } if (!document.body) return;
+    if (!n) { n = document.createElement('div'); n.id = 'pdSinRed'; n.setAttribute('role', 'status'); n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 68px);width:max-content;z-index:99999;max-width:calc(100vw - 24px);box-sizing:border-box;padding:9px 16px;border-radius:999px;background:#F59E0B;color:#1A1206;font:600 14px/1.3 Instrument Sans,system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.35)'; document.body.appendChild(n); }
+    if (cuando) n.dataset.h = new Date(cuando).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
+    n.textContent = n.dataset.h ? 'Sin internet. Ves lo de las ' + n.dataset.h : 'Sin internet';
   }
+  function malaRed(f, a, ok, no) {
+    if (f === 'getVersionDatos' && ULT_V) { aviso(true); return ok({ v: ULT_V }); }
+    traeCopia(f, a).then(function (c) { if (c) { aviso(true, c.cuando); ok(c.r); } else { aviso(true); no(new Error(/^(get|ver|buscar)/.test(f) ? 'Sin internet. Esto se ver\u00e1 cuando regrese la se\u00f1al.' : 'Sin internet: no se guard\u00f3. Int\u00e9ntalo otra vez cuando regrese la se\u00f1al.')); } });
+  }
+  // ---- Cada operacion lleva su numero: si se repite, el servidor no la guarda dos veces
+  function pide(f, a, ok, no) {
+    var cuerpo = JSON.stringify({ t: T, f: f, a: a, op: uid() }), t0 = Date.now(), v = 0, fin = false, lee = /^(get|ver|buscar)/.test(f), yo = { va: va, c: null, desde: 0 }, pesa = cuerpo.length > 100000;
+    VIVOS.push(yo);
+    function acaba() { fin = true; var i = VIVOS.indexOf(yo); if (i >= 0) VIVOS.splice(i, 1); }
+    function falla() { if (fin) return; if (++v < (lee ? 2 : 4)) setTimeout(va, 400 * v * v); else { acaba(); malaRed(f, a, ok, no); } }
+    function va() {
+      if (fin) return; var c = yo.c = new AbortController(), vivo = true, r = setTimeout(function () { c.abort(); mal(); }, pesa ? 45000 : 15000); yo.desde = Date.now();
+      function mal() { if (!vivo) return; vivo = false; clearTimeout(r); falla(); }
+      yo.corta = function () { if (!vivo) return; vivo = false; clearTimeout(r); try { c.abort(); } catch (e) {} va(); };
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: cuerpo, signal: c.signal }).then(function (x) { if (x.status >= 500) throw new TypeError('red'); return x.json(); }).then(function (d) {
+        if (!vivo || fin) return; vivo = false; clearTimeout(r); acaba(); if (SIN) aviso(false); PADDOK_TIEMPOS.push([f, Date.now() - t0]); if (PADDOK_TIEMPOS.length > 200) PADDOK_TIEMPOS.shift();
+        if (d.e !== undefined) return no(new Error(d.e)); if (f === 'getVersionDatos' && d.r) ULT_V = d.r.v; if (f === 'getAppData' && d.r && d.r.dataVer) ULT_V = d.r.dataVer; copia(f, a, d.r); ok(d.r);
+      }, mal);
+    }
+    va();
+  }
+  // Al volver de la camara o de otra app, el iPhone a veces deja colgado lo que estaba en camino: se corta y se repite
+  function despierta() { if (document.hidden) return; VIVOS.slice().forEach(function (y) { if (y.corta && Date.now() - y.desde > 3000) y.corta(); }); }
+  document.addEventListener('visibilitychange', despierta); window.addEventListener('pageshow', despierta); window.addEventListener('online', despierta);
   function corredor(ok, no) { return new Proxy(function () {}, { get: function (t, k) { if (k === 'withSuccessHandler') return function (x) { return corredor(x, no); }; if (k === 'withFailureHandler') return function (x) { return corredor(ok, x); }; return function () { pide(k, [].slice.call(arguments), ok, no); }; } }); }
   window.google = window.google || {}; window.google.script = { run: corredor(function () {}, function (e) { console.warn(e.message); }) };
+  if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5594,7 +5628,7 @@ const l = normalizarFotosOrden_(o), s = l.filter(function (x) { return !/oculto/
       return '<div class="foto-galeria-box">' +
         '<div style="font-size:12px;font-weight:800;color:var(--text-main);margin-bottom:6px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Fotos y evidencia de la orden</div>' +
         '<div class="search-bar" style="margin-bottom:6px;">' +
-          '<input type="file" id="foto_file_' + slug + '" accept="image/*" capture="environment" style="font-size:12px;padding:6px;" data-stop-propagation="true" onchange="onSeleccionarFotoOrden_(' + jsAttr_(o.Folio_Interno) + ', this)">' +
+          '<input type="file" id="foto_file_' + slug + '" accept="image/*" style="font-size:12px;padding:6px;" data-stop-propagation="true" onchange="onSeleccionarFotoOrden_(' + jsAttr_(o.Folio_Interno) + ', this)">' +
           '<select id="foto_cat_' + slug + '" style="padding:7px 9px;font-size:12px;" data-stop-propagation="true">' +
             '<option value="Recepci\u00f3n">Recepci\u00f3n</option>' +
             '<option value="Hojalater\u00eda"' + (/hojalat/.test(normalizarEtapa_(o.Etapa_Actual)) ? ' selected' : '') + '>Hojalater\u00eda</option>' +
