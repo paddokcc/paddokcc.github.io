@@ -69,6 +69,40 @@
 #pdImp > .card { padding: 0 !important; }
 #pdImp .pdi-r select { padding-right: 26px; text-overflow: ellipsis; }
 @media (max-width: 560px) { #pdImp .pdi-r { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); } #pdImp .pdi-c, #pdImp .pdi-b, #pdImp .pdi-p { padding-left: 16px; padding-right: 16px; } }
+
+#mf .card{background-color:#1B1A20!important;padding:0!important;width:100%;max-width:520px;overflow:hidden;display:flex;flex-direction:column;max-height:94dvh}
+#mf .c{padding:24px 26px 0;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+#mf h4{margin:0;font-size:23px;font-weight:500;letter-spacing:-.01em;line-height:1.2}
+#mf .s{margin:4px 0 0;font-size:14px;color:var(--text-muted)}
+#mf .x{width:44px;height:44px;border-radius:50%;padding:0;flex:none}
+#mf .b{padding:20px 26px 22px;overflow:auto}
+#mf .f{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+#mf .h{width:104px;border-radius:14px;overflow:hidden;text-align:center;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+#mf .h i{display:block;font-style:normal;font-size:13px;font-weight:600;padding:5px 0;background:rgba(255,255,255,.10)}
+#mf .h b{display:block;font-size:40px;font-weight:500;line-height:1;padding:11px 0 5px;font-variant-numeric:tabular-nums}
+#mf .h span{display:block;font-size:13px;padding-bottom:10px;color:var(--text-muted)}
+#mf .h.a{opacity:.62}#mf .h.a b{text-decoration:line-through;text-decoration-thickness:2px}
+#mf .h.n{width:148px;border-color:#F97316;background:rgba(249,115,22,.10)}#mf .h.n i{background:#F97316;color:#1A0F05}#mf .h.n b{font-size:58px}#mf .h.n span{color:var(--text-main);font-size:14px}
+#mf .fl{display:flex;justify-content:center;color:var(--text-muted)}
+#mf .m{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0;font-size:14px;line-height:1.4;color:var(--text-muted)}
+#mf .m div{display:flex;gap:8px;flex:none}#mf .m button{width:44px;height:44px;padding:0;font-size:20px}
+#mf h5{margin:22px 0 10px;font-size:15px;font-weight:600}
+#mf .r{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#mf .r button{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--text-main);font:500 15px var(--font-ui);}
+#mf .r [aria-pressed=true]{background:#EDE8E0;color:#15120E;border-color:#EDE8E0;font-weight:600}
+#mf .w{margin-top:10px;padding:13px 15px;border-radius:14px 14px 14px 4px;background:#12372F;color:#EAF5F0;font-size:15px;line-height:1.45}
+#mf .p{display:flex;gap:10px;padding:16px 26px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.12)}
+#mf .p .btn{min-height:50px;margin:0;font-size:15px}#mf .p .btn-primary{flex:1;min-width:0}
+@media(max-width:560px){#mf{align-items:flex-end!important;padding:0!important}#mf .card{background-color:#1B1A20!important;border-radius:24px 24px 0 0}#mf .c{padding:20px 20px 0}#mf .b{padding:16px 20px 18px}#mf .p{padding:14px 20px 20px}#mf .h{width:94px}#mf .h.n{width:136px}}
+
+#mf .s span{margin-left:12px;padding-left:12px;border-left:1px solid rgba(128,128,140,.5)}
+#mf h4{outline:none}#mf .nt{margin:22px 0 0;line-height:1.45}#mf button:disabled{opacity:.45;cursor:default}
+#mf .r button{cursor:pointer}#mf .r button:active{transform:scale(.98)}#mf .r button:focus-visible{outline:2px solid #F97316;outline-offset:2px}
+body.theme-light #mf .card{background-color:#F7F5F2!important}
+body.theme-light #mf :is(.h,.r button){border-color:rgba(0,0,0,.18);background:rgba(0,0,0,.03)}body.theme-light #mf .h i{background:rgba(0,0,0,.08)}body.theme-light #mf .h.n{border-color:#F97316;background:#FFF3EA}body.theme-light #mf .h.n i{background:#F97316}
+body.theme-light #mf .r [aria-pressed=true]{background:#1B1A20;color:#fff;border-color:#1B1A20}body.theme-light #mf .w{background:#DDF3E8;color:#12372F}body.theme-light #mf .p{border-top-color:rgba(0,0,0,.14)}
+.fi-mueve{margin:0 0 14px}.fi-mueve .btn{width:100%;min-height:48px}
+@media(max-width:400px){#mf .f{gap:8px}#mf .h{width:84px}#mf .h.n{width:122px}#mf .r button{font-size:14px}}
 </style>
 <script>
 // Arma un Excel (.xlsx) sin librerias. Lo usan la app y el respaldo de cada noche
@@ -344,6 +378,43 @@ function paddokLee(archivo) {
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && V && E && !E.corre) cierra(); });
   window.addEventListener('beforeunload', function (ev) { if (E && E.corre) { ev.preventDefault(); ev.returnValue = ''; } });
   window.paddokImporta = abre;
+})();
+// Nueva fecha de entrega: un toque cambia la fecha, actualiza el llavero y deja escrito el WhatsApp
+(function () {
+  var D = ['Domingo', 'Lunes', 'Martes', 'Mi\u00e9rcoles', 'Jueves', 'Viernes', 'S\u00e1bado'], M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var R = [['PIEZA', 'Falta una pieza', 'Estamos esperando una pieza.'], ['DANIO', 'Da\u00f1o oculto', 'Al desarmarlo encontramos un da\u00f1o que no se ve\u00eda.'], ['CARGA', 'Tom\u00f3 m\u00e1s tiempo', 'El trabajo est\u00e1 tomando m\u00e1s tiempo del que calculamos.'], ['OTRO', 'Otro motivo', 'Disculpa el cambio.']];
+  var V = null, F = null, previo = null, esc = function (v) { return escapeHtml(v == null ? '' : v); };
+  var lee = function (t) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(fechaIsoInput_(t)); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }, iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  var hoy = function () { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }, mueve = function (d, n) { var x = new Date(d); do { x.setDate(x.getDate() + n); } while (x.getDay() === 0); return x; };
+  var busca = function (f) { return ((STATE && STATE.ordenes) || []).find(function (o) { return o.Folio_Interno === f; }); };
+  function atrasadas() { return STATE && STATE.role === 'oficina' ? (STATE.ordenes || []).filter(function (o) { return o.Promesa_En_Riesgo; }).sort(function (a, b) { return fechaIsoInput_(a.Fecha_Promesa_Entrega) < fechaIsoInput_(b.Fecha_Promesa_Entrega) ? -1 : 1; }) : []; }
+  function nombre(o) { var n = String(o.Cliente_Nombre || '').trim(); return !n || n.split(/\s+/).length > 4 || /\d|\b(s\.? ?a|s\. ?de|c\.? ?v|r\.? ?l|grupo|transportes?|autos|agr[i\u00ed]cola|constructora|comercial\w*|servicios|empresa|flotilla|seguros|refacciones|taller|agencia|renta)\b/i.test(n) ? n : n.split(/\s+/)[0]; }
+  function texto(o) { var n = nombre(o), v = autoTxt_(o).replace(/\s+(19|20)\d\d$/, '') || 'carro', a = F.antes, d = F.fecha, t = STATE.config && STATE.config.NOMBRE_TALLER, r = R.find(function (x) { return x[0] === F.motivo; }), dia = function (x, s) { return 'el ' + (s ? D[x.getDay()].toLowerCase() + ' ' : '') + x.getDate() + ' de ' + M[x.getMonth()]; };
+    return 'Hola' + (n ? ', ' + n : '') + '. ' + (t ? 'Te escribimos de ' + t + '. ' : '') + 'Tu ' + v + ' va a estar listo ' + dia(d, 1) + (a ? ', no ' + dia(a) : '') + '. ' + (r ? r[2] : '\u2026') + (o.Codigo_Llavero ? ' Acerca tu llavero al celular y ah\u00ed ves c\u00f3mo va.' : ''); }
+  function hoja(d, c) { return '<div class="h ' + c + '"><i>' + D[d.getDay()] + '</i><b>' + d.getDate() + '</b><span>' + M[d.getMonth()] + '</span></div>'; }
+  function pinta(foco) { var o = busca(F.folio); if (!o) return cierra(); var tel = sanitizePhone(o.Cliente_Telefono), h = Number(o.Horas_Restantes) || 0, dd = Math.ceil(h / 8), q = F.cola.indexOf(F.folio), t = String(o.Tecnico_Asignado || ''), no = F.motivo ? '' : ' disabled', s = V.querySelector('.b'), sc = s ? s.scrollTop : 0;
+    var nota = F.parado ? 'Est\u00e1 parado por falta de una pieza. Ajusta la fecha a cuando te llegue.' : dd ? (dd === 1 ? 'Le falta 1 d\u00eda de trabajo' : 'Le faltan ' + dd + ' d\u00edas de trabajo') + ', m\u00e1s 1 de margen.' : 'El trabajo ya casi termina. Se deja 1 d\u00eda de margen.';
+    V.innerHTML = '<div class="card" role="dialog" aria-modal="true" aria-labelledby="mfT"><div class="c"><div><h4 id="mfT" tabindex="-1">' + esc(autoTxt_(o)) + '</h4><p class="s">' + esc([o.Placas, t && t !== 'Sin asignar' ? 'con ' + t : ''].filter(Boolean).join(', ')) + (F.cola.length > 1 ? '<span>' + (q + 1) + ' de ' + F.cola.length + '</span>' : '') + '</p></div><button type="button" class="btn btn-ghost x" data-m="cierra" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>' +
+      '<div class="b"><div class="f">' + (F.antes ? hoja(F.antes, 'a') : '<span></span>') + '<div class="fl" aria-hidden="true"><svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h29M23 3l8 7-8 7"/></svg></div><div aria-live="polite">' + hoja(F.fecha, 'n') + '</div></div><div class="m"><span>' + nota + '</span><div><button type="button" class="btn btn-ghost" data-m="menos" aria-label="Un d\u00eda antes"' + (mueve(F.fecha, -1) < F.min ? ' disabled' : '') + '>\u2212</button><button type="button" class="btn btn-ghost" data-m="mas" aria-label="Un d\u00eda despu\u00e9s">+</button></div></div>' +
+      '<h5 id="mfR">\u00bfPor qu\u00e9 se recorre?</h5><div class="r" role="group" aria-labelledby="mfR">' + R.map(function (r) { return '<button type="button" data-r="' + r[0] + '" aria-pressed="' + (F.motivo === r[0]) + '">' + r[1] + '</button>'; }).join('') + '</div>' +
+      (tel ? '<h5>WhatsApp para ' + esc(nombre(o) || 'el cliente') + '</h5><div class="w">' + esc(texto(o)) + '</div>' : '<p class="s nt">Este cliente no tiene tel\u00e9fono. Ver\u00e1 la fecha nueva al acercar su llavero.</p>') + '</div>' +
+      '<div class="p">' + (F.cola.length > 1 && q < F.cola.length - 1 ? '<button type="button" class="btn btn-ghost" data-m="sigue">Despu\u00e9s</button>' : '') + '<button type="button" class="btn ' + (tel ? 'btn-ghost' : 'btn-primary') + '" data-m="solo"' + no + '>Solo la fecha</button>' + (tel ? '<button type="button" class="btn btn-primary" data-m="avisa"' + no + '>Cambiar y avisar</button>' : '') + '</div></div>';
+    V.querySelector('.b').scrollTop = sc; var f = foco && V.querySelector(foco); if (!f || f.disabled) f = V.querySelector('h4'); f.focus({ preventScroll: true }); }
+  function carga(folio) { var o = busca(folio); if (!o) return cierra(); var a = lee(o.Fecha_Promesa_Entrega), s = lee(o.Promesa_Sugerida) || lee(o.Fin_Estimado) || hoy(), min = hoy(), parado = ((STATE && STATE.parosMaterial) || []).some(function (p) { return p.Folio_Interno === folio; }); if (a && a >= min) { min = new Date(a); min.setDate(min.getDate() + 1); } if (min.getDay() === 0) min = mueve(min, 1); if (s < min) s = new Date(min);
+    F.folio = folio; F.antes = a; F.fecha = s; F.min = min; F.parado = parado; F.motivo = parado ? 'PIEZA' : tieneDanioOculto_(o) ? 'DANIO' : ''; pinta(); var b = V && V.querySelector('.b'); if (b) b.scrollTop = 0; }
+  function cierra() { if (V) V.remove(); V = null; F = null; if (previo && document.contains(previo)) try { previo.focus({ preventScroll: true }); } catch (e) {} }
+  function abre(folio) { var L = atrasadas().map(function (o) { return o.Folio_Interno; }); if (folio) L = [folio]; if (!L.length) return; if (!tienePermiso_('editar_ordenes')) { mostrarAviso_('Tu usuario no puede cambiar fechas de entrega.'); return; } previo = document.activeElement; if (V) V.remove(); V = document.createElement('div'); V.id = 'mf'; V.className = 'modal-backdrop no-print'; V.style.cssText = 'display:flex;z-index:10000'; document.body.appendChild(V); F = { cola: L }; carga(L[0]); }
+  function sigue() { var k = F.cola.indexOf(F.folio) + 1; while (k < F.cola.length && !busca(F.cola[k])) k++; if (k < F.cola.length) carga(F.cola[k]); else cierra(); }
+  function guarda(avisa, b) { if (BUSY || !F.motivo) return; var o = busca(F.folio), fo = F.folio, fe = iso(F.fecha), tel = sanitizePhone(o.Cliente_Telefono), url = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(texto(o)), w = avisa && navigator.onLine !== false ? window.open('', '_blank') : null, tx = D[F.fecha.getDay()].toLowerCase() + ' ' + F.fecha.getDate();
+    ejecutarServidor_('actualizarOrdenOficina', [getSessionToken_(), fo, { Fecha_Promesa_Entrega: fe, Promesa_Motivo: F.motivo }], { button: b, loadingText: 'Guardando', onSuccess: function (r) {
+      if (avisa && !(r && r.pendiente)) cotIrVentana_(w, url); else if (w) w.close();
+      showToast(r && r.pendiente ? 'Sin internet: la fecha se manda sola al volver. El WhatsApp lo env\u00edas despu\u00e9s.' : autoTxt_(o) + ': ' + tx + '. El cliente ya la ve en su llavero.');
+      o.Fecha_Promesa_Entrega = fe; o.Promesa_En_Riesgo = false; try { paPinta_(); } catch (e) {} if (F) sigue(); if (!(r && r.pendiente)) cargar(getSessionToken_(), '', null, { silent: true });
+    }, onFailure: function (e) { if (w) w.close(); mostrarAviso_((e && e.message) || 'No se pudo guardar la fecha.'); } }); }
+  document.addEventListener('click', function (ev) { var b = V && ev.target.closest && ev.target.closest('#mf button'); if (!b) return; ev.stopPropagation(); var m = b.getAttribute('data-m'), r = b.getAttribute('data-r');
+    if (r) { F.motivo = r; return pinta('[data-r=' + r + ']'); } if (m === 'cierra') return cierra(); if (m === 'sigue') return sigue(); if (m === 'mas' || m === 'menos') { F.fecha = mueve(F.fecha, m === 'mas' ? 1 : -1); return pinta('[data-m=' + m + ']'); } if (m === 'solo' || m === 'avisa') guarda(m === 'avisa', b); }, true);
+  document.addEventListener('keydown', function (ev) { if (!V) return; if (ev.key === 'Escape') { ev.stopPropagation(); ev.preventDefault(); return cierra(); } if (ev.key === 'Tab') { var L = [].filter.call(V.querySelectorAll('button'), function (x) { return !x.disabled; }), a = document.activeElement, i = L.indexOf(a); if (ev.shiftKey && i <= 0) { ev.preventDefault(); L[L.length - 1].focus(); } else if (!ev.shiftKey && i === L.length - 1) { ev.preventDefault(); L[0].focus(); } } }, true);
+  window.paddokFecha = abre; window.paddokAtrasadas = atrasadas;
 })();
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3962,7 +4033,7 @@ function paddokLee(archivo) {
     }
     function fiDatos_(o) {
       const m = String(o.Fecha_Ingreso_Reparacion || '').match(/^(\d{4})-(\d{2})-(\d{2})/), d = m ? Math.max(0, Math.floor((Date.now() - new Date(+m[1], +m[2] - 1, +m[3]).getTime()) / 86400000)) : null, H = Number(o.Horas_Trabajadas_Etapa) || 0, T = Number(o.Objetivo_Horas) || 0;
-      return '<div class="fi-datos"><div' + (o.Promesa_En_Riesgo ? ' class="mal"' : '') + '><small>Promesa de entrega</small><b>' + fiFecha_(o.Fecha_Promesa_Entrega) + '</b></div><div><small>Terminado estimado</small><b>' + fiFecha_(o.Fin_Estimado) + '</b></div><div><small>En el taller</small><b>' + (d === null ? '\u2014' : d + (d === 1 ? ' d\u00eda' : ' d\u00edas')) + '</b></div><div' + (T && H > T ? ' class="mal"' : '') + '><small>En esta etapa</small><b>' + escapeHtml(horasDiasTxt_(H)) + (T ? ' de ' + escapeHtml(horasDiasTxt_(T)) : '') + '</b></div></div>';
+      return '<div class="fi-datos"><div' + (o.Promesa_En_Riesgo ? ' class="mal"' : '') + '><small>Promesa de entrega</small><b>' + fiFecha_(o.Fecha_Promesa_Entrega) + '</b></div><div><small>Terminado estimado</small><b>' + fiFecha_(o.Fin_Estimado) + '</b></div><div><small>En el taller</small><b>' + (d === null ? '\u2014' : d + (d === 1 ? ' d\u00eda' : ' d\u00edas')) + '</b></div><div' + (T && H > T ? ' class="mal"' : '') + '><small>En esta etapa</small><b>' + escapeHtml(horasDiasTxt_(H)) + (T ? ' de ' + escapeHtml(horasDiasTxt_(T)) : '') + '</b></div></div>' + (o.Promesa_En_Riesgo && STATE && STATE.role === 'oficina' && tienePermiso_('editar_ordenes') ? '<div class="fi-mueve no-print" data-stop-propagation="true"><button type="button" class="btn btn-primary" onclick="event.stopPropagation();paddokFecha(\'' + escapeHtml(o.Folio_Interno) + '\')">Mover la fecha y avisar</button></div>' : '');
     }
     function fiFotos_(o) {
       const l = normalizarFotosOrden_(o).slice(-4); return l.length ? '<div class="fi-fotos">' + l.map(function (f) { return '<a href="' + escapeHtml(f.url) + '" target="_blank" rel="noopener" title="' + escapeHtml(f.categoria || 'Foto') + '"><img alt="' + escapeHtml(f.categoria || 'Foto') + '" src="' + escapeHtml(f.thumbUrl || f.url) + '"></a>'; }).join('') + '</div>' : '';
@@ -14267,7 +14338,7 @@ const INV_TES = [
         return '<div class="pa-r"><span>' + escapeHtml(autoTxt_(o)) + '<small>' + escapeHtml([x.a ? x.a.quien + ' lo espera' : (o.Tecnico_Asignado && !/^sin asignar$/i.test(o.Tecnico_Asignado) ? o.Tecnico_Asignado : ''), o.Etapa_Actual].filter(Boolean).join(', ')) + '</small></span>' + (t ? '<em' + (x.a ? ' class="mal"' : '') + ' data-hace="' + t.t + '">' + hace_(t.ms) + '</em>' : '') +
           (invPuede_() ? '<button type="button" class="btn btn-primary" data-action="inventario" data-folio="' + escapeHtml(o.Folio_Interno) + '">' + (invLocal_(o.Folio_Interno) ? 'Seguir' : 'Llenar') + '</button>' : '') + '</div>'; }).join('');
     }
-    const PA_ = [['MATERIAL', 'sin material'], ['INVENTARIO', 'sin inventario'], ['DANIO', 'con da\u00f1o oculto'], ['CALIDAD', 'por validar calidad'], ['ENTREGA', 'en calidad y entrega']];
+    const PA_ = [['MATERIAL', 'sin material'], ['INVENTARIO', 'sin inventario'], ['FECHA', 'con fecha atrasada'], ['DANIO', 'con da\u00f1o oculto'], ['CALIDAD', 'por validar calidad'], ['ENTREGA', 'en calidad y entrega']];
     let PA_SEL = '';
     // Cuantos hay y si alguno ya se paso de su tiempo
     function paDatos_() {
@@ -14278,13 +14349,14 @@ const INV_TES = [
         INVENTARIO: mide(O.filter(invFalta_), 'INVENTARIO', function (o) { const a = invT_(o.Inventario_Aviso), d = invT_(o.Inventario_Desde); return a || !d ? null : d.ms / 60000; }),
         DANIO: mide(O.filter(tieneDanioOculto_), 'DANIO', function (o) { const x = horasDanio_(o); return x === null ? null : x * 60; }),
         CALIDAD: mide(O.filter(function (o) { return Boolean(o.Validacion_Calidad_Pendiente); }), 'CALIDAD', function (o) { const t = new Date(o.Validacion_Calidad_Pendiente.fechaHora || Date.now()).getTime(); return isNaN(t) ? null : (Date.now() - t) / 60000; }),
+        FECHA: (function () { const n = paddokAtrasadas().length; return { n: n, mal: n > 0 }; })(),
         ENTREGA: (function () { const L = O.filter(function (o) { return esEtapaControlCalidadEntrega_(o.Etapa_Actual); }); return { n: L.length, mal: L.some(function (o) { const m = fechaIsoInput_(o.Fecha_Promesa_Entrega).match(/^(\d{4})-(\d{2})-(\d{2})$/); return Boolean(m) && (h - new Date(+m[1], +m[2] - 1, +m[3])) / 86400000 > T.ENTREGA; }) }; })() };
     }
     function paVe_(k) { return k !== 'INVENTARIO' || moduloOn_('INVENTARIO'); }
-    function paToca_(k) { PA_SEL = PA_SEL === k ? '' : k; paPinta_(); const p = document.querySelector('.pa-p:not([hidden])'); if (p && !quieto_()) p.animate([{ opacity: 0, transform: 'translate3d(0,-6px,0)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' }); }
+    function paToca_(k) { if (k === 'FECHA') { paddokFecha(); return; } PA_SEL = PA_SEL === k ? '' : k; paPinta_(); const p = document.querySelector('.pa-p:not([hidden])'); if (p && !quieto_()) p.animate([{ opacity: 0, transform: 'translate3d(0,-6px,0)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' }); }
     function paPinta_() {
       const f = document.getElementById('paF'); if (!f || !STATE) return; const D = paDatos_(); if (PA_SEL && (!D[PA_SEL].n || !paVe_(PA_SEL))) PA_SEL = '';
-      const h = '<b>Por atender</b>' + PA_.filter(function (x) { return paVe_(x[0]); }).map(function (x) { const d = D[x[0]]; return '<button type="button" class="pa-v' + (d.n && d.mal ? ' mal' : '') + '" data-pa="' + x[0] + '" aria-expanded="' + (PA_SEL === x[0]) + '"' + (d.n ? '' : ' disabled') + '><b>' + d.n + '</b> ' + x[1] + (d.n && d.mal ? '<span class="pa-o">, atrasado</span>' : '') + '</button>'; }).join('');
+      const h = '<b>Por atender</b>' + PA_.filter(function (x) { return paVe_(x[0]); }).map(function (x) { const d = D[x[0]]; return '<button type="button" class="pa-v' + (d.n && d.mal ? ' mal' : '') + '" data-pa="' + x[0] + '" aria-expanded="' + (PA_SEL === x[0]) + '"' + (d.n ? '' : ' disabled') + '><b>' + d.n + '</b> ' + x[1] + (d.n && d.mal && x[0] !== 'FECHA' ? '<span class="pa-o">, atrasado</span>' : '') + '</button>'; }).join('');
       if (f.__h !== h) { const a = document.activeElement, k = a && f.contains(a) ? a.dataset.pa : ''; f.innerHTML = h; f.__h = h; if (k) { const z = f.querySelector('[data-pa="' + k + '"]'); if (z && !z.disabled) z.focus({ preventScroll: true }); } }
       document.querySelectorAll('.pa-p').forEach(function (p) { const o = p.dataset.p !== PA_SEL; if (p.hidden !== o) p.hidden = o; });
     }
@@ -14326,7 +14398,7 @@ const INV_TES = [
       return '<div class="card" style="margin-bottom:14px;"><h3 class="tab-section-title">Por atender: cu\u00e1ndo se prende en rojo</h3><div class="tab-section-sub">Con 0 se prende en cuanto hay uno. Si el t\u00e9cnico avisa que espera el inventario, se prende luego luego.</div><div class="auto-box"><div class="auto-fila">' + c('MATERIAL', 'Sin material (min)', 1440) + c('INVENTARIO', 'Sin inventario (min)', 1440) + '</div><div class="auto-fila">' + c('DANIO', 'Con da\u00f1o oculto (min)', 1440) + c('CALIDAD', 'Por validar calidad (min)', 1440) + '</div>' + c('ENTREGA', 'En calidad y entrega: d\u00edas despu\u00e9s de la fecha prometida', 30) + '<div class="search-bar" style="margin-top:8px;"><button type="button" class="btn btn-primary" onclick="guardarAtenderUI_(this)">Guardar tiempos</button></div></div></div>';
     }
     function guardarAtenderUI_(b) {
-      const t = {}; let mal = ''; PA_.forEach(function (x) { const v = document.getElementById('at' + x[0]).value.trim(), max = x[0] === 'ENTREGA' ? 30 : 1440; if (!/^\d+$/.test(v) || Number(v) > max) mal = mal || x[1]; t[x[0]] = v; });
+      const t = {}; let mal = ''; PA_.filter(function (x) { return x[0] !== 'FECHA'; }).forEach(function (x) { const v = document.getElementById('at' + x[0]).value.trim(), max = x[0] === 'ENTREGA' ? 30 : 1440; if (!/^\d+$/.test(v) || Number(v) > max) mal = mal || x[1]; t[x[0]] = v; });
       if (mal) { mostrarAviso_('Revisa el tiempo de \u00ab' + mal + '\u00bb. Va en n\u00fameros enteros' + (/entrega/.test(mal) ? ', hasta 30 d\u00edas.' : ', hasta 1440 minutos.')); return; }
       ejecutarServidor_('guardarTiemposAtender', [getSessionToken_(), t], { button: b, loadingText: 'Guardando', onSuccess: function (r) { if (STATE && STATE.config && r) STATE.config.ATENDER = r.tiempos; paPinta_(); showToast('\u2705 Tiempos guardados.'); }, onFailure: function (e) { mostrarAviso_((e && e.message) || 'No se pudo guardar.'); } });
     }
