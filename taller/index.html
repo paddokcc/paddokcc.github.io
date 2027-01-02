@@ -23,6 +23,32 @@
 #pdCola .pdc-l { margin-bottom: 14px; }
 </style>
 <script>
+// Arma un Excel (.xlsx) sin librerias. Lo usan la app y el respaldo de cada noche
+function paddokXlsx(hojas) {
+  var te = new TextEncoder(), x = function (t) { return String(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var col = function (n) { var s = ''; for (n++; n; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; }, usados = {}, H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', P = [];
+  var nombres = hojas.map(function (h) { var b = h.nombre.replace(/[\\\/?*\[\]:]/g, ' ').slice(0, 28), n = b, i = 2; while (usados[n.toLowerCase()]) n = b + ' ' + i++; usados[n.toLowerCase()] = 1; return n; });
+  hojas.forEach(function (h, k) {
+    var ancho = [], R = h.filas.map(function (f, i) { return '<row r="' + (i + 1) + '">' + f.map(function (v, j) { var c = ' r="' + col(j) + (i + 1) + '"', l = v && v.f ? 16 : String(v).length; if (!(ancho[j] >= l)) ancho[j] = l;
+      if (v === '' || v == null) return ''; if (v.f) { var d = (Date.parse(v.f + 'Z') - Date.UTC(1899, 11, 30)) / 864e5; return isFinite(d) && d > 0 ? '<c' + c + ' s="2"><v>' + d + '</v></c>' : ''; } if (typeof v === 'number' && isFinite(v)) return '<c' + c + '><v>' + v + '</v></c>';
+      return '<c' + c + (i ? '' : ' s="1"') + ' t="inlineStr"><is><t xml:space="preserve">' + x(String(v).slice(0, 32000)) + '</t></is></c>'; }).join('') + '</row>'; }), n = (h.filas[0] || []).length;
+    P.push(['xl/worksheets/sheet' + (k + 1) + '.xml', H + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"' + (k ? '' : ' tabSelected="1"') + '><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' + (n ? '<cols>' + ancho.map(function (a, j) { return '<col min="' + (j + 1) + '" max="' + (j + 1) + '" width="' + Math.max(10, Math.min(46, a + 3)) + '" customWidth="1"/>'; }).join('') + '</cols>' : '') + '<sheetData>' + R.join('') + '</sheetData>' + (n ? '<autoFilter ref="A1:' + col(n - 1) + Math.max(1, h.filas.length) + '"/>' : '') + '</worksheet>']);
+  });
+  P.push(['xl/workbook.xml', H + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + nombres.map(function (n, k) { return '<sheet name="' + x(n) + '" sheetId="' + (k + 1) + '" r:id="r' + (k + 1) + '"/>'; }).join('') + '</sheets></workbook>']);
+  P.push(['xl/_rels/workbook.xml.rels', H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + nombres.map(function (n, k) { return '<Relationship Id="r' + (k + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (k + 1) + '.xml"/>'; }).join('') + '<Relationship Id="rs" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>']);
+  P.push(['xl/styles.xml', H + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="170" formatCode="dd/mm/yyyy\\ hh:mm"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF18181B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf xfId="0" numFmtId="170" applyNumberFormat="1"/></cellXfs></styleSheet>']);
+  P.push(['_rels/.rels', H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>']);
+  P.unshift(['[Content_Types].xml', H + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + nombres.map(function (n, k) { return '<Override PartName="/xl/worksheets/sheet' + (k + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') + '</Types>']);
+  var T = new Uint32Array(256), i, j, c; for (i = 0; i < 256; i++) { for (c = i, j = 0; j < 8; j++) c = c & 1 ? 0xEDB88320 ^ c >>> 1 : c >>> 1; T[i] = c >>> 0; }
+  var crc = function (b) { for (var c2 = 0xFFFFFFFF, k = 0; k < b.length; k++) c2 = T[(c2 ^ b[k]) & 255] ^ c2 >>> 8; return (c2 ^ 0xFFFFFFFF) >>> 0; };
+  var encoge = function (b) { if (typeof CompressionStream === 'undefined') return Promise.resolve([0, b]); try { return new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer().then(function (r) { return [8, new Uint8Array(r)]; }, function () { return [0, b]; }); } catch (e) { return Promise.resolve([0, b]); } };
+  return Promise.all(P.map(function (p) { var b = te.encode(p[1]); return encoge(b).then(function (z) { return { n: te.encode(p[0]), b: b.length, c: crc(b), m: z[0], z: z[1] }; }); })).then(function (A) {
+    var tam = A.reduce(function (s, a) { return s + 76 + a.n.length * 2 + a.z.length; }, 22), S = new Uint8Array(tam), D = new DataView(S.buffer), o = 0, ofs = [];
+    var cab = function (a, central, en) { D.setUint32(o, central ? 0x02014b50 : 0x04034b50, true); o += 4; if (central) { D.setUint16(o, 20, true); o += 2; } [20, 0x800, a.m, 0, 0x5C21].forEach(function (v) { D.setUint16(o, v, true); o += 2; }); [a.c, a.z.length, a.b].forEach(function (v) { D.setUint32(o, v, true); o += 4; }); D.setUint16(o, a.n.length, true); o += 4; if (central) { o += 10; D.setUint32(o, en, true); o += 4; } S.set(a.n, o); o += a.n.length; };
+    A.forEach(function (a) { ofs.push(o); cab(a); S.set(a.z, o); o += a.z.length; }); var ini = o; A.forEach(function (a, k) { cab(a, true, ofs[k]); }); var largo = o - ini;
+    D.setUint32(o, 0x06054b50, true); D.setUint16(o + 8, A.length, true); D.setUint16(o + 10, A.length, true); D.setUint32(o + 12, largo, true); D.setUint32(o + 16, ini, true); return S;
+  });
+}
 /* PADDOK TALLERES en Supabase: la app habla con la funcion talleres en lugar de Google */
 (function () {
   var q = new URLSearchParams(location.search), API = 'https://gxmeueogtrsphzsibehv.supabase.co/functions/v1/talleres', T = (q.get('t') || 'demo').toLowerCase(), REST = API.replace(/functions\/v1\/.*$/, 'rest/v1/rpc/'), VIVOS = [], SIN = false, ULT_V = null, ULT_N = null, KEY = '', DIF = 0, VISTO = 0, COLA = [], MAL = [], YENDO = null, ULT_I = 0;
@@ -150,6 +176,11 @@
   document.addEventListener('visibilitychange', despierta); window.addEventListener('pageshow', despierta); window.addEventListener('online', despierta);
   window.addEventListener('online', function () { ULT_I = 0; envia(); }); document.addEventListener('visibilitychange', function () { if (!document.hidden) envia(); }); setInterval(function () { if (COLA.length && !document.hidden) envia(); }, 8000);
   function corredor(ok, no) { return new Proxy(function () {}, { get: function (t, k) { if (k === 'withSuccessHandler') return function (x) { return corredor(x, no); }; if (k === 'withFailureHandler') return function (x) { return corredor(ok, x); }; return function () { entra(k, [].slice.call(arguments), ok, no); }; } }); }
+  window.paddokBajaDatos = function (b) {
+    ejecutarServidor_('exportarDatosTaller', [token()], { button: b, loadingText: 'Preparando', onSuccess: function (r) {
+      paddokXlsx(r.hojas).then(function (z) { var n = String(r.taller).replace(/[^\w\u00c0-\u017f -]/g, '') + ' ' + r.fecha + '.xlsx', t = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', u = URL.createObjectURL(new Blob([z], { type: t })), a = document.createElement('a'); a.href = u; a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); showToast('Excel listo: ' + n); }, function () { mostrarAviso_('No se pudo armar el Excel. Int\u00e9ntalo desde una computadora.'); });
+    } });
+  };
   window.google = window.google || {}; window.google.script = { run: corredor(function () {}, function (e) { console.warn(e.message); }) };
   if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
@@ -9927,14 +9958,9 @@ const slug = String(folio || '').replace(/[^a-zA-Z0-9_-]/g, '_');
             probar('validaciones', '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Revisar ahora') +
           '</div>' +
           '<div class="auto-box">' +
-            '<h4>Respaldo semanal ' + selSiNo('autoRespActivo', A.AUTO_RESPALDO_ACTIVO) + '</h4>' +
-            '<div class="auto-desc">Copia completa de la hoja en la carpeta "Respaldos" de Drive. Los m\u00e1s viejos se mandan a la papelera.</div>' +
-            '<div class="auto-fila">' +
-              '<label>D\u00eda' + selDia('autoRespDia', A.AUTO_RESPALDO_DIA) + '</label>' +
-              '<label>Hora' + inp('autoRespHora', 'time', A.AUTO_RESPALDO_HORA) + '</label>' +
-            '</div>' +
-            '<label>Conservar los \u00faltimos' + inp('autoRespConservar', 'number', A.AUTO_RESPALDO_CONSERVAR, 'min="1" max="52"') + '</label>' +
-            probar('respaldo', '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Hacer respaldo ahora') +
+            '<h4>Tus datos</h4>' +
+            '<div class="auto-desc">Cada noche se guarda una copia completa de tu taller. Aqu\u00ed la puedes bajar en Excel cuando quieras: \u00f3rdenes, clientes, cotizaciones e historial. No incluye claves ni PINs.</div>' +
+            '<div><button type="button" class="btn btn-ghost" style="width:100%" onclick="paddokBajaDatos(this)">Descargar mis datos</button></div>' +
           '</div>' +
           '<div class="auto-box">' +
             '<h4>Qui\u00e9n surte cada material</h4>' +
