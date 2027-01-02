@@ -21,6 +21,54 @@
 #pdCola .pdc span { color: var(--text-muted); font-size: 13px; }
 #pdCola .pdc em { font-style: normal; color: var(--text-main); margin: 4px 0 8px; }
 #pdCola .pdc-l { margin-bottom: 14px; }
+
+#pdImp { align-items: center; }
+#pdImp .card { display: flex; flex-direction: column; width: 100%; max-width: 720px; max-height: min(88vh, 820px); padding: 0; overflow: hidden; background: var(--bg-card); backdrop-filter: none; -webkit-backdrop-filter: none; }
+#pdImp .pdi-c { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 20px 12px; }
+#pdImp h4 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; outline: none; }
+#pdImp .pdi-s { margin: 3px 0 0; font-size: 13px; color: var(--text-muted); }
+#pdImp .pdi-b { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 20px 20px; font-size: 15px; line-height: 1.45; }
+#pdImp .pdi-b > p { margin: 0 0 14px; max-width: 62ch; }
+#pdImp h5 { margin: 22px 0 4px; font-size: 15px; font-weight: 700; }
+#pdImp .pdi-p { display: flex; justify-content: flex-end; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(128,128,140,.28); }
+#pdImp .pdi-p:empty { display: none; }
+#pdImp .btn { min-height: 44px; }
+#pdImp .pdi-q { margin-right: auto; font-size: 14px; color: var(--text-muted); }
+#pdImp .pdi-f { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 30px 16px; border: 1.5px dashed rgba(128,128,140,.6); border-radius: 12px; cursor: pointer; text-align: center; }
+#pdImp .pdi-f b { font-size: 17px; }
+#pdImp .pdi-f span { font-size: 14px; color: var(--text-muted); }
+#pdImp .pdi-i { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+#pdImp .pdi-f:focus-within { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+#pdImp .pdi-n { margin: 14px 0 0 !important; font-size: 14px; color: var(--text-muted); }
+#pdImp .pdi-l { background: none; border: 0; padding: 10px 2px; font: inherit; color: var(--text-main); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#pdImp .pdi-u { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(128,128,140,.28); font-size: 14px; }
+#pdImp .pdi-u span { display: block; color: var(--text-muted); }
+#pdImp .pdi-r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(128,128,140,.18); }
+#pdImp .pdi-r > span { overflow-wrap: anywhere; }
+#pdImp .pdi-r small { display: block; font-size: 13px; color: var(--text-muted); }
+#pdImp .pdi-r select { width: 100%; min-height: 44px; margin: 0; font-size: 16px; }
+#pdImp .pdi-r.falta select { border-color: #F59E0B; box-shadow: 0 0 0 1px #F59E0B; }
+#pdImp summary { min-height: 44px; display: flex; align-items: center; margin-top: 14px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#pdImp .pdi-e { margin: 14px 0 !important; padding: 12px 14px; border-radius: 8px; background: rgba(220,38,38,.14); color: var(--text-main); }
+#pdImp .pdi-g { font-size: 17px; }
+#pdImp .pdi-g b { font-size: 34px; font-weight: 600; margin-right: 4px; font-variant-numeric: tabular-nums; }
+#pdImp ul { list-style: none; margin: 0; padding: 0; }
+#pdImp .pdi-ls li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(128,128,140,.18); font-variant-numeric: tabular-nums; }
+#pdImp .pdi-ls + .btn { margin-top: 12px; }
+#pdImp .pdi-av li { padding: 4px 0; }
+#pdImp .pdi-no li { padding: 8px 0; border-bottom: 1px solid rgba(128,128,140,.18); }
+#pdImp .pdi-no span { display: block; font-size: 14px; color: var(--text-muted); }
+#pdImp .pdi-t { overflow-x: auto; }
+#pdImp table { border-collapse: collapse; width: 100%; font-size: 14px; }
+#pdImp th, #pdImp td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid rgba(128,128,140,.18); white-space: nowrap; }
+#pdImp th { font-weight: 600; color: var(--text-muted); }
+#pdImp .pdi-m { height: 8px; border-radius: 4px; background: rgba(128,128,140,.25); overflow: hidden; }
+#pdImp .pdi-m i { display: block; height: 100%; background: var(--brand-primary); transform-origin: left; transition: transform .25s ease-out; }
+@media (max-width: 560px) { #pdImp { padding: 0; align-items: flex-end; } #pdImp .card { max-height: 94dvh; border-radius: 16px 16px 0 0; } #pdImp .pdi-p .btn-primary { flex: 1 1 auto; } #pdImp .pdi-q { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { #pdImp .pdi-m i { transition: none; } }
+#pdImp > .card { padding: 0 !important; }
+#pdImp .pdi-r select { padding-right: 26px; text-overflow: ellipsis; }
+@media (max-width: 560px) { #pdImp .pdi-r { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); } #pdImp .pdi-c, #pdImp .pdi-b, #pdImp .pdi-p { padding-left: 16px; padding-right: 16px; } }
 </style>
 <script>
 // Arma un Excel (.xlsx) sin librerias. Lo usan la app y el respaldo de cada noche
@@ -49,9 +97,51 @@ function paddokXlsx(hojas) {
     D.setUint32(o, 0x06054b50, true); D.setUint16(o + 8, A.length, true); D.setUint16(o + 10, A.length, true); D.setUint32(o + 12, largo, true); D.setUint32(o + 16, ini, true); return S;
   });
 }
+// Lee .xlsx, .csv y las tablas HTML que algunos sistemas guardan como .xls. Regresa [{nombre, filas}]
+function paddokLee(archivo) {
+  var dos = function (n) { return ('0' + n).slice(-2); }, D = new DOMParser();
+  var limpia = function (h) { h.filas.forEach(function (f) { while (f.length && f[f.length - 1] === '') f.pop(); }); while (h.filas.length && !h.filas[h.filas.length - 1].length) h.filas.pop(); return h; };
+  var csv = function (t) {
+    t = t.replace(/^\ufeff/, ''); var linea = t.slice(0, (t.indexOf('\n') + 1 || t.length + 1)), sep = [',', ';', '\t', '|'].map(function (s) { return [linea.split(s).length, s]; }).sort(function (a, b) { return b[0] - a[0]; })[0][1];
+    var F = [[]], v = '', q = false; for (var i = 0; i < t.length; i++) { var c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { v += c; i++; } else q = false; } else v += c; } else if (c === '"' && v === '') q = true; else if (c === sep) { F[F.length - 1].push(v.trim()); v = ''; } else if (c === '\n') { F[F.length - 1].push(v.trim()); v = ''; F.push([]); } else if (c !== '\r') v += c; }
+    F[F.length - 1].push(v.trim()); return [limpia({ nombre: 'Hoja', filas: F })];
+  };
+  var texto = function (b) { try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { return new TextDecoder('windows-1252').decode(b); } };
+  return archivo.arrayBuffer().then(function (ab) {
+    var b = new Uint8Array(ab), dv = new DataView(ab); if (!b.length) throw new Error('El archivo est\u00e1 vac\u00edo.'); if (b.length > 15728640) throw new Error('El archivo pesa m\u00e1s de 15 MB. Deja solo la hoja de los carros y vuelve a intentar.');
+    if (b[0] === 0xD0 && b[1] === 0xCF) throw new Error('Es un Excel del formato viejo o tiene contrase\u00f1a. \u00c1brelo en Excel, elige Guardar como, tipo \u00abLibro de Excel (.xlsx)\u00bb, y sube ese.');
+    if (!(b[0] === 0x50 && b[1] === 0x4B)) {
+      var t = texto(b); if (/<table/i.test(t)) return [].map.call(D.parseFromString(t, 'text/html').querySelectorAll('table'), function (x, i) { return limpia({ nombre: 'Tabla ' + (i + 1), filas: [].map.call(x.rows, function (r) { var f = []; [].forEach.call(r.cells, function (c) { f.push(c.textContent.replace(/\s+/g, ' ').trim()); for (var k = 1; k < c.colSpan && k < 50; k++) f.push(''); }); return f; }) }); });
+      if (/[\u0000-\u0008]/.test(t.slice(0, 2000))) throw new Error('Ese archivo no es de Excel. Sube un .xlsx o un .csv.'); return csv(t);
+    }
+    var e = b.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('El archivo est\u00e1 da\u00f1ado o incompleto.');
+    var n = dv.getUint16(e + 10, true), o = dv.getUint32(e + 16, true), Z = {}, td = new TextDecoder();
+    for (; n--;) { var nl = dv.getUint16(o + 28, true); Z[td.decode(b.subarray(o + 46, o + 46 + nl)).replace(/^\//, '')] = { m: dv.getUint16(o + 10, true), t: dv.getUint32(o + 20, true), r: dv.getUint32(o + 24, true), o: dv.getUint32(o + 42, true) }; o += 46 + nl + dv.getUint16(o + 30, true) + dv.getUint16(o + 32, true); }
+    var xml = function (p) { var z = Z[p]; if (!z) return Promise.resolve(null); if (z.r > 157286400) throw new Error('Esa hoja es demasiado grande. Deja solo los carros que siguen en el taller.'); var i = z.o + 30 + dv.getUint16(z.o + 26, true) + dv.getUint16(z.o + 28, true), d = b.subarray(i, i + z.t);
+      if (z.m && typeof DecompressionStream === 'undefined') throw new Error('Este navegador no puede abrir Excel. Actual\u00edzalo o guarda el archivo como .csv.');
+      return (z.m ? new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : Promise.resolve(td.decode(d))).then(function (s) { return D.parseFromString(s, 'application/xml'); }); };
+    var T = function (x, n2) { return x ? [].slice.call(x.getElementsByTagNameNS('*', n2)) : []; }, junta = function (x) { return T(x, 't').filter(function (y) { return y.parentNode.localName !== 'rPh'; }).map(function (y) { return y.textContent; }).join(''); };
+    if (!Z['xl/workbook.xml']) throw new Error('Ese archivo no es de Excel. Sube un .xlsx o un .csv.');
+    return Promise.all([xml('xl/workbook.xml'), xml('xl/_rels/workbook.xml.rels'), xml('xl/sharedStrings.xml'), xml('xl/styles.xml')]).then(function (X) {
+      var rel = {}, S = T(X[2], 'si').map(junta), nf = {}, base = T(X[0], 'workbookPr')[0], d1904 = base && /^(1|true)$/.test(base.getAttribute('date1904') || '') ? 1462 : 0;
+      T(X[1], 'Relationship').forEach(function (r) { var q = r.getAttribute('Target'); rel[r.getAttribute('Id')] = q[0] === '/' ? q.slice(1) : 'xl/' + q; }); T(X[3], 'numFmt').forEach(function (f) { nf[f.getAttribute('numFmtId')] = f.getAttribute('formatCode') || ''; });
+      var cx = T(X[3], 'cellXfs')[0], F = T(cx, 'xf').map(function (f) { var i = +f.getAttribute('numFmtId'), c = nf[i]; return c ? /[dy]/i.test(c.replace(/"[^"]*"|\\.|\[[^\]]*\]/g, '')) : (i >= 14 && i <= 17) || i === 22 || (i >= 27 && i <= 36) || (i >= 50 && i <= 58); });
+      return Promise.all(T(X[0], 'sheet').filter(function (s) { return !/hidden/i.test(s.getAttribute('state') || ''); }).map(function (s) {
+        var id = s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id') || s.getAttribute('r:id') || [].map.call(s.attributes, function (a) { return a.localName === 'id' ? a.value : ''; }).join('');
+        return xml(rel[id]).then(function (x) { var filas = []; T(x, 'row').forEach(function (r) { var k = (+r.getAttribute('r') || filas.length + 1) - 1; if (k > 20000) return; while (filas.length <= k) filas.push([]); var f = filas[k], j = -1;
+          T(r, 'c').forEach(function (c) { var ref = (c.getAttribute('r') || '').replace(/\d+/g, ''), t2 = c.getAttribute('t'), v = T(c, 'v')[0]; j = ref ? ref.split('').reduce(function (a, l) { return a * 26 + l.charCodeAt(0) - 64; }, 0) - 1 : j + 1; if (j > 300) return; v = v ? v.textContent : '';
+            if (t2 === 's') v = S[+v] || ''; else if (t2 === 'inlineStr') v = junta(c); else if (t2 === 'b') v = v === '1' ? 'SI' : 'NO'; else if (t2 === 'e') v = ''; else if (!t2 || t2 === 'n') { if (v !== '' && F[+c.getAttribute('s') || 0] && +v > 0) { var d = new Date(Math.round((+v + d1904 - 25569) * 864e5)); v = isNaN(d) ? '' : d.getUTCFullYear() + '-' + dos(d.getUTCMonth() + 1) + '-' + dos(d.getUTCDate()); } else if (v !== '') v = String(+(+v).toPrecision(15)); }
+            while (f.length < j) f.push(''); f[j] = String(v).replace(/\s+/g, ' ').trim(); }); });
+          return limpia({ nombre: s.getAttribute('name'), filas: filas }); });
+      }));
+    });
+  }).then(function (H) { H = H.filter(function (h) { return h.filas.length; }); if (!H.length) throw new Error('El archivo no tiene datos.'); return H; });
+}
 /* PADDOK TALLERES en Supabase: la app habla con la funcion talleres en lugar de Google */
 (function () {
   var q = new URLSearchParams(location.search), API = 'https://gxmeueogtrsphzsibehv.supabase.co/functions/v1/talleres', T = (q.get('t') || 'demo').toLowerCase(), REST = API.replace(/functions\/v1\/.*$/, 'rest/v1/rpc/'), VIVOS = [], SIN = false, ULT_V = null, ULT_N = null, KEY = '', DIF = 0, VISTO = 0, COLA = [], MAL = [], YENDO = null, ULT_I = 0;
+  window.PD_T = T === 'demo' ? '' : '_' + T;
+  if (window.PD_T) document.addEventListener('DOMContentLoaded', function () { var b = document.getElementById('pdEnlaceK'); if (b) b.textContent = '?t=' + T + '&k=C\u00d3DIGO'; });
   function uid() { if (crypto.randomUUID) return crypto.randomUUID(); var b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; var h = Array.from(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); return h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5'); }
   window.PADDOK_TIEMPOS = [];
   // ---- Copia en este aparato de lo ultimo que se vio. Se borra al salir de la sesion
@@ -60,10 +150,10 @@ function paddokXlsx(hojas) {
   function caja(modo, fn, que) { que = que || 'copia'; return bd().then(function (d) { return new Promise(function (ok, no) { var x = d.transaction(que, modo), r = fn(x.objectStore(que)); x.oncomplete = function () { ok(r && r.result); }; x.onerror = function () { no(x.error); }; }); }); }
   function borra() { caja('readwrite', function (s) { return s.clear(); }).catch(function () {}); }
   function llave(f, a) { return f + '|' + JSON.stringify((a || []).slice(1)); }
-  function token() { try { return JSON.parse(localStorage.getItem('taller_session') || '{}').token || ''; } catch (e) { return ''; } }
+  function token() { try { return JSON.parse(localStorage.getItem(('taller_session' + PD_T)) || '{}').token || ''; } catch (e) { return ''; } }
   function copia(f, a, r, h) { if (!LEE[f] || (a[1] && f === 'getAppData')) return; if (/^get(App|Dir)/.test(f) && (!a[0] || a[0] !== token())) return; caja('readwrite', function (s) { return s.put({ tok: a[0] || '', r: r, cuando: Date.now(), h: h || 0 }, llave(f, a)); }).catch(function () {}); }
   function traeCopia(f, a) { if (!LEE[f]) return Promise.resolve(null); return caja('readonly', function (s) { return s.get(llave(f, a)); }).then(function (c) { return c && (!/^get(App|Dir)/.test(f) || (c.tok && c.tok === a[0] && c.tok === token())) ? c : null; }).catch(function () { return null; }); }
-  var quita = Storage.prototype.removeItem; Storage.prototype.removeItem = function (k) { if (k === 'taller_session') borra(); return quita.call(this, k); };
+  var quita = Storage.prototype.removeItem; Storage.prototype.removeItem = function (k) { if (k === ('taller_session' + PD_T)) borra(); return quita.call(this, k); };
   // ---- Aviso de que no hay senal y de lo que falta por enviar
   function cuantos(n) { return n === 1 ? '1 cambio' : n + ' cambios'; }
   function aviso(si, cuando) { SIN = si; if (cuando) VISTA_H = new Date(cuando).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }); pinta(); }
@@ -176,13 +266,84 @@ function paddokXlsx(hojas) {
   document.addEventListener('visibilitychange', despierta); window.addEventListener('pageshow', despierta); window.addEventListener('online', despierta);
   window.addEventListener('online', function () { ULT_I = 0; envia(); }); document.addEventListener('visibilitychange', function () { if (!document.hidden) envia(); }); setInterval(function () { if (COLA.length && !document.hidden) envia(); }, 8000);
   function corredor(ok, no) { return new Proxy(function () {}, { get: function (t, k) { if (k === 'withSuccessHandler') return function (x) { return corredor(x, no); }; if (k === 'withFailureHandler') return function (x) { return corredor(ok, x); }; return function () { entra(k, [].slice.call(arguments), ok, no); }; } }); }
+  window.paddokGuarda = function (z, n) { var t = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', u = URL.createObjectURL(new Blob([z], { type: t })), a = document.createElement('a'); a.href = u; a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); showToast('Excel listo: ' + n); };
   window.paddokBajaDatos = function (b) {
     ejecutarServidor_('exportarDatosTaller', [token()], { button: b, loadingText: 'Preparando', onSuccess: function (r) {
-      paddokXlsx(r.hojas).then(function (z) { var n = String(r.taller).replace(/[^\w\u00c0-\u017f -]/g, '') + ' ' + r.fecha + '.xlsx', t = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', u = URL.createObjectURL(new Blob([z], { type: t })), a = document.createElement('a'); a.href = u; a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); showToast('Excel listo: ' + n); }, function () { mostrarAviso_('No se pudo armar el Excel. Int\u00e9ntalo desde una computadora.'); });
+      paddokXlsx(r.hojas).then(function (z) { var n = String(r.taller).replace(/[^\w\u00c0-\u017f -]/g, '') + ' ' + r.fecha + '.xlsx'; paddokGuarda(z, n); }, function () { mostrarAviso_('No se pudo armar el Excel. Int\u00e9ntalo desde una computadora.'); });
     } });
   };
   window.google = window.google || {}; window.google.script = { run: corredor(function () {}, function (e) { console.warn(e.message); }) };
   if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+// Importar carros desde Excel: archivo, columnas, etapas y tecnicos, revision y resultado
+(function () {
+  var CAMPOS = [
+    ['vehiculo', 'Veh\u00edculo', /^(vehiculo|unidad|auto|automovil|carro|coche|descripcion (del |de la )?(vehiculo|unidad|auto))( |$)|^tipo (de )?(vehiculo|unidad|auto)$/], ['marca', 'Marca', /^(marca|armadora)/], ['modelo', 'Modelo o l\u00ednea', /^(linea|submarca|version|modelo|tipo modelo)/], ['anio', 'A\u00f1o', /^(ano|anio|year)( |$)|modelo ano|ano modelo/], ['color', 'Color', /^color/],
+    ['placas', 'Placas', /placa|matricula/], ['serie', 'N\u00famero de serie', /serie|^vin\b|^niv\b|chasis/], ['folio', 'N\u00famero de orden', /^(folio|orden|ot|os|no\.? ?orden|num(ero)? ?(de )?orden|#|no\.?|id|consecutivo|folio interno|expediente)$|orden de (trabajo|servicio|reparacion)|^folio (interno|taller|orden)|^no orden/], ['externo', 'Siniestro o reporte', /siniestro|reporte|folio (externo|aseguradora)|poliza/],
+    ['cliente', 'Cliente', /^(cliente|nombre|propietario|asegurado|dueno|titular)( |$)|nombre (del )?(cliente|asegurado|propietario)/], ['telefono', 'Tel\u00e9fono', /tel|cel(ular)?\b|whats|movil|contacto/], ['correo', 'Correo', /correo|e-?mail/], ['aseguradora', 'Aseguradora', /aseguradora|compania|seguro|^cia/],
+    ['etapa', 'Etapa', /etapa|estatus|estado|status|proceso|ubicacion|^area( |$)|fase|situacion/], ['tecnico', 'T\u00e9cnico', /tecnico|operador|hojalatero|pintor|asignado|responsable|mecanico/], ['ingreso', 'Fecha de ingreso', /ingreso|entrada|recepcion|llegada|^fecha$|alta|apertura/], ['promesa', 'Fecha prometida', /promesa|prometid|compromiso|entrega|salida estimada|fecha fin/],
+    ['trabajos', 'Trabajos', /trabajo|reparacion|dano|servicio|concepto|descripcion/], ['piezas', 'Piezas de pintura', /pieza|pano|pintura/], ['km', 'Kilometraje', /kilom|^km|odometro/], ['notas', 'Notas', /nota|observa|comentario/]];
+  var norm = function (v) { return String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[_\s]+/g, ' ').trim(); }, esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var V = null, E = null, NO = '-no-', quien = function () { try { return JSON.parse(localStorage.getItem("taller_session" + PD_T) || '{}').token; } catch (e) { return ''; } };
+  function srv(f, a) { return new Promise(function (si, no) { google.script.run.withSuccessHandler(si).withFailureHandler(no)[f].apply(null, [quien()].concat(a || [])); }); }
+  function fecha(v) { v = String(v || '').trim(); var m, a, b, y; if ((m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(v))) { y = +m[1]; a = +m[2]; b = +m[3]; } else if ((m = /^(\d{1,2})[-\/. ](\d{1,2})[-\/. ](\d{2,4})/.exec(v))) { b = +m[1]; a = +m[2]; y = +m[3]; } else if ((m = /^(\d{1,2})[-\/. ]+(?:de )?([a-z]{3})[a-z]*\.?[-\/. ]+(?:del? )?(\d{2,4})/.exec(norm(v)))) { b = +m[1]; a = 'ene feb mar abr may jun jul ago sep oct nov dic'.split(' ').indexOf(m[2]) + 1; y = +m[3]; } else return '';
+    if (y < 100) y += 2000; if (a > 12 && b <= 12) { m = a; a = b; b = m; } var d = new Date(Date.UTC(y, a - 1, b)); return a && y > 2000 && y < 2100 && d.getUTCMonth() === a - 1 && d.getUTCDate() === b ? d.toISOString().slice(0, 10) : ''; }
+  function encabezado(F) { var mejor = 0, p = 0; F.slice(0, 20).forEach(function (f, i) { var n = f.filter(function (c) { var x = norm(c); return x && x.length < 40 && CAMPOS.some(function (k) { return k[2].test(x); }); }).length; if (n > p) { p = n; mejor = i; } }); if (p < 2) { mejor = 0; while (mejor < F.length - 1 && F[mejor].filter(Boolean).length < 2) mejor++; } return mejor; }
+  function adivina(cab) { var M = {}, usada = {}; CAMPOS.forEach(function (k) { M[k[0]] = -1; }); [1, 2].forEach(function (v) { CAMPOS.forEach(function (k) { if (M[k[0]] !== -1) return; var j = cab.findIndex(function (c, i) { var x = norm(c); return !usada[i] && x && (v === 1 ? x === norm(k[1]) || x === k[0] : k[2].test(x)); }); if (j !== -1) { M[k[0]] = j; usada[j] = 1; } }); });
+    if (M.anio === -1 && M.modelo !== -1 && !usada.x) { var t = E.filas.slice(E.cab + 1, E.cab + 30).map(function (f) { return f[M.modelo]; }).filter(Boolean); if (t.length && t.every(function (v) { return /^(19|20)\d\d$/.test(v); })) { M.anio = M.modelo; M.modelo = -1; } } return M; }
+  function sugiere(t) { var x = norm(t), e = E.info.etapas, b = function (r) { var q = e.find(function (k) { return r.test(norm(k.n)); }); return q ? q.n : ''; }; if (!x) return ''; var q = e.find(function (k) { return norm(k.n) === x; }); if (q) return q.n;
+    if (/entregad|factur|cancel|cerrad|finaliz|perdida|historic|pagad/.test(x)) return NO; if (/calidad|termin|list[oa] para entre|por entregar|para entrega|lavad|^listo$/.test(x)) return b(/calidad|entrega/); if (/hojal|lamin|enderez|carrocer|desarm|armad/.test(x)) return b(/hojal/); if (/pint|prepar|primer|fondo|cabina|horno|igualaci/.test(x)) return b(/pintura/); if (/pulid|detall|estetic/.test(x)) return b(/pulid|detall/); if (/mecan|suspen|aline|electr/.test(x)) return b(/mecan/);
+    if (/pieza|refacc|espera|autoriz|pendiente|complement/.test(x)) return b(/espera|pieza/); if (/cotiz|valua|presup|diagn|ajust/.test(x)) return b(/cotiz|valua/); if (/ingres|recib|recep|agend|cita/.test(x)) return b(/ingresar|recep/); return ''; }
+  function celda(f, k) { var j = E.M[k]; return j === undefined || j < 0 ? '' : String(f[j] == null ? '' : f[j]).trim(); }
+  function unicos(k) { var o = {}; E.datos.forEach(function (f) { var v = celda(f, k), n = norm(v); if (k !== 'etapa' && !v) return; if (!o[n]) o[n] = { t: v, n: 0 }; o[n].n++; }); return Object.keys(o).sort(function (a, b) { return o[b].n - o[a].n; }).map(function (n) { return { k: n, t: o[n].t, n: o[n].n }; }); }
+  function memoria(v) { try { var k = 'taller_imp' + PD_T; if (v) localStorage.setItem(k, JSON.stringify(v)); else return JSON.parse(localStorage.getItem(k) || 'null') || {}; } catch (e) {} return {}; }
+  function usa(h) { E.hoja = h; E.filas = E.H[h].filas; E.cab = encabezado(E.filas); cabeza(); }
+  function cabeza() { var n = 0; E.filas.forEach(function (f) { n = Math.max(n, f.length); }); E.cols = []; for (var j = 0; j < n; j++) E.cols.push(String(E.filas[E.cab][j] || '').trim()); E.todos = E.datos = E.filas.slice(E.cab + 1).filter(function (f) { return f.filter(Boolean).length > 1; }); E.M = adivina(E.cols); var g = memoria(); if (g.cols === E.cols.join('|')) E.M = g.M; }
+  function arma() { var ocupa = {}, folios = {}; E.info.activas.forEach(function (o) { [o.p, o.s].forEach(function (x) { if (x) ocupa[x] = o.f; }); }); E.info.folios.forEach(function (f) { folios[f] = 1; }); var vistos = {}, L = function (v) { return String(v).toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+    E.van = []; E.fuera = []; E.avisos = { folio: 0, fecha: 0, tel: 0 };
+    E.datos.forEach(function (f, i) { var v = celda(f, 'vehiculo'), c, et = E.et[norm(celda(f, 'etapa'))], ren = E.filas.indexOf(f) + 1, mm = [celda(f, 'marca'), celda(f, 'modelo')].filter(Boolean).join(' '), an = celda(f, 'anio'); if (!v) v = mm; else if (mm && norm(v).indexOf(norm(mm)) === -1) v = norm(mm).indexOf(norm(v)) !== -1 ? mm : mm + ' ' + v; if (v && an && v.indexOf(an) === -1) v += ' ' + an;
+      var pl = celda(f, 'placas').toUpperCase(), se = celda(f, 'serie').toUpperCase(), nom = v || pl || celda(f, 'cliente') || 'Rengl\u00f3n ' + ren, no = function (m) { E.fuera.push({ r: ren, t: nom, m: m }); }; if (/^(s\/?p|sin placas?|n\/?a|-+|x+|0)$/i.test(pl)) pl = '';
+      if (et === NO) return no('Marcaste esa etapa como \u00abNo importar\u00bb'); if (!v) return no('No dice qu\u00e9 veh\u00edculo es'); var a = L(pl), b = L(se), ya = (a && ocupa[a]) || (b && ocupa[b]); if (ya) return no('Ya est\u00e1 en el taller como ' + ya); if ((a && vistos[a]) || (b && vistos[b])) return no('Repetido en el Excel, rengl\u00f3n ' + (vistos[a] || vistos[b])); if (a) vistos[a] = ren; if (b) vistos[b] = ren;
+      var fo = celda(f, 'folio').toUpperCase().replace(/[^A-Z0-9-]/g, '-').replace(/^-+|-+$/g, '').slice(0, 20); if (fo && folios[fo]) { fo = ''; E.avisos.folio++; } if (fo) folios[fo] = 1; var fi = fecha(celda(f, 'ingreso')), fp = fecha(celda(f, 'promesa')); if ((!fi && celda(f, 'ingreso')) || (!fp && celda(f, 'promesa'))) E.avisos.fecha++; if (!celda(f, 'telefono')) E.avisos.tel++;
+      var tx = norm(celda(f, 'tecnico')), te = tx ? E.te[tx] : '', as = celda(f, 'aseguradora'), part = /^(particular|n\/?a|no|ninguna?|publico.*|-+)$/i.test(as), ult = E.info.etapas[E.info.etapas.length - 1].n;
+      E.van.push({ i: E.van.length, r: ren, vehiculo: v.slice(0, 120), color: celda(f, 'color'), placas: pl.slice(0, 20), numeroSerie: se, folioInterno: fo, folioExterno: celda(f, 'externo'), clienteNombre: celda(f, 'cliente'), clienteTelefono: celda(f, 'telefono'), clienteCorreo: celda(f, 'correo'), aseguradora: part ? '' : as, tipoIngreso: as && !part ? 'Aseguradora' : 'Particular', etapa: et, enPiso: et === ult || E.info.etapas.some(function (x) { return x.n === et && x.piso; }), tecnico: !te || te === NO ? '' : te[0] === '+' ? celda(f, 'tecnico') : te.slice(1), fechaIngresoReparacion: fi, promesa: fp, trabajos: celda(f, 'trabajos'), piezasPintura: celda(f, 'piezas'), kilometraje: celda(f, 'km'), notas: celda(f, 'notas') }); }); }
+  function pon(titulo, paso, cuerpo, pie) { if (!V) { V = document.createElement('div'); V.id = 'pdImp'; V.className = 'modal-backdrop no-print'; V.style.cssText = 'display:flex;z-index:10000'; document.body.appendChild(V); }
+    V.innerHTML = '<div class="card" role="dialog" aria-modal="true" aria-labelledby="pdiT"><div class="pdi-c"><div><h4 id="pdiT" tabindex="-1">' + titulo + '</h4>' + (paso ? '<p class="pdi-s">Paso ' + paso + ' de 4</p>' : '') + '</div><button type="button" class="btn btn-ghost" data-x="cierra">Cerrar</button></div><div class="pdi-b">' + cuerpo + '</div><div class="pdi-p">' + (pie || '') + '</div></div>'; var h = V.querySelector('h4'); if (h) h.focus({ preventScroll: true }); }
+  function boton(x, t, p, no) { return '<button type="button" class="btn ' + (p ? 'btn-primary' : 'btn-ghost') + '" data-x="' + x + '"' + (no ? ' disabled' : '') + '>' + t + '</button>'; }
+  function carros(n) { return n === 1 ? '1 carro' : n + ' carros'; }
+  function inicio(err) { var u = E.info.ultima; pon('Importar carros de Excel', 1, (err ? '<p class="pdi-e" role="alert">' + esc(err) + '</p>' : '') + '<p>Sube el Excel donde llevas tus carros, o el que exporta tu sistema. Antes de guardar vas a ver c\u00f3mo queda.</p><label class="pdi-f"><input type="file" accept=".xlsx,.xlsm,.xls,.csv,.txt,.tsv" class="pdi-i"><b>Elegir archivo</b><span>.xlsx o .csv</span></label><p class="pdi-n">\u00bfNo tienes uno? <button type="button" class="pdi-l" data-x="plantilla">Baja la plantilla</button>, ll\u00e9nala y s\u00fabela aqu\u00ed.</p>' + (u ? '<div class="pdi-u"><div><b>\u00daltima importaci\u00f3n: ' + carros(u.n) + '</b><span>' + esc(u.cuando) + ' \u00b7 ' + esc(u.quien) + '</span></div>' + boton('deshace', 'Deshacer') + '</div>' : '')); }
+  // Un renglon sin vehiculo, placas ni cliente no es un carro (totales, notas)
+  function filtra() { var K = ['vehiculo', 'marca', 'modelo', 'placas', 'serie', 'cliente'].filter(function (k) { return E.M[k] >= 0; }); E.datos = K.length ? E.todos.filter(function (f) { return K.some(function (k) { return celda(f, k); }); }) : E.todos; }
+  function columnas() { filtra(); var ops = function (v) { return '<option value="-1">No viene</option>' + E.cols.map(function (c, j) { return c || E.datos.some(function (f) { return f[j]; }) ? '<option value="' + j + '"' + (v === j ? ' selected' : '') + '>' + esc(c || 'Columna ' + (j + 1)) + '</option>' : ''; }).join(''); }, ej = function (k) { var f = E.datos.find(function (x) { return celda(x, k); }); return f ? 'Ej. ' + esc(celda(f, k).slice(0, 34)) : ''; };
+    var ok = E.M.vehiculo >= 0 || E.M.marca >= 0 || E.M.modelo >= 0, fila = function (k) { return '<label class="pdi-r"><span>' + k[1] + '<small>' + ej(k[0]) + '</small></span><select data-c="' + k[0] + '">' + ops(E.M[k[0]]) + '</select></label>'; };
+    var si = CAMPOS.filter(function (k) { return E.M[k[0]] >= 0; }), falta = CAMPOS.filter(function (k) { return !(E.M[k[0]] >= 0); });
+    pon('\u00bfQu\u00e9 trae cada columna?', 2, '<p>Encontr\u00e9 ' + carros(E.datos.length) + '. Revisa que cada dato salga de la columna correcta.</p>' + (E.H.length > 1 ? '<label class="pdi-r"><span>Hoja del Excel</span><select data-h="1">' + E.H.map(function (h, i) { return '<option value="' + i + '"' + (i === E.hoja ? ' selected' : '') + '>' + esc(h.nombre) + '</option>'; }).join('') + '</select></label>' : '') + '<label class="pdi-r"><span>Rengl\u00f3n de los t\u00edtulos</span><select data-t="1">' + E.filas.slice(0, 20).map(function (f, i) { return f.some(Boolean) ? '<option value="' + i + '"' + (i === E.cab ? ' selected' : '') + '>' + (i + 1) + ': ' + esc(f.filter(Boolean).slice(0, 4).join(', ').slice(0, 44)) + '</option>' : ''; }).join('') + '</select></label><h5>Datos que encontr\u00e9</h5>' + (si.length ? si.map(fila).join('') : '<p>Ninguno. Escoge a mano las columnas de abajo.</p>') + (falta.length ? '<details' + (ok ? '' : ' open') + '><summary>Datos que no encontr\u00e9 (' + falta.length + ')</summary>' + falta.map(fila).join('') + '</details>' : '') + (ok ? '' : '<p class="pdi-e">Falta decir en qu\u00e9 columna viene el veh\u00edculo.</p>'), boton('inicio', 'Atr\u00e1s') + boton('etapas', 'Continuar', 1, !ok || !E.datos.length)); }
+  function etapas() { var g = memoria(); E.et = E.et || {}; E.te = E.te || {}; var U = unicos('etapa'), T = unicos('tecnico'), ge = g.et || {}, gt = g.te || {}, hay = function (n) { return n === NO || E.info.etapas.some(function (e) { return e.n === n; }); };
+    U.forEach(function (x) { if (E.et[x.k] === undefined) E.et[x.k] = hay(ge[x.k]) ? ge[x.k] : sugiere(x.t); }); T.forEach(function (x) { if (E.te[x.k] !== undefined) return; var y = E.info.tecnicos.find(function (n) { return norm(n) === x.k; }); E.te[x.k] = y ? '=' + y : /^(sin asignar|n\/?a|-+|ninguno|pendiente)$/.test(x.k) ? NO : gt[x.k] && (gt[x.k][0] === '+' || E.info.tecnicos.indexOf(gt[x.k].slice(1)) !== -1) ? gt[x.k] : ''; });
+    var falta = U.filter(function (x) { return !E.et[x.k]; }).length + T.filter(function (x) { return !E.te[x.k]; }).length, o = function (v, t, s) { return '<option value="' + esc(v) + '"' + (v === s ? ' selected' : '') + '>' + esc(t) + '</option>'; };
+    pon('Etapas y t\u00e9cnicos', 3, '<p>A la izquierda, lo que dice tu Excel. A la derecha, c\u00f3mo queda en Paddok.</p><h5>Etapas</h5>' + U.map(function (x) { var s = E.et[x.k]; return '<label class="pdi-r' + (s ? '' : ' falta') + '"><span>' + (x.k ? esc(x.t) : E.M.etapa >= 0 ? 'Sin etapa' : 'Todos los carros') + '<small>' + carros(x.n) + '</small></span><select data-e="' + esc(x.k) + '">' + o('', 'Escoge\u2026', s) + E.info.etapas.map(function (e) { return o(e.n, e.n, s); }).join('') + o(NO, 'No importar', s) + '</select></label>'; }).join('') + (T.length ? '<h5>T\u00e9cnicos</h5>' + T.map(function (x) { var s = E.te[x.k]; return '<label class="pdi-r' + (s ? '' : ' falta') + '"><span>' + esc(x.t) + '<small>' + carros(x.n) + '</small></span><select data-q="' + esc(x.k) + '">' + o('', 'Escoge\u2026', s) + E.info.areas.map(function (a) { return o('+' + a, 'Crear en ' + a, s); }).join('') + E.info.tecnicos.map(function (n) { return o('=' + n, 'Es ' + n, s); }).join('') + o(NO, 'Dejar sin t\u00e9cnico', s) + '</select></label>'; }).join('') : ''), (falta ? '<span class="pdi-q">Falta escoger ' + falta + '</span>' : '') + boton('columnas', 'Atr\u00e1s') + boton('revisa', 'Continuar', 1, falta)); }
+  function revisa() { arma(); var et = {}; E.van.forEach(function (c) { et[c.etapa] = (et[c.etapa] || 0) + 1; }); var nt = E.nuevos = []; Object.keys(E.te).forEach(function (k) { if (E.te[k][0] === '+') { var c = E.datos.find(function (f) { return norm(celda(f, 'tecnico')) === k; }); if (c) nt.push({ nombre: celda(c, 'tecnico'), area: E.te[k].slice(1) }); } }); var A = E.avisos, av = []; if (nt.length) av.push(nt.length === 1 ? 'Se crea 1 t\u00e9cnico con PIN nuevo.' : 'Se crean ' + nt.length + ' t\u00e9cnicos con PIN nuevo.'); if (A.tel) av.push(carros(A.tel) + ' sin tel\u00e9fono: no podr\u00e1s avisarles por WhatsApp hasta capturarlo.'); if (A.fecha) av.push(carros(A.fecha) + ' con una fecha que no entend\u00ed: se importan sin esa fecha.'); if (A.folio) av.push(carros(A.folio) + ' con n\u00famero de orden repetido: reciben uno nuevo.');
+    pon('As\u00ed va a quedar', 4, '<p class="pdi-g"><b>' + E.van.length + '</b> ' + (E.van.length === 1 ? 'carro listo para importar' : 'carros listos para importar') + '</p><ul class="pdi-ls">' + E.info.etapas.filter(function (e) { return et[e.n]; }).map(function (e) { return '<li><span>' + esc(e.n) + '</span><b>' + et[e.n] + '</b></li>'; }).join('') + '</ul>' + (av.length ? '<h5>Ten en cuenta</h5><ul class="pdi-av"><li>' + av.join('</li><li>') + '</li></ul>' : '') + (E.fuera.length ? '<details' + (E.van.length ? '' : ' open') + '><summary>No se importan: ' + E.fuera.length + '</summary><ul class="pdi-no">' + E.fuera.slice(0, 200).map(function (x) { return '<li><b>' + esc(x.t) + '</b><span>Rengl\u00f3n ' + x.r + '. ' + esc(x.m) + '</span></li>'; }).join('') + '</ul></details>' : '') + (E.van.length ? '<h5>Los primeros</h5><div class="pdi-t"><table><thead><tr><th>Veh\u00edculo</th><th>Placas</th><th>Cliente</th><th>Etapa</th><th>T\u00e9cnico</th></tr></thead><tbody>' + E.van.slice(0, 6).map(function (c) { return '<tr><td>' + esc(c.vehiculo) + '</td><td>' + esc(c.placas) + '</td><td>' + esc(c.clienteNombre) + '</td><td>' + esc(c.etapa) + '</td><td>' + esc(c.tecnico || 'Sin asignar') + '</td></tr>'; }).join('') + '</tbody></table></div>' : ''), boton('etapas', 'Atr\u00e1s') + boton('importa', 'Importar ' + carros(E.van.length), 1, !E.van.length)); }
+  function avanza(n) { pon('Importando\u2026', 0, '<p role="status">' + n + ' de ' + carros(E.van.length) + '. No cierres esta pantalla.</p><div class="pdi-m"><i style="transform:scaleX(' + (E.van.length ? n / E.van.length : 1) + ')"></i></div>'); V.querySelector('[data-x=cierra]').remove(); }
+  function importa() { memoria({ cols: E.cols.join('|'), M: E.M, et: E.et, te: E.te }); E.corre = true; E.lote = E.lote || Date.now().toString(36) + Math.random().toString(36).slice(2, 6); E.hechos = E.hechos || {}; E.pines = E.pines || []; avanza(Object.keys(E.hechos).length);
+    var sigue = function () { var t = E.van.filter(function (c) { return !E.hechos[c.i]; }).slice(0, 15); if (!t.length) return; return srv('importarCarros', [E.lote, t]).then(function (r) { r.res.forEach(function (x) { E.hechos[x.i] = x; }); avanza(Object.keys(E.hechos).length); return sigue(); }); };
+    (E.nuevos.length ? srv('importarTecnicos', [E.nuevos]).then(function (r) { E.pines = E.pines.concat(r.tecnicos); }) : Promise.resolve()).then(sigue).then(function () { E.corre = false; fin(); }, function (e) { E.corre = false; fin(String(e && e.message || e).replace(/^Error:\s*/, '')); }); }
+  function fin(err) { var H = Object.keys(E.hechos).map(function (k) { return E.hechos[k]; }), ok = H.filter(function (x) { return x.folio; }).length, mal = H.filter(function (x) { return !x.folio; }); E.termino = true;
+    pon(err ? 'Se detuvo la importaci\u00f3n' : 'Listo, ya est\u00e1n en el tablero', 0, (err ? '<p class="pdi-e" role="alert">' + esc(err) + '</p><p>Se guardaron ' + ok + ' de ' + carros(E.van.length) + '. Al continuar sigue donde se qued\u00f3, sin repetir.</p>' : '<p class="pdi-g"><b>' + ok + '</b> ' + (ok === 1 ? 'carro importado' : 'carros importados') + '</p>') + (E.pines.length ? '<h5>PIN de los t\u00e9cnicos nuevos</h5><p>Ap\u00fantalos o c\u00f3pialos ahora y d\u00e1selos a cada quien. Puedes cambiarlos en Administraci\u00f3n.</p><ul class="pdi-ls">' + E.pines.map(function (t) { return '<li><span>' + esc(t.nombre) + '</span><b>' + t.pin + '</b></li>'; }).join('') + '</ul>' + boton('pines', 'Copiar los PIN') : '') + (mal.length ? '<h5>No se guardaron</h5><ul class="pdi-no">' + mal.map(function (x) { var c = E.van[x.i]; return '<li><b>' + esc(c.vehiculo) + '</b><span>Rengl\u00f3n ' + c.r + '. ' + esc(x.e || 'Ya est\u00e1 en el taller como ' + x.ya) + '</span></li>'; }).join('') + '</ul>' : ''), (ok ? boton('deshaceya', 'Deshacer') : '') + (err ? boton('importa', 'Continuar', 1) : boton('cierra', 'Ver el tablero', 1))); }
+  function deshace(lote) { var n = E.info.ultima ? E.info.ultima.n : 0; pon('\u00bfDeshacer la importaci\u00f3n?', 0, '<p>Se quitan del tablero los carros que trajiste del Excel. Los que ya tengan alg\u00fan movimiento se quedan. Los t\u00e9cnicos tambi\u00e9n se quedan.</p>', boton('reinicia', 'No, dejarlos') + boton('sideshace', 'S\u00ed, quitarlos', 1)); E.quita = lote; }
+  function plantilla() { var c = ['N\u00famero de orden', 'Veh\u00edculo', 'Color', 'Placas', 'N\u00famero de serie', 'Cliente', 'Tel\u00e9fono', 'Correo', 'Aseguradora', 'Siniestro o reporte', 'Etapa', 'T\u00e9cnico', 'Fecha de ingreso', 'Fecha prometida', 'Trabajos', 'Piezas de pintura', 'Kilometraje', 'Notas']; paddokXlsx([{ nombre: 'Carros', filas: [c] }, { nombre: 'Etapas', filas: [['Etapas que puedes escribir']].concat(E.info.etapas.map(function (e) { return [e.n]; })) }]).then(function (z) { paddokGuarda(z, 'Plantilla para Paddok.xlsx'); }); }
+  function cierra() { var t = E && E.termino; if (V) V.remove(); V = null; E = null; if (t) try { setTab('tablero'); cargar(quien(), '', null, { silent: true }); } catch (e) {} }
+  function abre() { pon('Importar carros de Excel', 0, '<p role="status">Abriendo\u2026</p>'); srv('estadoImportacion').then(function (i) { E = { info: i }; inicio(); }, function (e) { pon('No se pudo abrir', 0, '<p class="pdi-e" role="alert">' + esc(String(e && e.message || e).replace(/^Error:\s*/, '')) + '</p>'); }); }
+  document.addEventListener('click', function (ev) { var b = V && ev.target.closest && ev.target.closest('#pdImp [data-x]'); if (!b) return; var x = b.getAttribute('data-x');
+    if (x === 'cierra') return cierra(); if (x === 'inicio') return inicio(); if (x === 'plantilla') return plantilla(); if (x === 'columnas') return columnas(); if (x === 'etapas') return etapas(); if (x === 'revisa') return revisa(); if (x === 'importa') return importa(); if (x === 'deshace') return deshace(E.info.ultima.lote); if (x === 'deshaceya') return deshace(E.lote); if (x === 'reinicia') return E.termino ? fin() : inicio();
+    if (x === 'pines') { copiarTexto_(E.pines.map(function (t) { return t.nombre + ': ' + t.pin; }).join('\n'), 'PIN copiados'); return; }
+    if (x === 'sideshace') { b.disabled = true; srv('deshacerImportacion', [E.quita]).then(function (r) { showToast('Listo, se quitaron ' + carros(r.quitados) + (r.quedan ? '. Se quedaron ' + r.quedan + ' con movimientos.' : '.')); E.termino = true; cierra(); }, function (e) { b.disabled = false; mostrarAviso_(e && e.message || e); }); } });
+  document.addEventListener('change', function (ev) { var t = ev.target, c, s; if (!V || !V.contains(t)) return;
+    if (t.type === 'file') { if (!t.files[0]) return; pon('Leyendo el archivo\u2026', 0, '<p role="status">Un momento.</p>'); return paddokLee(t.files[0]).then(function (H) { var i = E.info; E = { info: i, H: H }; var m = 0, p = -1; H.forEach(function (h, k) { var f = h.filas[encabezado(h.filas)], n = f.filter(function (x) { return CAMPOS.some(function (q) { return q[2].test(norm(x)); }); }).length * 1000 + Math.min(h.filas.length, 999); if (n > p) { p = n; m = k; } }); usa(m); columnas(); }).catch(function (e) { if (E) inicio(e.message || 'No se pudo leer el archivo.'); }); }
+    if ((c = t.getAttribute('data-c'))) { E.M[c] = +t.value; if (c === 'etapa') E.et = null; if (c === 'tecnico') E.te = null; s = V.querySelector('.pdi-b').scrollTop; columnas(); } else if (t.hasAttribute('data-h')) { usa(+t.value); E.et = E.te = null; columnas(); } else if (t.hasAttribute('data-t')) { E.cab = +t.value; cabeza(); E.et = E.te = null; columnas(); } else if (t.hasAttribute('data-e')) { s = V.querySelector('.pdi-b').scrollTop; E.et[t.getAttribute('data-e')] = t.value; etapas(); } else if (t.hasAttribute('data-q')) { s = V.querySelector('.pdi-b').scrollTop; E.te[t.getAttribute('data-q')] = t.value; etapas(); } if (s !== undefined && V) V.querySelector('.pdi-b').scrollTop = s; });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && V && E && !E.corre) cierra(); });
+  window.addEventListener('beforeunload', function (ev) { if (E && E.corre) { ev.preventDefault(); ev.returnValue = ''; } });
+  window.paddokImporta = abre;
 })();
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3468,7 +3629,7 @@ function paddokXlsx(hojas) {
     function aplicarMarca_(m) {
       if (!m) return;
       MARCA = m;
-      try { localStorage.setItem('taller_marca', JSON.stringify(m)); } catch (e) {}
+      try { localStorage.setItem(('taller_marca' + PD_T), JSON.stringify(m)); } catch (e) {}
       aplicarColoresMarca_(m.color);
       pintarLogoMarca_();
     }
@@ -3511,7 +3672,7 @@ function paddokXlsx(hojas) {
       }
     }
     (function marcaInicial_() {
-      try { const g = JSON.parse(localStorage.getItem('taller_marca') || 'null'); if (g) { MARCA = g; aplicarColoresMarca_(g.color); } } catch (e) {}
+      try { const g = JSON.parse(localStorage.getItem(('taller_marca' + PD_T)) || 'null'); if (g) { MARCA = g; aplicarColoresMarca_(g.color); } } catch (e) {}
     })();
     const ETAPA_CALIDAD_ENTREGA = 'Control de calidad / Listo para entrega';
     const OFICINA_POLL_MS = 8000; // v48v: antes 20 s; la pregunta "hubo cambios?" es muy ligera
@@ -3867,7 +4028,7 @@ const l = normalizarFotosOrden_(o), s = l.filter(function (x) { return !/oculto/
       const backdrop = document.getElementById('nfcDrawerBackdrop');
       const body = document.getElementById('nfcDrawerBody');
       if (!drawer || !body) return;
-      const llave = String(o.Codigo_Llavero || '').trim(), base = urlAppTaller_(), url = (llave && base) ? (base + '?k=' + encodeURIComponent(llave)) : '';
+      const llave = String(o.Codigo_Llavero || '').trim(), base = urlAppTaller_(), url = (llave && base) ? (base + (PD_T ? '?t=' + PD_T.slice(1) + '&k=' : '?k=') + encodeURIComponent(llave)) : '';
       const X_ = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>', previo = document.activeElement;
       const fila = function (t, v) { return v ? '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>' : ''; };
       body.innerHTML =
@@ -5323,7 +5484,7 @@ const l = normalizarFotosOrden_(o), s = l.filter(function (x) { return !/oculto/
     function getSessionToken_() {
       if (STATE && STATE.token) return STATE.token;
       try {
-        const parsed = JSON.parse(localStorage.getItem('taller_session') || '{}');
+        const parsed = JSON.parse(localStorage.getItem(('taller_session' + PD_T)) || '{}');
         return parsed.token || '';
       } catch (e) {
         return '';
@@ -6567,7 +6728,7 @@ const l = normalizarFotosOrden_(o), s = l.filter(function (x) { return !/oculto/
       cargarComboOficinaLogin_();
       try { document.getElementById('arranqueTxt').textContent = INIT_KEY ? 'Cargando tu veh\u00edculo\u2026' : 'Cargando tu taller\u2026'; } catch (eA) {} // v49y
       if (INIT_KEY) { cargar('', INIT_KEY); return; }
-      const rawSession = localStorage.getItem('taller_session') || '';
+      const rawSession = localStorage.getItem(('taller_session' + PD_T)) || '';
       if (rawSession) {
         try {
           const parsed = JSON.parse(rawSession);
@@ -6576,7 +6737,7 @@ const l = normalizarFotosOrden_(o), s = l.filter(function (x) { return !/oculto/
             return;
           }
         } catch (e) {}
-        localStorage.removeItem('taller_session');
+        localStorage.removeItem(('taller_session' + PD_T));
       }
       finArranque_(); // v49y
       document.getElementById('loginView').style.display = 'block';
@@ -6698,7 +6859,7 @@ const l = normalizarFotosOrden_(o), s = l.filter(function (x) { return !/oculto/
         loadingText: '\u23f3 Entrando...',
         onSuccess: function (res) {
           LAST_CALIDAD_COUNT = null;
-          localStorage.setItem('taller_session', JSON.stringify({ token: res.token, expiresAt: res.expiresAt, role: res.role }));
+          localStorage.setItem(('taller_session' + PD_T), JSON.stringify({ token: res.token, expiresAt: res.expiresAt, role: res.role }));
           limpiarClavesLogin_();
           cargar(res.token, '');
         },
@@ -6718,7 +6879,7 @@ const l = normalizarFotosOrden_(o), s = l.filter(function (x) { return !/oculto/
         button: btn,
         loadingText: '\u23f3 Entrando...',
         onSuccess: function (res) {
-          localStorage.setItem('taller_session', JSON.stringify({ token: res.token, expiresAt: res.expiresAt, role: res.role }));
+          localStorage.setItem(('taller_session' + PD_T), JSON.stringify({ token: res.token, expiresAt: res.expiresAt, role: res.role }));
           limpiarClavesLogin_();
           cargar(res.token, '');
         },
@@ -6736,10 +6897,10 @@ const l = normalizarFotosOrden_(o), s = l.filter(function (x) { return !/oculto/
           if (res && res.token) {
             if (STATE) STATE.token = res.token;
             try {
-              const prev = JSON.parse(localStorage.getItem('taller_session') || '{}');
+              const prev = JSON.parse(localStorage.getItem(('taller_session' + PD_T)) || '{}');
               prev.token = res.token;
               if (res.expiresAt) prev.expiresAt = res.expiresAt;
-              localStorage.setItem('taller_session', JSON.stringify(prev));
+              localStorage.setItem(('taller_session' + PD_T), JSON.stringify(prev));
             } catch (e) {}
           }
           showToast('\ud83d\udd12 Listo: se cerraron todas las sesiones. Los dem\u00e1s equipos regresan al inicio de sesi\u00f3n en unos segundos.');
@@ -6755,7 +6916,7 @@ const l = normalizarFotosOrden_(o), s = l.filter(function (x) { return !/oculto/
       detenerPollingOficina_();
       LAST_CALIDAD_COUNT = null;
       BUSY = false;
-      localStorage.removeItem('taller_session');
+      localStorage.removeItem(('taller_session' + PD_T));
       STATE = null;
       SOLO_MIAS = false;
       BUSQUEDA_TABLERO = '';
@@ -7560,7 +7721,7 @@ const l = normalizarFotosOrden_(o), s = l.filter(function (x) { return !/oculto/
             return;
           }
           detenerPollingOficina_();
-          localStorage.removeItem('taller_session');
+          localStorage.removeItem(('taller_session' + PD_T));
           finArranque_(); // v49y
           if (clientKey) { // v49y: el cliente del llavero nunca ve el login; ve un aviso claro
             document.getElementById('loginView').style.display = 'none';
@@ -9961,6 +10122,8 @@ const slug = String(folio || '').replace(/[^a-zA-Z0-9_-]/g, '_');
             '<h4>Tus datos</h4>' +
             '<div class="auto-desc">Cada noche se guarda una copia completa de tu taller. Aqu\u00ed la puedes bajar en Excel cuando quieras: \u00f3rdenes, clientes, cotizaciones e historial. No incluye claves ni PINs.</div>' +
             '<div><button type="button" class="btn btn-ghost" style="width:100%" onclick="paddokBajaDatos(this)">Descargar mis datos</button></div>' +
+            '<div class="auto-desc" style="margin-top:14px">\u00bfLlevas tus carros en Excel o en otro sistema? S\u00fabelos aqu\u00ed y aparecen en el tablero.</div>' +
+            '<div><button type="button" class="btn btn-ghost" style="width:100%" onclick="paddokImporta()">Importar carros de Excel</button></div>' +
           '</div>' +
           '<div class="auto-box">' +
             '<h4>Qui\u00e9n surte cada material</h4>' +
@@ -10635,7 +10798,7 @@ const slug = String(folio || '').replace(/[^a-zA-Z0-9_-]/g, '_');
           ? '' + // v51a: los atajos de etapa reemplazan la barra de arriba
             '<div class="ir-etapa" aria-label="Ir a una etapa">' + ordenColumnas.filter(function (e) { return grupos[e] && grupos[e].length; }).map(function (e, i) { return '<button type="button" onclick="irEtapa_(' + i + ')"' + (i === 0 ? ' aria-current="true"' : '') + ' style="--n:' + Math.min(5, grupos[e].length) + '"><span>' + escapeHtml(esEtapaControlCalidadEntrega_(e) ? 'Calidad / Recepci\u00f3n' : e) + '</span><b>' + grupos[e].length + '</b></button>'; }).join('') + '</div>' + // v51a
             '<div id="filaColsTablero" class="columnas-piso fila-boxes">' + columnasHtml + '</div>'
-          : '<div class="card">No se encontraron \u00f3rdenes con "' + escapeHtml(BUSQUEDA_TABLERO) + '".</div>';
+          : (BUSQUEDA_TABLERO ? '<div class="card">No se encontraron \u00f3rdenes con "' + escapeHtml(BUSQUEDA_TABLERO) + '".</div>' : '<div class="card">Todav\u00eda no hay carros. Registra el primero con Nueva recepci\u00f3n.</div>');
         const filaN = document.getElementById('filaColsTablero');
         if (filaN) { filaN.scrollLeft = xAntes; filaN.addEventListener('scroll', marcaEtapa_, { passive: true }); marcaEtapa_(); } // v51a: al refrescarse solo no regresa a la primera etapa
         flipDespues_(); // v51h
@@ -13785,10 +13948,10 @@ const INV_TES = [
     function invTono_(hex, k) { const n = parseInt(hex.slice(1), 16); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(function (c) { return ('0' + Math.round(k < 0 ? c * (1 + k) : c + (255 - c) * k).toString(16)).slice(-2); }).join(''); }
     // un borrador solo vale para el mismo carro y la misma demo
     function invDe_(f) { const o = invOrd_(f) || {}; return [o.Vehiculo, o.Placas, (STATE && STATE.config && STATE.config.DEMO_SELLO) || ''].join('|'); }
-    function invOlvida_() { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('taller_inv_') === 0) localStorage.removeItem(k); }); } catch (e) {} Object.keys(INV_MEM).forEach(function (k) { delete INV_MEM[k]; }); PA_SEL = ''; }
+    function invOlvida_() { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(('taller_inv_' + PD_T)) === 0) localStorage.removeItem(k); }); } catch (e) {} Object.keys(INV_MEM).forEach(function (k) { delete INV_MEM[k]; }); PA_SEL = ''; }
     function invLocal_(f, v) {
       try {
-        const k = 'taller_inv_' + f;
+        const k = ('taller_inv_' + PD_T) + f;
         if (v === undefined) { const x = JSON.parse(localStorage.getItem(k) || 'null'); return x && Date.now() - x.t < 259200000 && x.s === invDe_(f) ? x : null; }
         if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v));
       } catch (e) {}
@@ -14415,7 +14578,7 @@ const INV_TES = [
             <input id="recLlaveroManualInput" type="text" style="flex:1;" placeholder="Ej. K-7F3Q9 (se queda con el cliente; no es la etiqueta de piso)" oninput="this.value=this.value.toUpperCase()">
             <button type="button" class="btn btn-ghost" style="width:auto;margin:0;padding:6px 10px;font-size:12px;" onclick="generarCodigoLlavero_()">Generar</button>
           </div>
-          <div id="recLlaveroAyuda" style="font-size:12px;color:var(--text-muted);margin-top:3px;">Graba este c&#xf3;digo en el chip NFC con el enlace de la app + <b>?k=C&#xd3;DIGO</b>. Si el cliente ya tiene llavero, escribe el mismo c&#xf3;digo.</div>
+          <div id="recLlaveroAyuda" style="font-size:12px;color:var(--text-muted);margin-top:3px;">Graba este c&#xf3;digo en el chip NFC con el enlace de la app + <b id="pdEnlaceK">?k=C&#xd3;DIGO</b>. Si el cliente ya tiene llavero, escribe el mismo c&#xf3;digo.</div>
         </div>
         <div class="modal-form-grid" style="margin-bottom:8px;">
           <div>
